@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include <math/seadVector.h>
 #include <prim/seadSafeString.h>
 
@@ -174,5 +175,30 @@ s32 getSelectedChoiceIdx(s32 max, const char* query_name);
 bool getRandomAreaItem(sead::SafeString* item, const eco::AreaItemType& type,
                        const sead::Vector3f& pos);
 bool isInSatoriMountainArea(const sead::Vector3f& pos);
+
+const sead::SafeString& getStr_Atk();
+const sead::SafeString& getStr_Tgt();
+const sead::SafeString& getStr_Body();
+const sead::SafeString& getStr_Chemical();
+const sead::SafeString& getStr_EntitySensor();
+const sead::SafeString& getStr_Secure();
+const sead::SafeString& getStr_Lod();
+const sead::SafeString& getStr_CameraCheck();
+const sead::SafeString& getStr_GeneralSensor();
+
+void addBodyGroupToWorld(Actor* actor, const sead::SafeString& group_name);
+void addMainBodyToWorld(Actor* actor);
+void removeMainBodyFromWorld(Actor* actor);
+void addTgtBodiesToWorld(Actor* actor);
+void sub_7100EE54E8(Actor* actor);
+void removeTgtBodiesFromWorld(Actor* actor);
+void sub_7100EE56C0(Actor* actor);
+void setPhysicsPosition(Actor* actor, const sead::Vector3f& pos);
+void setPhysicsTransform(Actor* actor, const sead::Matrix34f& mtx);
+void setPhysicsLinearVelocity(Actor* actor, const sead::Vector3f& velocity);
+void setPhysicsAngularVelocity(Actor* actor, const sead::Vector3f& velocity);
+void applyPhysicsLinearImpulse(Actor* actor, const sead::Vector3f& impulse);
+void setPhysicsMtx(Actor* actor, const sead::Matrix34f& mtx);
+void setPhysicsMtxTranslation(Actor* actor, const sead::Vector3f& translation);
 
 }  // namespace ksys::act

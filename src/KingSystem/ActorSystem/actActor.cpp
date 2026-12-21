@@ -3,6 +3,7 @@
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actBaseProcMgr.h"
 #include "KingSystem/ActorSystem/aiRootAi.h"
+#include "KingSystem/Physics/RigidBody/physRigidBodySet.h"
 #include "KingSystem/Physics/System/physInstanceSet.h"
 
 namespace ksys::act {
@@ -86,6 +87,22 @@ phys::CharacterController* Actor::getCharacterController() {
     if (!mPhysics)
         return nullptr;
     return mPhysics->getCharacterController();
+}
+
+const phys::RigidBody* Actor::findPhysicsBody(const char* group_name,
+                                              const char* body_name) const {
+    if (!mPhysics)
+        return nullptr;
+    const phys::RigidBodySet* group = mPhysics->findRigidBodySet(group_name);
+    if (!group)
+        return nullptr;
+    return group->findBodyByHavokName(body_name);
+}
+
+phys::RigidBodySet* Actor::getRigidBody(const char* name) const {
+    if (!mPhysics)
+        return nullptr;
+    return mPhysics->findRigidBodySet(name);
 }
 
 }  // namespace ksys::act

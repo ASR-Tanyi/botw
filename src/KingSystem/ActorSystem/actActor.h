@@ -42,6 +42,7 @@ class StaticCompoundRigidBodyGroup;
 class InstanceSet;
 class Reaction;
 class RigidBody;
+class RigidBodySet;
 class CharacterController;
 }  // namespace phys
 
@@ -145,6 +146,7 @@ public:
     const sead::Vector3f& getScale() const { return mScale; }
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }
+    phys::InstanceSet* getPhysics() const { return mPhysics; }
 
     const MesTransceiverId* getMesTransceiverId() const { return mMsgTransceiver.getId(); }
     void sendMessage(const MesTransceiverId& dest, const MessageType& type, void* user_data,
@@ -157,6 +159,9 @@ public:
     void setDeleteDistance(f32 distance) { mDeleteDistanceSq = sead::Mathf::square(distance); }
 
     phys::CharacterController* getCharacterController();
+    const phys::RigidBody* findPhysicsBody(const char* group_name,
+                                           const char* body_name) const;
+    phys::RigidBodySet* getRigidBody(const char* name) const;
 
     void clearFlag(ActorFlag flag);
     bool checkFlag(ActorFlag flag) const;

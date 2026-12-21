@@ -147,6 +147,19 @@ void InstanceSet::sub_7100FBB00C(phys::RigidBody* body, phys::RigidBodyParam* pa
     body->clearSensorReceiverIgnoredLayer();
 }
 
+RigidBodySet* InstanceSet::findRigidBodySet(const sead::SafeString& name) const {
+    s32 idx = 0;
+    for (const auto& set : mRigidBodySets) {
+        if (mRigidBodySets[idx] && name == set.getName()) {
+            if (idx < 0)
+                return nullptr;
+            return mRigidBodySets[idx];
+        }
+        ++idx;
+    }
+    return nullptr;
+}
+
 RigidBody* InstanceSet::findRigidBody(const sead::SafeString& name) const {
     for (auto& rb : mRigidBodySets) {
         RigidBody* p = rb.findBodyByHavokName(name);

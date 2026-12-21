@@ -13,6 +13,10 @@
 #include "KingSystem/GameData/gdtManager.h"
 #include "KingSystem/Map/mapObject.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
+#include "KingSystem/Physics/RigidBody/physRigidBodySet.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
 #include "KingSystem/Resource/Actor/resResourceActorLink.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectNpc.h"
@@ -612,6 +616,172 @@ bool getRandomAreaItem(sead::SafeString* item, const eco::AreaItemType& type,
 
 bool isInSatoriMountainArea(const sead::Vector3f& pos) {
     return eco::Ecosystem::instance()->getFieldMapArea(pos.x, pos.z) == 64;
+}
+
+namespace {
+sead::SafeString sStr_Atk = "Atk";
+sead::SafeString sStr_Tgt = "Tgt";
+sead::SafeString sStr_Body = "Body";
+sead::SafeString sStr_Chemical = "Chemical";
+sead::SafeString sStr_EntitySensor = "EntitySensor";
+sead::SafeString sStr_Secure = "Secure";
+sead::SafeString sStr_Lod = "Lod";
+sead::SafeString sStr_CameraCheck = "CameraCheck";
+sead::SafeString sStr_GeneralSensor = "GeneralSensor";
+}  // namespace
+
+const sead::SafeString& getStr_Atk() {
+    return sStr_Atk;
+}
+
+const sead::SafeString& getStr_Tgt() {
+    return sStr_Tgt;
+}
+
+const sead::SafeString& getStr_Body() {
+    return sStr_Body;
+}
+
+const sead::SafeString& getStr_Chemical() {
+    return sStr_Chemical;
+}
+
+const sead::SafeString& getStr_EntitySensor() {
+    return sStr_EntitySensor;
+}
+
+const sead::SafeString& getStr_Secure() {
+    return sStr_Secure;
+}
+
+const sead::SafeString& getStr_Lod() {
+    return sStr_Lod;
+}
+
+const sead::SafeString& getStr_CameraCheck() {
+    return sStr_CameraCheck;
+}
+
+const sead::SafeString& getStr_GeneralSensor() {
+    return sStr_GeneralSensor;
+}
+
+void addBodyGroupToWorld(Actor* actor, const sead::SafeString& group_name) {
+    auto* set = actor->getRigidBody(group_name.cstr());
+    if (!set)
+        return;
+    for (int i = 0, n = set->getRigidBodies().size(); i < n; ++i)
+        set->getRigidBody(i)->addToWorld();
+}
+
+void addMainBodyToWorld(Actor* actor) {
+    if (auto* controller = actor->getCharacterController()) {
+        controller->sub_7100F5EC30();
+        return;
+    }
+    if (auto* body = actor->getMainBody())
+        body->addToWorld();
+}
+
+void removeMainBodyFromWorld(Actor* actor) {
+    if (auto* controller = actor->getCharacterController()) {
+        controller->sub_7100F5EC44();
+        return;
+    }
+    if (auto* body = actor->getMainBody())
+        body->removeFromWorld();
+}
+
+void addTgtBodiesToWorld(Actor* actor) {
+    auto* set = actor->getRigidBody(getStr_Tgt().cstr());
+    if (set) {
+        for (int i = 0, n = set->getRigidBodies().size(); i < n; ++i)
+            set->getRigidBody(i)->addToWorld();
+    }
+    sub_7100EE54E8(actor);
+}
+
+void removeTgtBodiesFromWorld(Actor* actor) {
+    auto* set = actor->getRigidBody(getStr_Tgt().cstr());
+    if (set) {
+        for (int i = 0, n = set->getRigidBodies().size(); i < n; ++i)
+            set->getRigidBody(i)->removeFromWorld();
+    }
+    sub_7100EE56C0(actor);
+}
+
+void setPhysicsPosition(Actor* actor, const sead::Vector3f& pos) {
+    if (auto* controller = actor->getCharacterController()) {
+        if (controller->sub_7100F5E954())
+            controller->sub_7100F5FBE0(pos);
+        else
+            controller->sub_7100F60464(pos);
+        return;
+    }
+
+    auto* body = actor->getMainBody();
+    if (!body)
+        return;
+
+    if (body->isAddedToWorld())
+        body->changePosition(pos, phys::KeepAngularVelocity{false});
+    else
+        body->setPosition(pos);
+}
+
+void setPhysicsTransform(Actor* actor, const sead::Matrix34f& mtx) {
+    if (auto* controller = actor->getCharacterController()) {
+        if (controller->sub_7100F5E954())
+            controller->sub_7100F5F938(mtx);
+        else
+            controller->sub_7100F60500(mtx);
+        return;
+    }
+
+    auto* body = actor->getMainBody();
+    if (!body)
+        return;
+
+    if (body->isAddedToWorld())
+        body->changePositionAndRotation(mtx);
+    else
+        body->setTransform(mtx);
+}
+
+void setPhysicsLinearVelocity(Actor* actor, const sead::Vector3f& velocity) {
+    if (auto* controller = actor->getCharacterController()) {
+        controller->sub_7100F5F6FC(velocity * 30.0f);
+    } else if (auto* body = actor->getMainBody()) {
+        body->setLinearVelocity(velocity * 30.0f);
+    }
+}
+
+void setPhysicsAngularVelocity(Actor* actor, const sead::Vector3f& velocity) {
+    if (auto* controller = actor->getCharacterController()) {
+        controller->sub_7100F5FB24(velocity * 30.0f);
+    } else if (auto* body = actor->getMainBody()) {
+        body->setAngularVelocity(velocity * 30.0f);
+    }
+}
+
+void applyPhysicsLinearImpulse(Actor* actor, const sead::Vector3f& impulse) {
+    if (auto* controller = actor->getCharacterController()) {
+        controller->sub_7100F60398(impulse);
+        return;
+    }
+    if (auto* body = actor->getMainBody())
+        body->applyLinearImpulse(impulse);
+}
+
+void setPhysicsMtx(Actor* actor, const sead::Matrix34f& mtx) {
+    if (auto* physics = actor->getPhysics())
+        physics->setMtxAndScale(mtx, false, false, actor->getScale().x);
+}
+
+void setPhysicsMtxTranslation(Actor* actor, const sead::Vector3f& translation) {
+    sead::Matrix34f mtx = actor->getMtx();
+    mtx.setTranslation(translation);
+    setPhysicsMtx(actor, mtx);
 }
 
 }  // namespace ksys::act

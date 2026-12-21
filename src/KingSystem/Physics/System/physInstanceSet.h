@@ -75,6 +75,7 @@ public:
     void setMtxAndScale(const sead::Matrix34f& mtx, bool a2, bool a3, f32 scale);
     void sub_7100FBB4B4();
     void* findX(const sead::SafeString& a1, const sead::SafeString& a2) const;
+    RigidBodySet* findRigidBodySet(const sead::SafeString& name) const;
     RigidBody* findRigidBody(const sead::SafeString& name) const;
     s32 findContactPointInfo(const sead::SafeString& name) const;
     s32 findCollisionInfo(const sead::SafeString& name) const;
