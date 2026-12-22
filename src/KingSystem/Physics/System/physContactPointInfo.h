@@ -129,6 +129,8 @@ public:
             return !operator==(lhs, rhs);
         }
 
+        bool isValid() const { return mIdx != mPointsNum; }
+
     private:
         int mIdx = 0;
         const ContactPoint* const* mPoints = nullptr;

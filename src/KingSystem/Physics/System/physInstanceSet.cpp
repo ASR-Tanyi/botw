@@ -1,6 +1,7 @@
 #include "KingSystem/Physics/System/physInstanceSet.h"
 #include "KingSystem/Physics/CharacterController/physCharacterController.h"
 #include "KingSystem/Physics/Ragdoll/physRagdollInstance.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodySet.h"
 #include "KingSystem/Physics/System/physCollisionInfo.h"
 #include "KingSystem/Physics/System/physContactPointInfo.h"
@@ -147,17 +148,48 @@ void InstanceSet::sub_7100FBB00C(phys::RigidBody* body, phys::RigidBodyParam* pa
     body->clearSensorReceiverIgnoredLayer();
 }
 
-RigidBodySet* InstanceSet::findRigidBodySet(const sead::SafeString& name) const {
+bool InstanceSet::hasActiveBody() const {
+    for (auto& rb : mRigidBodySets) {
+        if (rb.hasActiveEntityBody())
+            return true;
+    }
+    for (auto* body : mList) {
+        if (!body->hasFlag(RigidBody::Flag::IsSensor) && body->isActive())
+            return true;
+    }
+    if (mRagdollInstance && mRagdollInstance->isAddedToWorld())
+        return true;
+    return false;
+}
+
+bool InstanceSet::hasRagdollContactPointInfo() const {
+    auto* info = mRagdollContactPointInfo;
+    if (!info)
+        return false;
+    if (info->getNumContactPoints() == 0)
+        return false;
+    auto it = info->begin();
+    return it.isValid();
+}
+
+RigidBodySet* InstanceSet::findRigidBodySet(const sead::SafeString& name) {
+    s32 idx = findRigidBodySetIdx(name);
+    return idx >= 0 ? mRigidBodySets[idx] : nullptr;
+}
+
+s32 InstanceSet::findRigidBodySetIdx(const sead::SafeString& name) const {
     s32 idx = 0;
     for (const auto& set : mRigidBodySets) {
-        if (mRigidBodySets[idx] && name == set.getName()) {
-            if (idx < 0)
-                return nullptr;
-            return mRigidBodySets[idx];
-        }
-        ++idx;
+        if (mRigidBodySets[idx] && name == set.getName())
+            return idx;
+        idx++;
     }
-    return nullptr;
+    return -1;
+}
+
+const RigidBodySet* InstanceSet::findRigidBodySet(const sead::SafeString& name) const {
+    s32 idx = findRigidBodySetIdx(name);
+    return idx >= 0 ? mRigidBodySets[idx] : nullptr;
 }
 
 RigidBody* InstanceSet::findRigidBody(const sead::SafeString& name) const {

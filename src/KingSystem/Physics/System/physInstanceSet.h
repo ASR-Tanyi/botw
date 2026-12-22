@@ -74,8 +74,12 @@ public:
     void sub_7100FBB00C(RigidBody* body, RigidBodyParam* param);
     void setMtxAndScale(const sead::Matrix34f& mtx, bool a2, bool a3, f32 scale);
     void sub_7100FBB4B4();
+    bool hasActiveBody() const;
+    bool hasRagdollContactPointInfo() const;
+    RigidBodySet* findRigidBodySet(const sead::SafeString& name);
+    s32 findRigidBodySetIdx(const sead::SafeString& name) const;
+    const RigidBodySet* findRigidBodySet(const sead::SafeString& name) const;
     void* findX(const sead::SafeString& a1, const sead::SafeString& a2) const;
-    RigidBodySet* findRigidBodySet(const sead::SafeString& name) const;
     RigidBody* findRigidBody(const sead::SafeString& name) const;
     s32 findContactPointInfo(const sead::SafeString& name) const;
     s32 findCollisionInfo(const sead::SafeString& name) const;
