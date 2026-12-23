@@ -166,6 +166,15 @@ bool isPlayerInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, f32 min_he
                                              f32 max_height, f32 max_distance, f32 angle,
                                              f32 y_offset);
 
+/// Physics state of an actor before a call to disableActorPhysicsAndTargeting.
+struct ActorPhysicsStateMaybe {
+    s32 character_motion_type = 1;
+    s32 body_motion_type = 0;
+    bool _8 = false;
+    bool _9 = true;
+    bool _a = true;
+};
+
 void disableAttClientsAndTgtBodyContact(ksys::act::Actor* actor);
 void restoreTgtBodyContactLayer(ksys::act::Actor* actor);
 void resetTgtBodyFromParamByName(ksys::act::Actor* actor, const sead::SafeString& name);

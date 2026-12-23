@@ -31,6 +31,8 @@ target_sources(uking PRIVATE
 
     actActor.cpp
     actActor.h
+    actActorBind.cpp
+    actActorBind.h
     actActorCaptureMgr.cpp
     actActorCaptureMgr.h
     actActorCreator.cpp
@@ -51,6 +53,7 @@ target_sources(uking PRIVATE
     actActorSystem.h
     actActorTemplate.cpp
     actActorTemplate.h
+    actActorTimer.h
     actActorUtil.cpp
     actActorUtil.h
     actRayCastUtil.cpp
@@ -98,7 +101,10 @@ target_sources(uking PRIVATE
     actBaseProcMap.h
     actBaseProcMgr.cpp
     actBaseProcMgr.h
+    actBoneHandle.cpp
     actBoneHandle.h
+    actBoneHandleBase.cpp
+    actBoneHandleBase.h
     actCCAccessor.h
     actClusteredRenderer.cpp
     actClusteredRenderer.h
@@ -119,6 +125,8 @@ target_sources(uking PRIVATE
     actLifeRecoveryInfo.h
     actLodState.cpp
     actLodState.h
+    actModelBindInfo.cpp
+    actModelBindInfo.h
     actPhysicsConstraints.cpp
     actPhysicsConstraints.h
     actPhysicsUserTag.cpp
