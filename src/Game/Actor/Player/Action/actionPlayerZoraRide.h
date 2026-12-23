@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Player/Action/actionPlayerAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -27,6 +28,8 @@ protected:
     const float* mAimAngleAdd_s{};
     // static_param at offset 0x38
     const float* mAimAngleAddApplySpeed_s{};
+    bool _40 = false;
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

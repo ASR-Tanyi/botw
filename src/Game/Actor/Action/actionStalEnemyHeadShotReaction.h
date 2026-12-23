@@ -39,6 +39,7 @@ protected:
     const sead::Vector3f* mAddVec_s{};
     // static_param at offset 0x88
     const sead::Vector3f* mRotVec_s{};
+    s32 _90 = 0;
 };
 
 }  // namespace uking::action

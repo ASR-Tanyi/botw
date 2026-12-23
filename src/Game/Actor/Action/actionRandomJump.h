@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -32,6 +35,11 @@ protected:
     const bool* mIsReturnByHitWall_s{};
     // static_param at offset 0x50
     sead::SafeString mASName_s{};
+    ksys::VFRValue _60;
+    sead::Vector3f _6c;
+    bool _78 = false;
+    sead::Matrix34f _7c;
+    bool _ac = false;
 };
 
 }  // namespace uking::action

@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Player/Action/actionPlayerAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::action {
 
@@ -20,6 +21,7 @@ protected:
 
     // static_param at offset 0x20
     const float* mEnergyClimb_s{};
+    ksys::act::BaseProcLink _28;
 };
 
 }  // namespace uking::action

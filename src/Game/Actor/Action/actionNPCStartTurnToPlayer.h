@@ -18,8 +18,7 @@ protected:
 
     // dynamic_param at offset 0x20
     float* mTurnRange_d{};
-
-    float mValue;
+    f32 mHalfTurnRange = 0;
 };
 
 }  // namespace uking::action

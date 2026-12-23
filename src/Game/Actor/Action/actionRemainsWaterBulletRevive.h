@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "Game/Actor/Action/actionRemainsWaterBulletWait.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -23,6 +24,8 @@ protected:
     sead::SafeString mXLinkKey_s{};
     // dynamic_param at offset 0xb8
     sead::Vector3f* mTargetPos_d{};
+    xlink2::Handle _c0;
+    xlink2::Handle _d0;
 };
 
 }  // namespace uking::action

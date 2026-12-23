@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -18,8 +20,12 @@ public:
 protected:
     void calc_() override;
 
+    s32 _1c = 0;
     // static_param at offset 0x20
     const float* mConnectDistance_s{};
+    ksys::Timer mTimer;
+    bool _34 = false;
+    sead::Matrix34f _38;
 };
 
 }  // namespace uking::action

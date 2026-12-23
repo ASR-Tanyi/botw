@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionOnetimeStopASPlay.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -20,6 +22,8 @@ protected:
 
     // static_param at offset 0x48
     const bool* mIsChangable_s{};
+    ksys::VFRValue mSpeed{0.0f};
+    sead::Vector3f mFrontDir{0, 0, 0};
 };
 
 }  // namespace uking::action

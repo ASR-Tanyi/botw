@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionRandomMoveAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -39,6 +41,10 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x88
     sead::Vector3f* mTargetVel_d{};
+    sead::Vector3f _90 = sead::Vector3f::zero;
+    sead::Vector3f _9c = sead::Vector3f::zero;
+    void* _a8{};
+    ksys::Timer mTimer;
     // map_unit_param at offset 0xc0
     const float* mTerritoryArea_m{};
 };

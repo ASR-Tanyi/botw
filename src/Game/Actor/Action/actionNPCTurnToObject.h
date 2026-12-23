@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::action {
 
@@ -23,6 +24,11 @@ protected:
     float* mTurnDirection_d{};
     // dynamic_param at offset 0x30
     sead::SafeString mActorName_d{};
+    s32 _40 = 0;
+    void* _48;
+    ksys::act::BaseProcLink _50;
+    bool _60 = false;
+    bool _61 = false;
 };
 
 }  // namespace uking::action

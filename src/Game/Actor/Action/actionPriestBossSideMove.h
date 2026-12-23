@@ -25,6 +25,7 @@ protected:
     const bool* mIsIgnoreSame_s{};
     // static_param at offset 0xf0
     sead::SafeString mASName_s{};
+    s32 _100 = 1;
 };
 
 }  // namespace uking::action

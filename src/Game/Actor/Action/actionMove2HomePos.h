@@ -29,6 +29,7 @@ protected:
     const float* mVibRange_s{};
     // static_param at offset 0x70
     const bool* mIsVibration_s{};
+    s32 _78 = -1;
 };
 
 }  // namespace uking::action

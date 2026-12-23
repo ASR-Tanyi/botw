@@ -1,6 +1,8 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -30,6 +32,9 @@ protected:
     const float* mMaxWaterDepth_s{};
     // static_param at offset 0x48
     const float* mGravity_s{};
+    xlink2::Handle _50;
+    xlink2::Handle _60;
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

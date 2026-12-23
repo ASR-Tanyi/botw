@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Player/Action/actionPlayerAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::action {
 
@@ -18,6 +19,9 @@ public:
 
 protected:
     void calc_() override;
+
+    f32 mYaw = 0;
+    ksys::act::BaseProcLink _28;
 };
 
 }  // namespace uking::action

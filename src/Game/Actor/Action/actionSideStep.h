@@ -1,6 +1,10 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -30,6 +34,15 @@ protected:
     const float* mJumpHeight_s{};
     // dynamic_param at offset 0x48
     sead::Vector3f* mTargetPos_d{};
+    ksys::VFRValue _50{0.0f};
+    sead::Matrix33f mRotMtx;
+    act::IgnoreSmallHitDamageCallback mDamageCallback;
+    sead::Vector3f _a8{0, 0, 0};
+    sead::Vector3f _b4{0, 0, 0};
+    sead::Vector3f _c0{0, 0, 0};
+    f32 _cc = 0;
+    f32 _d0 = 0;
+    s8 _d4 = -1;
 };
 
 }  // namespace uking::action

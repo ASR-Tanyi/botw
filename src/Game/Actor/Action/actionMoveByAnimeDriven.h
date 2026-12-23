@@ -26,6 +26,7 @@ protected:
     sead::SafeString mASKeyName_s{};
     // static_param at offset 0x40
     sead::SafeString mTargetBoneName_s{};
+    bool _50 = false;
 };
 
 }  // namespace uking::action

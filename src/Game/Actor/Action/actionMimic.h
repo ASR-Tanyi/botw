@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionStopBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -32,6 +33,9 @@ protected:
     int* mMimicryMaterial_a{};
     // aitree_variable at offset 0x78
     bool* mIsStartResetMimicry_a{};
+    s32 mState = -1;
+    f32 _84 = 0;
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

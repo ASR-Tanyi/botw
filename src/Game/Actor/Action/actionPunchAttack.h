@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionActionWithAS.h"
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -35,6 +36,10 @@ protected:
     const bool* mIsHammer_s{};
     // static_param at offset 0x68
     sead::SafeString mASName_s{};
+    sead::SafeString _78;
+    sead::SafeString _88;
+    sead::SafeString _98;
+    act::IgnoreSmallHitDamageCallback mDamageCallback;
 };
 
 }  // namespace uking::action

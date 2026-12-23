@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionStopASPlay.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -22,6 +23,8 @@ protected:
     const float* mSpinSpeed_s{};
     // static_param at offset 0x50
     const float* mNeckUDAngle_s{};
+    ksys::VFRValue _58;
+    f32 _64 = 0;
 };
 
 }  // namespace uking::action

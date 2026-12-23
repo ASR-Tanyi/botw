@@ -22,6 +22,11 @@ protected:
     sead::SafeString mASName_s{};
     // dynamic_param at offset 0x30
     int* mIgnitionNum_d{};
+    bool _38 = false;
+    s32 _3c = 0;
+    s32 _40 = 0;
+    s32 _44 = 0;
+    s32 _48 = 0;
 };
 
 }  // namespace uking::action

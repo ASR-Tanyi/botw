@@ -22,6 +22,7 @@ protected:
     ksys::act::BaseProcLink* mDropWeapon_d{};
     // dynamic_param at offset 0x80
     sead::Vector3f* mDropDir_d{};
+    bool _88 = false;
 };
 
 }  // namespace uking::action

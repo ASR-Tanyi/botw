@@ -28,6 +28,9 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x40
     sead::Vector3f* mSafePos_d{};
+    f32 _48 = 0;
+    void* _50{};
+    s32 _58 = 0;
 };
 
 }  // namespace uking::action

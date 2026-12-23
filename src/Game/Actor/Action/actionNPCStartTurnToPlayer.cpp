@@ -13,9 +13,9 @@ bool NPCStartTurnToPlayer::init_(sead::Heap* heap) {
 }
 
 bool NPCStartTurnToPlayer::oneShot_() {
-    mValue = *mTurnRange_d * 0.5f;
+    mHalfTurnRange = *mTurnRange_d * 0.5f;
 
-    sendMessage(*mActor->getMesTransceiverId(), ksys::MessageType(0x8000078), &mValue);
+    sendMessage(*mActor->getMesTransceiverId(), ksys::MessageType(0x8000078), &mHalfTurnRange);
 
     return ksys::act::ai::Action::oneShot_();
 }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "Game/Actor/Player/Action/actionPlayerAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -37,6 +38,8 @@ protected:
     const float* mRangeDiamAdd_s{};
     // static_param at offset 0x60
     const float* mRangeDiamAddNSword_s{};
+    xlink2::Handle _68;
+    xlink2::Handle _78;
 };
 
 }  // namespace uking::action

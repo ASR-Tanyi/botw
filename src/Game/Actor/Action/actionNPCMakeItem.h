@@ -22,6 +22,8 @@ protected:
     int* mShopType_d{};
     // dynamic_param at offset 0x28
     bool* mIncludePorch_d{};
+    bool _30 = false;
+    bool _31 = false;
 };
 
 }  // namespace uking::action

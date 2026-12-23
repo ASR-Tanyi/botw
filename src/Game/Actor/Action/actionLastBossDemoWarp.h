@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -24,6 +26,11 @@ protected:
     const bool* mIsUpdateHomePos_s{};
     // static_param at offset 0x30
     sead::SafeString mWarpAnchorUniqName_s{};
+    ksys::Timer mTimer;
+    f32 _4c = 0;
+    f32 _50 = 0;
+    sead::Matrix34f _54;
+    sead::Matrix33f mRotMtx;
 };
 
 }  // namespace uking::action

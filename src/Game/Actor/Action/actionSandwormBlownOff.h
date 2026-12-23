@@ -1,6 +1,8 @@
 #pragma once
 
+#include <gsys/gsysModelAccessKey.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -34,6 +36,12 @@ protected:
     sead::SafeString mSmallDamageASName_s{};
     // static_param at offset 0x70
     sead::SafeString mDamageRigidName_s{};
+    gsys::BoneAccessKeyEx _80;
+    gsys::BoneAccessKeyEx _b8;
+    f32 _f0 = 0;
+    ksys::Timer mTimer;
+    s32 _100 = 0;
+    bool _104 = true;
 };
 
 }  // namespace uking::action

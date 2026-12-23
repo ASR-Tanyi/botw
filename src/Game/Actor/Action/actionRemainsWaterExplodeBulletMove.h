@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "Game/Actor/Action/actionRemainsWaterBulletAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -35,6 +36,11 @@ protected:
     const float* mRemainsWaterBulletAngle_m{};
     // map_unit_param at offset 0xb8
     const sead::Vector3f* mRemainsWaterBulletOffset_m{};
+    bool _c0 = false;
+    xlink2::Handle _c8;
+    xlink2::Handle _d8;
+    f32 _e8 = 1.0f;
+    f32 _ec = 1.0f;
 };
 
 }  // namespace uking::action

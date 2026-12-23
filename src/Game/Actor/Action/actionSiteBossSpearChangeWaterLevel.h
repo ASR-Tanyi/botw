@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -22,6 +24,9 @@ protected:
     const bool* mIsSignalOn_s{};
     // static_param at offset 0x28
     sead::SafeString mASName_s{};
+    bool _38 = false;
+    sead::Vector3f _3c;
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

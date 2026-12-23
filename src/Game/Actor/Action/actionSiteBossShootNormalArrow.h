@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -50,6 +51,11 @@ protected:
     ksys::act::BaseProcLink* mIgniteActor_d{};
     // dynamic_param at offset 0xa8
     ksys::act::BaseProcHandle** mArrowHandle_d{};
+    sead::Matrix33f _b0;
+    f32 _d4 = 0;
+    f32 _d8 = 0;
+    f32 _dc = 0;
+    f32 _e0 = 0;
 };
 
 }  // namespace uking::action

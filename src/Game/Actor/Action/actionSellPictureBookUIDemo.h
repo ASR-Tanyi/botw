@@ -20,6 +20,7 @@ protected:
 
     // dynamic_param at offset 0x20
     int* mSellPicturePack_d{};
+    s32 mState = 0;
 };
 
 }  // namespace uking::action

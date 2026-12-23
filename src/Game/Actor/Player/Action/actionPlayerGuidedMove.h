@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Player/Action/actionPlayerAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -24,6 +25,12 @@ protected:
     float* mStickValue_d{};
     // static_param at offset 0x30
     const float* mForceTurnDist_s{};
+    f32 _38 = 1.0f;
+    f32 _3c = 1.0f;
+    f32 _40 = 99999.0f;
+    s32 _44 = 0;
+    bool _48 = true;
+    sead::Vector3f _4c = sead::Vector3f::zero;
 };
 
 }  // namespace uking::action

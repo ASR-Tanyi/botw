@@ -32,6 +32,7 @@ protected:
     const float* mInterruptInterval_s{};
     // static_param at offset 0x60
     const int* mSuccessLife_s{};
+    u8 mState = 0;
 };
 
 }  // namespace uking::action

@@ -32,6 +32,7 @@ protected:
     const float* mJumpSpeedFBlowOff_s{};
     // static_param at offset 0x50
     const float* mJumpHeightBlowOff_s{};
+    f32 _58 = -1.0f;
 };
 
 }  // namespace uking::action

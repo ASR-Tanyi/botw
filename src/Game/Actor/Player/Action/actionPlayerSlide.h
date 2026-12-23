@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "Game/Actor/Player/Action/actionPlayerAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -34,6 +35,7 @@ protected:
     const float* mSlipSpeedDec_s{};
     // static_param at offset 0x58
     const float* mEffectContTime_s{};
+    xlink2::Handle _60;
 };
 
 }  // namespace uking::action

@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -36,6 +39,13 @@ protected:
     sead::Vector3f* mAfterImage0Pos_d{};
     // dynamic_param at offset 0x60
     sead::Vector3f* mAfterImage1Pos_d{};
+    s32 mState = 0;
+    ksys::Timer _6c;
+    ksys::Timer _78;
+    ksys::Timer _84;
+    bool _90 = false;
+    sead::Vector3f _94;
+    sead::Matrix33f mRotMtx;
 };
 
 }  // namespace uking::action

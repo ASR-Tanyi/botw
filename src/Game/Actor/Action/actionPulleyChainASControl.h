@@ -24,6 +24,12 @@ protected:
     const int* mSeqBankIdx_s{};
     // static_param at offset 0x30
     sead::SafeString mASName_s{};
+    f32 _40 = 0;
+    f32 _44 = 0;
+    f32 _48 = 0;
+    f32 _4c = 0;
+    f32 _50 = 0;
+    f32 _54 = 0;
 };
 
 }  // namespace uking::action

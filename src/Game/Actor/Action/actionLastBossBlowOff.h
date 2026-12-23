@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionBlownOff.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -18,6 +19,8 @@ public:
 
 protected:
     void calc_() override;
+
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

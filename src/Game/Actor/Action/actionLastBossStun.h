@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -24,6 +27,14 @@ protected:
     const float* mAddStunTime_s{};
     // static_param at offset 0x30
     const float* mShockWaveDownTime_s{};
+    bool _38 = false;
+    bool _39 = false;
+    bool _3a = false;
+    bool _3b = false;
+    ksys::Timer mTimer;
+    sead::Vector3f _48;
+    sead::Vector3f _54;
+    sead::Matrix33f mRotMtx;
 };
 
 }  // namespace uking::action

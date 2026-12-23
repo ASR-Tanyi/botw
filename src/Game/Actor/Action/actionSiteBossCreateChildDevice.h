@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -26,6 +27,11 @@ protected:
     bool* mIsCreateC_d{};
     // dynamic_param at offset 0x38
     bool* mIsCreateD_d{};
+    bool _40 = false;
+    bool _41 = false;
+    bool _42 = false;
+    f32 _44 = 0;
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

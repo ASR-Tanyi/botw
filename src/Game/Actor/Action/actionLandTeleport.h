@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionTeleportBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -27,6 +28,9 @@ protected:
     const float* mSearchClosestPointRadius_s{};
     // static_param at offset 0x90
     const bool* mIsNormalizeAxisY_s{};
+    sead::Vector3f _98 = sead::Vector3f::zero;
+    sead::Vector3f _a4 = sead::Vector3f::zero;
+    sead::Vector3f _b0{sead::Mathf::nan(), sead::Mathf::nan(), sead::Mathf::nan()};
 };
 
 }  // namespace uking::action

@@ -1,6 +1,11 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -30,6 +35,14 @@ protected:
     const float* mThroughDist_s{};
     // dynamic_param at offset 0x48
     sead::Vector3f* mTargetPos_d{};
+    act::IgnoreSmallHitDamageCallback mDamageCallback;
+    sead::Matrix33f mRotMtx;
+    ksys::Timer mTimer;
+    sead::Vector3f mStartPos;
+    f32 mTargetDistance = 0;
+    sead::Vector3f mMoveDir;
+    ksys::VFRValue mSpeed;
+    bool _d0 = false;
 };
 
 }  // namespace uking::action

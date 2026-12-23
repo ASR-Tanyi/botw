@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -17,6 +18,11 @@ public:
 
 protected:
     void calc_() override;
+
+    sead::Matrix34f _1c = sead::Matrix34f::ident;
+    f32 _4c = 0;
+    bool _50 = false;
+    bool _51 = false;
 };
 
 }  // namespace uking::action

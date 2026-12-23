@@ -1,5 +1,6 @@
 #pragma once
 
+#include <prim/seadSafeString.h>
 #include "Game/Actor/Player/Action/actionPlayerLookAtObject.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -24,6 +25,9 @@ protected:
     bool* mIsUseSlowTurn_d{};
     // dynamic_param at offset 0xd0
     bool* mIsTurnToLookAtPos_d{};
+    bool _d8 = false;
+    bool _d9 = false;
+    sead::FixedSafeString<64> _e0{""};
 };
 
 }  // namespace uking::action

@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Player/Action/actionPlayerAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::action {
 
@@ -20,6 +21,10 @@ protected:
 
     // dynamic_param at offset 0x20
     sead::SafeString mUniqName_d{};
+    f32 mYaw = 0;
+    ksys::act::BaseProcLink _38;
+    ksys::act::BaseProcLink _48;
+    s32 _58 = 0;
 };
 
 }  // namespace uking::action

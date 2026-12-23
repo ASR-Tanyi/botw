@@ -1,5 +1,7 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -24,6 +26,13 @@ protected:
     const float* mGravityScale_s{};
     // map_unit_param at offset 0x30
     const bool* mIsCreateOnFace_m{};
+    sead::Vector3f _38;
+    sead::Vector3f _44;
+    sead::Vector3f _50;
+    sead::Matrix33f mRotMtx;
+    sead::Vector3f _80;
+    s32 _8c = 0;
+    f32 _90 = 1.0f;
 };
 
 }  // namespace uking::action

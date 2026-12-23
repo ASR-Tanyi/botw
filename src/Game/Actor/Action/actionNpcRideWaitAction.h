@@ -21,6 +21,7 @@ protected:
 
     // dynamic_param at offset 0x38
     float* mGearSpeed_d{};
+    f32 _40 = 0;
 };
 
 }  // namespace uking::action

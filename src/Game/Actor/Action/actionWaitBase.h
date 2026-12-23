@@ -21,8 +21,7 @@ protected:
     const int* mTime_s{};
     // static_param at offset 0x38
     const int* mTimeRand_s{};
-
-    ksys::Timer mTimer;
+    ksys::Timer mTimer{0, 0};
 };
 
 }  // namespace uking::action

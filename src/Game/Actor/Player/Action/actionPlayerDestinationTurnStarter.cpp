@@ -2,8 +2,9 @@
 
 namespace uking::action {
 
-PlayerDestinationTurnStarter::PlayerDestinationTurnStarter(const InitArg& arg)
-    : PlayerAction(arg) {}
+PlayerDestinationTurnStarter::PlayerDestinationTurnStarter(const InitArg& arg) : PlayerAction(arg) {
+    _28.reset();
+}
 
 PlayerDestinationTurnStarter::~PlayerDestinationTurnStarter() = default;
 

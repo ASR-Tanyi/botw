@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 
 namespace uking::action {
 
@@ -32,6 +33,14 @@ protected:
     bool* mIsWaitAS_d{};
     // dynamic_param at offset 0x50
     sead::SafeString mMessageId_d{};
+    f32 _60 = 0;
+    ksys::act::CCAccessor mCCAccessor;
+    s32 _6c = 0;
+    bool _70 = false;
+    bool _71 = false;
+    bool _72 = false;
+    bool _73 = false;
+    bool _74 = false;
 };
 
 }  // namespace uking::action

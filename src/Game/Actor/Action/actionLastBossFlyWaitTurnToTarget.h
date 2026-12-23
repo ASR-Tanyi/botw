@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionLastBossFlyWait.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -24,6 +26,9 @@ protected:
     sead::SafeString mTurnASName_s{};
     // dynamic_param at offset 0xc0
     sead::Vector3f* mTargetPos_d{};
+    sead::Matrix33f mRotMtx;
+    ksys::VFRValue mRotSpeed;
+    bool _f8 = false;
 };
 
 }  // namespace uking::action

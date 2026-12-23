@@ -1,5 +1,7 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include "Game/Actor/actActorUtil.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -28,6 +30,16 @@ protected:
     sead::Vector3f* mOffset_d{};
     // aitree_variable at offset 0x48
     void* mPriestBossMetaAIUnit_a{};
+    s32 mState = -1;
+    s32 _54 = 0;
+    f32 _58 = 0;
+    f32 _5c = 0;
+    sead::Vector3f mMoveDir = sead::Vector3f::zero;
+    f32 mSpeed = 0;
+    f32 _70 = 0;
+    f32 _74 = 0;
+    act::ActorPhysicsStateMaybe mPhysicsState;
+    bool _84 = false;
 };
 
 }  // namespace uking::action

@@ -1,6 +1,10 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -42,6 +46,16 @@ protected:
     const float* mTargetPosRatio_s{};
     // static_param at offset 0x78
     const float* mPlayerApproachCannonDist_s{};
+    void* _80{};
+    sead::Vector3f _88;
+    sead::Vector3f _94;
+    ksys::Timer mTimer;
+    bool _ac = false;
+    bool _ad = true;
+    ksys::VFRValue _b0;
+    f32 _bc = 0;
+    ksys::VFRValue _c0;
+    sead::Matrix33f mRotMtx;
 };
 
 }  // namespace uking::action

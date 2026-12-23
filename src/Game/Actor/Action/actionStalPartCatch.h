@@ -1,6 +1,8 @@
 #pragma once
 
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -50,6 +52,12 @@ protected:
     const sead::Vector3f* mThirdUnitePosOffset_s{};
     // static_param at offset 0xd0
     const sead::Vector3f* mThirdUniteRotOffset_s{};
+    s32 _d8 = 0;
+    ksys::Timer mTimer;
+    s32 _e8 = 0;
+    s32 _ec = 0;
+    act::IgnoreSmallHitDamageCallback mDamageCallback;
+    s32 _118 = 0;
 };
 
 }  // namespace uking::action

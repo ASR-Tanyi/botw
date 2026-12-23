@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionStopBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -39,6 +40,7 @@ protected:
     sead::SafeString mASName_s{};
     // static_param at offset 0x80
     sead::SafeString mTransBoneName_s{};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionLinearFlyAttack.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -21,6 +22,7 @@ protected:
 
     // static_param at offset 0xd8
     const float* mRotSpeed_s{};
+    ksys::VFRValue _e0;
 };
 
 }  // namespace uking::action

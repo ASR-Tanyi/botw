@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Player/Action/actionPlayerAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -19,6 +20,8 @@ public:
 
 protected:
     void calc_() override;
+
+    sead::Vector3f _20 = sead::Vector3f::zero;
 };
 
 }  // namespace uking::action

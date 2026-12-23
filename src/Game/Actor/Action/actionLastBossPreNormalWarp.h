@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -28,6 +29,12 @@ protected:
     sead::SafeString mASName_s{};
     // dynamic_param at offset 0x48
     bool* mIsPartsWarpEffectSync_d{};
+    ksys::Timer _50;
+    ksys::Timer _5c;
+    f32 _68 = 30.0f;
+    bool _6c = false;
+    bool _6d = false;
+    bool _6e = false;
 };
 
 }  // namespace uking::action

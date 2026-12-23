@@ -1,5 +1,6 @@
 #pragma once
 
+#include <prim/seadSafeString.h>
 #include "Game/Actor/Action/actionPlayerLookAtObjectNow.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -18,6 +19,9 @@ public:
 
 protected:
     void calc_() override;
+
+    bool _c8 = false;
+    sead::FixedSafeString<64> _d0{""};
 };
 
 }  // namespace uking::action

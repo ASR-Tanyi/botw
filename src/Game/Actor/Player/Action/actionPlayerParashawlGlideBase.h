@@ -42,6 +42,7 @@ protected:
     const float* mGlideRotSpeed_s{};
     // static_param at offset 0x78
     const float* mGlideNoSideAngle_s{};
+    void* _80{};
 };
 
 }  // namespace uking::action

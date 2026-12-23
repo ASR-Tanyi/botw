@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -39,6 +42,13 @@ protected:
     const float* mStopSpeedRatio_s{};
     // static_param at offset 0x70
     const float* mStopRotSpeedRatio_s{};
+    ksys::VFRValue _78{0.0f};
+    sead::Matrix33f _84;
+    sead::Vector3f _a8{0, 0, 0};
+    f32 _b4 = 0;
+    f32 _b8 = 0;
+    s8 _bc = -1;
+    bool _bd = false;
 };
 
 }  // namespace uking::action

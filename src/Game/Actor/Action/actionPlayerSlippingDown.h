@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -34,6 +35,10 @@ protected:
     float* mInitAddRollImpulse_d{};
     // dynamic_param at offset 0x58
     bool* mIsAddImpulse_d{};
+    ksys::Timer mTimer;
+    f32 _6c = 0;
+    f32 _70 = 0;
+    bool _74 = false;
 };
 
 }  // namespace uking::action

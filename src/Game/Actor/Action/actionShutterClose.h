@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionActionEx.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -27,6 +28,9 @@ protected:
     const float* mMoveDis_m{};
     // map_unit_param at offset 0x40
     const float* mMoveSpeed_m{};
+    sead::Vector3f _48 = sead::Vector3f::zero;
+    sead::Vector3f _54 = sead::Vector3f::zero;
+    sead::Vector3f _60 = sead::Vector3f::ey;
 };
 
 }  // namespace uking::action

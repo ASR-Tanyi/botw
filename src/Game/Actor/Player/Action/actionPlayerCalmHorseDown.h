@@ -24,6 +24,8 @@ protected:
     const float* mEnergyDecreasePerSec_s{};
     // dynamic_param at offset 0x30
     bool* mHasToPlayRidingOnAS_d{};
+    s32 _38 = 0;
+    s32 _3c = 0;
 };
 
 }  // namespace uking::action

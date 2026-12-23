@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -22,6 +23,8 @@ protected:
     const int* mCount_m{};
     // aitree_variable at offset 0x28
     void* mSiteBossSwordAfterImageUnit_a{};
+    xlink2::Handle _30;
+    xlink2::Handle _40;
 };
 
 }  // namespace uking::action

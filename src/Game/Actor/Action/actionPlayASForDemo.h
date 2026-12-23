@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 
 namespace uking::action {
 
@@ -34,6 +36,12 @@ protected:
     bool* mIsIgnoreSame_d{};
     // dynamic_param at offset 0x58
     sead::SafeString mASName_d{};
+    ksys::act::CCAccessor mCCAccessor;
+    bool _70 = false;
+    bool _71 = false;
+    sead::Matrix34f _74;
+    s32 _a4 = 0;
+    bool _a8 = false;
 };
 
 }  // namespace uking::action

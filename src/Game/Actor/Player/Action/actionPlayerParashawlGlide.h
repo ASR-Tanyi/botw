@@ -22,6 +22,8 @@ protected:
     const float* mEnergyGlide_s{};
     // static_param at offset 0x90
     const float* mNoEnergyTime_s{};
+    void* _98{};
+    bool _a0 = false;
 };
 
 }  // namespace uking::action

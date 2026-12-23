@@ -2,7 +2,9 @@
 
 namespace uking::action {
 
-PlayerZoraRide::PlayerZoraRide(const InitArg& arg) : PlayerAction(arg) {}
+PlayerZoraRide::PlayerZoraRide(const InitArg& arg) : PlayerAction(arg) {
+    mTimer.reset(0.0f);
+}
 
 PlayerZoraRide::~PlayerZoraRide() = default;
 
