@@ -1,5 +1,5 @@
 #include "Game/Actor/Action/actionAnimalFreeze.h"
-#include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 

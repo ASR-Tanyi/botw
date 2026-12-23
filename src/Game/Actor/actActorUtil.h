@@ -275,19 +275,3 @@ void restoreEntityGroupHandler(ksys::act::Actor* actor);
 void restoreSensorGroupHandler(ksys::act::Actor* actor);
 
 }  // namespace uking::act
-
-namespace uking::ai {
-
-void setBoneControlLookAtPos(ksys::act::Actor* actor, const sead::Vector3f& pos);
-void setBoneControlLookAtPosWithOffset(ksys::act::Actor* actor, const sead::Vector3f& pos);
-void setBoneControlNeckOnlyLookAtPosWithOffsetMaybe(ksys::act::Actor* actor,
-                                                    const sead::Vector3f& pos);
-void clearBoneControlLookAt(ksys::act::Actor* actor);
-void clearBoneControlLookAtPosFlag10Maybe(ksys::act::Actor* actor);
-void clearBoneControlNeckOnlyLookAtMaybe(ksys::act::Actor* actor);
-void resumeActorBoneControl(ksys::act::Actor* actor);
-
-void drawWeapon(ksys::act::Actor* actor, s32 weapon_idx);
-void deleteActorAndDropForGetMaybe(ksys::act::Actor* actor);
-
-}  // namespace uking::ai

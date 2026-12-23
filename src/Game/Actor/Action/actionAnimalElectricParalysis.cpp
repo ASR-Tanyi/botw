@@ -1,5 +1,5 @@
 #include "Game/Actor/Action/actionAnimalElectricParalysis.h"
-#include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
