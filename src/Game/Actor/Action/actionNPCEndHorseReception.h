@@ -10,6 +10,8 @@ public:
     explicit NPCEndHorseReception(const InitArg& arg);
     ~NPCEndHorseReception() override;
 
+    bool oneShot_() override;
+
 protected:
 };
 

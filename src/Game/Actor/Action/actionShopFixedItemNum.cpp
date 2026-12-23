@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionShopFixedItemNum.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -11,7 +12,7 @@ bool ShopFixedItemNum::init_(sead::Heap* heap) {
 }
 
 void ShopFixedItemNum::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    ui::setShopFixedItemNum(*mIsSelectAll_d);
 }
 
 void ShopFixedItemNum::leave_() {

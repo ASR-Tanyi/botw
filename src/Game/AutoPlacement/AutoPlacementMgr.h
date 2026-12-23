@@ -23,6 +23,9 @@ public:
                     bool is_box);
     void removeCreator(ksys::act::Actor* actor);
 
+    /// Increments or decrements a stop counter.
+    void changeStopCount(s32 idx, bool stop);
+
     // 0x0000007100654e44
     bool threadFn();
     // 0x0000007100656030

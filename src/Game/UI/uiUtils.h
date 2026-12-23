@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include <prim/seadSafeString.h>
 #include "Game/Actor/actWeapon.h"
 
@@ -79,6 +80,44 @@ bool isAppMapShiekSensorDownloadDone(bool is_move_icon);
 void startRemainsMapDownload(bool is_player_close);
 bool isRemainsMapDownloadDoneMaybe();
 void initPouchForQuest();
+
+bool isHeartGaugeDemoPlaying();
+void startHeartGaugeLifeUpDemo();
+void setHeartGaugeDisplayed(bool displayed);
+void setDispHeartGauge(bool displayed, bool displayed_ex, bool is_get_demo);
+void startMainScreen3DLifeUpDemoMaybe();
+void setStaminaGaugeDisplayFlag(bool displayed);
+void setStaminaGaugeDisplayExFlag(bool displayed);
+
+void setShopFixedItemNum(bool select_all);
+void npcBuyItemImpl();
+void npcSellItemImpl();
+void npcManufactItem(const sead::SafeString& name);
+bool isDyeShopSelectMaterialOpen();
+void closeDyeShopSelectMaterial();
+bool isShopHorseScreenOpen();
+void openShopHorseInfoOnHorse();
+void openShopHorseInfoOnNamedHorse();
+void closeShopHorseScreen();
+void closeHorseCustomShop();
+
+void openMapAtPosition(const sead::Vector3f& pos, s32 scale_level);
+void resetRemainsMapState();
+void startShiekSensorPlusDownloadDemo(bool is_player_close);
+bool isShiekSensorGaugeDemoPlaying();
+void startShiekSensorGaugeDemo(s32 frame_count);
+
+void openPorchWithCategory(s32 category);
+void openPorchWithStockType(s32 stock_type);
+void openPouchAddStockNum(s32 stock_type);
+bool canOpenPouchAddStockNum();
+bool isPauseMenuScreenNotClosed();
+void openItemMenu(s32 menu_type);
+void restorePouchForQuest();
+
+void showMemoryPhoto(s32 photo_no);
+void showPhoto(const sead::SafeString& actor_name);
+void openThanksScreen();
 
 int countCookResultsCheck(const sead::SafeString& name, s32 effect_type);
 int countCookResultsAllOk(const sead::SafeString& name);

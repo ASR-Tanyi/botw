@@ -6,6 +6,10 @@ WaitHeartDemo::WaitHeartDemo(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
 WaitHeartDemo::~WaitHeartDemo() = default;
 
+bool WaitHeartDemo::oneShot_() {
+    return true;
+}
+
 bool WaitHeartDemo::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionStartLifeUpDemo.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -17,7 +18,15 @@ void StartLifeUpDemo::enter_(ksys::act::ai::InlineParamPack* params) {
 void StartLifeUpDemo::loadParams_() {}
 
 void StartLifeUpDemo::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (mIsStarted) {
+        ui::startHeartGaugeLifeUpDemo();
+        ui::startMainScreen3DLifeUpDemoMaybe();
+        setFinished();
+        return;
+    }
+
+    ui::setHeartGaugeDisplayed(true);
+    mIsStarted = true;
 }
 
 }  // namespace uking::action

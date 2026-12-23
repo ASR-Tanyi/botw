@@ -10,6 +10,7 @@ public:
     explicit OpenMap(const InitArg& arg);
     ~OpenMap() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

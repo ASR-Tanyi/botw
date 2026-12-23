@@ -10,6 +10,7 @@ public:
     explicit ShowMemoryPhoto(const InitArg& arg);
     ~ShowMemoryPhoto() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

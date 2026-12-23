@@ -306,6 +306,10 @@ public:
 
     void emitBasicSigOn();
     void emitBasicSigOff();
+
+    void setRevivalFlagForUsed(bool used);
+    /// @param force Whether to set the value even if the property is not assigned
+    void xlinkEventOn(u32 property_idx, s32 value, bool force);
     bool checkBasicSig() const;
 
     void nullsub_4649();  // Some kind of logging which has been excluded from the build?

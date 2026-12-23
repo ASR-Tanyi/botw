@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionSendSignalForSignalFlowAct.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -6,6 +7,14 @@ SendSignalForSignalFlowAct::SendSignalForSignalFlowAct(const InitArg& arg)
     : ksys::act::ai::Action(arg) {}
 
 SendSignalForSignalFlowAct::~SendSignalForSignalFlowAct() = default;
+
+bool SendSignalForSignalFlowAct::oneShot_() {
+    if (*mValue_d)
+        mActor->emitBasicSigOn();
+    else
+        mActor->emitBasicSigOff();
+    return true;
+}
 
 bool SendSignalForSignalFlowAct::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);

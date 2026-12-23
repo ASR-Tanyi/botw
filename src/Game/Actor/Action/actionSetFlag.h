@@ -10,10 +10,13 @@ public:
     explicit SetFlag(const InitArg& arg);
     ~SetFlag() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 
 protected:
+    virtual const sead::SafeString& getFlagName() const = 0;
+    virtual void makeFlagName() = 0;
 };
 
 }  // namespace uking::action

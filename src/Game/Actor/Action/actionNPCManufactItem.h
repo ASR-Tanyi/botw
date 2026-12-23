@@ -10,6 +10,8 @@ public:
     explicit NPCManufactItem(const InitArg& arg);
     ~NPCManufactItem() override;
 
+    bool oneShot_() override;
+
 protected:
 };
 

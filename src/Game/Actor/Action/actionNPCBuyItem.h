@@ -10,6 +10,8 @@ public:
     explicit NPCBuyItem(const InitArg& arg);
     ~NPCBuyItem() override;
 
+    bool oneShot_() override;
+
 protected:
 };
 

@@ -10,6 +10,7 @@ public:
     explicit SetInstEventFlag(const InitArg& arg);
     ~SetInstEventFlag() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

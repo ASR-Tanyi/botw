@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionStartShiekSensorGaugeDemo.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -24,7 +25,13 @@ void StartShiekSensorGaugeDemo::loadParams_() {
 }
 
 void StartShiekSensorGaugeDemo::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (mStep == 1 && !ui::isShiekSensorGaugeDemoPlaying())
+        setFinished();
+
+    if (mStep == 0) {
+        ui::startShiekSensorGaugeDemo(*mReactionNum_d);
+        ++mStep;
+    }
 }
 
 }  // namespace uking::action

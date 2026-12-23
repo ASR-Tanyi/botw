@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionOpenThanksE3.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -11,7 +12,7 @@ bool OpenThanksE3::init_(sead::Heap* heap) {
 }
 
 void OpenThanksE3::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    ui::openThanksScreen();
 }
 
 void OpenThanksE3::leave_() {

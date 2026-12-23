@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionOpenPorch.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -24,7 +25,26 @@ void OpenPorch::loadParams_() {
 }
 
 void OpenPorch::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (isFinished() || isFailed())
+        return;
+
+    if (mIsOpened) {
+        if (!ui::isPauseMenuScreenNotClosed())
+            setFinished();
+        return;
+    }
+
+    if (mIsOpenRequested) {
+        if (ui::isPauseMenuScreenNotClosed())
+            mIsOpened = true;
+        return;
+    }
+
+    if (*mRockCategory_d == -1)
+        ui::openPorchWithCategory(0);
+    else
+        ui::openPorchWithStockType(*mRockCategory_d);
+    mIsOpenRequested = true;
 }
 
 }  // namespace uking::action

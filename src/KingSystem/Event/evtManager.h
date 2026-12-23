@@ -27,6 +27,8 @@ public:
 
     bool callEvent(const Metadata& metadata, act::Actor* actor = nullptr, void* x = nullptr);
 
+    void setNoDeleteCurrentActor(bool no_delete);
+
 private:
     u8 pad_20[0x1d178 - 0x20];
     sead::Heap* mEventHeap;

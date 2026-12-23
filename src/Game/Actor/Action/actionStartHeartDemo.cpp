@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionStartHeartDemo.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -21,7 +22,18 @@ void StartHeartDemo::leave_() {
 void StartHeartDemo::loadParams_() {}
 
 void StartHeartDemo::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (isFinished() || isFailed())
+        return;
+
+    if (mIsStarted) {
+        if (!ui::isHeartGaugeDemoPlaying())
+            setFinished();
+        return;
+    }
+
+    ui::setHeartGaugeDisplayed(true);
+    ui::startHeartGaugeLifeUpDemo();
+    mIsStarted = true;
 }
 
 }  // namespace uking::action

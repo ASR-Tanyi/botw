@@ -10,6 +10,7 @@ public:
     explicit ResetRemainsMapState(const InitArg& arg);
     ~ResetRemainsMapState() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

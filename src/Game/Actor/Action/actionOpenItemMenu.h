@@ -10,6 +10,7 @@ public:
     explicit OpenItemMenu(const InitArg& arg);
     ~OpenItemMenu() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

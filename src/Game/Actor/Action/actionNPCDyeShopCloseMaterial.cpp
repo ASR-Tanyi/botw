@@ -1,10 +1,17 @@
 #include "Game/Actor/Action/actionNPCDyeShopCloseMaterial.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
 NPCDyeShopCloseMaterial::NPCDyeShopCloseMaterial(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
 NPCDyeShopCloseMaterial::~NPCDyeShopCloseMaterial() = default;
+
+bool NPCDyeShopCloseMaterial::oneShot_() {
+    if (ui::isDyeShopSelectMaterialOpen())
+        ui::closeDyeShopSelectMaterial();
+    return true;
+}
 
 bool NPCDyeShopCloseMaterial::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);

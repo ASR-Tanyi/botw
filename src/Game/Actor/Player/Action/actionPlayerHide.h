@@ -11,6 +11,7 @@ public:
     explicit PlayerHide(const InitArg& arg);
     ~PlayerHide() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

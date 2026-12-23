@@ -10,6 +10,8 @@ public:
     explicit NPCSellItem(const InitArg& arg);
     ~NPCSellItem() override;
 
+    bool oneShot_() override;
+
 protected:
 };
 

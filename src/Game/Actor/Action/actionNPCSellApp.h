@@ -10,6 +10,8 @@ public:
     explicit NPCSellApp(const InitArg& arg);
     ~NPCSellApp() override;
 
+    bool oneShot_() override;
+
 protected:
 };
 

@@ -10,6 +10,7 @@ public:
     explicit SetDispStaminaGauge(const InitArg& arg);
     ~SetDispStaminaGauge() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

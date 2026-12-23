@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNPCCloseHorseCustom.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -11,7 +12,7 @@ bool NPCCloseHorseCustom::init_(sead::Heap* heap) {
 }
 
 void NPCCloseHorseCustom::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    ui::closeHorseCustomShop();
 }
 
 void NPCCloseHorseCustom::leave_() {

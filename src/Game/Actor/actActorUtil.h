@@ -174,6 +174,11 @@ void removeAtkRigidBodiesFromWorld(ksys::act::Actor* actor);
 void reduceAngularVelocityByRatio(ksys::act::Actor* actor, f32 ratio);
 bool isBgGroundHit(ksys::act::Actor* actor, bool x);
 
+/// Returns a comma separated list of the tags of items that can be obtained.
+const char* getCanGetItemTags();
+/// @param is_ex Whether to upgrade the extra stamina
+void startStaminaGaugeUpDemo(bool is_stamina_up, bool is_ex);
+
 const s32& getItemBuyingPrice(const ksys::act::ActorLinkConstDataAccess& accessor);
 bool setIsPlayerPut(ksys::act::Actor* actor, bool is_player_put);
 

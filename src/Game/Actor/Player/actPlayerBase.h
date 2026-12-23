@@ -23,6 +23,8 @@ public:
     static bool isDead(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isDamageOrDeathActionActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isSlowTimeActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool setPlayerStateToUnequipAndWait(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool reserveParashawlStart(const ksys::act::ActorLinkConstDataAccess& accessor);
 };
 
 }  // namespace uking::act
