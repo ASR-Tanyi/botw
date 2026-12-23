@@ -1,8 +1,10 @@
 #include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/Damage/actDamageManagerBase.h"
 #include "Game/Actor/Player/actPlayerBase.h"
 #include "Game/Actor/Player/actPlayerInfo.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
+#include "KingSystem/ActorSystem/actChemical.h"
 #include "KingSystem/System/VFR.h"
 
 namespace uking::act {
@@ -73,6 +75,29 @@ ksys::act::BaseProcLink& getPlayerLink() {
     if (!info)
         return ksys::act::getDummyBaseProcLink();
     return info->getPlayerLink();
+}
+
+bool isActorDeadOrDying(ksys::act::Actor* actor) {
+    bool dead = false;
+
+    if (auto* damage_mgr = getDamageManager(actor))
+        dead = damage_mgr->getField54() > 27;
+
+    auto* chemical = actor->getChemical();
+    if (chemical && chemical->getNumObjects() >= 0)
+        dead |= chemical->isBurntOutMaybe();
+
+    if (actor->getProfile() != "CapturedActor" || actor->getDropData()) {
+        const s32* life = actor->getLife();
+        dead |= life && *life <= 0;
+    }
+
+    dead |= actor->isFadeOutDeleting();
+    return dead;
+}
+
+DamageManagerBase* getDamageManager(ksys::act::Actor* actor) {
+    return sead::DynamicCast<DamageManagerBase>(actor->getDamageMgr());
 }
 
 ksys::act::Actor* getPlayerActorOrNull() {

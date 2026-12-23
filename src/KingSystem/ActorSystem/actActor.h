@@ -140,6 +140,8 @@ public:
     const map::MubinIter& getMapObjIter() const { return mMapObjIter; }
     as::ASList* getASList() const { return mASList; }
     Attention* getAttention() const { return mAttention; }
+    Chemical* getChemical() const { return mChemical; }
+    bool isFadeOutDeleting() const { return mFadeOutDeleteType != 0; }
 
     const sead::Matrix34f& getMtx() const { return mMtx; }
     const sead::Vector3f& getVelocity() const { return mVelocity; }
@@ -279,7 +281,8 @@ public:
     virtual void getHorseOptionsMaybe();
     virtual void m132();
     virtual void getMotorcyclePriorityStuffMaybe();
-    virtual void getDropData();
+    // FIXME: return type (uking::act::DropData?)
+    virtual void* getDropData();
     virtual void m135();
     virtual LifeRecoverInfo* getLifeRecoverInfo();
     virtual void m137();

@@ -10,6 +10,7 @@ class BaseProcLink;
 
 namespace uking::act {
 
+class DamageManagerBase;
 class PlayerBase;
 
 bool isPlayerDead();
@@ -21,5 +22,8 @@ const sead::Matrix34f& getPlayerMtx();
 /// Returns the player link, or a dummy link if PlayerInfo has not been created yet.
 ksys::act::BaseProcLink& getPlayerLink();
 ksys::act::Actor* getPlayerActorOrNull();
+
+bool isActorDeadOrDying(ksys::act::Actor* actor);
+DamageManagerBase* getDamageManager(ksys::act::Actor* actor);
 
 }  // namespace uking::act
