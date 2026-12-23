@@ -18,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+    bool mIsRepairSkipped = false;
+    s32 mSkipCount = 0;
 };
 
 }  // namespace uking::action

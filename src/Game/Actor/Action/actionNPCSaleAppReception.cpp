@@ -7,7 +7,8 @@ NPCSaleAppReception::NPCSaleAppReception(const InitArg& arg) : ksys::act::ai::Ac
 NPCSaleAppReception::~NPCSaleAppReception() = default;
 
 bool NPCSaleAppReception::init_(sead::Heap* heap) {
-    return ksys::act::ai::Action::init_(heap);
+    mHeap = heap;
+    return true;
 }
 
 void NPCSaleAppReception::enter_(ksys::act::ai::InlineParamPack* params) {

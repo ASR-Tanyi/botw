@@ -20,6 +20,8 @@ protected:
 
     // dynamic_param at offset 0x20
     int* mArmorProcessingRank_d{};
+    bool _28 = false;
+    bool mIsOpened = false;
 };
 
 }  // namespace uking::action

@@ -15,6 +15,8 @@ public:
 
 protected:
     void calc_() override;
+    sead::Heap* mHeap{};
+    s32 mFrameCounter = 0;
 };
 
 }  // namespace uking::action

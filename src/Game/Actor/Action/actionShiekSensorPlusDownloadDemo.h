@@ -20,6 +20,7 @@ protected:
 
     // dynamic_param at offset 0x20
     bool* mIsPlayerClose_d{};
+    s32 mStep = 0;
 };
 
 }  // namespace uking::action

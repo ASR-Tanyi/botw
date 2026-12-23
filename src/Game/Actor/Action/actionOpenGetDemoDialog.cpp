@@ -11,7 +11,8 @@ bool OpenGetDemoDialog::init_(sead::Heap* heap) {
 }
 
 void OpenGetDemoDialog::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mIsOpened = false;
+    mIsOpenRequested = false;
 }
 
 void OpenGetDemoDialog::leave_() {

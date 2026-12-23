@@ -15,6 +15,7 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool reenter_(ActionBase* other, bool x) override { return true; }
 
 protected:
     void calc_() override;

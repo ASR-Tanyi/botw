@@ -11,7 +11,8 @@ bool OpenPouchAddStockNum::init_(sead::Heap* heap) {
 }
 
 void OpenPouchAddStockNum::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mIsOpened = false;
+    mIsOpenRequested = false;
 }
 
 void OpenPouchAddStockNum::leave_() {

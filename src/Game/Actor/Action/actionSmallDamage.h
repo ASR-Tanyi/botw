@@ -11,6 +11,7 @@ public:
     explicit SmallDamage(const InitArg& arg);
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
+    bool isFinished() const override { return isFinishedAS(0, 0); }
 
 protected:
 };

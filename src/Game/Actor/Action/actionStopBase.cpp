@@ -5,7 +5,7 @@ namespace uking::action {
 StopBase::StopBase(const InitArg& arg) : ActionEx(arg) {}
 
 void StopBase::enter_(ksys::act::ai::InlineParamPack* params) {
-    ActionEx::enter_(params);
+    mFlags.set(Flag::Changeable);
 }
 
 void StopBase::leave_() {

@@ -14,6 +14,9 @@ public:
 
 protected:
     void calc_() override;
+    bool mIsInputFinished = false;
+    bool mIsNameDecided = false;
+    s32 _20 = -1;
 };
 
 }  // namespace uking::action

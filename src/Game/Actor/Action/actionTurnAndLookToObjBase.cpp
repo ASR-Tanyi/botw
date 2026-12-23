@@ -14,9 +14,7 @@ void TurnAndLookToObjBase::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerAction::enter_(params);
 }
 
-void TurnAndLookToObjBase::leave_() {
-    PlayerAction::leave_();
-}
+void TurnAndLookToObjBase::leave_() {}
 
 void TurnAndLookToObjBase::loadParams_() {
     getDynamicParam(&mObjectId_d, "ObjectId");
@@ -29,8 +27,6 @@ void TurnAndLookToObjBase::loadParams_() {
     getDynamicParam(&mTurnPosition_d, "TurnPosition");
 }
 
-void TurnAndLookToObjBase::calc_() {
-    PlayerAction::calc_();
-}
+void TurnAndLookToObjBase::calc_() {}
 
 }  // namespace uking::action

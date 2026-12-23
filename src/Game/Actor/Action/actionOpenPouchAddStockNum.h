@@ -20,6 +20,8 @@ protected:
 
     // dynamic_param at offset 0x20
     int* mType_d{};
+    bool mIsOpened = false;
+    bool mIsOpenRequested = false;
 };
 
 }  // namespace uking::action

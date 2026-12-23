@@ -26,6 +26,8 @@ protected:
     bool* mEnableMultiGet_d{};
     // dynamic_param at offset 0x38
     sead::SafeString mTargetActorName_d{};
+    bool mIsOpened = false;
+    bool mIsOpenRequested = false;
 };
 
 }  // namespace uking::action
