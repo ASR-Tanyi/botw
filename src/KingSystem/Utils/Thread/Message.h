@@ -6,12 +6,7 @@
 
 namespace ksys {
 
-struct MessageType {
-    MessageType() = default;
-    MessageType(u32 v) : value(v) {}  // NOLINT(google-explicit-constructor)
-
-    u32 value;
-};
+enum class MessageType : u32 {};
 
 class MessageDelayer {
 public:

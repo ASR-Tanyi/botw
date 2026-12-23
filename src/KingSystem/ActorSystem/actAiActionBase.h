@@ -12,7 +12,7 @@ struct AIDefSet;
 class Message;
 class MessageAck;
 struct MesTransceiverId;
-struct MessageType;
+enum class MessageType : u32;
 }  // namespace ksys
 
 namespace ksys::res {
