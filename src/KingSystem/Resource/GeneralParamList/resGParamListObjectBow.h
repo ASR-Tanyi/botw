@@ -11,6 +11,8 @@ public:
     GParamListObjectBow();
     const char* getName() const override { return "Bow"; }
 
+    const sead::SafeString& getWeaponSubType() const { return mWeaponSubType.ref(); }
+
     agl::utl::Parameter<sead::SafeString> mQuiverName;
     agl::utl::Parameter<sead::SafeString> mArrowName;
     agl::utl::Parameter<bool> mIsGuardPierce;

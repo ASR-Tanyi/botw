@@ -11,6 +11,12 @@ public:
     GParamListObjectEnemyRace();
     const char* getName() const override { return "EnemyRace"; }
 
+    const f32& getWeaponScaleSmallSword() const { return mWeaponScaleSmallSword.ref(); }
+    const f32& getWeaponScaleLargeSword() const { return mWeaponScaleLargeSword.ref(); }
+    const f32& getWeaponScaleSpear() const { return mWeaponScaleSpear.ref(); }
+    const f32& getWeaponScaleBow() const { return mWeaponScaleBow.ref(); }
+    const f32& getWeaponScaleShield() const { return mWeaponScaleShield.ref(); }
+
     agl::utl::Parameter<sead::SafeString> mEquipableWeapon;
     agl::utl::Parameter<bool> mIsFitGroundByAnimalUnit;
     agl::utl::Parameter<bool> mIsUpdateSupportNormalInAir;

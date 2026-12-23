@@ -11,6 +11,27 @@ public:
     GParamListObjectGiantArmorSlot();
     const char* getName() const override { return "GiantArmorSlot"; }
 
+    const sead::SafeString& getSlot0Node() const { return mSlot0Node.ref(); }
+    const sead::SafeString& getSlot0RigidBody() const { return mSlot0RigidBody.ref(); }
+    const sead::SafeString& getSlot0DefaultActorName() const {
+        return mSlot0DefaultActorName.ref();
+    }
+    const sead::SafeString& getSlot1Node() const { return mSlot1Node.ref(); }
+    const sead::SafeString& getSlot1RigidBody() const { return mSlot1RigidBody.ref(); }
+    const sead::SafeString& getSlot1DefaultActorName() const {
+        return mSlot1DefaultActorName.ref();
+    }
+    const sead::SafeString& getSlot2Node() const { return mSlot2Node.ref(); }
+    const sead::SafeString& getSlot2RigidBody() const { return mSlot2RigidBody.ref(); }
+    const sead::SafeString& getSlot2DefaultActorName() const {
+        return mSlot2DefaultActorName.ref();
+    }
+    const sead::SafeString& getSlot3Node() const { return mSlot3Node.ref(); }
+    const sead::SafeString& getSlot3RigidBody() const { return mSlot3RigidBody.ref(); }
+    const sead::SafeString& getSlot3DefaultActorName() const {
+        return mSlot3DefaultActorName.ref();
+    }
+
     agl::utl::Parameter<sead::SafeString> mSlot0Node;
     agl::utl::Parameter<sead::SafeString> mSlot0RigidBody;
     agl::utl::Parameter<sead::SafeString> mSlot0DefaultActorName;

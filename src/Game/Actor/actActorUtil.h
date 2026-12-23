@@ -2,9 +2,11 @@
 
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include <prim/seadSafeString.h>
 
 namespace ksys::act {
 class Actor;
+class ActorLinkConstDataAccess;
 class BaseProcLink;
 }  // namespace ksys::act
 
@@ -12,6 +14,7 @@ namespace uking::act {
 
 class DamageManagerBase;
 class PlayerBase;
+enum class WeaponType;
 
 bool isPlayerDead();
 bool isPlayerDamageOrDeathActionActiveMaybe();
@@ -52,6 +55,18 @@ bool calcJumpFrameCountAndHorizontalSpeed(f32* speed, f32* frame_count, const se
 f32 calcJumpSpeedForHeight(const sead::Vector3f& gravity, f32 height);
 /// Returns how long it takes to jump to the specified height and to fall back down.
 f32 calcJumpDurationForHeight(const sead::Vector3f& gravity, f32 height);
+
+/// These return an empty string if the slot index is invalid.
+const sead::SafeString& getGiantArmorSlotRigidBodyName(ksys::act::Actor* actor, s32 slot);
+const sead::SafeString& getGiantArmorSlotNodeName(ksys::act::Actor* actor, s32 slot);
+const sead::SafeString& getGiantArmorSlotDefaultActorName(ksys::act::Actor* actor, s32 slot);
+const sead::SafeString& getNpcEquipName(ksys::act::Actor* actor, s32 slot);
+
+f32 getEnemyRaceWeaponScaleByType(ksys::act::Actor* actor, const WeaponType& type);
+/// Returns an empty string if the actor is not a weapon.
+const sead::SafeString& getWeaponSubType(ksys::act::Actor* actor);
+const sead::SafeString& getWeaponSubType(ksys::act::BaseProcLink* link);
+const sead::SafeString& getWeaponSubType(const ksys::act::ActorLinkConstDataAccess& accessor);
 
 /// Checks whether the horizontal direction from `from` to `to` is within `angle` of `dir`.
 bool isHorizontalDirWithinAngle(const sead::Vector3f& to, const sead::Vector3f& from,

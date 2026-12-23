@@ -11,6 +11,8 @@ public:
     GParamListObjectSmallSword();
     const char* getName() const override { return "SmallSword"; }
 
+    const sead::SafeString& getWeaponSubType() const { return mWeaponSubType.ref(); }
+
     agl::utl::Parameter<sead::SafeString> mPodName;
     agl::utl::Parameter<sead::Vector3f> mPlayerHoldTransOffset;
     agl::utl::Parameter<sead::Vector3f> mPlayerHoldRotOffset;

@@ -11,6 +11,11 @@ public:
     GParamListObjectNpcEquipment();
     const char* getName() const override { return "NpcEquipment"; }
 
+    const sead::SafeString& getEquipName1() const { return mEquipName1.ref(); }
+    const sead::SafeString& getEquipName2() const { return mEquipName2.ref(); }
+    const sead::SafeString& getEquipName3() const { return mEquipName3.ref(); }
+    const sead::SafeString& getEquipName4() const { return mEquipName4.ref(); }
+
     agl::utl::Parameter<bool> mIsSetWeaponTypeWhenEquip;
     agl::utl::Parameter<sead::SafeString> mEquipName1;
     agl::utl::Parameter<f32> mScale1;

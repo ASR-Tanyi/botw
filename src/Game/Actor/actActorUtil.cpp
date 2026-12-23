@@ -2,14 +2,29 @@
 #include "Game/Actor/Damage/actDamageManagerBase.h"
 #include "Game/Actor/Player/actPlayerBase.h"
 #include "Game/Actor/Player/actPlayerInfo.h"
+#include "Game/Actor/actWeapon.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
+#include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actChemical.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
+#include "KingSystem/Resource/Actor/resResourceGParamList.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectBow.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectEnemyRace.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectGiantArmorSlot.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectLargeSword.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectNpcEquipment.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectShield.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectSmallSword.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectSpear.h"
 #include "KingSystem/System/VFR.h"
 #include "KingSystem/Terrain/teraSystem.h"
 
 namespace uking::act {
+
+static const ksys::res::GParamList* getGParamList(ksys::act::Actor* actor) {
+    return actor->getParam()->getRes().mGParamList;
+}
 
 bool isPlayerDead() {
     auto* info = PlayerInfo::instance();
@@ -221,6 +236,130 @@ f32 calcJumpDurationForHeight(const sead::Vector3f& gravity, f32 height) {
     if (sead::Mathf::equalsEpsilon(gravity_accel, 0.0f))
         return sead::Mathf::infinity();
     return sead::Mathf::sqrt(height * 8.0f / gravity_accel);
+}
+
+const sead::SafeString& getGiantArmorSlotRigidBodyName(ksys::act::Actor* actor, s32 slot) {
+    switch (slot) {
+    case 0:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot0RigidBody();
+    case 1:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot1RigidBody();
+    case 2:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot2RigidBody();
+    case 3:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot3RigidBody();
+    default:
+        return sead::SafeString::cEmptyString;
+    }
+}
+
+const sead::SafeString& getGiantArmorSlotNodeName(ksys::act::Actor* actor, s32 slot) {
+    switch (slot) {
+    case 0:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot0Node();
+    case 1:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot1Node();
+    case 2:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot2Node();
+    case 3:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot3Node();
+    default:
+        return sead::SafeString::cEmptyString;
+    }
+}
+
+const sead::SafeString& getGiantArmorSlotDefaultActorName(ksys::act::Actor* actor, s32 slot) {
+    switch (slot) {
+    case 0:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot0DefaultActorName();
+    case 1:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot1DefaultActorName();
+    case 2:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot2DefaultActorName();
+    case 3:
+        return getGParamList(actor)->getGiantArmorSlot()->getSlot3DefaultActorName();
+    default:
+        return sead::SafeString::cEmptyString;
+    }
+}
+
+const sead::SafeString& getNpcEquipName(ksys::act::Actor* actor, s32 slot) {
+    switch (slot) {
+    case 0:
+        return getGParamList(actor)->getNpcEquipment()->getEquipName1();
+    case 1:
+        return getGParamList(actor)->getNpcEquipment()->getEquipName2();
+    case 2:
+        return getGParamList(actor)->getNpcEquipment()->getEquipName3();
+    case 3:
+        return getGParamList(actor)->getNpcEquipment()->getEquipName4();
+    default:
+        return sead::SafeString::cEmptyString;
+    }
+}
+
+f32 getEnemyRaceWeaponScaleByType(ksys::act::Actor* actor, const WeaponType& type) {
+    switch (type) {
+    case WeaponType::SmallSword:
+        return getGParamList(actor)->getEnemyRace()->getWeaponScaleSmallSword();
+    case WeaponType::LargeSword:
+        return getGParamList(actor)->getEnemyRace()->getWeaponScaleLargeSword();
+    case WeaponType::Spear:
+        return getGParamList(actor)->getEnemyRace()->getWeaponScaleSpear();
+    case WeaponType::Bow:
+        return getGParamList(actor)->getEnemyRace()->getWeaponScaleBow();
+    case WeaponType::Shield:
+        return getGParamList(actor)->getEnemyRace()->getWeaponScaleShield();
+    default:
+        return 1.0f;
+    }
+}
+
+const sead::SafeString& getWeaponSubType(ksys::act::Actor* actor) {
+    auto* weapon = sead::DynamicCast<Weapon>(actor);
+    if (!weapon)
+        return sead::SafeString::cEmptyString;
+
+    switch (weapon->getType()) {
+    case WeaponType::SmallSword:
+        return getGParamList(weapon)->getSmallSword()->getWeaponSubType();
+    case WeaponType::LargeSword:
+        return getGParamList(weapon)->getLargeSword()->getWeaponSubType();
+    case WeaponType::Spear:
+        return getGParamList(weapon)->getSpear()->getWeaponSubType();
+    case WeaponType::Bow:
+        return getGParamList(weapon)->getBow()->getWeaponSubType();
+    case WeaponType::Shield:
+        return getGParamList(weapon)->getShield()->getWeaponSubType();
+    default:
+        return sead::SafeString::cEmptyString;
+    }
+}
+
+const sead::SafeString& getWeaponSubType(ksys::act::BaseProcLink* link) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(link, &accessor);
+    return getWeaponSubType(accessor);
+}
+
+const sead::SafeString& getWeaponSubType(const ksys::act::ActorLinkConstDataAccess& accessor) {
+    ksys::act::ActorLinkConstDataAccess weapon;
+    weapon.acquireActor(accessor);
+
+    switch (Weapon::getWeaponType(weapon)) {
+    case WeaponType::SmallSword:
+        return accessor.getGParamList()->getSmallSword()->getWeaponSubType();
+    case WeaponType::LargeSword:
+        return accessor.getGParamList()->getLargeSword()->getWeaponSubType();
+    case WeaponType::Spear:
+        return accessor.getGParamList()->getSpear()->getWeaponSubType();
+    case WeaponType::Bow:
+        return accessor.getGParamList()->getBow()->getWeaponSubType();
+    case WeaponType::Shield:
+        return accessor.getGParamList()->getShield()->getWeaponSubType();
+    default:
+        return sead::SafeString::cEmptyString;
+    }
 }
 
 bool isHorizontalDirWithinAngle(const sead::Vector3f& to, const sead::Vector3f& from,

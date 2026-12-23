@@ -3,6 +3,7 @@
 #include <basis/seadTypes.h>
 #include <prim/seadSafeString.h>
 #include <prim/seadTypedBitFlag.h>
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace ksys::act {
 class ActorLinkConstDataAccess;
@@ -138,6 +139,24 @@ struct WeaponModifierRanges {
     bool isTierYellow = false;
 };
 
-// TODO: Weapon class
+enum class WeaponType {
+    SmallSword = 0,
+    LargeSword = 1,
+    Spear = 2,
+    Bow = 3,
+    Shield = 4,
+};
+
+// TODO: incomplete
+class Weapon : public ksys::act::Actor {
+public:
+    static WeaponType getWeaponType(const ksys::act::ActorLinkConstDataAccess& accessor);
+
+    WeaponType getType() const { return mType; }
+
+private:
+    u8 _83c[0xcf0 - 0x83c];
+    WeaponType mType;
+};
 
 }  // namespace uking::act

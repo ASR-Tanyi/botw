@@ -11,6 +11,8 @@ public:
     GParamListObjectShield();
     const char* getName() const override { return "Shield"; }
 
+    const sead::SafeString& getWeaponSubType() const { return mWeaponSubType.ref(); }
+
     agl::utl::Parameter<sead::Vector3f> mPlayerHoldTransOffset;
     agl::utl::Parameter<sead::Vector3f> mPlayerHoldRotOffset;
     agl::utl::Parameter<sead::Vector3f> mPlayerEquipTransOffset;
