@@ -15,6 +15,10 @@ class ClusteredRenderer;
 class InstParamPack;
 }  // namespace ksys::act
 
+namespace ksys::tera {
+class Scene;
+}
+
 namespace ksys::map {
 
 class Object;
@@ -99,7 +103,7 @@ public:
     sead::ExpHeap* mTraverseResultHeap;
     void* mActorCreator;
     u32 mLoadedActorCount;
-    void* mTeraSystem;
+    tera::Scene* mTeraScene;
     s32 mIntTime;
     f32 mTime;
     bool mTimeUpdated;

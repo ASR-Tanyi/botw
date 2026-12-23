@@ -5,7 +5,9 @@
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/Map/mapPlacementMgr.h"
 #include "KingSystem/System/VFR.h"
+#include "KingSystem/Terrain/teraSystem.h"
 
 namespace uking::act {
 
@@ -105,6 +107,69 @@ ksys::act::Actor* getPlayerActorOrNull() {
     if (!info)
         return nullptr;
     return info->getPlayer_();
+}
+
+s32 getGrassHeightAtPos(f32* height, const sead::Vector3f& pos) {
+    auto* tera = ksys::tera::System::instance();
+    if (!tera || !tera->checkFlag2())
+        return 0;
+    return tera->getGrass()->calcHeight(height, {pos.x, pos.z});
+}
+
+s32 getTerrainHeight(f32* height, const sead::Vector3f& pos) {
+    auto* placement_mgr = ksys::map::PlacementMgr::instance();
+    if (!placement_mgr)
+        return 0;
+
+    auto* scene = placement_mgr->mTeraScene;
+    if (!scene)
+        return 0;
+
+    return ksys::tera::calcTerrainHeight(height, {pos.x, pos.z}, scene);
+}
+
+s32 getGrassHeightIfPosInGrass(f32* height, const sead::Vector3f& pos) {
+    f32 grass_height = 0.0f;
+    f32 terrain_height = 0.0f;
+
+    const s32 grass_result = getGrassHeightAtPos(&grass_height, pos);
+    if (grass_result == 0) {
+        *height = 0.0f;
+        return 0;
+    }
+
+    const s32 terrain_result = getTerrainHeight(&terrain_height, pos);
+    *height = pos.y - terrain_height < grass_height * 1.2f ? grass_height : 0.0f;
+    return grass_result == 2 && terrain_result == 2 ? 2 : 1;
+}
+
+bool getTerrainMaterialNearPos(s32* material, const sead::Vector3f& pos, f32 max_distance) {
+    f32 terrain_height = 0.0f;
+    if (getTerrainHeight(&terrain_height, pos) == 0)
+        return false;
+
+    if (sead::Mathf::abs(pos.y - terrain_height) > max_distance)
+        return false;
+
+    auto* scene = ksys::map::PlacementMgr::instance()->mTeraScene;
+    ksys::tera::MaterialIndices indices;
+    if (!scene || !ksys::tera::calcMaterialIndices(&indices, {pos.x, pos.z}, scene, false))
+        return false;
+
+    *material = scene->getMaterial(indices.getMainIndex());
+    return true;
+}
+
+s32 getWaterHeight(f32* height, const sead::Vector3f& pos) {
+    auto* placement_mgr = ksys::map::PlacementMgr::instance();
+    if (!placement_mgr)
+        return 0;
+
+    auto* scene = placement_mgr->mTeraScene;
+    if (!scene)
+        return 0;
+
+    return ksys::tera::calcWaterHeight(height, {pos.x, pos.z}, scene);
 }
 
 }  // namespace uking::act

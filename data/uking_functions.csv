@@ -46752,11 +46752,11 @@ Address,Quality,Size,Name
 0x000000710072bb70,U,000852,uking::act::disableActorPhysicsAndTargeting
 0x000000710072bec4,U,000752,uking::act::restoreActorPhysicsAndTargeting
 0x000000710072c1b4,U,000004,uking::act::setCharacterControllerFrontDir
-0x000000710072c1b8,U,000100,uking::act::getGrassHeightAtPos
-0x000000710072c21c,U,000092,uking::act::getTerrainHeight
-0x000000710072c278,U,000272,uking::act::getGrassHeightIfPosInGrass
-0x000000710072c388,U,000268,uking::act::getTerrainMaterialNearPos
-0x000000710072c494,U,000084,uking::act::getWaterHeight
+0x000000710072c1b8,O,000100,_ZN5uking3act19getGrassHeightAtPosEPfRKN4sead7Vector3IfEE
+0x000000710072c21c,O,000092,_ZN5uking3act16getTerrainHeightEPfRKN4sead7Vector3IfEE
+0x000000710072c278,O,000272,_ZN5uking3act26getGrassHeightIfPosInGrassEPfRKN4sead7Vector3IfEE
+0x000000710072c388,O,000268,_ZN5uking3act25getTerrainMaterialNearPosEPiRKN4sead7Vector3IfEEf
+0x000000710072c494,O,000084,_ZN5uking3act14getWaterHeightEPfRKN4sead7Vector3IfEE
 0x000000710072c4e8,U,000696,uking::act::adjustItemDropPosToGround
 0x000000710072c7a0,U,000604,uking::act::findNearestRailPointMaybe
 0x000000710072c9fc,U,000380,uking::act::canReturnAlongPlacementRail
@@ -82251,7 +82251,7 @@ Address,Quality,Size,Name
 0x0000007100f3f868,U,000052,ksys::waitForTerrainModelReady
 0x0000007100f3f89c,U,002448,ksys::CreateTeraSystem
 0x0000007100f4022c,U,000292,_ZN4sead7TreeMapINS_14SafeStringBaseIcEEiE6insertERKS2_RKi
-0x0000007100f40350,U,000016,_ZN4ksys4tera6System8instanceEv
+0x0000007100f40350,U,000016,_ZN4ksys4tera8getSceneEv
 0x0000007100f40360,U,000016,ksys::setInitBeforeStageGenDone
 0x0000007100f40370,U,000184,_ZN4ksys13setPlayerLinkEPNS_3act10PlayerLinkE
 0x0000007100f40428,U,000104,
@@ -90518,7 +90518,7 @@ Address,Quality,Size,Name
 0x00000071011125ec,U,000216,
 0x00000071011126c4,U,000080,
 0x0000007101112714,U,000432,ksys::tera::System::x
-0x00000071011128c4,U,000132,_ZN4ksys4tera6System34allocateApertureMapsCollectorImageEPN4sead4HeapE
+0x00000071011128c4,U,000132,_ZN4ksys4tera5Scene34allocateApertureMapsCollectorImageEPN4sead4HeapE
 0x0000007101112948,U,000132,
 0x00000071011129cc,U,000168,
 0x0000007101112a74,U,000124,
@@ -91090,7 +91090,7 @@ Address,Quality,Size,Name
 0x000000710114de20,U,000028,
 0x000000710114de3c,U,000016,Terrain::__auto6
 0x000000710114de4c,U,000012,Terrain::getSomething
-0x000000710114de58,U,000012,Terrain::__auto20
+0x000000710114de58,U,000012,_ZNK4ksys4tera6System8getGrassEv
 0x000000710114de64,U,000012,Terrain::__auto22
 0x000000710114de70,U,000012,Terrain::__auto19
 0x000000710114de7c,U,000032,Terrain::__auto18
