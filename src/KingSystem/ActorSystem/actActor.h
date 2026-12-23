@@ -83,6 +83,7 @@ class HeldState;
 class ImpulseBaseProcLink;
 class IDamageManager;
 class ModelBindInfo;
+class PartsActorList;
 class Schedule;
 
 // FIXME: move this to a separate file and rename
@@ -295,7 +296,7 @@ public:
     virtual ActorWeapons* getWeapons();
     virtual void getArmors();
     virtual HeldState* getHeldState();
-    virtual void m101();
+    virtual PartsActorList* getPartsActorList();
     virtual int getExtraHeapSize();
     virtual void m103();
     int handleMessage(const Message& message) override;

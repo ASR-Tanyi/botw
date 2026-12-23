@@ -138,6 +138,8 @@ target_sources(uking PRIVATE
     actLodState.h
     actModelBindInfo.cpp
     actModelBindInfo.h
+    actPartsActorList.cpp
+    actPartsActorList.h
     actPhysicsConstraints.cpp
     actPhysicsConstraints.h
     actPhysicsUserTag.cpp

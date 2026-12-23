@@ -5,6 +5,7 @@
 #include "Game/Actor/actEnemy.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorWeapons.h"
+#include "KingSystem/ActorSystem/actPartsActorList.h"
 
 namespace uking::act {
 
@@ -41,6 +42,7 @@ public:
     static bool isFlagBit2000Set(const ksys::act::ActorLinkConstDataAccess& accessor);
 
     ksys::act::ActorWeapons* getWeapons() override { return &mWeapons; }
+    ksys::act::PartsActorList* getPartsActorList() override { return &mPartsActorList; }
 
     virtual bool equipWeapon(s32 idx, ksys::act::WeaponBase* weapon, bool a3, bool a4);
     // FIXME: parameters
@@ -57,7 +59,9 @@ protected:
     /* 0x0d00 */ ksys::act::ActorWeapons mWeapons;
     /* 0x0da0 */ u8 _da0[0xe90 - 0xda0];
     /* 0x0e90 */ NoticedActorLinks mNoticedActorLinks;
-    /* 0x0f28 */ u8 _f28[0xfe8 - 0xf28];
+    /* 0x0f28 */ u8 _f28[0xfa8 - 0xf28];
+    /* 0x0fa8 */ ksys::act::PartsActorList mPartsActorList;
+    /* 0x0fc8 */ u8 _fc8[0xfe8 - 0xfc8];
     /* 0x0fe8 */ sead::BitFlag32 mFlags;
     /* 0x0fec */ u8 _fec[0x1200 - 0xfec];
 };

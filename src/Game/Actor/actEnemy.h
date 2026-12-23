@@ -7,6 +7,7 @@
 #include <prim/seadBitFlag.h>
 #include "Game/Actor/actCombatActor.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/ActorSystem/actPartsActorList.h"
 
 namespace ksys::act {
 class ActorLinkConstDataAccess;
@@ -69,6 +70,8 @@ public:
     static bool isEnemyTargetAccMaybe(const ksys::act::ActorLinkConstDataAccess& accessor,
                                       ksys::act::BaseProcAccessor* target);
 
+    ksys::act::PartsActorList* getPartsActorList() override { return &mPartsActorList; }
+
     EnemyTargetInfo& getTargetInfo() { return mTargetInfo; }
     ksys::act::BaseProcLink& getTargetLink() { return mTargetInfo.link; }
     const sead::Vector3f& getTargetPos() const { return mTargetInfo.pos; }
@@ -97,7 +100,9 @@ protected:
     /* 0x0e84 */ sead::BitFlag32 mFlags;
     /* 0x0e88 */ u8 _e88[0xf4c - 0xe88];
     /* 0x0f4c */ f32 mForceTiredLODCountMaybe = 0;
-    /* 0x0f50 */ u8 _f50[0x14c8 - 0xf50];
+    /* 0x0f50 */ u8 _f50[0x1128 - 0xf50];
+    /* 0x1128 */ ksys::act::PartsActorList mPartsActorList;
+    /* 0x1148 */ u8 _1148[0x14c8 - 0x1148];
 };
 KSYS_CHECK_SIZE_NX150(Enemy, 0x14c8);
 
