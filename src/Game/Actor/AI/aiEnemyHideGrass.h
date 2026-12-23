@@ -20,6 +20,8 @@ protected:
     const float* mSightRatio_s{};
     // static_param at offset 0x40
     const float* mHearingRatio_s{};
+    f32 mPrevSightRatio = 1.0f;
+    f32 mPrevHearingRatio = 1.0f;
 };
 
 }  // namespace uking::ai

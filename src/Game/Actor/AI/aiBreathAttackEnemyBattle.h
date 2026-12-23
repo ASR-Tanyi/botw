@@ -1,6 +1,8 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -37,6 +39,8 @@ protected:
     const bool* mIsUpdateNoticeState_s{};
     // static_param at offset 0x80
     sead::SafeString mBreathName_s{};
+    ksys::act::BaseProcHandle mBreathHandle;
+    ksys::act::BaseProcLink mBreathLink;
 };
 
 }  // namespace uking::ai

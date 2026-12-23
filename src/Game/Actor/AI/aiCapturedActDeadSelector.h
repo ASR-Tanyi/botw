@@ -19,6 +19,7 @@ public:
 protected:
     // map_unit_param at offset 0x38
     const bool* mIsPlayerPut_m{};
+    bool* mIsDrop_a = nullptr;
 };
 
 }  // namespace uking::ai

@@ -20,6 +20,7 @@ public:
 protected:
     // static_param at offset 0x58
     const float* mDistFromWater_s{};
+    void* _60 = nullptr;
 };
 
 }  // namespace uking::ai

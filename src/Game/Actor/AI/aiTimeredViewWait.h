@@ -20,6 +20,7 @@ protected:
     const int* mTime_s{};
     // static_param at offset 0x68
     const int* mTimeRand_s{};
+    f32 mTimer = 0.0f;
 };
 
 }  // namespace uking::ai

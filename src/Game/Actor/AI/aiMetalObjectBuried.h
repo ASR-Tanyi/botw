@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -30,6 +31,12 @@ protected:
     const bool* mIsInGround_m{};
     // map_unit_param at offset 0x68
     const bool* mEnableRevival_m{};
+    bool _70 = false;
+    bool _71 = false;
+    bool _72 = false;
+    f32 mBuriedHeightMaybe = 0.0f;
+    sead::Vector3f _78{0, 0, 0};
+    sead::Vector3f mPullDirMaybe{0, 0, 0};
 };
 
 }  // namespace uking::ai

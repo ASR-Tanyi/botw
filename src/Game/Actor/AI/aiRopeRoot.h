@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -19,6 +20,8 @@ protected:
     const int* mRopeFlag_m{};
     // map_unit_param at offset 0x40
     const bool* mRopeAlwaysUpdateRigidParam_m{};
+    ksys::act::BaseProcLink _48;
+    void* _58 = nullptr;
 };
 
 }  // namespace uking::ai

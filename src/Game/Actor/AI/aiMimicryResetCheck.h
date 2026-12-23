@@ -23,6 +23,7 @@ protected:
     int* mMimicryMaterial_a{};
     // aitree_variable at offset 0x48
     bool* mIsStartResetMimicry_a{};
+    f32 mMimicryRate = 1.0f;
 };
 
 }  // namespace uking::ai

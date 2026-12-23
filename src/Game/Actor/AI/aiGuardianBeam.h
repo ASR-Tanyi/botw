@@ -2,6 +2,10 @@
 
 #include "KingSystem/ActorSystem/actAiAi.h"
 
+namespace ksys::phys {
+class RigidBody;
+}  // namespace ksys::phys
+
 namespace uking::ai {
 
 class GuardianBeam : public ksys::act::ai::Ai {
@@ -18,6 +22,8 @@ public:
 protected:
     // static_param at offset 0x38
     const float* mMaxDistance_s{};
+    ksys::phys::RigidBody* mMainBody = nullptr;
+    ksys::phys::RigidBody* _48 = nullptr;
 };
 
 }  // namespace uking::ai

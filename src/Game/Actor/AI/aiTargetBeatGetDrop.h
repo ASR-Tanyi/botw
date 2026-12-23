@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiTargetBeatCheck.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -19,6 +21,10 @@ public:
 protected:
     // static_param at offset 0x38
     const float* mSearchDist_s{};
+    ksys::act::BaseProcLink mDropActor;
+    ksys::act::BaseProcLink _50;
+    sead::Vector3f mDropPos;
+    bool _6c = false;
 };
 
 }  // namespace uking::ai

@@ -31,6 +31,11 @@ protected:
     const float* mNoiseThrottleOpen_s{};
     // static_param at offset 0x68
     const float* mForestFogRatioForDisappear_s{};
+    void* _70 = nullptr;
+    void* _78 = nullptr;
+    u8 _80 = 0;
+    u8 _81 = 0;
+    s32 mAppearCounter = 0;
 };
 
 }  // namespace uking::ai

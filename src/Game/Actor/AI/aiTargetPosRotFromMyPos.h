@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiTargetActorPos.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
@@ -26,6 +27,7 @@ protected:
     const sead::Vector3f* mAngle_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
+    sead::Vector3f mRot{0, 0, 0};
 };
 
 }  // namespace uking::ai

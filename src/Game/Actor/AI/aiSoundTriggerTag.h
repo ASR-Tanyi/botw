@@ -22,6 +22,8 @@ protected:
     sead::SafeString mSound_m{};
     // map_unit_param at offset 0x50
     sead::SafeString mSLinkInst_m{};
+    const bool* _60 = nullptr;
+    bool _68 = false;
 };
 
 }  // namespace uking::ai

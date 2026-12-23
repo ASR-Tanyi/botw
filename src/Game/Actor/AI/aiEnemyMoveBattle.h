@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiEnemyBattle.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -24,6 +25,8 @@ protected:
     const int* mLimitMoveTime_s{};
     // static_param at offset 0xa0
     const float* mMoveDist_s{};
+    ksys::Timer mLimitMoveTimer{0, 0};
+    ksys::Timer _b4{0, 0};
 };
 
 }  // namespace uking::ai

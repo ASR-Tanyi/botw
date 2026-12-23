@@ -17,6 +17,9 @@ public:
     void loadParams_() override;
 
 protected:
+    f32 mTimer = 0.0f;
+    s32 mTimerMin = 0;
+    s32 mTimerMax = 0;
 };
 
 }  // namespace uking::ai

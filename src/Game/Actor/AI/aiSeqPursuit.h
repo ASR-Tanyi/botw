@@ -27,6 +27,8 @@ protected:
     const bool* mIsEndPursuit_s{};
     // static_param at offset 0x70
     const bool* mIsGuardNoPursuit_s{};
+    bool _78 = false;
+    bool _79 = false;
 };
 
 }  // namespace uking::ai

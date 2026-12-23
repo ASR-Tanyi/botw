@@ -1,6 +1,8 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -18,6 +20,8 @@ public:
 protected:
     // static_param at offset 0x38
     const int* mEquipWeapon_s{};
+    ksys::act::BaseProcHandle mWeaponHandles[2];
+    ksys::act::BaseProcLink mWeaponLinks[2];
 };
 
 }  // namespace uking::ai

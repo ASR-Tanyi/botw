@@ -28,6 +28,9 @@ protected:
     const float* mAttackAngleVMin_s{};
     // static_param at offset 0x60
     const float* mAttackIntervalIntensity_s{};
+    f32 mLostTimer = 0.0f;
+    s32 mLostTimerMin = 0;
+    s32 mLostTimerMax = 0;
 };
 
 }  // namespace uking::ai

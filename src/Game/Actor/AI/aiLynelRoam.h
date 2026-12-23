@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -46,6 +47,13 @@ protected:
     const float* mSpAttackServiceAngle_s{};
     // dynamic_param at offset 0xa8
     sead::Vector3f* mCentralPos_d{};
+    f32 mNoSpAttackMoveTimer = 0.0f;
+    s32 mNoSpAttackMoveTimerMin = 0;
+    s32 mNoSpAttackMoveTimerMax = 0;
+    ksys::Timer mNoMoveTimer;
+    ksys::Timer _c8;
+    ksys::Timer mRepathTimer;
+    ksys::Timer _e0;
 };
 
 }  // namespace uking::ai

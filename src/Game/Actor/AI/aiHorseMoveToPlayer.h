@@ -21,6 +21,7 @@ protected:
     const float* mDistanceSuccessEndIfInterrupted_s{};
     // static_param at offset 0xe8
     const float* mDistanceResetGearInput_s{};
+    u8 _f0 = 0;
 };
 
 }  // namespace uking::ai

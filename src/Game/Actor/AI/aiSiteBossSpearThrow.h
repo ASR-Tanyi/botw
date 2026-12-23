@@ -1,6 +1,8 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -31,6 +33,8 @@ protected:
     sead::SafeString mThrowActorName_s{};
     // dynamic_param at offset 0x60
     sead::Vector3f* mTargetPos_d{};
+    ksys::act::BaseProcHandle mSpearHandle;
+    ksys::Timer _78;
 };
 
 }  // namespace uking::ai

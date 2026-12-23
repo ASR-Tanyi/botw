@@ -26,6 +26,9 @@ protected:
     const bool* mPlayOnMissAI_s{};
     // static_param at offset 0x58
     const bool* mChargeChainAttackOnHit_s{};
+    void* _60 = nullptr;
+    bool _68 = false;
+    bool _69 = false;
 };
 
 }  // namespace uking::ai

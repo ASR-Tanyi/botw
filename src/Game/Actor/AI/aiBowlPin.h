@@ -18,6 +18,7 @@ public:
 protected:
     // static_param at offset 0x38
     const float* mDegree_s{};
+    u8 mFlags = 0;
 };
 
 }  // namespace uking::ai

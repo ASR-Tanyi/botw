@@ -1,6 +1,8 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -13,6 +15,10 @@ public:
     void leave_() override;
 
 protected:
+    ksys::act::BaseProcHandle mArrowHandle;
+    bool _48 = false;
+    bool _49 = false;
+    ksys::act::BaseProcLink mArrowLink;
 };
 
 }  // namespace uking::ai

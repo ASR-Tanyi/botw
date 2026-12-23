@@ -25,6 +25,8 @@ protected:
     const int* mAttackNum_s{};
     // static_param at offset 0x40
     const int* mWeaponIdx_s{};
+    bool _48 = false;
+    s32 mAttackNum = 0;
 };
 
 }  // namespace uking::ai

@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiAnimalRndMove.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -31,6 +33,8 @@ protected:
     const bool* mCheckValidStartPos_s{};
     // static_param at offset 0xd8
     const bool* mCheckLOS_s{};
+    sead::Vector3f mStartPos;
+    ksys::Timer _ec;
 };
 
 }  // namespace uking::ai

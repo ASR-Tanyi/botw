@@ -2,6 +2,8 @@
 
 #include "Game/Actor/AI/aiNavMove.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -27,6 +29,13 @@ protected:
     const bool* mIsValidForceNeck_s{};
     // dynamic_param at offset 0x88
     bool* mIsNotice_d{};
+    ksys::Timer mRepathTimer{0, 0};
+    ksys::act::BaseProcLink mBait;
+    f32 mAngerTimer = 0.0f;
+    s32 mAngerTimerMin = 0;
+    s32 mAngerTimerMax = 0;
+    f32 mLookAngleX = 0.0f;
+    f32 mLookAngleY = 0.0f;
 };
 
 }  // namespace uking::ai

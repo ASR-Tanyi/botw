@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    s32 mStep = 0;
+    s32 mPrevStep = 0;
 };
 
 }  // namespace uking::ai

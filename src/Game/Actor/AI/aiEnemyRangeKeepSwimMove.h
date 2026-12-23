@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -32,6 +33,9 @@ protected:
     const float* mSpaceDist_s{};
     // static_param at offset 0x70
     const bool* mIsCheckCliff_s{};
+    ksys::Timer _78;
+    ksys::Timer _84;
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::ai

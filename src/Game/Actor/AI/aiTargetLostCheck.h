@@ -28,6 +28,9 @@ protected:
     const bool* mIsLostByScaffold_s{};
     // static_param at offset 0x48
     const bool* mIsLostByTeached_s{};
+    f32 mLostTimer = 0.0f;
+    s32 mLostTimerMin = 0;
+    s32 mLostTimerMax = 0;
 };
 
 }  // namespace uking::ai

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -26,6 +27,10 @@ protected:
     const float* mTooFarXZ_s{};
     // static_param at offset 0x50
     sead::SafeString mAnchorName_s{};
+    f32 _60 = 0.0f;
+    s32 _64 = 0;
+    s32 _68 = 0;
+    sead::Vector3f mAnchorPos;
 };
 
 }  // namespace uking::ai

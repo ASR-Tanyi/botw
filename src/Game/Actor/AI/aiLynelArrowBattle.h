@@ -26,6 +26,7 @@ protected:
     sead::SafeString mFrontCheckBoneName_s{};
     // static_param at offset 0xb0
     const sead::Vector3f* mFrontDirFromBone_s{};
+    s32 mRemainingAttackCount = 0;
 };
 
 }  // namespace uking::ai

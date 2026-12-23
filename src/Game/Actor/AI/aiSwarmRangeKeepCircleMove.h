@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -25,6 +26,9 @@ protected:
     const float* mSpeed_s{};
     // static_param at offset 0x50
     const float* mUpdateCircleMoveDistance_s{};
+    f32 mAngle = 0.0f;
+    s32 mDirSign = 1;
+    sead::Vector3f mCirclePos;
 };
 
 }  // namespace uking::ai

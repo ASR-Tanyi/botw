@@ -25,6 +25,7 @@ protected:
     const int* mHipDropRateFar_s{};
     // static_param at offset 0x48
     const float* mFarDist_s{};
+    s32 _50 = 0;
 };
 
 }  // namespace uking::ai
