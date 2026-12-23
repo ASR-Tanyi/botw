@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void clearSpineAndArmControlFlags();
 
     // static_param at offset 0xe8
     sead::SafeString mASName_s{};

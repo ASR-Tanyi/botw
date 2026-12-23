@@ -8,7 +8,8 @@ GuardianMiniPracticeFlagSet::GuardianMiniPracticeFlagSet(const InitArg& arg)
 GuardianMiniPracticeFlagSet::~GuardianMiniPracticeFlagSet() = default;
 
 bool GuardianMiniPracticeFlagSet::init_(sead::Heap* heap) {
-    return ksys::act::ai::Action::init_(heap);
+    *mGuardianMiniPracticeState_a = 4;
+    return true;
 }
 
 void GuardianMiniPracticeFlagSet::enter_(ksys::act::ai::InlineParamPack* params) {

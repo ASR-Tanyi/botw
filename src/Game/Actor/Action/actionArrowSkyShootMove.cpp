@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionArrowSkyShootMove.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -11,6 +12,7 @@ void ArrowSkyShootMove::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ArrowSkyShootMove::leave_() {
+    mActor->getActorFlags2().reset(ksys::act::Actor::ActorFlag2::_20);
     ArrowShootMove::leave_();
 }
 

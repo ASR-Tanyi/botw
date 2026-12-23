@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void deactivateAttack();
 
     // static_param at offset 0x50
     const int* mAttackType_s{};

@@ -9,6 +9,7 @@ GuardianMiniGuardBattleWalk::~GuardianMiniGuardBattleWalk() = default;
 
 void GuardianMiniGuardBattleWalk::enter_(ksys::act::ai::InlineParamPack* params) {
     BattleCloseWalk::enter_(params);
+    changeASOnAllSlots();
 }
 
 void GuardianMiniGuardBattleWalk::loadParams_() {

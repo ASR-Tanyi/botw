@@ -8,6 +8,7 @@ GuardianMiniGuardSideWalk::~GuardianMiniGuardSideWalk() = default;
 
 void GuardianMiniGuardSideWalk::enter_(ksys::act::ai::InlineParamPack* params) {
     TargetCircleWalk::enter_(params);
+    changeASOnAllSlots();
 }
 
 void GuardianMiniGuardSideWalk::loadParams_() {

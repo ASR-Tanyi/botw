@@ -39,6 +39,8 @@ int getItemGeneralLife(const char* name);
 // TODO: move this to yet another translation unit (TBD but not the same one as the above)
 void addItemForDebug(const sead::SafeString& name, int value);
 
+void appearFullPouchInfo(const sead::SafeString& item_name);
+
 bool appearNumKorokNuts(bool mode);
 bool disappearNumKorokNuts();
 bool appearNumDungeonClearSeal(bool mode);
@@ -59,6 +61,7 @@ void closeMiniGameNumTargetsPart();
 void minigameScreenHideFlyDistance();
 void minigameScreenHideCheckPointNum();
 void minigameScreenHideRaceResult();
+void appearNumTargets(const sead::SafeString& counter_name);
 void setShowCheckPoint(s32 icon_type, const sead::SafeString& counter_name);
 void setShowFlyDistance(const sead::SafeString& distance);
 void setShowGolfCount(const sead::SafeString& counter_name);

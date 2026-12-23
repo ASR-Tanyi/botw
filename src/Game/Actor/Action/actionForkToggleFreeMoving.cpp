@@ -15,7 +15,14 @@ void ForkToggleFreeMoving::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ForkToggleFreeMoving::leave_() {
-    ksys::act::ai::Action::leave_();
+    switch (*mLeaveChoice_s) {
+    case 1:
+        setFreeMoving(true);
+        break;
+    case 2:
+        setFreeMoving(false);
+        break;
+    }
 }
 
 void ForkToggleFreeMoving::loadParams_() {

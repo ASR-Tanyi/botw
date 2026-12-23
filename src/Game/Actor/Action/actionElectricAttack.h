@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void sleepPartsActor();
 
     // static_param at offset 0x60
     const float* mVoltage_s{};

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkTurn.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -15,7 +16,8 @@ void ForkTurn::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ForkTurn::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (*mIsFinishForceStopRot_s)
+        act::reduceAngularVelocityByRatio(mActor, 0.0f);
 }
 
 void ForkTurn::loadParams_() {

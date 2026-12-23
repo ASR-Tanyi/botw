@@ -15,6 +15,7 @@ void ElectricAttack::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ElectricAttack::leave_() {
+    sleepPartsActor();
     TimeredASPlay::leave_();
 }
 

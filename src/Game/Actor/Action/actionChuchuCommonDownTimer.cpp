@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionChuchuCommonDownTimer.h"
+#include <math/seadMathCalcCommon.h>
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -12,9 +14,11 @@ bool ChuchuCommonDownTimer::init_(sead::Heap* heap) {
 
 void ChuchuCommonDownTimer::enter_(ksys::act::ai::InlineParamPack* params) {
     Fork::enter_(params);
+    mTimer = sead::Mathi::max(*mMinWaitFrame_s, *mChemicalChuchuCommonDownTime_a);
 }
 
 void ChuchuCommonDownTimer::leave_() {
+    *mChemicalChuchuCommonDownTime_a = mTimer;
     Fork::leave_();
 }
 
@@ -26,6 +30,12 @@ void ChuchuCommonDownTimer::loadParams_() {
 
 void ChuchuCommonDownTimer::calc_() {
     Fork::calc_();
+
+    if (mTimer > 0.0f) {
+        ksys::Timer::update(&mTimer, -1.0f);
+        if (mTimer <= 0.0f)
+            setEndState();
+    }
 }
 
 }  // namespace uking::action

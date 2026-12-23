@@ -11,7 +11,9 @@ bool ApplyMoveImpulse::init_(sead::Heap* heap) {
 }
 
 void ApplyMoveImpulse::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    _30 = false;
+    _31 = false;
+    mFlags.set(Flag::Changeable);
 }
 
 void ApplyMoveImpulse::leave_() {

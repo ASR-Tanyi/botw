@@ -23,7 +23,10 @@ void DefeatedHugeEnemyCount::loadParams_() {
 }
 
 void DefeatedHugeEnemyCount::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (mIsFirstCalc)
+        mIsFirstCalc = false;
+    else
+        setFinished();
 }
 
 }  // namespace uking::action

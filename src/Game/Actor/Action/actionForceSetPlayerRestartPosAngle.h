@@ -10,10 +10,12 @@ public:
     explicit ForceSetPlayerRestartPosAngle(const InitArg& arg);
     ~ForceSetPlayerRestartPosAngle() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 
 protected:
+    void setPlayerRestartPosFromLinkObj();
     // dynamic_param at offset 0x20
     sead::SafeString mUniqueName_d{};
     // dynamic_param at offset 0x30

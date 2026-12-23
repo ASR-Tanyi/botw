@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkEmitExpandFieldWithCreate.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -13,6 +14,7 @@ bool ForkEmitExpandFieldWithCreate::init_(sead::Heap* heap) {
 
 void ForkEmitExpandFieldWithCreate::enter_(ksys::act::ai::InlineParamPack* params) {
     ForkEmitExpandField::enter_(params);
+    emitFieldActor(mActor->getMtx());
 }
 
 void ForkEmitExpandFieldWithCreate::leave_() {

@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual void playGrabAS();
 
     // static_param at offset 0x30
     const int* mGrabIdx_s{};

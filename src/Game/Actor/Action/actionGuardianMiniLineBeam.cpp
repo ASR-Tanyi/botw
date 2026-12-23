@@ -17,6 +17,8 @@ void GuardianMiniLineBeam::loadParams_() {
 
 void GuardianMiniLineBeam::calc_() {
     SimpleLineBeam::calc_();
+    notifyBeamHitPlayer();
+    sendMessageToIceMakerBlockAfterTimer();
 }
 
 }  // namespace uking::action

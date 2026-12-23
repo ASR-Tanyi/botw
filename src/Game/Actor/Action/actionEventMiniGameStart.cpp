@@ -24,7 +24,10 @@ void EventMiniGameStart::loadParams_() {
 }
 
 void EventMiniGameStart::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (ui::isReadyGoScreenAnimFinished()) {
+        setFinished();
+        mFlags.set(Flag::Changeable);
+    }
 }
 
 }  // namespace uking::action

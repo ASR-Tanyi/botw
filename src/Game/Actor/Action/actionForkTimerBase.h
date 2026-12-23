@@ -18,6 +18,9 @@ public:
 
 protected:
     void calc_() override;
+    virtual int getInitialTimer();
+    virtual float getTimerRate() { return 1.0f; }
+    f32 mTimer{};
 };
 
 }  // namespace uking::action

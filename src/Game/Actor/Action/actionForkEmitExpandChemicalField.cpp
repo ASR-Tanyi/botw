@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkEmitExpandChemicalField.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -13,6 +14,7 @@ bool ForkEmitExpandChemicalField::init_(sead::Heap* heap) {
 
 void ForkEmitExpandChemicalField::enter_(ksys::act::ai::InlineParamPack* params) {
     ForkEmitExpandField::enter_(params);
+    emitFieldActor(mActor->getMtx());
 }
 
 void ForkEmitExpandChemicalField::leave_() {

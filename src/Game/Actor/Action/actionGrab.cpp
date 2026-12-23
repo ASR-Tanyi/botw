@@ -10,6 +10,7 @@ bool Grab::init_(sead::Heap* heap) {
 
 void Grab::enter_(ksys::act::ai::InlineParamPack* params) {
     StopBase::enter_(params);
+    playGrabAS();
 }
 
 void Grab::leave_() {
@@ -22,6 +23,10 @@ void Grab::loadParams_() {
     getStaticParam(&mCheckRadius_s, "CheckRadius");
     getStaticParam(&mCheckSpeed_s, "CheckSpeed");
     getStaticParam(&mAttOffset_s, "AttOffset");
+}
+
+void Grab::playGrabAS() {
+    playAS("Grab", false, 0, 0, -1.0f);
 }
 
 void Grab::calc_() {

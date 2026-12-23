@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void doInit();
 
     // dynamic_param at offset 0x20
     sead::Vector3f* mOffset_d{};

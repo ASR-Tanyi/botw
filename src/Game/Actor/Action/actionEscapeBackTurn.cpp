@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionEscapeBackTurn.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -15,7 +17,8 @@ void EscapeBackTurn::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void EscapeBackTurn::leave_() {
-    ActionEx::leave_();
+    if (auto* controller = mActor->getCharacterController())
+        controller->sub_7100F5FB24(sead::Vector3f::zero);
 }
 
 void EscapeBackTurn::loadParams_() {}

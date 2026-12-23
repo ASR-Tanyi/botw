@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionKeepStandingPosture.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -11,7 +12,7 @@ bool KeepStandingPosture::init_(sead::Heap* heap) {
 }
 
 void KeepStandingPosture::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mActor->setFlag(ksys::act::Actor::ActorFlag::_3a, true);
 }
 
 void KeepStandingPosture::leave_() {

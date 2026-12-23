@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void applyDemoTransform();
 
     // static_param at offset 0xb0
     const sead::Vector3f* mPosition_s{};

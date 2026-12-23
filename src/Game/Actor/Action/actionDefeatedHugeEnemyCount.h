@@ -20,6 +20,7 @@ protected:
 
     // dynamic_param at offset 0x20
     int* mEnemyType_d{};
+    bool mIsFirstCalc{};
 };
 
 }  // namespace uking::action

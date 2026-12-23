@@ -8,6 +8,7 @@ Eat::~Eat() = default;
 
 void Eat::enter_(ksys::act::ai::InlineParamPack* params) {
     StopBase::enter_(params);
+    playEatAS();
 }
 
 void Eat::leave_() {
@@ -17,6 +18,10 @@ void Eat::leave_() {
 void Eat::loadParams_() {
     StopBase::loadParams_();
     getStaticParam(&mIsHeal_s, "IsHeal");
+}
+
+void Eat::playEatAS() {
+    playAS("Eat", false, 0, 0, -1.0f);
 }
 
 void Eat::calc_() {

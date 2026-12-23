@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    void pickUpDisplayedEquip();
 
     // map_unit_param at offset 0x20
     const int* mEquipStandSlot_m{};

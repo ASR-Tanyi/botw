@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionGiantDoubleGroundPunch.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -15,6 +16,8 @@ void GiantDoubleGroundPunch::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void GiantDoubleGroundPunch::leave_() {
+    clearSpineAndArmControlFlags();
+    ai::clearBoneControlLookAt(mActor);
     ForkSeqNoWeaponAttack::leave_();
 }
 

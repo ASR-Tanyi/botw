@@ -11,6 +11,11 @@ bool DemoForceSetPlayerSavePosAngle::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }
 
+bool DemoForceSetPlayerSavePosAngle::oneShot_() {
+    setPlayerSavePosFromLinkedObj();
+    return true;
+}
+
 void DemoForceSetPlayerSavePosAngle::loadParams_() {
     getDynamicParam(&mUniqueName_d, "UniqueName");
     getDynamicParam(&mAnchorName_d, "AnchorName");

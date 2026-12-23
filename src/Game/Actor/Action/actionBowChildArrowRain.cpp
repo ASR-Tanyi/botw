@@ -6,6 +6,10 @@ BowChildArrowRain::BowChildArrowRain(const InitArg& arg) : ksys::act::ai::Action
 
 BowChildArrowRain::~BowChildArrowRain() = default;
 
+bool BowChildArrowRain::isChangeable() const {
+    return mState != 1 && mState != 2;
+}
+
 bool BowChildArrowRain::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

@@ -25,6 +25,7 @@ void GiantPunchAttack::loadParams_() {
 
 void GiantPunchAttack::calc_() {
     PunchAttack::calc_();
+    emitAttackHitEffect();
 }
 
 }  // namespace uking::action

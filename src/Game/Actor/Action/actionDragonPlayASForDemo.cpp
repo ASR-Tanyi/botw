@@ -26,6 +26,7 @@ void DragonPlayASForDemo::loadParams_() {
 
 void DragonPlayASForDemo::calc_() {
     PlayASForDemo::calc_();
+    applyDemoTransform();
 }
 
 }  // namespace uking::action

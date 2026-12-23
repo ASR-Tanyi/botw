@@ -8,7 +8,8 @@ CreateAndReplaceAssassin::CreateAndReplaceAssassin(const InitArg& arg)
 CreateAndReplaceAssassin::~CreateAndReplaceAssassin() = default;
 
 bool CreateAndReplaceAssassin::init_(sead::Heap* heap) {
-    return ksys::act::ai::Action::init_(heap);
+    doInit();
+    return true;
 }
 
 void CreateAndReplaceAssassin::enter_(ksys::act::ai::InlineParamPack* params) {

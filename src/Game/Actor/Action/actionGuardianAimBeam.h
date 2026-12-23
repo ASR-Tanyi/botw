@@ -17,6 +17,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual void startAimBeam(const char* as_name);
+    virtual float getAimTime();
 
     // static_param at offset 0x20
     const float* mTargetOffset_s{};

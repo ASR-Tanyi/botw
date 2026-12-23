@@ -15,6 +15,7 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeASOnAllSlots();
     // static_param at offset 0x90
     const int* mASSlot_s{};
     // static_param at offset 0x98

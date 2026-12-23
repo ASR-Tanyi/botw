@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionFlyingCharacterFreeFallDie.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -13,6 +14,7 @@ bool FlyingCharacterFreeFallDie::init_(sead::Heap* heap) {
 
 void FlyingCharacterFreeFallDie::enter_(ksys::act::ai::InlineParamPack* params) {
     FlyingCharacterFreeFallBase::enter_(params);
+    act::disableAttClientsAndTgtBodyContact(mActor);
 }
 
 void FlyingCharacterFreeFallDie::leave_() {

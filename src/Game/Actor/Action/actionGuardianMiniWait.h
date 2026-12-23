@@ -16,6 +16,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual void playWeaponWaitAS();
+    void changeASAndSyncFrame();
 
     // static_param at offset 0x50
     sead::SafeString mASName_s{};

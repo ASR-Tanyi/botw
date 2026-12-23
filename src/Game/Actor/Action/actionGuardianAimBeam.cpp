@@ -29,6 +29,10 @@ void GuardianAimBeam::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+float GuardianAimBeam::getAimTime() {
+    return 150.0f;
+}
+
 void GuardianAimBeam::calc_() {
     ksys::act::ai::Action::calc_();
 }

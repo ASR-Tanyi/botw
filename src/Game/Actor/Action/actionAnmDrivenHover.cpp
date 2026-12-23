@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionAnmDrivenHover.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -25,6 +26,7 @@ void AnmDrivenHover::loadParams_() {
 
 void AnmDrivenHover::calc_() {
     AnmDrivenHoverBase::calc_();
+    act::reduceAngularVelocityByRatio(mActor, *mRotReduceRatio_s);
 }
 
 }  // namespace uking::action

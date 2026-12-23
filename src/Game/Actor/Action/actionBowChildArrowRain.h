@@ -10,6 +10,7 @@ public:
     explicit BowChildArrowRain(const InitArg& arg);
     ~BowChildArrowRain() override;
 
+    bool isChangeable() const override;
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
@@ -56,6 +57,7 @@ protected:
     sead::Vector3f* mMoveTargetPos_d{};
     // dynamic_param at offset 0xb0
     ksys::act::BaseProcLink* mParentActor_d{};
+    s32 mState{};
 };
 
 }  // namespace uking::action

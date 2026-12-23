@@ -20,6 +20,8 @@ protected:
 
     // dynamic_param at offset 0x20
     int* mDelay_d{};
+    f32 mDelayTimer{};
+    bool mIsAppeared{};
 };
 
 }  // namespace uking::action

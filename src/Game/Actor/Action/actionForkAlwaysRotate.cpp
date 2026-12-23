@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkAlwaysRotate.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
 
 namespace uking::action {
 
@@ -15,7 +16,8 @@ void ForkAlwaysRotate::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ForkAlwaysRotate::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (*mOnEndForceStop_s)
+        ksys::act::setPhysicsAngularVelocity(mActor, sead::Vector3f::zero);
 }
 
 void ForkAlwaysRotate::loadParams_() {

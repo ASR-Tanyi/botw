@@ -16,6 +16,7 @@ void ForkNoWeaponAttackAllTime::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ForkNoWeaponAttackAllTime::leave_() {
+    deactivateAttack();
     ForkNoWeaponAttackBase::leave_();
 }
 

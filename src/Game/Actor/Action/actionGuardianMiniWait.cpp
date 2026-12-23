@@ -8,6 +8,7 @@ GuardianMiniWait::~GuardianMiniWait() = default;
 
 void GuardianMiniWait::enter_(ksys::act::ai::InlineParamPack* params) {
     Wait::enter_(params);
+    playWeaponWaitAS();
 }
 
 void GuardianMiniWait::loadParams_() {
@@ -23,6 +24,7 @@ void GuardianMiniWait::loadParams_() {
 
 void GuardianMiniWait::calc_() {
     Wait::calc_();
+    changeASAndSyncFrame();
 }
 
 }  // namespace uking::action

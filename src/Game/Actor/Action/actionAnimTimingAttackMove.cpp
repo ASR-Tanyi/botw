@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionAnimTimingAttackMove.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -15,7 +16,7 @@ void AnimTimingAttackMove::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void AnimTimingAttackMove::leave_() {
-    ksys::act::ai::Action::leave_();
+    act::removeAtkBodyFromWorldByName(mActor, mRigidBodyName_s);
 }
 
 void AnimTimingAttackMove::loadParams_() {

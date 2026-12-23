@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionFlyingCharacterBlownOffDie.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -13,6 +14,7 @@ bool FlyingCharacterBlownOffDie::init_(sead::Heap* heap) {
 
 void FlyingCharacterBlownOffDie::enter_(ksys::act::ai::InlineParamPack* params) {
     FlyingCharacterBlownOff::enter_(params);
+    act::disableAttClientsAndTgtBodyContact(mActor);
 }
 
 void FlyingCharacterBlownOffDie::leave_() {

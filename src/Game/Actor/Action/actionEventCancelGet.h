@@ -10,6 +10,7 @@ public:
     explicit EventCancelGet(const InitArg& arg);
     ~EventCancelGet() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

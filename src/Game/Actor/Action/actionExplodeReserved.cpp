@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionExplodeReserved.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -24,6 +25,7 @@ void ExplodeReserved::loadParams_() {
 
 void ExplodeReserved::calc_() {
     StopASPlay::calc_();
+    mActor->m107();
 }
 
 }  // namespace uking::action

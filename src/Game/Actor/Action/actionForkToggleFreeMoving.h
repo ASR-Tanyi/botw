@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    void setFreeMoving(bool free_moving);
 
     // static_param at offset 0x20
     const int* mEnterChoice_s{};

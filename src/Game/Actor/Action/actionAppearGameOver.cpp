@@ -11,7 +11,8 @@ bool AppearGameOver::init_(sead::Heap* heap) {
 }
 
 void AppearGameOver::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mDelayTimer = *mDelay_d;
+    mIsAppeared = false;
 }
 
 void AppearGameOver::leave_() {

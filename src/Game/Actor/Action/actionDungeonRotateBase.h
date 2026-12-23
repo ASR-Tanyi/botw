@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    void onRotateStop();
 
     // static_param at offset 0x20
     const int* mRotateAxisIndex_s{};

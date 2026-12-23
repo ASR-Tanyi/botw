@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionAnimalFreeze.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -16,6 +17,7 @@ void AnimalFreeze::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void AnimalFreeze::leave_() {
     HorseFreeze::leave_();
+    ai::resumeActorBoneControl(mActor);
 }
 
 void AnimalFreeze::loadParams_() {

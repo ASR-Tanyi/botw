@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionDie.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -12,9 +13,11 @@ bool Die::init_(sead::Heap* heap) {
 
 void Die::enter_(ksys::act::ai::InlineParamPack* params) {
     BlownOff::enter_(params);
+    act::disableAttClientsAndTgtBodyContact(mActor);
 }
 
 void Die::leave_() {
+    act::restoreTgtBodyContactLayer(mActor);
     BlownOff::leave_();
 }
 

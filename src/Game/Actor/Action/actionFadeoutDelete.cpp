@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionFadeoutDelete.h"
+#include "KingSystem/ActorSystem/Attention/actActorAttention.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -11,7 +13,9 @@ bool FadeoutDelete::init_(sead::Heap* heap) {
 }
 
 void FadeoutDelete::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mTimer.reset(*mFadeoutTime_s);
+    if (auto* attention = mActor->getAttention())
+        attention->disableAllClients();
 }
 
 void FadeoutDelete::leave_() {

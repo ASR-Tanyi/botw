@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionEventRecoverPlayerCondition.h"
+#include "Game/Actor/Player/actPlayerInfo.h"
 
 namespace uking::action {
 
@@ -9,6 +10,12 @@ EventRecoverPlayerCondition::~EventRecoverPlayerCondition() = default;
 
 bool EventRecoverPlayerCondition::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
+}
+
+bool EventRecoverPlayerCondition::oneShot_() {
+    if (auto* info = act::PlayerInfo::instance())
+        info->recoverCondition();
+    return true;
 }
 
 void EventRecoverPlayerCondition::loadParams_() {}

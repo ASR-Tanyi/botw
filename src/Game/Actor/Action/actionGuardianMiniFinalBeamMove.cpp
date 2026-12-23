@@ -11,6 +11,7 @@ void GuardianMiniFinalBeamMove::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void GuardianMiniFinalBeamMove::leave_() {
+    notifyAttackerOnPlayerContact();
     GuardianBeamFire::leave_();
 }
 
@@ -18,8 +19,13 @@ void GuardianMiniFinalBeamMove::loadParams_() {
     GuardianBeamFire::loadParams_();
 }
 
+bool GuardianMiniFinalBeamMove::isFinished() const {
+    return mFlags.isOn(Flag::Finished);
+}
+
 void GuardianMiniFinalBeamMove::calc_() {
     GuardianBeamFire::calc_();
+    notifyAttackerOnPlayerContact();
 }
 
 }  // namespace uking::action

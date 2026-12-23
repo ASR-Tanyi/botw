@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionAnimalElectricParalysis.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -17,6 +18,7 @@ void AnimalElectricParalysis::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void AnimalElectricParalysis::leave_() {
     HorseElectricParalysis::leave_();
+    ai::resumeActorBoneControl(mActor);
 }
 
 void AnimalElectricParalysis::loadParams_() {

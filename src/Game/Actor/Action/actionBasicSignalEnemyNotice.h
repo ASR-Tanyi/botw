@@ -17,6 +17,12 @@ public:
 
 protected:
     void calc_() override;
+    virtual void onBasicSigOn();
+    virtual void onBasicSigOff();
+    virtual void calcBasicSigOn();
+    virtual void calcBasicSigOff();
+
+    bool mIsBasicSigOn{};
 };
 
 }  // namespace uking::action

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -17,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void emitFieldActor(const sead::Matrix34f& mtx);
 
     // static_param at offset 0x20
     const int* mAttackPower_s{};
