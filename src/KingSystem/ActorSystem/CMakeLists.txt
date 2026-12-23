@@ -33,6 +33,8 @@ target_sources(uking PRIVATE
     actActor.h
     actActorBind.cpp
     actActorBind.h
+    actActorBoneControl.cpp
+    actActorBoneControl.h
     actActorCaptureMgr.cpp
     actActorCaptureMgr.h
     actActorCreator.cpp
@@ -102,6 +104,11 @@ target_sources(uking PRIVATE
     actBaseProcMap.h
     actBaseProcMgr.cpp
     actBaseProcMgr.h
+    actBoneControl.cpp
+    actBoneControl.h
+    actBoneControlEyeball.h
+    actBoneControlSpine.cpp
+    actBoneControlSpine.h
     actBoneHandle.cpp
     actBoneHandle.h
     actBoneHandleBase.cpp
