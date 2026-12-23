@@ -39,6 +39,8 @@ target_sources(uking PRIVATE
   actBoneControlUtil.cpp
   actBoneControlUtil.h
   actCombatActor.h
+  actAttentionBinder.cpp
+  actAttentionBinder.h
   actDragon.cpp
   actDragon.h
   actDynamicActor.h
@@ -51,6 +53,10 @@ target_sources(uking PRIVATE
   actHitInfo.h
   actListenerNode.h
   actMessage3DText.h
+  actMessagePayload.h
+  actMessageReceiver.cpp
+  actMessageReceiver.h
+  actMessageReceiverBase.h
   actMessageSender.cpp
   actMessageSender.h
   actNPC.h
