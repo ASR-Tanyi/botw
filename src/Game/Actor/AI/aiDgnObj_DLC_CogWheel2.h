@@ -1,5 +1,6 @@
 #pragma once
 
+#include "KingSystem/ActorSystem/actActorBind.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -17,8 +18,7 @@ public:
     void loadParams_() override;
 
 protected:
-    // FIXME: remove this
-    u8 pad_0x38[0x28];
+    ksys::act::ActorBind mActorBind;
     // static_param at offset 0x60
     const bool* mCorrectConstraint_s{};
     // map_unit_param at offset 0x68
@@ -29,6 +29,9 @@ protected:
     const bool* mJoinSystemGroup_m{};
     // aitree_variable at offset 0x80
     float* mRotationOffset_a{};
+    void* _88 = nullptr;
+    f32 _90[3];
+    s32 _9c = 0;
 };
 
 }  // namespace uking::ai

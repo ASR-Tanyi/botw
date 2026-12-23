@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -27,6 +28,12 @@ protected:
     const int* mNearCreateAppearID_m{};
     // aitree_variable at offset 0x50
     bool* mIsStopFallCheck_a{};
+    s32 _58 = 0;
+    uking::act::AppearFromTargetDamageCallback _60;
+    f32 _88 = 0.0f;
+    bool _8c = false;
+    bool _8d = false;
+    bool _8e = false;
 };
 
 }  // namespace uking::ai

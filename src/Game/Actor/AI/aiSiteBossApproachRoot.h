@@ -1,6 +1,9 @@
 #pragma once
 
+#include <gsys/gsysModelAccessKey.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -33,6 +36,28 @@ protected:
     bool* mIsMoveSide_d{};
     // dynamic_param at offset 0x70
     sead::Vector3f* mTargetPos_d{};
+    bool _78 = false;
+    bool _79 = true;
+    ksys::Timer mApproachTimer;
+    ksys::Timer _88;
+    s32 _94 = 0;
+    s32 _98 = 0;
+    void* _a0 = nullptr;
+    void* _a8 = nullptr;
+    void* _b0 = nullptr;
+    void* _b8 = nullptr;
+    void* _c0 = nullptr;
+    sead::Vector3f _c8{0, 0, 0};
+    sead::Vector3f _d4{0, 0, 0};
+    sead::Vector3f _e0{0, 0, 0};
+    sead::Vector3f _ec{0, 0, 0};
+    sead::Vector3f _f8{0, 0, 0};
+    sead::Vector3f _104[5];
+    sead::Vector3f _140[5];
+    sead::Vector3f _17c[5];
+    f32 _1b8[16];
+    gsys::BoneAccessKeyEx mBoneKey;
+    sead::Vector3f _230;
 };
 
 }  // namespace uking::ai

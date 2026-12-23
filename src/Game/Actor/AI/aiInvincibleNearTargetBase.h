@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -27,6 +28,7 @@ protected:
     const float* mGuardEndDist_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
+    uking::act::AllNoDamageDamageCallback _60;
 };
 
 }  // namespace uking::ai

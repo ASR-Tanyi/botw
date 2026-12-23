@@ -1,5 +1,6 @@
 #pragma once
 
+#include "KingSystem/ActorSystem/actActorBind.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -18,6 +19,8 @@ public:
     bool updateForPreDelete() override;
 
 protected:
+    ksys::act::ActorBind mActorBind;
+    f32 _60 = 0.0f;
 };
 
 }  // namespace uking::ai

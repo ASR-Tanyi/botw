@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBoneHandle.h"
 
 namespace uking::ai {
 
@@ -30,6 +32,13 @@ protected:
     bool* mIsStartResetMimicry_a{};
     // aitree_variable at offset 0x68
     bool* mIsCliffFreeze_a{};
+    sead::Vector3f _70;
+    f32 mNoticeSoundTimer = 0.0f;
+    s32 _80 = 0;
+    ksys::act::BoneHandle mHandBoneHandle;
+    ksys::act::BoneHandle mTailBoneHandle;
+    f32 mSlopeAngle = 0.0f;
+    s8 _1dc = -1;
 };
 
 }  // namespace uking::ai

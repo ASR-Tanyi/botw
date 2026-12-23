@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/AI/aiEnemyBattle.h"
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -18,6 +19,7 @@ public:
 protected:
     // static_param at offset 0x90
     const float* mBackAttackAngle_s{};
+    uking::act::IgnoreSmallHitDamageCallback _98;
 };
 
 }  // namespace uking::ai

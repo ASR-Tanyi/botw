@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/AI/aiCliffStopEnemyNormal.h"
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -19,6 +20,7 @@ public:
 protected:
     // static_param at offset 0x1e0
     const float* mJumpDistXZ_s{};
+    uking::act::DefenselessDamageCallback _1e8;
 };
 
 }  // namespace uking::ai

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -21,6 +22,10 @@ protected:
     const int* mGuardEndTime_s{};
     // static_param at offset 0x40
     const int* mNoticeTerrorLevel_s{};
+    uking::act::AllNoDamageDamageCallback _48;
+    f32 mGuardEndTimer = 0.0f;
+    s32 mGuardEndTimerMin = 0;
+    s32 mGuardEndTimerMax = 0;
 };
 
 }  // namespace uking::ai

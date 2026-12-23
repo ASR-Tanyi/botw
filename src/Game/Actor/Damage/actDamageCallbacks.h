@@ -20,6 +20,18 @@ public:
     bool mIsThroughDieAttribute = false;
 };
 
+class AppearFromTargetDamageCallback : public ksys::act::DamageCallback {
+    SEAD_RTTI_OVERRIDE(AppearFromTargetDamageCallback, ksys::act::DamageCallback)
+public:
+    void call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) override;
+};
+
+class EnemyLiftedDamageCallback : public ksys::act::DamageCallback {
+    SEAD_RTTI_OVERRIDE(EnemyLiftedDamageCallback, ksys::act::DamageCallback)
+public:
+    void call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) override;
+};
+
 class ThroughArrowDamageCallback : public ksys::act::DamageCallback {
     SEAD_RTTI_OVERRIDE(ThroughArrowDamageCallback, ksys::act::DamageCallback)
 public:
@@ -124,6 +136,16 @@ class NoWeakHitReactionDamageCallback : public ksys::act::DamageCallback {
     SEAD_RTTI_OVERRIDE(NoWeakHitReactionDamageCallback, ksys::act::DamageCallback)
 public:
     void call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) override;
+};
+
+class PillarCrackDamageCallback : public ksys::act::DamageCallback {
+    SEAD_RTTI_OVERRIDE(PillarCrackDamageCallback, ksys::act::DamageCallback)
+public:
+    void call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) override;
+
+    ksys::act::Actor* mActor = nullptr;
+    s32 _30 = 0;
+    u32 _34 = 0;
 };
 
 class PopPoolDamageAttrDamageCallback : public ksys::act::DamageCallback {

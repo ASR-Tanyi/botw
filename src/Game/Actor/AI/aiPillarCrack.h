@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -17,6 +18,7 @@ public:
     void loadParams_() override;
 
 protected:
+    uking::act::PillarCrackDamageCallback _38;
 };
 
 }  // namespace uking::ai

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/ActorSystem/actModelBindInfo.h"
 
 namespace uking::ai {
 
@@ -16,6 +18,9 @@ public:
     void loadParams_() override;
 
 protected:
+    bool _38 = false;
+    ksys::act::ModelBindInfo mModelBindInfo;
+    ksys::act::BaseProcLink _e0;
 };
 
 }  // namespace uking::ai

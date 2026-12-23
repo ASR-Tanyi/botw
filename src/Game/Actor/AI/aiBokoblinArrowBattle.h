@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -51,6 +54,13 @@ protected:
     const bool* mIsEndAfterAttack_s{};
     // static_param at offset 0xc0
     const bool* mIsUpdateNoticeState_s{};
+    uking::act::IgnoreSmallHitDamageCallback _c8;
+    ksys::Timer mHoldTimer{0, 0};
+    ksys::Timer _fc{0, 0};
+    ksys::Timer mLeaveWaitTimer{0, 0};
+    s32 mBlindlyAttackCount = 0;
+    s32 mBlindlyAttackNum = 0;
+    sead::Vector3f mTargetPos{0, 0, 0};
 };
 
 }  // namespace uking::ai

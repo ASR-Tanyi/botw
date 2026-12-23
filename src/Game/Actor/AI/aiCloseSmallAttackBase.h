@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -22,6 +23,8 @@ protected:
     const bool* mIsIgnoreSmallHit_s{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mTargetPos_d{};
+    uking::act::IgnoreSmallHitDamageCallback _58;
+    bool _80 = false;
 };
 
 }  // namespace uking::ai

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -19,6 +21,8 @@ public:
     void loadParams_() override;
 
 protected:
+    sead::Vector3f mVelocityMaybe{0, 0, 0};
+    uking::act::EnemyLiftedDamageCallback _48;
 };
 
 }  // namespace uking::ai

@@ -1,6 +1,12 @@
 #pragma once
 
+#include <gsys/gsysModelAccessKey.h>
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::ai {
 
@@ -50,6 +56,17 @@ protected:
     const bool* mIsCreateGuardEffect_s{};
     // static_param at offset 0xb8
     const sead::Vector3f* mReflectOffset_s{};
+    ksys::Timer mWaitTimer;
+    ksys::VFRValue mSpeed;
+    bool _d8 = false;
+    sead::Vector3f mStartPos;
+    f32 mMoveDirSign = 0.0f;
+    f32 mKeepDistanceRand = 0.0f;
+    ksys::Timer mRandKeepTimer;
+    ksys::Timer mBrakeStartTimer;
+    sead::Matrix33f mRotMtx;
+    gsys::BoneAccessKeyEx mBoneKey;
+    ksys::act::BaseProcLink _168;
 };
 
 }  // namespace uking::ai

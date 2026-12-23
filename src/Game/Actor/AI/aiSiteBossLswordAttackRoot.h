@@ -1,6 +1,8 @@
 #pragma once
 
+#include <gsys/gsysModelAccessKey.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -40,6 +42,18 @@ protected:
     bool* mIsAttackPatternFixed_d{};
     // dynamic_param at offset 0x90
     bool* mIsCancelAttack_d{};
+    bool _98 = false;
+    bool _99 = false;
+    bool _9a = false;
+    s32 _9c = 0;
+    s32 mHighSlashRate;
+    s32 mCrossSlashRate;
+    s32 mWhirlSlashRate;
+    s32 _ac;
+    s32 _b0;
+    gsys::BoneAccessKeyEx mBoneKey;
+    ksys::Timer mReturnWaitTimer;
+    ksys::Timer mForceApproachTimer;
 };
 
 }  // namespace uking::ai

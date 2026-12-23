@@ -1,6 +1,8 @@
 #pragma once
 
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -33,6 +35,9 @@ protected:
     const int* mPursuingAttackInterval_s{};
     // static_param at offset 0x78
     const float* mPursuingAttackStartAng_s{};
+    ksys::Timer _80{0, 0};
+    uking::act::IgnoreSmallHitDamageCallback _90;
+    ksys::Timer mPursuingAttackTimer{0, 0};
 };
 
 }  // namespace uking::ai

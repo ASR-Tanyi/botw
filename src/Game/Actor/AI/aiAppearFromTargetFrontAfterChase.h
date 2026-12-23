@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiAppearFromTarget.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -18,6 +19,7 @@ public:
 protected:
     // static_param at offset 0x90
     const float* mAppearDist_s{};
+    ksys::Timer _98{0, 0};
 };
 
 }  // namespace uking::ai

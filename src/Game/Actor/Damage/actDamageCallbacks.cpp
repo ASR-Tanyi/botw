@@ -8,6 +8,20 @@ void AcceptLSwordDamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a
 // FIXME: implement
 void AcceptOnlyBombDamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) {}
 
+void AppearFromTargetDamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) {
+    if (*a4 == 15) {
+        *a4 = -1;
+        *a5 = -1;
+        *a1 = 0;
+    }
+}
+
+void EnemyLiftedDamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) {
+    const s32 reaction = *a5;
+    if (reaction != -1 && reaction <= 21)
+        *a5 = 2;
+}
+
 void ThroughArrowDamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) {
     if (*a4 == 3) {
         *a5 = -1;
@@ -81,6 +95,9 @@ void NoReactionDamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5,
 void NoWeakHitReactionDamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) {}
 
 // FIXME: implement
+// FIXME: implement
+void PillarCrackDamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) {}
+
 void PopPoolDamageAttrDamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) {}
 
 void UnderSelectedReactionNoActionDamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5,
