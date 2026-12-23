@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
 
 namespace uking::action {
 
@@ -22,6 +23,7 @@ protected:
     const int* mPickOutItemType_s{};
     // dynamic_param at offset 0x28
     bool* mIsUseCarryBox_d{};
+    ksys::act::BaseProcHandle _30;
 };
 
 }  // namespace uking::action

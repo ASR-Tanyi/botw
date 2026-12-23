@@ -25,6 +25,8 @@ protected:
     const int* mWeaponIdx_s{};
     // static_param at offset 0x68
     const int* mSignalOnTime_s{};
+    f32 mTimer{};
+    bool _74{};
 };
 
 }  // namespace uking::action

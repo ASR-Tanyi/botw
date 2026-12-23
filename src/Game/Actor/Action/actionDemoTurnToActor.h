@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionTurnToActor.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::action {
 
@@ -23,6 +25,8 @@ protected:
     sead::SafeString mActorName_d{};
     // dynamic_param at offset 0x70
     sead::SafeString mUniqueName_d{};
+    ksys::act::BaseProcLink _80;
+    sead::Matrix34f _90;
 };
 
 }  // namespace uking::action

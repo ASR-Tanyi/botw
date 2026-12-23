@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -32,6 +33,12 @@ protected:
     const float* mRange_m{};
     // map_unit_param at offset 0x50
     sead::SafeString mRigidBodyName_m{};
+    f32 _60;
+    f32 _64;
+    f32 _68;
+    sead::Vector3f _6c;
+    f32 _78{};
+    f32 _7c = 1.0f;
 };
 
 }  // namespace uking::action

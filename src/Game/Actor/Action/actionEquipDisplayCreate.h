@@ -1,6 +1,8 @@
 #pragma once
 
+#include "KingSystem/ActorSystem/actActorTimer.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
 
 namespace uking::action {
 
@@ -38,6 +40,9 @@ protected:
     sead::SafeString mEquipStandNode_m{};
     // aitree_variable at offset 0xa0
     void* mEquipDisplayChild_a{};
+    s32 _a8 = 2;
+    ksys::act::BaseProcHandle _b0;
+    ksys::act::ActorTimer _c0{mActor};
 };
 
 }  // namespace uking::action

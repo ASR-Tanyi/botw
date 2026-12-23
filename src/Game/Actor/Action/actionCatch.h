@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionActionEx.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -25,6 +27,11 @@ protected:
     ksys::act::BaseProcLink* mTargetWeapon_d{};
     // static_param at offset 0x38
     sead::SafeString mASName_s{};
+    sead::Matrix33f _48;
+    ksys::VFRValue _6c;
+    ksys::VFRValue _78;
+    bool _84{};
+    bool _85{};
 };
 
 }  // namespace uking::action

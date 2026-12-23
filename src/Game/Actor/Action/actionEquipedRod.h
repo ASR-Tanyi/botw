@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionEquipedAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -32,6 +33,15 @@ protected:
     const float* mAxisYAngle_s{};
     // aitree_variable at offset 0x70
     void* mMagicCreateUnit_a{};
+    f32 _78{};
+    ksys::Timer _7c{0, 0};
+    ksys::Timer _88{0, 0};
+    s32 _94{};
+    bool _98{};
+    bool _99{};
+    f32 _9c{};
+    s32 _a0{};
+    s32 _a4 = 1;
 };
 
 }  // namespace uking::action

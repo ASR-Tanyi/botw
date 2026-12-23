@@ -41,6 +41,10 @@ protected:
     const sead::Vector3f* mRotate_s{};
     // static_param at offset 0x98
     const sead::Vector3f* mPosition_s{};
+    f32 mTimer{};
+    f32 _a4{};
+    bool _a8{};
+    bool _a9{};
 };
 
 }  // namespace uking::action

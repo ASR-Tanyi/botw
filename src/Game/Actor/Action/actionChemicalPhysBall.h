@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionChemicalAttack.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -21,6 +23,10 @@ protected:
 
     // static_param at offset 0x90
     const int* mDeleteTime_s{};
+    sead::Vector3f _98 = sead::Vector3f::zero;
+    f32 _a4{};
+    ksys::Timer mTimer{0, 0};
+    bool _b4{};
 };
 
 }  // namespace uking::action

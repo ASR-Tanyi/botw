@@ -1,5 +1,7 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -26,6 +28,8 @@ protected:
     const float* mPosReduceRatio_s{};
     // static_param at offset 0x38
     sead::SafeString mASName_s{};
+    sead::Vector3f _48{0, 0, 1};
+    sead::Matrix33f _54;
 };
 
 }  // namespace uking::action

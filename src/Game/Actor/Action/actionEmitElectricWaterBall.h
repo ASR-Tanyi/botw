@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::action {
 
@@ -20,6 +21,7 @@ protected:
 
     // static_param at offset 0x20
     sead::SafeString mActorName_s{};
+    ksys::act::BaseProcLink _30;
 };
 
 }  // namespace uking::action

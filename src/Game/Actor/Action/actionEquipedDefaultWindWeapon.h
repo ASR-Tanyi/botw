@@ -16,6 +16,7 @@ public:
 protected:
     void calc_() override;
 
+    void* _40{};
     // static_param at offset 0x48
     const float* mWindRadius_s{};
     // static_param at offset 0x50

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 
 namespace uking::action {
 
@@ -19,6 +20,8 @@ protected:
 
     // static_param at offset 0x20
     sead::SafeString mPosBaseRagdollRbName_s{};
+    ksys::act::CCAccessor mCCAccessor;
+    bool _38{};
 };
 
 }  // namespace uking::action

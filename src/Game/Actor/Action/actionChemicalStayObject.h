@@ -1,6 +1,9 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/ActorSystem/actModelBindInfo.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -48,6 +51,25 @@ protected:
     const int* mCreateLimit_m{};
     // map_unit_param at offset 0x98
     const float* mScaleTime_m{};
+    f32 _a0{};
+    f32 _a4 = 1.0f;
+    bool _a8{};
+    f32 _ac{};
+    f32 _b0{};
+    s32 _b4{};
+    s32 _b8{};
+    s32 _bc{};
+    bool _c0{};
+    s32 _c4;
+    s32 _c8;
+    s32 _cc;
+    ksys::Timer _d0;
+    ksys::Timer _dc;
+    ksys::Timer _e8;
+    ksys::act::ModelBindInfo _f8;
+    ksys::act::BaseProcLink _198;
+    s32 _1a8{};
+    void* _1b0{};
 };
 
 }  // namespace uking::action

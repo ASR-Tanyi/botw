@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -26,6 +27,11 @@ protected:
     const sead::Vector3f* mFrontDir_s{};
     // static_param at offset 0x38
     const sead::Vector3f* mUpDir_s{};
+    f32 _40{};
+    f32 mTimer{};
+    sead::Vector3f _48 = sead::Vector3f::zero;
+    f32 _54{};
+    sead::Vector3f _58 = sead::Vector3f::zero;
 };
 
 }  // namespace uking::action
