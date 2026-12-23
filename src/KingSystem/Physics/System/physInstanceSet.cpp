@@ -107,8 +107,9 @@ void InstanceSet::sub_7100FBACE0(phys::ContactLayer layer) {
     if (mRagdollInstance != nullptr)
         mRagdollInstance->disableContactLayer(layer);
 
+    /// @bug This enables the layer instead of disabling it.
     if (mCharacterController != nullptr)
-        mCharacterController->disableContactLayer(layer);
+        mCharacterController->enableContactLayer(layer);
 }
 
 void InstanceSet::sub_7100FBAD74() {
@@ -187,7 +188,7 @@ s32 InstanceSet::findRigidBodySetIdx(const sead::SafeString& name) const {
     return -1;
 }
 
-const RigidBodySet* InstanceSet::findRigidBodySet(const sead::SafeString& name) const {
+RigidBodySet* InstanceSet::findRigidBodySet(const sead::SafeString& name) const {
     s32 idx = findRigidBodySetIdx(name);
     return idx >= 0 ? mRigidBodySets[idx] : nullptr;
 }

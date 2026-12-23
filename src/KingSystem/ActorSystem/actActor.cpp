@@ -91,18 +91,20 @@ phys::CharacterController* Actor::getCharacterController() {
 
 const phys::RigidBody* Actor::findPhysicsBody(const char* group_name,
                                               const char* body_name) const {
-    if (!mPhysics)
+    const phys::InstanceSet* physics = mPhysics;
+    if (!physics)
         return nullptr;
-    const phys::RigidBodySet* group = mPhysics->findRigidBodySet(group_name);
+    const phys::RigidBodySet* group = physics->findRigidBodySet(group_name);
     if (!group)
         return nullptr;
     return group->findBodyByHavokName(body_name);
 }
 
 phys::RigidBodySet* Actor::getRigidBody(const char* name) const {
-    if (!mPhysics)
+    const phys::InstanceSet* physics = mPhysics;
+    if (!physics)
         return nullptr;
-    return mPhysics->findRigidBodySet(name);
+    return physics->findRigidBodySet(name);
 }
 
 }  // namespace ksys::act

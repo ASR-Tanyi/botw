@@ -83,7 +83,7 @@ public:
     RigidBodySet* getRigidBodySet(s32 idx) { return mRigidBodySets[idx]; }
     RigidBodySet* findRigidBodySet(const sead::SafeString& name);
     s32 findRigidBodySetIdx(const sead::SafeString& name) const;
-    const RigidBodySet* findRigidBodySet(const sead::SafeString& name) const;
+    RigidBodySet* findRigidBodySet(const sead::SafeString& name) const;
     /// Resets the contact layer and the ground hit of a body.
     bool resetBodyFromParam(RigidBody* body);
     bool resetBodySetFromParam(RigidBodySet* bodies);
