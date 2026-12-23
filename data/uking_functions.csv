@@ -36131,7 +36131,7 @@ Address,Quality,Size,Name
 0x00000071005d8a30,U,000304,uking::ai::equipWeaponActor
 0x00000071005d8b60,U,000308,uking::ai::isUnarmed
 0x00000071005d8c94,U,000184,uking::ai::setEquippedWeaponStateRequest
-0x00000071005d8d4c,U,000156,uking::ai::emitNoise
+0x00000071005d8d4c,U,000156,_ZN5uking2ai9emitNoiseEPN4ksys3act5ActorEfib
 0x00000071005d8de8,U,000180,uking::ai::setEnemyTarget
 0x00000071005d8e9c,U,000140,uking::ai::resetEnemyTarget
 0x00000071005d8f28,U,000148,uking::ai::hasEnemyTarget
@@ -36157,8 +36157,8 @@ Address,Quality,Size,Name
 0x00000071005d9f4c,U,000036,uking::ai::isPosInNonAutoPlacementArea
 0x00000071005d9f70,U,000080,uking::ai::isActorInNonAutoPlacementArea
 0x00000071005d9fc0,U,000136,uking::ai::isLinkedActorInNonAutoPlacementArea
-0x00000071005da048,U,000204,uking::ai::addDamageCallback
-0x00000071005da114,U,000080,uking::ai::removeDamageCallbackTiming
+0x00000071005da048,U,000204,_ZN5uking2ai17addDamageCallbackEPN4ksys3act5ActorEiPNS2_14DamageCallbackE
+0x00000071005da114,U,000080,_ZN5uking2ai20removeDamageCallbackEPN4ksys3act5ActorEPNS2_14DamageCallbackE
 0x00000071005da164,U,000416,uking::ai::collectEnemyHideLinkPos
 0x00000071005da304,U,000112,uking::ai::isNightGlowActive
 0x00000071005da374,U,000192,uking::ai::getEquippedWeaponChecked
@@ -48858,7 +48858,7 @@ Address,Quality,Size,Name
 0x00000071007a4440,U,000164,uking::act::removeTgtHitFilter
 0x00000071007a44e4,U,000168,uking::act::setAtIgnoreObstacle
 0x00000071007a458c,U,000172,uking::act::setTgIgnoreObstacle
-0x00000071007a4638,U,000228,uking::act::hasSteepContact
+0x00000071007a4638,U,000228,_ZN5uking3act15hasSteepContactEPN4ksys3act5ActorEb
 0x00000071007a471c,U,000168,uking::act::getSteepContact
 0x00000071007a47c4,U,000160,uking::act::getNumSteepContactsForActor
 0x00000071007a4864,U,000228,_ZN5uking3act13isBgGroundHitEPN4ksys3act5ActorEb
