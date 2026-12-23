@@ -43,9 +43,6 @@ target_sources(uking PRIVATE
   actBoneControlUtil.cpp
   actBoneControlUtil.h
   actCombatActor.h
-  actAttentionBinder.cpp
-  actAttentionBinder.h
-  actAttackInfo.h
   actBoneRotationHandle.cpp
   actBoneRotationHandle.h
   actDragon.cpp
@@ -69,6 +66,7 @@ target_sources(uking PRIVATE
   actMessageSender.h
   actMotorcycle.h
   actNPC.h
+  actNpcShopData.h
   actPlayerCreateMgr.cpp
   actPlayerCreateMgr.h
   actPlayerCreateTrace.cpp

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNPCSaleAppReception.h"
+#include "KingSystem/GameData/gdtManager.h"
 
 namespace uking::action {
 
@@ -12,7 +13,9 @@ bool NPCSaleAppReception::init_(sead::Heap* heap) {
 }
 
 void NPCSaleAppReception::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    if (auto* gdm = ksys::gdt::Manager::instance())
+        gdm->setBool(false, "Shop_IsDecide");
+    mFrameCounter = 0;
 }
 
 void NPCSaleAppReception::calc_() {

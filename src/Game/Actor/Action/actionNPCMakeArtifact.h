@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actNpcShopData.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -17,6 +18,9 @@ public:
 
 protected:
     void calc_() override;
+    act::NpcShopData mShopData;
+    bool mHasShopData = false;
+    bool mIsOpened = false;
 };
 
 }  // namespace uking::action

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNPCAnchorWait.h"
+#include "Game/Actor/actNPC.h"
 
 namespace uking::action {
 
@@ -7,7 +8,8 @@ NPCAnchorWait::NPCAnchorWait(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 NPCAnchorWait::~NPCAnchorWait() = default;
 
 bool NPCAnchorWait::init_(sead::Heap* heap) {
-    return ksys::act::ai::Action::init_(heap);
+    mNPC = sead::DynamicCast<act::NPC>(mActor);
+    return true;
 }
 
 void NPCAnchorWait::enter_(ksys::act::ai::InlineParamPack* params) {

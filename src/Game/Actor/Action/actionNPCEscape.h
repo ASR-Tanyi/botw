@@ -5,6 +5,10 @@
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/System/Timer.h"
 
+namespace uking::act {
+class NPC;
+}
+
 namespace uking::action {
 
 class NPCEscape : public RandomMoveAction {
@@ -43,7 +47,7 @@ protected:
     sead::Vector3f* mTargetVel_d{};
     sead::Vector3f _90 = sead::Vector3f::zero;
     sead::Vector3f _9c = sead::Vector3f::zero;
-    void* _a8{};
+    act::NPC* mNPC{};
     ksys::Timer mTimer;
     // map_unit_param at offset 0xc0
     const float* mTerritoryArea_m{};

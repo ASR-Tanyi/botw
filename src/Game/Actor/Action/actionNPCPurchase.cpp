@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNPCPurchase.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -19,7 +20,9 @@ void NPCPurchase::leave_() {
 }
 
 void NPCPurchase::calc_() {
-    ksys::act::ai::Action::calc_();
+    act::dampHorizontalLinearVelocity(mActor, -sead::Vector3f::ey, 0);
+    act::reduceAngularVelocityByRatio(mActor, 0);
+    setFailed();
 }
 
 }  // namespace uking::action

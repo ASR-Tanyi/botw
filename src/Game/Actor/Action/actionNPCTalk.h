@@ -4,6 +4,10 @@
 #include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
+namespace uking::act {
+class NPC;
+}
+
 namespace uking::action {
 
 class NPCTalk : public ksys::act::ai::Action {
@@ -47,7 +51,7 @@ protected:
     sead::SafeString _88;
     sead::FixedSafeString<32> _98;
     xlink2::Handle _d0;
-    void* _e0{};
+    act::NPC* mNPC{};
 };
 
 }  // namespace uking::action

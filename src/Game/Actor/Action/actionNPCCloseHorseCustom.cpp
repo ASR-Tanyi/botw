@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNPCCloseHorseCustom.h"
+#include "Game/Actor/actActorUtil.h"
 #include "Game/UI/uiUtils.h"
 
 namespace uking::action {
@@ -22,7 +23,10 @@ void NPCCloseHorseCustom::leave_() {
 void NPCCloseHorseCustom::loadParams_() {}
 
 void NPCCloseHorseCustom::calc_() {
-    ksys::act::ai::Action::calc_();
+    act::dampHorizontalLinearVelocity(mActor, -sead::Vector3f::ey, 0);
+    act::reduceAngularVelocityByRatio(mActor, 0);
+    if (!ui::isHorseCustomShopOpen())
+        setFinished();
 }
 
 }  // namespace uking::action

@@ -3,6 +3,7 @@
 #include <basis/seadTypes.h>
 #include <prim/seadBitFlag.h>
 #include "Game/Actor/actEnemy.h"
+#include "Game/Actor/actNpcShopData.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorWeapons.h"
 #include "KingSystem/ActorSystem/actPartsActorList.h"
@@ -48,6 +49,7 @@ public:
     // FIXME: parameters
     virtual void calcDamage();
 
+    NpcShopData& getShopData() { return mShopData; }
     NoticedActorLinks& getNoticedActorLinks() { return mNoticedActorLinks; }
     const sead::BitFlag32& getFlags() const { return mFlags; }
     void setFlag(u32 flag, bool on) {
@@ -59,7 +61,8 @@ protected:
     /* 0x0d00 */ ksys::act::ActorWeapons mWeapons;
     /* 0x0da0 */ u8 _da0[0xe90 - 0xda0];
     /* 0x0e90 */ NoticedActorLinks mNoticedActorLinks;
-    /* 0x0f28 */ u8 _f28[0xfa8 - 0xf28];
+    /* 0x0f28 */ u8 _f28[0xf88 - 0xf28];
+    /* 0x0f88 */ NpcShopData mShopData;
     /* 0x0fa8 */ ksys::act::PartsActorList mPartsActorList;
     /* 0x0fc8 */ u8 _fc8[0xfe8 - 0xfc8];
     /* 0x0fe8 */ sead::BitFlag32 mFlags;

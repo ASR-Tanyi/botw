@@ -9,6 +9,7 @@ class NPCCalculateMaterialValue : public ksys::act::ai::Action {
 public:
     explicit NPCCalculateMaterialValue(const InitArg& arg);
     ~NPCCalculateMaterialValue() override;
+    bool oneShot_() override;
 
 protected:
 };

@@ -4,6 +4,10 @@
 #include <thread/seadCriticalSection.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
+namespace uking::act {
+class NPC;
+}
+
 namespace uking::action {
 
 class NPCAnchorWait : public ksys::act::ai::Action {
@@ -28,7 +32,7 @@ protected:
     bool* mIsStartSameAS_d{};
     // dynamic_param at offset 0x30
     sead::SafeString mASName_d{};
-    void* _40{};
+    act::NPC* mNPC{};
     bool _48 = false;
     sead::CriticalSection mCS;
     sead::Vector3f _90;

@@ -2,6 +2,10 @@
 
 #include "KingSystem/ActorSystem/actAiAction.h"
 
+namespace uking::act {
+class NPC;
+}
+
 namespace uking::action {
 
 class NPCWait : public ksys::act::ai::Action {
@@ -17,12 +21,13 @@ public:
 
 protected:
     void calc_() override;
+    virtual const sead::SafeString& getASName() const { return mASName_s; }
 
     // static_param at offset 0x20
     const bool* mIsIgnoreSameKey_s{};
     // static_param at offset 0x28
     sead::SafeString mASName_s{};
-    void* _38{};
+    act::NPC* mNPC{};
 };
 
 }  // namespace uking::action

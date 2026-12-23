@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    const sead::SafeString& getASName() const override { return mDynASName_d; }
 
     // dynamic_param at offset 0x58
     int* mDynWaitFrame_d{};

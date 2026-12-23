@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNPCMakeItem.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -24,7 +25,9 @@ void NPCMakeItem::loadParams_() {
 }
 
 void NPCMakeItem::calc_() {
-    ksys::act::ai::Action::calc_();
+    act::dampHorizontalLinearVelocity(mActor, -sead::Vector3f::ey, 0);
+    act::reduceAngularVelocityByRatio(mActor, 0);
+    setFailed();
 }
 
 }  // namespace uking::action

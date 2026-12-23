@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    s32 mFrameCounter = 0;
 };
 
 }  // namespace uking::action

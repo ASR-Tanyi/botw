@@ -17,6 +17,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual const char* getASName() const { return "TalkTurn"; }
+    void updateLookAt();
 
     // dynamic_param at offset 0x20
     int* mObjectId_d{};

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNPCWaitFrame.h"
+#include <math/seadMathCalcCommon.h>
 
 namespace uking::action {
 
@@ -26,6 +27,10 @@ void NPCWaitFrame::loadParams_() {
 
 void NPCWaitFrame::calc_() {
     NPCWait::calc_();
+    if (mTimer.value <= sead::Mathf::epsilon())
+        setFinished();
+    else
+        mTimer.update();
 }
 
 }  // namespace uking::action

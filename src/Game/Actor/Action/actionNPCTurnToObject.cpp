@@ -11,7 +11,7 @@ void NPCTurnToObject::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void NPCTurnToObject::leave_() {
-    ksys::act::ai::Action::leave_();
+    updateLookAt();
 }
 
 void NPCTurnToObject::loadParams_() {

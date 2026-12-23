@@ -9,6 +9,7 @@ class NPCPurchaseMaterial : public ksys::act::ai::Action {
 public:
     explicit NPCPurchaseMaterial(const InitArg& arg);
     ~NPCPurchaseMaterial() override;
+    bool oneShot_() override;
 
 protected:
 };

@@ -21,7 +21,7 @@ protected:
     // dynamic_param at offset 0x20
     sead::SafeString mTableName_d{};
     bool _30 = false;
-    s32 mState = 0;
+    s32 mFrameCounter = 0;
 };
 
 }  // namespace uking::action

@@ -16,8 +16,8 @@ public:
 protected:
     void calc_() override;
 
-    bool _1c = false;
-    s32 mState = 0;
+    bool mIsOpened = false;
+    s32 mFrameCounter = 0;
 };
 
 }  // namespace uking::action

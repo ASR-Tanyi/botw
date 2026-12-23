@@ -15,6 +15,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual const sead::SafeString& getASName() const { return mASName_s; }
 
     // static_param at offset 0x20
     const bool* mIsIgnoreSameKey_s{};

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNPCTalk.h"
+#include "Game/Actor/actNPC.h"
 
 namespace uking::action {
 
@@ -7,7 +8,8 @@ NPCTalk::NPCTalk(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 NPCTalk::~NPCTalk() = default;
 
 bool NPCTalk::init_(sead::Heap* heap) {
-    return ksys::act::ai::Action::init_(heap);
+    mNPC = sead::DynamicCast<act::NPC>(mActor);
+    return true;
 }
 
 void NPCTalk::enter_(ksys::act::ai::InlineParamPack* params) {

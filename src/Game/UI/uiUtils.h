@@ -8,6 +8,10 @@ namespace uking::act {
 enum class CreateEquipmentSlot : u8;
 }
 
+namespace uking::act {
+class NpcShopData;
+}
+
 namespace uking::ui {
 
 enum class EquipmentSlot;
@@ -96,10 +100,28 @@ void npcManufactItem(const sead::SafeString& name);
 bool isDyeShopSelectMaterialOpen();
 void closeDyeShopSelectMaterial();
 bool isShopHorseScreenOpen();
+bool openShopHorseReception();
+bool openShopHorseReceptionRelease();
+bool openShopHorseReceptionResurrect();
 void openShopHorseInfoOnHorse();
 void openShopHorseInfoOnNamedHorse();
 void closeShopHorseScreen();
 void closeHorseCustomShop();
+bool isHorseCustomShopOpen();
+
+void resumeShopScreen();
+bool isShopSaleOpen();
+bool isShopSaleCollectedItemOpen();
+void openShopSale(act::NpcShopData* shop_data, bool is_purchase);
+void openShopSaleCollectedItem(act::NpcShopData* shop_data);
+void openShopSalePicture(act::NpcShopData* shop_data);
+bool isShopMakeArtifactOpen();
+void openShopMakeArtifact(act::NpcShopData* shop_data);
+bool isShopPurchaseEnemyMaterialOpen();
+void openShopPurchaseEnemyMaterial();
+bool isDyeShopOpen();
+void openDyeShopSelectMaterial();
+void resumeDyeShopSelectMaterialMaybe();
 
 void openMapAtPosition(const sead::Vector3f& pos, s32 scale_level);
 void resetRemainsMapState();

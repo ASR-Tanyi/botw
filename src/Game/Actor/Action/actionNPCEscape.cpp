@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNPCEscape.h"
+#include "Game/Actor/actNPC.h"
 
 namespace uking::action {
 
@@ -7,7 +8,8 @@ NPCEscape::NPCEscape(const InitArg& arg) : RandomMoveAction(arg) {}
 NPCEscape::~NPCEscape() = default;
 
 bool NPCEscape::init_(sead::Heap* heap) {
-    return RandomMoveAction::init_(heap);
+    mNPC = sead::DynamicCast<act::NPC>(mActor);
+    return true;
 }
 
 void NPCEscape::enter_(ksys::act::ai::InlineParamPack* params) {

@@ -15,6 +15,8 @@ public:
     void loadParams_() override;
 
 protected:
+    const sead::SafeString& getASName() const override { return mDynASName_d; }
+
     // dynamic_param at offset 0x40
     sead::SafeString mDynASName_d{};
 };
