@@ -10,7 +10,12 @@ class AreaFireObserve : public FireObserveBase {
 public:
     explicit AreaFireObserve(const InitArg& arg);
 
+    void preObserve() override;
+    bool observeElementMaybe(ksys::phys::RigidBody* body) override;
+    void postObserve() override;
+
 protected:
+    bool mIsFireObserved{};
 };
 
 }  // namespace uking::action

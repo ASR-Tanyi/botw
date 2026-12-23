@@ -2,14 +2,19 @@
 
 namespace uking::action {
 
-FireObserveBase::FireObserveBase(const InitArg& arg) : ksys::act::ai::Action(arg) {}
+FireObserveBase::FireObserveBase(const InitArg& arg)
+    : ksys::act::ai::Action(arg), act::ChemicalElementObserver(this) {}
 
 void FireObserveBase::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    enterAndResetContactLayersSent();
 }
 
 void FireObserveBase::calc_() {
-    ksys::act::ai::Action::calc_();
+    act::ChemicalElementObserver::calc();
+}
+
+bool FireObserveBase::handleMessage_(const ksys::Message& message) {
+    return act::ChemicalElementObserver::handleMessage(message);
 }
 
 }  // namespace uking::action

@@ -4,10 +4,22 @@ namespace uking::action {
 
 AreaOutRecreateActorAction::AreaOutRecreateActorAction(const InitArg& arg) : AreaActionBase(arg) {}
 
-AreaOutRecreateActorAction::~AreaOutRecreateActorAction() = default;
+AreaOutRecreateActorAction::~AreaOutRecreateActorAction() {
+    mContactLayers.freeBuffer();
+}
 
 bool AreaOutRecreateActorAction::init_(sead::Heap* heap) {
-    return AreaActionBase::init_(heap);
+    mContactLayers.tryAllocBuffer(2, heap);
+    if (!mContactLayers.isBufferReady())
+        return false;
+
+    mContactLayers[0].layer = ksys::phys::ContactLayer::SensorObject;
+    mContactLayers[1].layer = ksys::phys::ContactLayer::SensorSmallObject;
+    return true;
+}
+
+void AreaOutRecreateActorAction::preObserve() {
+    _58 = 0;
 }
 
 }  // namespace uking::action

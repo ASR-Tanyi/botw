@@ -16,8 +16,14 @@ public:
     void leave_() override;
     void loadParams_() override;
 
+    bool observeActor(const ksys::act::ActorLinkConstDataAccess& accessor) override;
+    const ContactLayers* getContactLayers() const override { return &mContactLayers; }
+    bool shouldIgnoreBody(ksys::phys::RigidBody* body) override;
+
 protected:
     void calc_() override;
+
+    ContactLayers mContactLayers;
 };
 
 }  // namespace uking::action

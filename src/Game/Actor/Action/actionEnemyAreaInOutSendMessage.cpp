@@ -1,14 +1,23 @@
 #include "Game/Actor/Action/actionEnemyAreaInOutSendMessage.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::action {
 
 EnemyAreaInOutSendMessage::EnemyAreaInOutSendMessage(const InitArg& arg)
     : AreaInOutSendMessage(arg) {}
 
-EnemyAreaInOutSendMessage::~EnemyAreaInOutSendMessage() = default;
+EnemyAreaInOutSendMessage::~EnemyAreaInOutSendMessage() {
+    mContactLayers.freeBuffer();
+}
 
 bool EnemyAreaInOutSendMessage::init_(sead::Heap* heap) {
-    return AreaInOutSendMessage::init_(heap);
+    if (!AreaInOutSendMessage::init_(heap))
+        return false;
+
+    mContactLayers.tryAllocBuffer(1, heap);
+    mContactLayers[0].layer = ksys::phys::ContactLayer::SensorEnemy;
+    return true;
 }
 
 void EnemyAreaInOutSendMessage::enter_(ksys::act::ai::InlineParamPack* params) {
@@ -26,6 +35,18 @@ void EnemyAreaInOutSendMessage::loadParams_() {
 
 void EnemyAreaInOutSendMessage::calc_() {
     AreaInOutSendMessage::calc_();
+}
+
+// NON_MATCHING: stack slot of the message type
+void EnemyAreaInOutSendMessage::onActorEnter(const ksys::act::ActorLinkConstDataAccess& accessor) {
+    if (*mMessageID_s == 0)
+        sendMessage(*accessor.getMessageTransceiverId(), ksys::MessageType(0x3000015), nullptr);
+}
+
+// NON_MATCHING: stack slot of the message type
+void EnemyAreaInOutSendMessage::onActorLeave(const ksys::act::ActorLinkConstDataAccess& accessor) {
+    if (*mMessageID_s == 0)
+        sendMessage(*accessor.getMessageTransceiverId(), ksys::MessageType(0x3000016), nullptr);
 }
 
 }  // namespace uking::action

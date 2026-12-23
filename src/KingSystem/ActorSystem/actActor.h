@@ -106,6 +106,7 @@ public:
 
     enum class ActorFlag {
         _18 = 0x18,
+        _1c = 0x1c,
         _25 = 0x25,
         _29 = 0x29,
         _2b = 0x2b,

@@ -16,11 +16,16 @@ public:
     void leave_() override;
     void loadParams_() override;
 
+    void onActorEnter(const ksys::act::ActorLinkConstDataAccess& accessor) override;
+    void onActorLeave(const ksys::act::ActorLinkConstDataAccess& accessor) override;
+    const ContactLayers* getContactLayers() const override { return &mContactLayers; }
+
 protected:
     void calc_() override;
 
     // static_param at offset 0x68
     const int* mMessageID_s{};
+    ContactLayers mContactLayers;
 };
 
 }  // namespace uking::action

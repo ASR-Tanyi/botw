@@ -12,8 +12,11 @@ public:
     ~AreaHorseSpeedLimitAction() override;
 
     bool init_(sead::Heap* heap) override;
+    bool observeActor(const ksys::act::ActorLinkConstDataAccess& accessor) override;
+    const ContactLayers* getContactLayers() const override { return &mContactLayers; }
 
 protected:
+    ContactLayers mContactLayers;
 };
 
 }  // namespace uking::action
