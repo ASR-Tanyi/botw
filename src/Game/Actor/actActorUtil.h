@@ -2,6 +2,7 @@
 
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
 #include "KingSystem/Physics/System/physRayCast.h"
 
@@ -16,7 +17,9 @@ class Object;
 }
 
 namespace ksys::phys {
+class CharacterController;
 class RayCastForRequest;
+class RigidBody;
 }
 
 namespace uking::act {
@@ -184,5 +187,73 @@ bool checkWeaponDropFlag(ksys::act::Actor* actor);
 bool checkWeaponDropFlag(const ksys::map::Object* object);
 void setPartsDropFlag(ksys::act::Actor* actor, s32 idx);
 bool checkPartsDropFlag(ksys::act::Actor* actor, s32 idx);
+
+bool isHitImpactForceDamageTypeMaybe(s32 damage_type);
+bool isGuardDamageType11To13Maybe(s32 damage_type);
+bool isGuardDamageType9_10_14Maybe(s32 damage_type);
+
+bool isMasterSword(ksys::act::BaseProcLink* link);
+
+/// Checks whether an actor can currently be killed with a sneakstrike.
+bool isSilentKillable(ksys::act::Actor* attacker,
+                      const ksys::act::ActorLinkConstDataAccess& target);
+bool isSilentKillable(const ksys::act::ActorLinkConstDataAccess& attacker,
+                      ksys::act::Actor* target);
+bool isSilentKillable(ksys::act::BaseProcLink* attacker, ksys::act::Actor* target);
+
+/// Returns 0 if the actor is not an enemy.
+s32 getEnemyPower(ksys::act::Actor* actor);
+
+bool isExplosivesEnemyAI(ksys::act::BaseProcLink* link);
+bool isExplosive(ksys::act::BaseProcLink* link);
+
+/// Checks whether the player is currently limited to the One-Hit Obliterator.
+bool isPlayingOneHitObliteratorQuest();
+/// @param check_active Whether to also check that the weapon can be used right now
+bool isOneHitObliterator(ksys::act::Actor* actor, bool check_active);
+bool isOneHitObliterator(ksys::act::BaseProcLink* link, bool check_active);
+bool isOneHitObliterator(const ksys::act::ActorLinkConstDataAccess& accessor, bool check_active);
+bool isOneHitObliteratorActorName(const sead::SafeString& name);
+bool isOneHitObliteratorActive(const ksys::act::ActorLinkConstDataAccess& accessor);
+
+/// Checks whether both actors are wolves or both are bears.
+bool isSameAnimalTypeWolfOrBear(ksys::act::Actor* actor, ksys::act::BaseProcLink* other);
+bool isKokko(ksys::act::BaseProcLink* link);
+
+sead::Vector3f getPreviousPos(ksys::act::BaseProcLink* link);
+
+bool isLargeHitImpactDamageTypeMaybe(s32 damage_type);
+bool isBlownOffDamageTypeMaybe(s32 damage_type);
+bool isDamageType6To8(s32 damage_type);
+bool isFallDamageTypeMaybe(s32 damage_type);
+
+bool getAttackTypeName(const sead::BitFlag32& attack_type, sead::SafeString* name);
+bool isDamageManagerField54_1_2_5(ksys::act::Actor* actor);
+bool getImpactSizeName(const sead::BitFlag32& impact_flags, sead::SafeString* name);
+sead::BitFlag32 getDamageFlags2(ksys::act::Actor* actor);
+
+f32 getAttackSpHitDamageRatio(ksys::act::Actor* actor, ksys::act::BaseProcLink* attacker);
+s32 getAttackSpHitDamage(ksys::act::Actor* actor);
+
+// See the ksys::act versions of these functions.
+void setLinearVelocityPerFrame(ksys::phys::CharacterController* controller,
+                               const sead::Vector3f& velocity);
+void setAngularVelocityPerFrame(ksys::phys::CharacterController* controller,
+                                const sead::Vector3f& velocity);
+void setLinearVelocityPerFrame(ksys::phys::RigidBody* body, const sead::Vector3f& velocity);
+void setAngularVelocityPerFrame(ksys::phys::RigidBody* body, const sead::Vector3f& velocity);
+
+ksys::phys::SystemGroupHandler* getActorGroupHandler(ksys::act::BaseProcLink* link,
+                                                     ksys::phys::ContactLayerType type);
+ksys::phys::SystemGroupHandler*
+getActorGroupHandler(const ksys::act::ActorLinkConstDataAccess& accessor,
+                     ksys::phys::ContactLayerType type);
+/// Makes an actor use the same collision group handler as another actor.
+void copyEntityGroupHandler(ksys::act::Actor* actor, ksys::act::Actor* other);
+void copyEntityGroupHandler(ksys::act::Actor* actor, ksys::act::BaseProcLink* other);
+void copySensorGroupHandler(ksys::act::Actor* actor, ksys::act::Actor* other);
+void copySensorGroupHandler(ksys::act::Actor* actor, ksys::act::BaseProcLink* other);
+void restoreEntityGroupHandler(ksys::act::Actor* actor);
+void restoreSensorGroupHandler(ksys::act::Actor* actor);
 
 }  // namespace uking::act

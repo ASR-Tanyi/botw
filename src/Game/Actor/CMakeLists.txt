@@ -22,6 +22,7 @@ target_sources(uking PRIVATE
   actActorUtil.h
   actDragon.cpp
   actDragon.h
+  actEnemy.h
   actPlayerCreateMgr.cpp
   actPlayerCreateMgr.h
   actPlayerCreateTrace.cpp

@@ -151,6 +151,7 @@ enum class WeaponType {
 class Weapon : public ksys::act::Actor {
 public:
     static WeaponType getWeaponType(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool hasChemicalEnergyForUseMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
 
     WeaponType getType() const { return mType; }
 

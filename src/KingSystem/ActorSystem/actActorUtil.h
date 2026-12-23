@@ -16,6 +16,11 @@ namespace ksys::map {
 class Object;
 }
 
+namespace ksys::phys {
+class CharacterController;
+class RigidBody;
+}  // namespace ksys::phys
+
 namespace ksys::act {
 
 class Actor;
@@ -213,5 +218,12 @@ void setPhysicsMtxTranslation(Actor* actor, const sead::Vector3f& translation);
 void getGravity(sead::Vector3f* gravity, Actor* actor);
 /// Same as getGravity, but in units per frame^2 (at 30 FPS).
 void getGravityPerFrame(sead::Vector3f* gravity, Actor* actor);
+// These take velocities in units per frame (at 30 FPS).
+void setLinearVelocityPerFrame(phys::CharacterController* controller,
+                               const sead::Vector3f& velocity);
+void setAngularVelocityPerFrame(phys::CharacterController* controller,
+                                const sead::Vector3f& velocity);
+void setLinearVelocityPerFrame(phys::RigidBody* body, const sead::Vector3f& velocity);
+void setAngularVelocityPerFrame(phys::RigidBody* body, const sead::Vector3f& velocity);
 
 }  // namespace ksys::act

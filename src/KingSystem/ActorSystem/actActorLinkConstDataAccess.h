@@ -18,6 +18,11 @@ class Object;
 class ObjectLinkData;
 }  // namespace ksys::map
 
+namespace ksys::phys {
+class SystemGroupHandler;
+enum class ContactLayerType;
+}  // namespace ksys::phys
+
 namespace ksys::res {
 class GParamList;
 class Shop;
@@ -76,6 +81,7 @@ public:
     bool acquireConnectedCalcParent(BaseProcAccessor* accessor) const;
     bool acquireConnectedCalcChild(BaseProcAccessor* accessor) const;
     bool hasConnectedCalcParent() const;
+    bool sub_7100D10FB8() const;
     bool checkFlag2B() const;
 
     bool deleteLater(BaseProc::DeleteReason reason) const;
@@ -123,6 +129,8 @@ public:
     u32 getBalloonHungActorBaseProcID() const;
 
     bool checkFlag25() const;
+
+    phys::SystemGroupHandler* getGroupHandler(phys::ContactLayerType type) const;
 
     f32 getHorseMoveRadius() const;
     f32 getHorseAvoidOffset() const;

@@ -3,6 +3,8 @@
 #include "Game/Actor/Damage/actDamageManagerBase.h"
 #include "Game/Actor/Player/actPlayerBase.h"
 #include "Game/Actor/Player/actPlayerInfo.h"
+#include "Game/Actor/Query/queryCheckDeadlyQuestEscapeTiming.h"
+#include "Game/Actor/actEnemy.h"
 #include "Game/Actor/actWeapon.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
@@ -21,8 +23,10 @@
 #include "KingSystem/Physics/System/physInstanceSet.h"
 #include "KingSystem/Physics/System/physRayCastBodyQuery.h"
 #include "KingSystem/Physics/System/physRayCastForRequest.h"
+#include "KingSystem/Resource/Actor/resResourceDamageParam.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectBow.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectEnemy.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectEnemyRace.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectGiantArmorSlot.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectItem.h"
@@ -31,6 +35,7 @@
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectShield.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectSmallSword.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectSpear.h"
+#include "KingSystem/System/StageInfo.h"
 #include "KingSystem/System/VFR.h"
 #include "KingSystem/Terrain/teraSystem.h"
 #include "KingSystem/Utils/MathUtil.h"
@@ -1075,6 +1080,346 @@ bool checkPartsDropFlag(ksys::act::Actor* actor, s32 idx) {
 
     const sead::BitFlag8 parts(value);
     return parts.isOnBit(idx);
+}
+
+bool isHitImpactForceDamageTypeMaybe(s32 damage_type) {
+    switch (damage_type) {
+    case 15:
+    case 17:
+    case 21:
+    case 22:
+    case 23:
+    case 27:
+    case 30:
+    case 31:
+    case 34:
+        return true;
+    default:
+        return false;
+    }
+}
+
+bool isGuardDamageType11To13Maybe(s32 damage_type) {
+    switch (damage_type) {
+    case 11:
+    case 12:
+    case 13:
+        return true;
+    default:
+        return false;
+    }
+}
+
+bool isGuardDamageType9_10_14Maybe(s32 damage_type) {
+    return damage_type == 9 || damage_type == 10 || damage_type == 14;
+}
+
+bool isMasterSword(ksys::act::BaseProcLink* link) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(link, &accessor);
+    return accessor.getName() == "Weapon_Sword_070";
+}
+
+static bool isSilentKillable(const ksys::act::ActorLinkConstDataAccess& attacker,
+                             const ksys::act::ActorLinkConstDataAccess& target) {
+    if (!target.hasTag(ksys::act::tags::AcceptSilentKill))
+        return false;
+
+    ksys::act::ActorLinkConstDataAccess enemy;
+    enemy.acquireActor(target);
+    return !enemy.sub_7100D10FB8() && Enemy::testEnemyFlagsMaybe(enemy, 0x100);
+}
+
+bool isSilentKillable(ksys::act::Actor* attacker,
+                      const ksys::act::ActorLinkConstDataAccess& target) {
+    const ksys::act::ActorLinkConstDataAccess accessor{attacker};
+    return isSilentKillable(accessor, target);
+}
+
+bool isSilentKillable(const ksys::act::ActorLinkConstDataAccess& attacker,
+                      ksys::act::Actor* target) {
+    const ksys::act::ActorLinkConstDataAccess accessor{target};
+    return isSilentKillable(attacker, accessor);
+}
+
+bool isSilentKillable(ksys::act::BaseProcLink* attacker, ksys::act::Actor* target) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(attacker, &accessor);
+    return isSilentKillable(accessor, target);
+}
+
+s32 getEnemyPower(ksys::act::Actor* actor) {
+    if (ksys::act::isEnemyProfile(actor))
+        return getGParamList(actor)->getEnemy()->mPower.ref();
+    if (ksys::act::isPlayerProfile(actor))
+        return 0;
+    return 0;
+}
+
+bool isExplosivesEnemyAI(ksys::act::BaseProcLink* link) {
+    return ksys::act::hasTag(link, ksys::act::tags::ExplosivesEnemyAI);
+}
+
+bool isExplosive(ksys::act::BaseProcLink* link) {
+    return ksys::act::hasTag(link, ksys::act::tags::Explosive);
+}
+
+bool isPlayingOneHitObliteratorQuest() {
+    return ksys::gdt::getFlag_BalladOfHeroes_Step02() &&
+           !ksys::gdt::getFlag_BalladOfHeroes_Step03();
+}
+
+bool isOneHitObliterator(ksys::act::Actor* actor, bool check_active) {
+    if (!actor)
+        return false;
+
+    ksys::act::BaseProcLink link;
+    link.acquire(actor, false);
+    return isOneHitObliterator(&link, check_active);
+}
+
+bool isOneHitObliterator(ksys::act::BaseProcLink* link, bool check_active) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(link, &accessor);
+    return isOneHitObliterator(accessor, check_active);
+}
+
+bool isOneHitObliterator(const ksys::act::ActorLinkConstDataAccess& accessor, bool check_active) {
+    if (!isOneHitObliteratorActorName(accessor.getName()))
+        return false;
+    return !check_active || isOneHitObliteratorActive(accessor);
+}
+
+bool isOneHitObliteratorActorName(const sead::SafeString& name) {
+    return !name.isEmpty() && name == "Weapon_Sword_502";
+}
+
+bool isOneHitObliteratorActive(const ksys::act::ActorLinkConstDataAccess& accessor) {
+    if (accessor.isWeaponProfile()) {
+        ksys::act::ActorLinkConstDataAccess weapon;
+        weapon.acquireActor(accessor);
+        if (isPlayingOneHitObliteratorQuest() &&
+            (ksys::StageInfo::sIsCDungeon || !query::checkDeadlyQuestEscapeTiming(false))) {
+            return Weapon::hasChemicalEnergyForUseMaybe(weapon);
+        }
+    }
+    return false;
+}
+
+bool isSameAnimalTypeWolfOrBear(ksys::act::Actor* actor, ksys::act::BaseProcLink* other) {
+    if (ksys::act::hasTag(actor, ksys::act::tags::AnimalTypeWolf) &&
+        ksys::act::hasTag(other, ksys::act::tags::AnimalTypeWolf)) {
+        return true;
+    }
+    if (ksys::act::hasTag(actor, ksys::act::tags::AnimalTypeBear) &&
+        ksys::act::hasTag(other, ksys::act::tags::AnimalTypeBear)) {
+        return true;
+    }
+    return false;
+}
+
+bool isKokko(ksys::act::BaseProcLink* link) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(link, &accessor);
+    return accessor.hasTag(ksys::act::tags::TypeKokko) || accessor.getName() == "Kokko_Simple";
+}
+
+sead::Vector3f getPreviousPos(ksys::act::BaseProcLink* link) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(link, &accessor);
+    return accessor.getPreviousPos();
+}
+
+bool isLargeHitImpactDamageTypeMaybe(s32 damage_type) {
+    return damage_type == 21 || isBlownOffDamageTypeMaybe(damage_type);
+}
+
+bool isBlownOffDamageTypeMaybe(s32 damage_type) {
+    switch (damage_type) {
+    case 20:
+    case 22:
+    case 23:
+    case 27:
+    case 30:
+    case 31:
+        return true;
+    default:
+        return false;
+    }
+}
+
+bool isDamageType6To8(s32 damage_type) {
+    return damage_type == 6 || damage_type == 7 || damage_type == 8;
+}
+
+bool isFallDamageTypeMaybe(s32 damage_type) {
+    switch (damage_type) {
+    case 25:
+    case 26:
+        return true;
+    default:
+        return false;
+    }
+}
+
+bool getAttackTypeName(const sead::BitFlag32& attack_type, sead::SafeString* name) {
+    if (attack_type.isOnBit(0)) {
+        *name = "Sword";
+        return true;
+    }
+    if (attack_type.isOnBit(1)) {
+        *name = "LargeSword";
+        return true;
+    }
+    if (attack_type.isOnBit(2)) {
+        *name = "Spear";
+        return true;
+    }
+    if (attack_type.isOnBit(3)) {
+        *name = "Arrow";
+        return true;
+    }
+    if (attack_type.isOnBit(4)) {
+        *name = "Bomb";
+        return true;
+    }
+    if (attack_type.isOnBit(13)) {
+        *name = "Body";
+        return true;
+    }
+    if (attack_type.isOnBit(5)) {
+        *name = "MagneGlove";
+        return true;
+    }
+    if (attack_type.isOnBit(12)) {
+        *name = "Ancient";
+        return true;
+    }
+    if (attack_type.isOnBit(15)) {
+        *name = "ShockWave";
+        return true;
+    }
+    if (attack_type.isOnBit(16)) {
+        *name = "GanonBeam";
+        return true;
+    }
+    return false;
+}
+
+bool isDamageManagerField54_1_2_5(ksys::act::Actor* actor) {
+    auto* damage_mgr = actor->getDamageMgr();
+    if (!damage_mgr)
+        return false;
+    return damage_mgr->getField54() == 2 || damage_mgr->getField54() == 1 ||
+           damage_mgr->getField54() == 5;
+}
+
+bool getImpactSizeName(const sead::BitFlag32& impact_flags, sead::SafeString* name) {
+    if (impact_flags.isOnBit(29))
+        *name = "SuperBlow";
+    else if (impact_flags.isOnBit(2))
+        *name = "Huge";
+    else if (impact_flags.isOnBit(1))
+        *name = "Large";
+    else if (impact_flags.isOnBit(0))
+        *name = "Middle";
+    else
+        *name = "Small";
+    return true;
+}
+
+sead::BitFlag32 getDamageFlags2(ksys::act::Actor* actor) {
+    auto* damage_mgr = actor->getDamageMgr();
+    if (!damage_mgr)
+        return {};
+    return damage_mgr->getFlags2();
+}
+
+f32 getAttackSpHitDamageRatio(ksys::act::Actor* actor, ksys::act::BaseProcLink* attacker) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(attacker, &accessor);
+    return actor->getParam()->getRes().mDamageParam->mSpAffectRatio.ref() *
+           accessor.getAttackSpHitRatio();
+}
+
+s32 getAttackSpHitDamage(ksys::act::Actor* actor) {
+    return actor->getParam()->getRes().mDamageParam->mSpAffectDamage.ref();
+}
+
+void setLinearVelocityPerFrame(ksys::phys::CharacterController* controller,
+                               const sead::Vector3f& velocity) {
+    ksys::act::setLinearVelocityPerFrame(controller, velocity);
+}
+
+void setAngularVelocityPerFrame(ksys::phys::CharacterController* controller,
+                                const sead::Vector3f& velocity) {
+    ksys::act::setAngularVelocityPerFrame(controller, velocity);
+}
+
+void setLinearVelocityPerFrame(ksys::phys::RigidBody* body, const sead::Vector3f& velocity) {
+    ksys::act::setLinearVelocityPerFrame(body, velocity);
+}
+
+void setAngularVelocityPerFrame(ksys::phys::RigidBody* body, const sead::Vector3f& velocity) {
+    ksys::act::setAngularVelocityPerFrame(body, velocity);
+}
+
+ksys::phys::SystemGroupHandler* getActorGroupHandler(ksys::act::BaseProcLink* link,
+                                                     ksys::phys::ContactLayerType type) {
+    if (!link->hasProc())
+        return nullptr;
+
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(link, &accessor);
+    return accessor.getGroupHandler(type);
+}
+
+ksys::phys::SystemGroupHandler*
+getActorGroupHandler(const ksys::act::ActorLinkConstDataAccess& accessor,
+                     ksys::phys::ContactLayerType type) {
+    return accessor.getGroupHandler(type);
+}
+
+void copyEntityGroupHandler(ksys::act::Actor* actor, ksys::act::Actor* other) {
+    if (!other || !other->getPhysics())
+        return;
+
+    auto* handler = other->getPhysics()->getGroupHandler(ksys::phys::ContactLayerType::Entity);
+    auto* physics = actor->getPhysics();
+    if (handler && physics)
+        physics->setGroupHandler(handler);
+}
+
+void copyEntityGroupHandler(ksys::act::Actor* actor, ksys::act::BaseProcLink* other) {
+    auto* handler = getActorGroupHandler(other, ksys::phys::ContactLayerType::Entity);
+    if (handler && actor->getPhysics())
+        actor->getPhysics()->setGroupHandler(handler);
+}
+
+void copySensorGroupHandler(ksys::act::Actor* actor, ksys::act::Actor* other) {
+    if (!other || !other->getPhysics())
+        return;
+
+    auto* handler = other->getPhysics()->getGroupHandler(ksys::phys::ContactLayerType::Sensor);
+    auto* physics = actor->getPhysics();
+    if (handler && physics)
+        physics->setGroupHandler(handler);
+}
+
+void copySensorGroupHandler(ksys::act::Actor* actor, ksys::act::BaseProcLink* other) {
+    auto* handler = getActorGroupHandler(other, ksys::phys::ContactLayerType::Sensor);
+    if (handler && actor->getPhysics())
+        actor->getPhysics()->setGroupHandler(handler);
+}
+
+void restoreEntityGroupHandler(ksys::act::Actor* actor) {
+    if (auto* physics = actor->getPhysics())
+        physics->setGroupHandler(physics->getOwnGroupHandler(ksys::phys::ContactLayerType::Entity));
+}
+
+void restoreSensorGroupHandler(ksys::act::Actor* actor) {
+    if (auto* physics = actor->getPhysics())
+        physics->setGroupHandler(physics->getOwnGroupHandler(ksys::phys::ContactLayerType::Sensor));
 }
 
 }  // namespace uking::act

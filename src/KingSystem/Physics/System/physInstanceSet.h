@@ -60,6 +60,7 @@ public:
     const sead::SafeString& getName() const { return mName; }
     const ParamSet* getParamSet() const { return mParamSet; }
     SystemGroupHandler* getGroupHandler(ContactLayerType type) const { return _188[int(type)]; }
+    SystemGroupHandler* getOwnGroupHandler(ContactLayerType type) const { return _178[int(type)]; }
     CharacterController* getCharacterController() const { return mCharacterController; }
 
     void setFlag2();
@@ -88,6 +89,7 @@ public:
     void sub_7100FBD284(const sead::Matrix34f& mtx);
     void sub_7100FBC890(const sead::Matrix34f& mtx, bool a2, bool a3);
     s32 sub_7100FBDA2C(const sead::SafeString& name) const;
+    void setGroupHandler(SystemGroupHandler* handler);
 
 private:
     struct Unk1 {

@@ -42,7 +42,7 @@ public:
     s32 getField50() override { return mField_50; }
     s32 getField54() override { return mField_54; }
     bool checkDamageFlags() override { return false; }
-    s32 getFlags2() override { return mFlags2; }
+    sead::BitFlag32 getFlags2() override { return mFlags2; }
     virtual f32 getStasisBlowPowerRatio() { return 0.0f; }
     virtual bool getStasisBlowVelocity(sead::Vector3f* velocity) { return false; }
     virtual bool applyDamage(s32& life);

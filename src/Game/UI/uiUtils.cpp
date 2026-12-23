@@ -1,6 +1,7 @@
 #include "Game/UI/uiUtils.h"
 #include "Game/AOC/aocHardModeManager.h"
 #include "Game/Actor/Damage/actDamageInfoMgr.h"
+#include "Game/Actor/actActorUtil.h"
 #include "Game/Actor/actPlayerCreateMgr.h"
 #include "Game/Actor/actWeapon.h"
 #include "Game/UI/uiPauseMenuDataMgr.h"
@@ -68,7 +69,7 @@ void getWeaponStats(const PouchItem& item, WeaponStats* stats) {
         }
         stats->power = power;
 
-    } else if (isOneHitObliteratorActorName(item.getName())) {
+    } else if (act::isOneHitObliteratorActorName(item.getName())) {
         stats->power = act::DamageInfoMgr::instance()->isOneHitObliteratorActive() ? 99999 : 1;
     } else {
         stats->power =
