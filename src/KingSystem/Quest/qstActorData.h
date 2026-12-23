@@ -12,7 +12,7 @@ class ByamlIter;
 namespace ksys::qst {
 
 struct CameraTarget {
-    virtual ~CameraTarget();
+    virtual ~CameraTarget() = default;
     bool enabled;
     sead::SafeString name;
 };

@@ -4,8 +4,6 @@ namespace uking::ai {
 
 LastBossRoot::LastBossRoot(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-LastBossRoot::~LastBossRoot() = default;
-
 bool LastBossRoot::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

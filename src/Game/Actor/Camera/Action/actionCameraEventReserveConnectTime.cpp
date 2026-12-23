@@ -5,8 +5,6 @@ namespace uking::action {
 CameraEventReserveConnectTime::CameraEventReserveConnectTime(const InitArg& arg)
     : ksys::act::ai::Action(arg), act::CameraAccessor(this) {}
 
-CameraEventReserveConnectTime::~CameraEventReserveConnectTime() = default;
-
 void CameraEventReserveConnectTime::loadParams_() {
     getDynamicParam_2(&mInterpolateTime_d, "InterpolateTime");
 }

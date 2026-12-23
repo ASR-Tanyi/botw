@@ -9,7 +9,6 @@ class SwimTurn : public SwimTurnBase {
     SEAD_RTTI_OVERRIDE(SwimTurn, SwimTurnBase)
 public:
     explicit SwimTurn(const InitArg& arg);
-    ~SwimTurn() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

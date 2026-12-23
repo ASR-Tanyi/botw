@@ -8,7 +8,6 @@ class HuntingDead : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(HuntingDead, ksys::act::ai::Action)
 public:
     explicit HuntingDead(const InitArg& arg);
-    ~HuntingDead() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

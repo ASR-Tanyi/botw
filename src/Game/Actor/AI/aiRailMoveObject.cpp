@@ -4,8 +4,6 @@ namespace uking::ai {
 
 RailMoveObject::RailMoveObject(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-RailMoveObject::~RailMoveObject() = default;
-
 bool RailMoveObject::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

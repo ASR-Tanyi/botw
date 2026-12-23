@@ -4,8 +4,6 @@ namespace uking::action {
 
 HorseDie::HorseDie(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-HorseDie::~HorseDie() = default;
-
 bool HorseDie::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

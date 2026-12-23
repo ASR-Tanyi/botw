@@ -4,8 +4,6 @@ namespace uking::action {
 
 SwimTurn::SwimTurn(const InitArg& arg) : SwimTurnBase(arg) {}
 
-SwimTurn::~SwimTurn() = default;
-
 bool SwimTurn::init_(sead::Heap* heap) {
     return SwimTurnBase::init_(heap);
 }

@@ -4,8 +4,6 @@ namespace uking::action {
 
 DefTurnAction::DefTurnAction(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-DefTurnAction::~DefTurnAction() = default;
-
 bool DefTurnAction::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

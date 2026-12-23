@@ -5,8 +5,6 @@ namespace uking::action {
 CameraEventOverwriteNear::CameraEventOverwriteNear(const InitArg& arg)
     : ksys::act::ai::Action(arg), act::CameraAccessor(this) {}
 
-CameraEventOverwriteNear::~CameraEventOverwriteNear() = default;
-
 void CameraEventOverwriteNear::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }

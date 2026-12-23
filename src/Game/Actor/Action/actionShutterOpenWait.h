@@ -10,7 +10,6 @@ class ShutterOpenWait : public ActionEx {
     SEAD_RTTI_OVERRIDE(ShutterOpenWait, ActionEx)
 public:
     explicit ShutterOpenWait(const InitArg& arg);
-    ~ShutterOpenWait() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

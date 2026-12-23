@@ -8,7 +8,6 @@ class SoundTriggerTag : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(SoundTriggerTag, ksys::act::ai::Ai)
 public:
     explicit SoundTriggerTag(const InitArg& arg);
-    ~SoundTriggerTag() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

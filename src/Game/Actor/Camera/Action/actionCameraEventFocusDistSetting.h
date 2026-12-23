@@ -9,7 +9,6 @@ class CameraEventFocusDistSetting : public ksys::act::ai::Action, public act::Ca
     SEAD_RTTI_OVERRIDE(CameraEventFocusDistSetting, ksys::act::ai::Action)
 public:
     explicit CameraEventFocusDistSetting(const InitArg& arg);
-    ~CameraEventFocusDistSetting() override;
 
     void loadParams_() override;
 

@@ -8,7 +8,6 @@ class RailMoveObject : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(RailMoveObject, ksys::act::ai::Ai)
 public:
     explicit RailMoveObject(const InitArg& arg);
-    ~RailMoveObject() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

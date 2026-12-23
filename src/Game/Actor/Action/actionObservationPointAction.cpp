@@ -4,8 +4,6 @@ namespace uking::action {
 
 ObservationPointAction::ObservationPointAction(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-ObservationPointAction::~ObservationPointAction() = default;
-
 void ObservationPointAction::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }

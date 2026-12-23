@@ -4,8 +4,6 @@ namespace uking::action {
 
 SystemApplyEnvSetAction::SystemApplyEnvSetAction(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-SystemApplyEnvSetAction::~SystemApplyEnvSetAction() = default;
-
 void SystemApplyEnvSetAction::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }

@@ -9,7 +9,6 @@ class ItemOnTree : public ItemRoot {
     SEAD_RTTI_OVERRIDE(ItemOnTree, ItemRoot)
 public:
     explicit ItemOnTree(const InitArg& arg);
-    ~ItemOnTree() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

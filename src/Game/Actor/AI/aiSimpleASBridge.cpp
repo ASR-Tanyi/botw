@@ -4,8 +4,6 @@ namespace uking::ai {
 
 SimpleASBridge::SimpleASBridge(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-SimpleASBridge::~SimpleASBridge() = default;
-
 bool SimpleASBridge::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

@@ -6,8 +6,6 @@ namespace uking::action {
 
 NPCTurnAction::NPCTurnAction(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-NPCTurnAction::~NPCTurnAction() = default;
-
 void NPCTurnAction::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }

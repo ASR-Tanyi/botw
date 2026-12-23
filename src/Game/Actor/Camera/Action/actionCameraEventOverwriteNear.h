@@ -9,7 +9,6 @@ class CameraEventOverwriteNear : public ksys::act::ai::Action, public act::Camer
     SEAD_RTTI_OVERRIDE(CameraEventOverwriteNear, ksys::act::ai::Action)
 public:
     explicit CameraEventOverwriteNear(const InitArg& arg);
-    ~CameraEventOverwriteNear() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

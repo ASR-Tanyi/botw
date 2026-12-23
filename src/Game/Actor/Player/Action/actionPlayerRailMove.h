@@ -9,7 +9,6 @@ class PlayerRailMove : public PlayerGuidedMove {
     SEAD_RTTI_OVERRIDE(PlayerRailMove, PlayerGuidedMove)
 public:
     explicit PlayerRailMove(const InitArg& arg);
-    ~PlayerRailMove() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

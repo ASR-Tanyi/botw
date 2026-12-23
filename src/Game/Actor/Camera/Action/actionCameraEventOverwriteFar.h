@@ -9,7 +9,6 @@ class CameraEventOverwriteFar : public ksys::act::ai::Action, public act::Camera
     SEAD_RTTI_OVERRIDE(CameraEventOverwriteFar, ksys::act::ai::Action)
 public:
     explicit CameraEventOverwriteFar(const InitArg& arg);
-    ~CameraEventOverwriteFar() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

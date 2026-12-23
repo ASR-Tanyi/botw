@@ -4,8 +4,6 @@ namespace uking::action {
 
 Fall::Fall(const InitArg& arg) : ActionEx(arg) {}
 
-Fall::~Fall() = default;
-
 void Fall::enter_(ksys::act::ai::InlineParamPack* params) {
     ActionEx::enter_(params);
 }

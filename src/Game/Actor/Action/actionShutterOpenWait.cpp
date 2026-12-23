@@ -4,8 +4,6 @@ namespace uking::action {
 
 ShutterOpenWait::ShutterOpenWait(const InitArg& arg) : ActionEx(arg) {}
 
-ShutterOpenWait::~ShutterOpenWait() = default;
-
 bool ShutterOpenWait::init_(sead::Heap* heap) {
     return ActionEx::init_(heap);
 }

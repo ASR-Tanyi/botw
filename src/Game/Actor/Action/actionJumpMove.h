@@ -10,7 +10,6 @@ class JumpMove : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(JumpMove, ksys::act::ai::Action)
 public:
     explicit JumpMove(const InitArg& arg);
-    ~JumpMove() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

@@ -9,7 +9,6 @@ class EnemyRecognizeTarget : public EnemyRecognizeTargetBase {
     SEAD_RTTI_OVERRIDE(EnemyRecognizeTarget, EnemyRecognizeTargetBase)
 public:
     explicit EnemyRecognizeTarget(const InitArg& arg);
-    ~EnemyRecognizeTarget() override;
 
     void loadParams_() override;
 

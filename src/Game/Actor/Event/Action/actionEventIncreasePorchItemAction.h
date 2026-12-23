@@ -8,7 +8,6 @@ class EventIncreasePorchItemAction : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(EventIncreasePorchItemAction, ksys::act::ai::Action)
 public:
     explicit EventIncreasePorchItemAction(const InitArg& arg);
-    ~EventIncreasePorchItemAction() override;
 
     void loadParams_() override;
 

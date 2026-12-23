@@ -4,8 +4,6 @@ namespace uking::action {
 
 StopForLimitedTime::StopForLimitedTime(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-StopForLimitedTime::~StopForLimitedTime() = default;
-
 bool StopForLimitedTime::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

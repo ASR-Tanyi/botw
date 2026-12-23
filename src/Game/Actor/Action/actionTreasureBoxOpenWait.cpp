@@ -4,8 +4,6 @@ namespace uking::action {
 
 TreasureBoxOpenWait::TreasureBoxOpenWait(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-TreasureBoxOpenWait::~TreasureBoxOpenWait() = default;
-
 bool TreasureBoxOpenWait::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

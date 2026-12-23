@@ -4,8 +4,6 @@ namespace uking::action {
 
 PlayerRailMove::PlayerRailMove(const InitArg& arg) : PlayerGuidedMove(arg) {}
 
-PlayerRailMove::~PlayerRailMove() = default;
-
 void PlayerRailMove::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerGuidedMove::enter_(params);
 }

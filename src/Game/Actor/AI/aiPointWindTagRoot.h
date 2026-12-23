@@ -8,7 +8,6 @@ class PointWindTagRoot : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(PointWindTagRoot, ksys::act::ai::Ai)
 public:
     explicit PointWindTagRoot(const InitArg& arg);
-    ~PointWindTagRoot() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

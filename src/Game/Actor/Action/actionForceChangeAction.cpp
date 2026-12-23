@@ -4,8 +4,6 @@ namespace uking::action {
 
 ForceChangeAction::ForceChangeAction(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-ForceChangeAction::~ForceChangeAction() = default;
-
 void ForceChangeAction::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }

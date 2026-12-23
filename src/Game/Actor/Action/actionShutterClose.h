@@ -10,7 +10,6 @@ class ShutterClose : public ActionEx {
     SEAD_RTTI_OVERRIDE(ShutterClose, ActionEx)
 public:
     explicit ShutterClose(const InitArg& arg);
-    ~ShutterClose() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

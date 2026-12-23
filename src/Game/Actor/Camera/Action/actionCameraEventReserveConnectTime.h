@@ -9,7 +9,6 @@ class CameraEventReserveConnectTime : public ksys::act::ai::Action, public act::
     SEAD_RTTI_OVERRIDE(CameraEventReserveConnectTime, ksys::act::ai::Action)
 public:
     explicit CameraEventReserveConnectTime(const InitArg& arg);
-    ~CameraEventReserveConnectTime() override;
 
     void loadParams_() override;
 

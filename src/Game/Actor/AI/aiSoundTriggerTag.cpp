@@ -4,8 +4,6 @@ namespace uking::ai {
 
 SoundTriggerTag::SoundTriggerTag(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-SoundTriggerTag::~SoundTriggerTag() = default;
-
 bool SoundTriggerTag::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

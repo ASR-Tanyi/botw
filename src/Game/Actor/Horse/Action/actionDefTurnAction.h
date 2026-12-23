@@ -9,7 +9,6 @@ class DefTurnAction : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(DefTurnAction, ksys::act::ai::Action)
 public:
     explicit DefTurnAction(const InitArg& arg);
-    ~DefTurnAction() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

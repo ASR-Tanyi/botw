@@ -4,8 +4,6 @@ namespace uking::action {
 
 JumpMove::JumpMove(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-JumpMove::~JumpMove() = default;
-
 bool JumpMove::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

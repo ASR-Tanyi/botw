@@ -4,8 +4,6 @@ namespace uking::action {
 
 AreaRoot::AreaRoot(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-AreaRoot::~AreaRoot() = default;
-
 bool AreaRoot::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

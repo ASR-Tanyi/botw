@@ -9,7 +9,6 @@ class PlayerHoldUpDRC : public PlayerAction {
     SEAD_RTTI_OVERRIDE(PlayerHoldUpDRC, PlayerAction)
 public:
     explicit PlayerHoldUpDRC(const InitArg& arg);
-    ~PlayerHoldUpDRC() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

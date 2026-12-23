@@ -11,7 +11,6 @@ class Fall : public ActionEx {
     SEAD_RTTI_OVERRIDE(Fall, ActionEx)
 public:
     explicit Fall(const InitArg& arg);
-    ~Fall() override;
 
     bool isChangeable() const override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

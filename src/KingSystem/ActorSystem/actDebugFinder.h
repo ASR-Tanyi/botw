@@ -8,7 +8,7 @@ namespace ksys::act {
 class DebugFinder {
     SEAD_SINGLETON_DISPOSER(DebugFinder)
     DebugFinder();
-    virtual ~DebugFinder();
+    virtual ~DebugFinder() = default;
 
 private:
     sead::FixedSafeString<0x40> unused_1;

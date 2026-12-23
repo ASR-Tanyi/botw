@@ -8,7 +8,6 @@ class SimpleASBridge : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(SimpleASBridge, ksys::act::ai::Ai)
 public:
     explicit SimpleASBridge(const InitArg& arg);
-    ~SimpleASBridge() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

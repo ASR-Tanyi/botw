@@ -4,8 +4,6 @@ namespace uking::action {
 
 DefEscapeFreeMoveAction::DefEscapeFreeMoveAction(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-DefEscapeFreeMoveAction::~DefEscapeFreeMoveAction() = default;
-
 bool DefEscapeFreeMoveAction::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

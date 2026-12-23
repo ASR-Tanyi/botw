@@ -10,7 +10,6 @@ class NPCTurnAction : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(NPCTurnAction, ksys::act::ai::Action)
 public:
     explicit NPCTurnAction(const InitArg& arg);
-    ~NPCTurnAction() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

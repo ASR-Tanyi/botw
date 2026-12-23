@@ -4,8 +4,6 @@ namespace uking::ai {
 
 PointWindTagRoot::PointWindTagRoot(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-PointWindTagRoot::~PointWindTagRoot() = default;
-
 bool PointWindTagRoot::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

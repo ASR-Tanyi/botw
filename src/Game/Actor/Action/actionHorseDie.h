@@ -8,7 +8,6 @@ class HorseDie : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(HorseDie, ksys::act::ai::Action)
 public:
     explicit HorseDie(const InitArg& arg);
-    ~HorseDie() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

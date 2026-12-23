@@ -9,7 +9,6 @@ class PlayerWakeBoardGoal : public PlayerAction {
     SEAD_RTTI_OVERRIDE(PlayerWakeBoardGoal, PlayerAction)
 public:
     explicit PlayerWakeBoardGoal(const InitArg& arg);
-    ~PlayerWakeBoardGoal() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

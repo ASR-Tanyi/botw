@@ -4,8 +4,6 @@ namespace uking::action {
 
 PlayerWakeBoardGoal::PlayerWakeBoardGoal(const InitArg& arg) : PlayerAction(arg) {}
 
-PlayerWakeBoardGoal::~PlayerWakeBoardGoal() = default;
-
 void PlayerWakeBoardGoal::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerAction::enter_(params);
 }

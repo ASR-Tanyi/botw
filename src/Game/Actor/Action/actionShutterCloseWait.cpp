@@ -4,8 +4,6 @@ namespace uking::action {
 
 ShutterCloseWait::ShutterCloseWait(const InitArg& arg) : ActionEx(arg) {}
 
-ShutterCloseWait::~ShutterCloseWait() = default;
-
 bool ShutterCloseWait::init_(sead::Heap* heap) {
     return ActionEx::init_(heap);
 }

@@ -4,8 +4,6 @@ namespace uking::ai {
 
 EnemyRecognizeTarget::EnemyRecognizeTarget(const InitArg& arg) : EnemyRecognizeTargetBase(arg) {}
 
-EnemyRecognizeTarget::~EnemyRecognizeTarget() = default;
-
 void EnemyRecognizeTarget::loadParams_() {
     EnemyRecognizeTargetBase::loadParams_();
     getStaticParam(&mSummonNum_s, "SummonNum");

@@ -3,8 +3,6 @@
 
 namespace ksys::qst {
 
-CameraTarget::~CameraTarget() = default;
-
 ActorData::ActorData(sead::Heap* heap) : heap(heap) {}
 
 ActorData::~ActorData() {

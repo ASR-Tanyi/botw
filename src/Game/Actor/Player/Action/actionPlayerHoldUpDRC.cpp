@@ -4,8 +4,6 @@ namespace uking::action {
 
 PlayerHoldUpDRC::PlayerHoldUpDRC(const InitArg& arg) : PlayerAction(arg) {}
 
-PlayerHoldUpDRC::~PlayerHoldUpDRC() = default;
-
 void PlayerHoldUpDRC::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerAction::enter_(params);
 }
