@@ -146,6 +146,11 @@ bool rayCastGround(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_o
 bool requestRayCastGround(ksys::phys::RayCastForRequest* ray_cast, const sead::Vector3f& from,
                           const sead::Vector3f& to, ksys::phys::RayCast::NormalCheckingMode mode);
 
+bool isActorWithinDistance(ksys::act::Actor* actor, ksys::act::Actor* other, f32 distance);
+bool isActorWithinDistance(ksys::act::Actor* actor, ksys::act::BaseProcLink* other, f32 distance);
+bool isActorWithinDistance(ksys::act::BaseProcLink* link, ksys::act::BaseProcLink* other,
+                           f32 distance);
+
 /// See isPosInConeAndUnobstructed. The angle is always checked.
 bool isPosInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, const sead::Vector3f& pos,
                                           f32 min_height, f32 max_height, f32 max_distance,
@@ -153,5 +158,8 @@ bool isPosInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, const sead::V
 bool isPlayerInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, f32 min_height,
                                              f32 max_height, f32 max_distance, f32 angle,
                                              f32 y_offset);
+
+const s32& getItemBuyingPrice(const ksys::act::ActorLinkConstDataAccess& accessor);
+bool setIsPlayerPut(ksys::act::Actor* actor, bool is_player_put);
 
 }  // namespace uking::act

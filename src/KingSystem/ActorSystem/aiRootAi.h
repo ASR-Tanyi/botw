@@ -55,6 +55,9 @@ public:
     bool getMapUnitParam(const f32** value, const sead::SafeString& key) const;
     bool getMapUnitParam(const sead::Vector3f** value, const sead::SafeString& key) const;
     bool getMapUnitParam(const bool** value, const sead::SafeString& key) const;
+    bool setMapUnitParam(const sead::SafeString& key, const bool& value) const {
+        return mMapUnitParams.setAITreeVariable(key, AIDefParamType::Bool, value);
+    }
 
     bool getAITreeVariable(sead::SafeString** value, const sead::SafeString& key) const;
     bool getAITreeVariable(s32** value, const sead::SafeString& key) const;

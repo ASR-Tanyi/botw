@@ -9,6 +9,7 @@
 #include "KingSystem/ActorSystem/actActorUtil.h"
 #include "KingSystem/ActorSystem/actChemical.h"
 #include "KingSystem/ActorSystem/actRayCastUtil.h"
+#include "KingSystem/ActorSystem/aiRootAi.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
 #include "KingSystem/Physics/CharacterController/physCharacterController.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
@@ -19,6 +20,7 @@
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectBow.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectEnemyRace.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectGiantArmorSlot.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectItem.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectLargeSword.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectNpcEquipment.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectShield.h"
@@ -706,6 +708,30 @@ bool requestRayCastGround(ksys::phys::RayCastForRequest* ray_cast, const sead::V
     return true;
 }
 
+bool isActorWithinDistance(ksys::act::Actor* actor, ksys::act::Actor* other, f32 distance) {
+    const auto diff = actor->getMtx().getTranslation() - other->getMtx().getTranslation();
+    return diff.length() <= distance;
+}
+
+bool isActorWithinDistance(ksys::act::Actor* actor, ksys::act::BaseProcLink* other, f32 distance) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(other, &accessor);
+    const sead::Vector3f other_pos = accessor.getActorMtx().getTranslation();
+    const auto diff = actor->getMtx().getTranslation() - other_pos;
+    return diff.length() <= distance;
+}
+
+bool isActorWithinDistance(ksys::act::BaseProcLink* link, ksys::act::BaseProcLink* other,
+                           f32 distance) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::ActorLinkConstDataAccess other_accessor;
+    ksys::act::acquireActor(link, &accessor);
+    ksys::act::acquireActor(other, &other_accessor);
+    const auto diff =
+        accessor.getActorMtx().getTranslation() - other_accessor.getActorMtx().getTranslation();
+    return diff.length() <= distance;
+}
+
 bool isPosInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, const sead::Vector3f& pos,
                                           f32 min_height, f32 max_height, f32 max_distance,
                                           f32 angle, f32 y_offset) {
@@ -736,6 +762,14 @@ bool isPlayerInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, f32 min_he
     player.getActorMtx().getTranslation(pos);
     return isPosInActorFrontConeAndUnobstructed(actor, pos, min_height, max_height, max_distance,
                                                 angle, y_offset);
+}
+
+const s32& getItemBuyingPrice(const ksys::act::ActorLinkConstDataAccess& accessor) {
+    return accessor.getGParamList()->getItem()->mBuyingPrice.ref();
+}
+
+bool setIsPlayerPut(ksys::act::Actor* actor, bool is_player_put) {
+    return actor->getRootAi()->setMapUnitParam("IsPlayerPut", is_player_put);
 }
 
 }  // namespace uking::act
