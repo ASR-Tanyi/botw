@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionForkEmitExpandField.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -21,6 +22,8 @@ protected:
 
     // static_param at offset 0x90
     const int* mEmitIntervalTime_s{};
+    bool _98{};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

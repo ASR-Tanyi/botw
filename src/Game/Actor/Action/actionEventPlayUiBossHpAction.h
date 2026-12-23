@@ -20,6 +20,9 @@ protected:
 
     // dynamic_param at offset 0x20
     int* mClipIndex_d{};
+    void* _28{};
+    s32 _30{};
+    s32 _34 = -1;
 };
 
 }  // namespace uking::action

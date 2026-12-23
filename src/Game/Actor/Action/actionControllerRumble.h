@@ -17,6 +17,8 @@ protected:
     const int* mPattern_s{};
     // dynamic2_param at offset 0x28
     int* mCount_d{};
+    s32 _30{};
+    s32 _34 = 1;
 };
 
 }  // namespace uking::action

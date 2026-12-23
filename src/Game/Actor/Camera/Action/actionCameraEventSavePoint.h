@@ -11,6 +11,8 @@ public:
     explicit CameraEventSavePoint(const InitArg& arg);
 
 protected:
+    void* _50{};
+    bool _58{};
 };
 
 }  // namespace uking::action

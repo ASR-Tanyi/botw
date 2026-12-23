@@ -20,6 +20,7 @@ protected:
 
     // dynamic_param at offset 0x20
     int* mFrame_d{};
+    f32 mTimer{};
 };
 
 }  // namespace uking::action

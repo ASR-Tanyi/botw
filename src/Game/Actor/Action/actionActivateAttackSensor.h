@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -46,6 +47,8 @@ protected:
     sead::SafeString mAtkSensorName_s{};
     // map_unit_param at offset 0x90
     const int* mAttackPower_m{};
+    ksys::Timer mTimer;
+    bool _a4{};
 };
 
 }  // namespace uking::action

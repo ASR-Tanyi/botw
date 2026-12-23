@@ -31,6 +31,9 @@ protected:
     const float* mResolvePenetrationRadiusScale_s{};
     // static_param at offset 0x48
     const float* mResolvePenetrationSearchRadius_s{};
+    s32 _50{};
+    void* _58{};
+    bool _60{};
 };
 
 }  // namespace uking::action

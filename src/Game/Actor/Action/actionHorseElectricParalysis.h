@@ -29,6 +29,8 @@ protected:
     sead::SafeString mThrowOffAttackRigidBodyName_s{};
     // dynamic_param at offset 0x60
     bool* mIsEnableThrowOffAttack_d{};
+    f32 mTimer{};
+    void* _70{};
 };
 
 }  // namespace uking::action

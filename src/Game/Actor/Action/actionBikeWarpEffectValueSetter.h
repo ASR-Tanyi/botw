@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -22,6 +23,8 @@ protected:
     int* mChangeType_d{};
     // dynamic_param at offset 0x28
     float* mSetFrame_d{};
+    ksys::Timer mTimer;
+    f32 _3c = 1.0f;
 };
 
 }  // namespace uking::action

@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionActionEx.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -17,6 +18,16 @@ public:
 
 protected:
     void calc_() override;
+
+    ksys::Timer mTimer{0, 0};
+    void* _28{};
+    void* _30{};
+    void* _38{};
+    void* _40{};
+    void* _48{};
+    f32 _50{};
+    s32 _54{};
+    f32 _58{};
 };
 
 }  // namespace uking::action

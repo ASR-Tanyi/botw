@@ -22,6 +22,8 @@ protected:
     const int* mBoundNum_s{};
     // static_param at offset 0x28
     const int* mKillTimer_s{};
+    f32 mTimer{};
+    s32 _34{};
 };
 
 }  // namespace uking::action

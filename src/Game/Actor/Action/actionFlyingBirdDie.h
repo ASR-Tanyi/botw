@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionFlyingActorDamageBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -23,6 +24,8 @@ protected:
     const float* mEnableHitGroundCheckTimer_s{};
     // static_param at offset 0x100
     const bool* mIsChangeStateFallOnce_s{};
+    ksys::Timer mTimer;
+    bool _114{};
 };
 
 }  // namespace uking::action

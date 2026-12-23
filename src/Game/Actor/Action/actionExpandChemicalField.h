@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -38,6 +39,10 @@ protected:
     const bool* mIsUseAtCollision_m{};
     // map_unit_param at offset 0x68
     sead::SafeString mXLinkKey_m{};
+    f32 _78{};
+    f32 _7c = 1.0f;
+    xlink2::Handle _80;
+    xlink2::Handle _90;
 };
 
 }  // namespace uking::action

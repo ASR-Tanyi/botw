@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionTimeredASPlay.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -32,6 +33,10 @@ protected:
     sead::SafeString mElectricActorName_s{};
     // static_param at offset 0x90
     sead::SafeString mElectricActorKey_s{};
+    s32 _a0{};
+    ksys::Timer _a4{0, 0};
+    ksys::Timer _b0{0, 0};
+    bool _bc{};
 };
 
 }  // namespace uking::action

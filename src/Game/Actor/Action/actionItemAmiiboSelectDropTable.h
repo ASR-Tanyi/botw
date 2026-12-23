@@ -76,6 +76,8 @@ protected:
     const int* mAmiiboCharacterId_m{};
     // map_unit_param at offset 0x1d8
     const int* mAmiiboNumberingId_m{};
+    s32 _1e0{};
+    s32 _1e4{};
 };
 
 }  // namespace uking::action

@@ -26,6 +26,11 @@ protected:
     sead::SafeString mPosBaseRagdollRbName_s{};
     // static_param at offset 0x48
     sead::SafeString mRagdollControllerName_s{};
+    f32 _58{};
+    f32 _5c = 1.0f;
+    s32 _60{};
+    bool _64{};
+    bool _65 = true;
 };
 
 }  // namespace uking::action

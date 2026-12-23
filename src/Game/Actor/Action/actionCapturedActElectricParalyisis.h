@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionElectricParalysis.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -21,6 +22,7 @@ protected:
 
     // static_param at offset 0x40
     const float* mPauseDelayFrames_s{};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

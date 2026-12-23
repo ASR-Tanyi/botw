@@ -54,6 +54,10 @@ protected:
     const bool* mIsTargetPosEqualToLeaderPos_s{};
     // dynamic_param at offset 0xa8
     sead::Vector3f* mTargetPos_d{};
+    s32 _b0 = -1;
+    f32 _b4{};
+    s32 _b8{};
+    bool _bc{};
 };
 
 }  // namespace uking::action

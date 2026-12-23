@@ -25,6 +25,7 @@ protected:
     const int* mTargetBone_s{};
     // static_param at offset 0x60
     const bool* mIsNoRod_s{};
+    bool _68{};
 };
 
 }  // namespace uking::action

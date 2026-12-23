@@ -32,6 +32,11 @@ protected:
     const float* mUDLimit_s{};
     // static_param at offset 0x50
     sead::SafeString mIronBallPartsName_s{};
+    s32 _60{};
+    void* _68{};
+    s32 _70{};
+    void* _78{};
+    s32 _80{};
 };
 
 }  // namespace uking::action

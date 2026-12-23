@@ -22,6 +22,7 @@ protected:
     const bool* mChemicalRigidOn_s{};
     // map_unit_param at offset 0x28
     const bool* mInitBurnState_m{};
+    bool _30{};
 };
 
 }  // namespace uking::action

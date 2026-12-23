@@ -28,6 +28,8 @@ protected:
     const sead::Vector3f* mColor_s{};
     // dynamic_param at offset 0x40
     sead::Vector3f* mTargetPos_d{};
+    f32 _48{};
+    f32 _4c{};
 };
 
 }  // namespace uking::action

@@ -11,6 +11,12 @@ public:
     explicit CameraEventLookDirect(const InitArg& arg);
 
 protected:
+    void* _120{};
+    void* _128{};
+    void* _130{};
+    void* _138{};
+    void* _140{};
+    void* _148{};
 };
 
 }  // namespace uking::action

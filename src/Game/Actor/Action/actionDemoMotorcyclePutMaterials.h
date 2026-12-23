@@ -26,6 +26,17 @@ protected:
     const float* mCloseSaddleFramesSincePutFairy_s{};
     // static_param at offset 0x38
     const float* mFinishCookFramesSincePutFairy_s{};
+    s32 _40 = -1;
+    s32 _44 = -1;
+    s32 _48 = -1;
+    s32 _4c = -1;
+    s32 _50 = -1;
+    s32 _54 = -1;
+    s32 _58 = -1;
+    s32 _5c = -1;
+    f32 _60{};
+    f32 _64{};
+    f32 _68{};
 };
 
 }  // namespace uking::action

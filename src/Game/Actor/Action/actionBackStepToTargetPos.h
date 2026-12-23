@@ -29,6 +29,9 @@ protected:
     sead::SafeString mPreLandAS_s{};
     // static_param at offset 0xf8
     sead::SafeString mEndAS_s{};
+    f32 _108{};
+    f32 _10c{};
+    f32 _110{};
 };
 
 }  // namespace uking::action

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -26,6 +27,17 @@ protected:
     const bool* mIsChangeable_s{};
     // static_param at offset 0x38
     sead::SafeString mEffectName_s{};
+    f32 mTimer{};
+    xlink2::Handle mXLinkHandle;
+    void* _60{};
+    s32 _68{};
+    s32 _70 = 1;
+    s32 _74{};
+    bool _78{};
+    bool _79 = true;
+    bool _7a = true;
+    bool _7c{};
+    bool _7d{};
 };
 
 }  // namespace uking::action

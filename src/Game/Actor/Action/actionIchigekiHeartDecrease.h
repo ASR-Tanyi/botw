@@ -22,6 +22,9 @@ protected:
     int* mUseFrame_d{};
     // dynamic_param at offset 0x28
     int* mIsUseConstSpeed_d{};
+    f32 _30{};
+    f32 _34{};
+    s32 _38{};
 };
 
 }  // namespace uking::action

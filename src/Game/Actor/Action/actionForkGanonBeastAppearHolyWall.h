@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -30,6 +31,9 @@ protected:
     sead::SafeString mKeyName_s{};
     // static_param at offset 0x50
     const sead::Vector3f* mBasePos_s{};
+    xlink2::Handle mXLinkHandle;
+    void* _68{};
+    s32 _70{};
 };
 
 }  // namespace uking::action

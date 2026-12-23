@@ -18,6 +18,10 @@ public:
 protected:
     void calc_() override;
 
+    void* _20{};
+    void* _28{};
+    void* _30{};
+    void* _38{};
     // static_param at offset 0x40
     const bool* mIsKeepRemind_s{};
 };

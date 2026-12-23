@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionFlyingCharacterFreeFallBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -20,6 +21,7 @@ protected:
 
     // static_param at offset 0x70
     const float* mStopTime_s{};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

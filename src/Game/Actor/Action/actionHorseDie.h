@@ -24,6 +24,10 @@ protected:
     const bool* mCheckIfStable_s{};
     // static_param at offset 0x30
     sead::SafeString mASName_s{};
+    f32 mTimer{};
+    s32 _44 = -1;
+    f32 _48{};
+    bool _4c = true;
 };
 
 }  // namespace uking::action

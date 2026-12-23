@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionHorseRideBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -23,6 +24,7 @@ protected:
     const int* mTime_s{};
     // static_param at offset 0x38
     const int* mTimeRand_s{};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

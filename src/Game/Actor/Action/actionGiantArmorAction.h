@@ -27,6 +27,7 @@ protected:
     sead::SafeString mLoopAS_s{};
     // static_param at offset 0x58
     sead::SafeString mEndAS_s{};
+    s32 _68{};
 };
 
 }  // namespace uking::action

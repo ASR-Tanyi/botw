@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionStopBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -27,6 +28,10 @@ protected:
     sead::SafeString mSummonActorEquip1_d{};
     // dynamic_param at offset 0x60
     sead::SafeString mSummonActorEquip2_d{};
+    s32 _70{};
+    sead::Vector3f _78{0, 0, 0};
+    void* _88{};
+    bool _90{};
 };
 
 }  // namespace uking::action

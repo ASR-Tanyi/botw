@@ -26,6 +26,8 @@ protected:
     sead::SafeString mBoneName_s{};
     // dynamic_param at offset 0x40
     int* mPartIndex_d{};
+    bool _48{};
+    bool _49{};
 };
 
 }  // namespace uking::action

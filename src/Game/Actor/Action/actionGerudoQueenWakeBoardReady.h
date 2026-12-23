@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -17,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+
+    xlink2::Handle mXLinkHandle;
 };
 
 }  // namespace uking::action

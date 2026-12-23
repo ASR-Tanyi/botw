@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -25,6 +26,9 @@ protected:
     const int* mTargetBone_s{};
     // dynamic_param at offset 0x30
     bool* mIsTargetLost_d{};
+    xlink2::Handle mXLinkHandle;
+    void* _48{};
+    s32 _50{};
 };
 
 }  // namespace uking::action

@@ -30,6 +30,8 @@ protected:
     bool* mIsChangeable_d{};
     // dynamic_param at offset 0x48
     sead::SafeString mASName_d{};
+    bool _58{};
+    bool _59{};
 };
 
 }  // namespace uking::action

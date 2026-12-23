@@ -22,6 +22,8 @@ protected:
     int* mDeleteNum_d{};
     // dynamic_param at offset 0x28
     sead::SafeString mPorchItemName_d{};
+    bool _38{};
+    bool _39{};
 };
 
 }  // namespace uking::action

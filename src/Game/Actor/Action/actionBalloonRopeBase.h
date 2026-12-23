@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionBalloonBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -31,6 +32,7 @@ protected:
     sead::Vector3f* mConnectRigidOffset_d{};
     // dynamic_param at offset 0x120
     ksys::act::BaseProcHandle** mRopeActorHandle_d{};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

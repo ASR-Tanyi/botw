@@ -24,6 +24,11 @@ protected:
     const int* mAttackType_s{};
     // static_param at offset 0x30
     sead::SafeString mIronBallPartsName_s{};
+    s32 _40{};
+    void* _48{};
+    s32 _50{};
+    void* _58{};
+    s32 _60{};
 };
 
 }  // namespace uking::action

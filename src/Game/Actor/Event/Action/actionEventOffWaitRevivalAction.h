@@ -16,6 +16,11 @@ public:
 
 protected:
     void calc_() override;
+
+    bool _1c{};
+    bool _1d{};
+    bool _1e{};
+    bool _1f{};
 };
 
 }  // namespace uking::action

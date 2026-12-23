@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -22,6 +23,8 @@ protected:
     const float* mMinFramesPlayWaitAS_s{};
     // dynamic_param at offset 0x28
     ksys::act::BaseProcLink* mTargetActor_d{};
+    bool _30{};
+    ksys::Timer mTimer{0, 0};
 };
 
 }  // namespace uking::action

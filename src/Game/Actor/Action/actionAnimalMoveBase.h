@@ -36,6 +36,7 @@ protected:
     const bool* mHasToDecelerateNearGoal_s{};
     // dynamic_param at offset 0x60
     sead::Vector3f* mTargetPos_d{};
+    s32 _68 = 1;
 };
 
 }  // namespace uking::action

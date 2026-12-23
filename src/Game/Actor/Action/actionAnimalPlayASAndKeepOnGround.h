@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionPlayASForAnimalUnit.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -25,6 +26,7 @@ protected:
     const bool* mIsUseDownImpulse_s{};
     // aitree_variable at offset 0x70
     bool* mIsChangeableStateFreeFall_a{};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

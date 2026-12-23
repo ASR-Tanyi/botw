@@ -18,6 +18,7 @@ public:
 protected:
     void calc_() override;
 
+    bool _1c{};
     // static_param at offset 0x20
     sead::SafeString mASName_s{};
     // aitree_variable at offset 0x30

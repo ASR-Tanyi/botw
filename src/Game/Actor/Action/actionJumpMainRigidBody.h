@@ -36,6 +36,12 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // aitree_variable at offset 0x68
     void* mRefPosVibrateChecker_a{};
+    void* _70{};
+    bool _78 = true;
+    bool _79{};
+    bool _7a = true;
+    bool _7b{};
+    bool _7c{};
 };
 
 }  // namespace uking::action

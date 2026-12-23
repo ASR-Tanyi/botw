@@ -30,6 +30,11 @@ protected:
     const bool* mUsereachableCheck_s{};
     // static_param at offset 0x48
     sead::SafeString mASName_s{};
+    f32 _58{};
+    f32 _5c{};
+    f32 _60{};
+    f32 _64 = 1.0f;
+    f32 _68 = 1.0f;
 };
 
 }  // namespace uking::action

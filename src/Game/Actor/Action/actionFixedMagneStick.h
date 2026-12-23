@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -24,6 +25,13 @@ protected:
     float* mMagneStickLength_a{};
     // aitree_variable at offset 0x30
     bool* mIsTargetFixedAcceptor_a{};
+    void* _38{};
+    ksys::Timer mTimer;
+    f32 _4c{};
+    f32 _50{};
+    f32 _54{};
+    bool _58{};
+    bool _59{};
 };
 
 }  // namespace uking::action

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -22,6 +23,8 @@ protected:
     const float* mInitSpeed_s{};
     // static_param at offset 0x28
     const float* mEndTime_s{};
+    bool _30{};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

@@ -17,6 +17,9 @@ public:
 protected:
     // static_param at offset 0xd8
     const bool* mIsChangeScale_s{};
+    s32 _e0{};
+    s32 _e4{};
+    s32 _e8{};
 };
 
 }  // namespace uking::action

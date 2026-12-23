@@ -21,6 +21,7 @@ protected:
 
     // static_param at offset 0x28
     const int* mAtkAttrType_s{};
+    s32 _30{};
 };
 
 }  // namespace uking::action

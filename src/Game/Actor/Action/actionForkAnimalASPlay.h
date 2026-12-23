@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -28,6 +29,7 @@ protected:
     const bool* mIsIgnoreSameAS_s{};
     // static_param at offset 0x40
     sead::SafeString mASKeyName_s{};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

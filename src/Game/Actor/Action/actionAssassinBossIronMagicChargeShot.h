@@ -26,6 +26,11 @@ protected:
     const float* mLevel2AttackLifeRatio_s{};
     // static_param at offset 0x38
     sead::SafeString mIronBallPartsName_s{};
+    s32 _48{};
+    void* _50{};
+    s32 _58{};
+    void* _60{};
+    s32 _68{};
 };
 
 }  // namespace uking::action

@@ -11,6 +11,7 @@ public:
     explicit EquipedOptionalWeaponAction(const InitArg& arg);
 
 protected:
+    s32 _d0{};
 };
 
 }  // namespace uking::action

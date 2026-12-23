@@ -20,6 +20,7 @@ protected:
 
     // aitree_variable at offset 0x20
     void* mSimpleDialogUnit_a{};
+    void* _28{};
 };
 
 }  // namespace uking::action

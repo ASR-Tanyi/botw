@@ -29,6 +29,8 @@ protected:
     const float* mResolvePenetrationSearchRadius_s{};
     // static_param at offset 0x98
     const bool* mSetEndIfCurrentFaceIsSafe_s{};
+    void* _a0{};
+    bool _a8{};
 };
 
 }  // namespace uking::action

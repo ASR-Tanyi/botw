@@ -24,6 +24,9 @@ protected:
     sead::SafeString mScreenName_d{};
     // dynamic_param at offset 0x38
     sead::SafeString mAnimName_d{};
+    s32 _48 = 99;
+    void* _50{};
+    void* _58{};
 };
 
 }  // namespace uking::action

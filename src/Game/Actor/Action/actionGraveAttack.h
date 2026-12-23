@@ -24,6 +24,8 @@ protected:
     const int* mTime_s{};
     // static_param at offset 0x30
     const int* mKeepTime_s{};
+    f32 mTimer{};
+    s32 _3c{};
 };
 
 }  // namespace uking::action

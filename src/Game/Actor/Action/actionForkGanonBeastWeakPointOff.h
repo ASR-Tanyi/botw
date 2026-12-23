@@ -18,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+
+    s32 _54{};
 };
 
 }  // namespace uking::action

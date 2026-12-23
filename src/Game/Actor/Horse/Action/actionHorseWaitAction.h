@@ -30,6 +30,9 @@ protected:
     const bool* mIsCourbetteEnabled_s{};
     // static_param at offset 0x48
     const bool* mIsLight_s{};
+    f32 _50{};
+    s32 _54{};
+    bool _58{};
 };
 
 }  // namespace uking::action
