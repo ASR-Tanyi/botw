@@ -1,10 +1,17 @@
 #include "Game/Actor/Action/actionOnEnterSwapActorBase.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 
 namespace uking::action {
 
 OnEnterSwapActorBase::OnEnterSwapActorBase(const InitArg& arg) : Fork(arg) {}
 
-OnEnterSwapActorBase::~OnEnterSwapActorBase() = default;
+OnEnterSwapActorBase::~OnEnterSwapActorBase() {
+    if (mSwapActorLink.hasProc()) {
+        ksys::act::ActorLinkConstDataAccess accessor;
+        ksys::act::acquireActor(&mSwapActorLink, &accessor);
+        accessor.deleteLater(ksys::act::BaseProc::DeleteReason::_0);
+    }
+}
 
 bool OnEnterSwapActorBase::init_(sead::Heap* heap) {
     return Fork::init_(heap);

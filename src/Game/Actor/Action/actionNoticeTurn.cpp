@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNoticeTurn.h"
+#include "Game/Actor/actEnemy.h"
 
 namespace uking::action {
 
@@ -16,6 +17,8 @@ void NoticeTurn::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void NoticeTurn::leave_() {
     ASPlayRotateTurnToTarget::leave_();
+    if (auto* enemy = sead::DynamicCast<act::Enemy>(mActor))
+        enemy->setNoDoubleNoticeTimer(*mNoDoubleNoticeTime_s);
 }
 
 void NoticeTurn::loadParams_() {

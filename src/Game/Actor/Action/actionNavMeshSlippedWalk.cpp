@@ -28,4 +28,8 @@ void NavMeshSlippedWalk::calc_() {
     NavMeshMoveBase::calc_();
 }
 
+void NavMeshSlippedWalk::playMoveAS() {
+    playAS(mASName_s.cstr(), true, 0, 0, -1.0f);
+}
+
 }  // namespace uking::action

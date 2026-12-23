@@ -19,6 +19,7 @@ public:
 protected:
     void calc_() override;
     virtual f32 getSpinSpeed() const { return _58.mean; }
+    virtual void updateNeckSpin();
 
     // static_param at offset 0x48
     const float* mSpinSpeed_s{};

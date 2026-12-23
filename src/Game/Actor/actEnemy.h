@@ -85,6 +85,7 @@ public:
     const sead::BitFlag32& getFlags() const { return mFlags; }
 
     f32 getForceTiredLODCountMaybe() const { return mForceTiredLODCountMaybe; }
+    void setNoDoubleNoticeTimer(f32 time) { mNoDoubleNoticeTimer = time; }
 
     // FIXME: figure out the return types and parameters
     virtual void equipCreatedWeaponMaybe();
@@ -97,7 +98,9 @@ protected:
     /* 0x0c48 */ EnemyTargetInfo mTargetInfo;
     /* 0x0d70 */ NoticedActorLinks mNoticedActorLinks;
     /* 0x0e08 */ ksys::act::BaseProcLink mPlayerLinkMaybe;
-    /* 0x0e18 */ u8 _e18[0xe84 - 0xe18];
+    /* 0x0e18 */ u8 _e18[0xe74 - 0xe18];
+    /* 0x0e74 */ f32 mNoDoubleNoticeTimer;
+    /* 0x0e78 */ u8 _e78[0xe84 - 0xe78];
     /* 0x0e84 */ sead::BitFlag32 mFlags;
     /* 0x0e88 */ u8 _e88[0xf4c - 0xe88];
     /* 0x0f4c */ f32 mForceTiredLODCountMaybe = 0;

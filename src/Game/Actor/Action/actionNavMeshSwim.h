@@ -19,6 +19,7 @@ public:
 
 protected:
     void calc_() override;
+    void playMoveAS() override;
 
     // static_param at offset 0xa8
     const float* mInWaterDepth_s{};

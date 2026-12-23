@@ -15,12 +15,18 @@ bool OnCliffTurn::init_(sead::Heap* heap) {
 
 void OnCliffTurn::enter_(ksys::act::ai::InlineParamPack* params) {
     TurnBase::enter_(params);
+    playAS(mASName_s.cstr(), false, 0, 0, -1.0f);
+    if (auto* controller = mActor->getCharacterController()) {
+        mPrevState = controller->getState();
+        controller->sub_7100F5F458(3);
+    }
+    mFlags.set(Flag::Changeable);
 }
 
 void OnCliffTurn::leave_() {
     TurnBase::leave_();
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F5F458(_a0);
+        controller->sub_7100F5F458(mPrevState);
 }
 
 void OnCliffTurn::loadParams_() {

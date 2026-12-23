@@ -19,10 +19,10 @@ public:
 protected:
     void calc_() override;
 
-    sead::Matrix34f _1c = sead::Matrix34f::ident;
-    f32 _4c = 0;
+    sead::Matrix34f mTransform = sead::Matrix34f::ident;
+    f32 mTimer = 0;
     bool _50 = false;
-    bool _51 = false;
+    bool mIsAddedToWorld = false;
 };
 
 }  // namespace uking::action

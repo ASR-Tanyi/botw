@@ -201,6 +201,7 @@ bool isBgGroundHit(ksys::act::Actor* actor, bool x);
 bool hasSteepContact(ksys::act::Actor* actor, bool x);
 
 void dampCharacterControllerAngularVelocity(ksys::phys::CharacterController* controller, f32 ratio);
+void dampRigidBodyLinearVelocity(ksys::phys::RigidBody* body, f32 ratio);
 void dampRigidBodyAngularVelocity(ksys::phys::RigidBody* body, f32 ratio);
 
 void setWarpEffectValueWithLinkedEnemies(ksys::act::Actor* actor, f32 value, bool x);

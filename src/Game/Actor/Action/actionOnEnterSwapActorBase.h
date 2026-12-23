@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionFork.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
@@ -19,10 +20,12 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool getSwapActorName(sead::BufferedSafeString* name) { return false; }
 
     // static_param at offset 0x30
     const bool* mOnGroundPos_s{};
     ksys::act::BaseProcLink mSwapActorLink;
+    sead::Matrix34f mSwapActorMtx;
 };
 
 }  // namespace uking::action

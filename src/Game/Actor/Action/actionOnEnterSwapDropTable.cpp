@@ -1,4 +1,8 @@
 #include "Game/Actor/Action/actionOnEnterSwapDropTable.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/actActorParam.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
+#include "KingSystem/Resource/Actor/resResourceDrop.h"
 
 namespace uking::action {
 
@@ -25,6 +29,20 @@ void OnEnterSwapDropTable::loadParams_() {
 
 void OnEnterSwapDropTable::calc_() {
     OnEnterSwapActorBase::calc_();
+}
+
+bool OnEnterSwapDropTable::getSwapActorName(sead::BufferedSafeString* name) {
+    const auto* drop = mActor->getParam()->getRes().mDropTable;
+    if (!drop)
+        return false;
+
+    const s32 table_idx = drop->findTableIndex(mTableName_s);
+    if (table_idx < 0)
+        return false;
+
+    ksys::act::getEcosystemActorName(name, drop->getRandomDropFromTable(table_idx),
+                                     mActor->getMtx().getTranslation());
+    return true;
 }
 
 }  // namespace uking::action

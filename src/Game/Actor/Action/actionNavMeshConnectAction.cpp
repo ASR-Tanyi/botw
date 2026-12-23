@@ -1,4 +1,8 @@
 #include "Game/Actor/Action/actionNavMeshConnectAction.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBodySet.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -21,7 +25,31 @@ void NavMeshConnectAction::leave_() {
 void NavMeshConnectAction::loadParams_() {}
 
 void NavMeshConnectAction::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (!_50)
+        return;
+
+    ksys::Timer::update(&mTimer, 1.0f);
+    if (mTimer < 30.0f)
+        return;
+
+    auto* body_set = mActor->getPhysics()->findRigidBodySet("NavMeshConnect");
+    if (!body_set)
+        return;
+
+    if (mActor->checkBasicSig()) {
+        if (mIsAddedToWorld) {
+            body_set->removeFromWorld();
+            mIsAddedToWorld = false;
+            mTimer = 0;
+        }
+    } else {
+        if (!mIsAddedToWorld) {
+            body_set->setTransform(mTransform);
+            body_set->addToWorld();
+            mIsAddedToWorld = true;
+            mTimer = 0;
+        }
+    }
 }
 
 }  // namespace uking::action

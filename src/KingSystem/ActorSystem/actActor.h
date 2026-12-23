@@ -145,6 +145,7 @@ public:
         _1 = 1,
         _2 = 2,
         _3 = 3,
+        _5 = 5,
     };
 
     // FIXME: rename and move this to a separate file
@@ -229,6 +230,8 @@ public:
     void setFlag(ActorFlag flag);
     void setFlag(ActorFlag flag, bool on);
     bool deleteEx(DeleteType type, DeleteReason reason, bool* ok = nullptr);
+    /// @return false if the actor is already being deleted.
+    bool deleteAndEmit(int emit_type);
 
     // 0x00000071011c7444
     /// @param vel,ang_vel Optional
@@ -369,6 +372,10 @@ public:
 
     void emitBasicSigOn();
     void emitBasicSigOff();
+    void emitSignalAxisYOn();
+    void emitSignalAxisYOff();
+    void emitSignalNAxisYOn();
+    void emitSignalNAxisYOff();
 
     void setModelBindInfo(ModelBindInfo* info);
     void resetModelBindInfo(ModelBindInfo* info);
@@ -390,6 +397,8 @@ public:
 
     sead::TypedBitFlag<ActorFlag2>& getActorFlags2() { return mActorFlags2; }
     const sead::TypedBitFlag<ActorFlag2>& getActorFlags2() const { return mActorFlags2; }
+
+    sead::BitFlag16& getDrawDistanceFlags() { return mDrawDistanceFlags; }
 
     void onAiEnter(const char* name, const char* context);
 

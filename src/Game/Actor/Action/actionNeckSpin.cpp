@@ -26,6 +26,8 @@ void NeckSpin::loadParams_() {
 }
 
 void NeckSpin::calc_() {
+    _58.updateStats();
+    updateNeckSpin();
     StopASPlay::calc_();
 }
 
