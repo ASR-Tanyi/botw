@@ -12,6 +12,9 @@ bool RemainsWaterExplodeBulletMove::init_(sead::Heap* heap) {
 }
 
 void RemainsWaterExplodeBulletMove::enter_(ksys::act::ai::InlineParamPack* params) {
+    _c0 = false;
+    _e8 = 1.0f;
+    _ec = 1.0f;
     RemainsWaterBulletAction::enter_(params);
 }
 

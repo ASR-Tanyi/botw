@@ -8,7 +8,11 @@ RegistedActorAllDeadCheckBase::RegistedActorAllDeadCheckBase(const InitArg& arg)
 RegistedActorAllDeadCheckBase::~RegistedActorAllDeadCheckBase() = default;
 
 bool RegistedActorAllDeadCheckBase::init_(sead::Heap* heap) {
-    return RegistedActorSetActionBase::init_(heap);
+    if (!RegistedActorSetActionBase::init_(heap))
+        return false;
+
+    _408 = false;
+    return true;
 }
 
 void RegistedActorAllDeadCheckBase::enter_(ksys::act::ai::InlineParamPack* params) {

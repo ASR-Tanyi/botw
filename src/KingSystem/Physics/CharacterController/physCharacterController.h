@@ -11,6 +11,8 @@ public:
     bool sub_7100F5E954();
     void sub_7100F5EC30();
     void sub_7100F5EC44();
+    /// @return false if there is no ground.
+    bool sub_7100F5F234(sead::Vector3f* normal);
     void sub_7100F5F458(int state);
     void sub_7100F5F6FC(const sead::Vector3f& velocity);
     void sub_7100F5F938(const sead::Matrix34f& mtx);
@@ -19,7 +21,9 @@ public:
     void sub_7100F60398(const sead::Vector3f& impulse);
     void sub_7100F60464(const sead::Vector3f& pos);
     void sub_7100F60500(const sead::Matrix34f& mtx);
+    void sub_7100F605F0();
     void sub_7100F60604();
+    void sub_7100F60AE0();
     void disableContactLayer(ContactLayer);
 
     const sead::Vector3f& getGravity() const { return mGravity; }

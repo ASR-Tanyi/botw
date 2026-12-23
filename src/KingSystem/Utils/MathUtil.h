@@ -67,6 +67,11 @@ void projectOnPlane(sead::Vector3f* out, const sead::Vector3f& vec, const sead::
 /// Projects a vector onto a (normalized) direction vector.
 void projectOnDir(sead::Vector3f* out, const sead::Vector3f& vec, const sead::Vector3f& dir);
 /// Returns the absolute value of the dot product.
+/// Calculates the axis and the angle of the rotation from one direction to another.
+/// @param default_axis Used when the directions are parallel.
+void calcRotationAxisAndAngle(sead::Vector3f* axis, f32* angle, const sead::Vector3f& from,
+                              const sead::Vector3f& to, const sead::Vector3f& default_axis);
+
 f32 absDot(const sead::Vector3f& a, const sead::Vector3f& b);
 /// Returns the length of a vector after projecting it onto a plane. See projectOnPlane.
 f32 calcLengthOnPlane(const sead::Vector3f& vec, const sead::Vector3f& normal);

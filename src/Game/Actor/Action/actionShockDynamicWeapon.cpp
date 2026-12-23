@@ -8,6 +8,7 @@ ShockDynamicWeapon::~ShockDynamicWeapon() = default;
 
 void ShockDynamicWeapon::enter_(ksys::act::ai::InlineParamPack* params) {
     Shock::enter_(params);
+    _88 = false;
 }
 
 void ShockDynamicWeapon::leave_() {

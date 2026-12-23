@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionStopCliffTongueAttack.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -16,6 +18,8 @@ void StopCliffTongueAttack::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void StopCliffTongueAttack::leave_() {
     OnCliffWait::leave_();
+    act::removeAtkBodyFromWorldByName(mActor, mRigidName_s);
+    ai::clearBoneControlLookAt(mActor);
 }
 
 void StopCliffTongueAttack::loadParams_() {

@@ -15,7 +15,7 @@ void StrangeBeacon::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void StrangeBeacon::leave_() {
-    ksys::act::ai::Action::leave_();
+    mXLinkHandles.fade();
 }
 
 void StrangeBeacon::loadParams_() {

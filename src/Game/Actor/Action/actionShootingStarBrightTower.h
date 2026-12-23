@@ -5,6 +5,7 @@
 #include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/ActorSystem/actBaseProcHandle.h"
+#include "KingSystem/XLink/xlinkHandles.h"
 
 namespace uking::action {
 
@@ -26,8 +27,7 @@ protected:
     const float* mDisappearDistance_s{};
     // dynamic_param at offset 0x28
     sead::Vector3f* mHitGroundAngle_d{};
-    xlink2::Handle _30;
-    xlink2::Handle _40;
+    ksys::xlink::Handles mXLinkHandles;
     ksys::act::BaseProcHandle _50;
     sead::Vector3f _60 = sead::Vector3f::zero;
     sead::Matrix34f _6c = sead::Matrix34f::ident;

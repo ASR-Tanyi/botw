@@ -271,6 +271,30 @@ void setAngularVelocityPerFrame(ksys::phys::CharacterController* controller,
 void setLinearVelocityPerFrame(ksys::phys::RigidBody* body, const sead::Vector3f& velocity);
 void setAngularVelocityPerFrame(ksys::phys::RigidBody* body, const sead::Vector3f& velocity);
 
+/// These get the rotation of the character controller or the main body if possible.
+void initActorRotationMatrix(sead::Matrix33f* mtx, ksys::act::Actor* actor);
+void getActorRotationMatrix(sead::Matrix33f* mtx, ksys::act::Actor* actor);
+void setCharacterControllerRotationMatrix(const sead::Matrix33f& mtx,
+                                          ksys::phys::CharacterController* controller);
+void rotateMatrixTowardsDir(sead::Matrix33f* mtx, const sead::Vector3f& dir,
+                            const sead::Vector3f& up, f32 ratio, f32 max, f32 min, bool x);
+// These are identical to the functions above.
+void initActorRotationMatrix2(sead::Matrix33f* mtx, ksys::act::Actor* actor);
+void getActorRotationMatrix2(sead::Matrix33f* mtx, ksys::act::Actor* actor);
+void setCharacterControllerRotationMatrix2(const sead::Matrix33f& mtx,
+                                           ksys::phys::CharacterController* controller);
+void rotateMatrixTowardsDir2(sead::Matrix33f* mtx, const sead::Vector3f& dir,
+                             const sead::Vector3f& up, f32 ratio, f32 max, f32 min, bool x);
+
+void setCharacterControllerFrontDir(ksys::phys::CharacterController* controller,
+                                    const sead::Vector3f& dir);
+void setCharacterControllerMoveSpeedPerFrame(ksys::phys::CharacterController* controller,
+                                             f32 speed);
+void dampCharacterControllerLinearVelocity(ksys::phys::CharacterController* controller, f32 ratio);
+/// Does not change the velocity along the specified direction.
+void dampCharacterControllerVelocityExceptAlongDir(ksys::phys::CharacterController* controller,
+                                                   const sead::Vector3f& dir, f32 ratio);
+
 ksys::phys::SystemGroupHandler* getActorGroupHandler(ksys::act::BaseProcLink* link,
                                                      ksys::phys::ContactLayerType type);
 ksys::phys::SystemGroupHandler*

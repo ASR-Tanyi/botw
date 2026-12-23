@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionOnCliffTurn.h"
+#include "Game/Actor/actActorUtil.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
@@ -29,6 +30,19 @@ void OnCliffTurn::loadParams_() {
 
 void OnCliffTurn::calc_() {
     TurnBase::calc_();
+}
+
+void OnCliffTurn::getUpDir(sead::Vector3f* dir) {
+    mActor->getMtx().getBase(*dir, 1);
+}
+
+void OnCliffTurn::getFrontDir(sead::Vector3f* dir) {
+    mActor->getMtx().getBase(*dir, 2);
+}
+
+void OnCliffTurn::applyPosReduceRatio(f32 ratio) {
+    if (auto* controller = mActor->getCharacterController())
+        act::dampCharacterControllerLinearVelocity(controller, ratio);
 }
 
 }  // namespace uking::action

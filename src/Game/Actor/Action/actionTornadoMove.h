@@ -2,6 +2,7 @@
 
 #include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/System/Timer.h"
 
 namespace uking::action {
@@ -39,7 +40,7 @@ protected:
     f32 _70 = 0;
     sead::Matrix34f _74;
     ksys::Timer _a4;
-    void* _b0{};
+    ksys::phys::RigidBody* mBody{};
 };
 
 }  // namespace uking::action

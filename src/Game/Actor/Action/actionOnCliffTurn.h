@@ -18,6 +18,10 @@ public:
 
 protected:
     void calc_() override;
+    void applyPosReduceRatio(f32 ratio) override;
+    void getUpDir(sead::Vector3f* dir) override;
+    void getFrontDir(sead::Vector3f* dir) override;
+    void adjustTargetDir(sead::Vector3f* dir) override;
 
     // static_param at offset 0x90
     sead::SafeString mASName_s{};

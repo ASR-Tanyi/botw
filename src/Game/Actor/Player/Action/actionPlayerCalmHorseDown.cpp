@@ -11,7 +11,9 @@ bool PlayerCalmHorseDown::init_(sead::Heap* heap) {
 }
 
 void PlayerCalmHorseDown::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mFlags.reset(Flag::Changeable);
+    _38 = 0;
+    _3c = 0;
 }
 
 void PlayerCalmHorseDown::leave_() {

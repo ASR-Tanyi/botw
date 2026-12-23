@@ -12,6 +12,7 @@ bool StopJump::init_(sead::Heap* heap) {
 
 void StopJump::enter_(ksys::act::ai::InlineParamPack* params) {
     StopBase::enter_(params);
+    mState = 0;
 }
 
 void StopJump::leave_() {

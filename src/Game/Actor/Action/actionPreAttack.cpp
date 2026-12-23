@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionPreAttack.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -15,7 +16,7 @@ void PreAttack::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PreAttack::leave_() {
-    ksys::act::ai::Action::leave_();
+    ai::removeDamageCallback(mActor, &mDamageCallback);
 }
 
 void PreAttack::loadParams_() {

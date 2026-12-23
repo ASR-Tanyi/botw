@@ -12,6 +12,7 @@ bool SpinFlyAttack::init_(sead::Heap* heap) {
 
 void SpinFlyAttack::enter_(ksys::act::ai::InlineParamPack* params) {
     LinearFlyAttack::enter_(params);
+    mRotSpeed.value = mRotSpeed.prev_value = 0;
 }
 
 void SpinFlyAttack::leave_() {
@@ -24,6 +25,8 @@ void SpinFlyAttack::loadParams_() {
 }
 
 void SpinFlyAttack::calc_() {
+    mRotSpeed.lerp(*mRotSpeed_s, 0.5f);
+    mRotSpeed.updateStats();
     LinearFlyAttack::calc_();
 }
 

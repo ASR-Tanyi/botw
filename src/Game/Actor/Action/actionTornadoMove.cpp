@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionTornadoMove.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -15,7 +16,11 @@ void TornadoMove::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void TornadoMove::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (!mBody || !mBody->isAddedToWorld())
+        return;
+
+    mBody->removeFromWorld();
+    mBody = nullptr;
 }
 
 void TornadoMove::loadParams_() {

@@ -16,7 +16,8 @@ void RemainElectricCannonBeamFire::enter_(ksys::act::ai::InlineParamPack* params
 }
 
 void RemainElectricCannonBeamFire::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (mBody && mBody->isAddedToWorld())
+        mBody->removeFromWorld();
 }
 
 void RemainElectricCannonBeamFire::loadParams_() {

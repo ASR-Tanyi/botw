@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionLevelFlyRise.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -13,7 +14,7 @@ void LevelFlyRise::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void LevelFlyRise::leave_() {
-    ksys::act::ai::Action::leave_();
+    mCCAccessor.resetMotionType(mActor->getCharacterController());
 }
 
 void LevelFlyRise::loadParams_() {

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -29,7 +30,7 @@ protected:
     // dynamic_param at offset 0x40
     sead::Vector3f* mSafePos_d{};
     f32 _48 = 0;
-    void* _50{};
+    ksys::phys::RigidBody* mBody{};
     s32 _58 = 0;
 };
 

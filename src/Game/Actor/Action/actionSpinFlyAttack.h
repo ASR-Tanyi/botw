@@ -22,7 +22,7 @@ protected:
 
     // static_param at offset 0xd8
     const float* mRotSpeed_s{};
-    ksys::VFRValue _e0;
+    ksys::VFRValue mRotSpeed;
 };
 
 }  // namespace uking::action

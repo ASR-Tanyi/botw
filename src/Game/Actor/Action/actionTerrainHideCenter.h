@@ -17,6 +17,8 @@ public:
 
 protected:
     void calc_() override;
+
+    bool mIsHidden = false;
 };
 
 }  // namespace uking::action

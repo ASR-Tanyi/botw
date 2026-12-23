@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionMoveToTargetDir.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -16,6 +18,8 @@ void MoveToTargetDir::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void MoveToTargetDir::leave_() {
     MoveToTargetBase::leave_();
+    if (auto* body = mActor->getMainBody())
+        body->changeMotionType(ksys::phys::MotionType::Dynamic);
 }
 
 void MoveToTargetDir::loadParams_() {

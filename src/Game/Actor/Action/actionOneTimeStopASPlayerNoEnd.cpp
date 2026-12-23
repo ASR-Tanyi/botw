@@ -12,6 +12,7 @@ bool OneTimeStopASPlayerNoEnd::init_(sead::Heap* heap) {
 
 void OneTimeStopASPlayerNoEnd::enter_(ksys::act::ai::InlineParamPack* params) {
     StopASPlay::enter_(params);
+    mFlags.reset(Flag::Changeable);
 }
 
 void OneTimeStopASPlayerNoEnd::leave_() {

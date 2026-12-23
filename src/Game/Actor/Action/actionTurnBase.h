@@ -18,6 +18,11 @@ public:
 
 protected:
     void calc_() override;
+    virtual void applyPosReduceRatio(f32 ratio);
+    virtual void getUpDir(sead::Vector3f* dir);
+    virtual void getFrontDir(sead::Vector3f* dir);
+    virtual void adjustTargetDir(sead::Vector3f* dir);
+    virtual bool canFinish() { return true; }
 
     // static_param at offset 0x20
     const float* mRotSpd_s{};
