@@ -2,6 +2,7 @@
 #include <container/seadSafeArray.h>
 #include <math/seadMathCalcCommon.h>
 #include <random/seadGlobalRandom.h>
+#include "KingSystem/ActorSystem/Attention/actAttention.h"
 #include "KingSystem/ActorSystem/Profiles/actRopeBase.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
@@ -457,6 +458,12 @@ bool isHorseProfile(BaseProcLink* link) {
     return isHorseProfile(getAccessor(link));
 }
 
+bool isAttClientEnabled(Actor* actor, const sead::SafeString& client) {
+    if (!actor || !actor->getAttention())
+        return false;
+    return actor->getAttention()->isClientEnabled(client);
+}
+
 bool isGrabAttClientEnabled(void*, BaseProcLink* link) {
     return getAccessor(link).isAttClientEnabled("Grab");
 }
@@ -554,6 +561,55 @@ void getRevivalGridPosition(const sead::Vector3f& pos, int* col1, int* row1, int
         *row1 = row - 1;
         *row2 = row;
     }
+}
+
+bool enableAttClient(Actor* actor, const sead::SafeString& client) {
+    if (!actor || !actor->getAttention())
+        return false;
+    return actor->getAttention()->enableClient(client);
+}
+
+bool disableAttClient(Actor* actor, const sead::SafeString& client) {
+    if (!actor || !actor->getAttention())
+        return false;
+    return actor->getAttention()->disableClient(client);
+}
+
+void enableAllAttClients(Actor* actor) {
+    if (actor && actor->getAttention())
+        actor->getAttention()->enableAllClients();
+}
+
+void disableAllAttClients(Actor* actor) {
+    if (actor && actor->getAttention())
+        actor->getAttention()->disableAllClients();
+}
+
+AttClient* getAttClientByName(Actor* actor, const sead::SafeString& client) {
+    if (!actor || !actor->getAttention())
+        return nullptr;
+    return actor->getAttention()->getClientByName(client);
+}
+
+const AttClient* getAttClientByName(const Actor* actor, const sead::SafeString& client) {
+    if (!actor)
+        return nullptr;
+    const Attention* attention = actor->getAttention();
+    return attention ? attention->getClientByName(client) : nullptr;
+}
+
+void setEnabledTalkAndLockOn(Actor* actor, bool enabled) {
+    if (!actor || !actor->getAttention())
+        return;
+
+    auto* talk = actor->getAttention()->getClientByName("Talk");
+    auto* lock_on = actor->getAttention()->getClientByName("LockOn");
+    if (!talk)
+        return;
+
+    talk->setEnabled(enabled);
+    if (lock_on)
+        lock_on->setEnabled(enabled);
 }
 
 bool getSameGroupActorName(sead::SafeString* name, BaseProcLink* link) {

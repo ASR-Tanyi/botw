@@ -20,6 +20,7 @@ namespace ksys::act {
 
 class Actor;
 class ActorLinkConstDataAccess;
+class AttClient;
 class BaseProcLink;
 
 enum class ArrowType {
@@ -163,6 +164,14 @@ bool isAirOctaWoodPlatformDlc(const sead::SafeString& name);
 const sead::SafeString& getDefaultDropActor();
 
 void getRevivalGridPosition(const sead::Vector3f& pos, int* col1, int* row1, int* col2, int* row2);
+
+bool enableAttClient(Actor* actor, const sead::SafeString& client);
+bool disableAttClient(Actor* actor, const sead::SafeString& client);
+void enableAllAttClients(Actor* actor);
+void disableAllAttClients(Actor* actor);
+AttClient* getAttClientByName(Actor* actor, const sead::SafeString& client);
+const AttClient* getAttClientByName(const Actor* actor, const sead::SafeString& client);
+void setEnabledTalkAndLockOn(Actor* actor, bool enabled);
 
 bool getSameGroupActorName(sead::SafeString* name, BaseProcLink* link);
 bool getSameGroupActorName(sead::SafeString* name, Actor* actor);

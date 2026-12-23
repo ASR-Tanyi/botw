@@ -364,6 +364,13 @@ void ActorLinkConstDataAccess::setThisActorAsChild(BaseProc* parent, bool delete
     parent->setConnectedCalcChild(actor, delete_child_on_delete);
 }
 
+bool ActorLinkConstDataAccess::isAttClientEnabled(const sead::SafeString& client) const {
+    auto* actor = getActor();
+    if (!actor)
+        return false;
+    return act::isAttClientEnabled(actor, client);
+}
+
 bool ActorLinkConstDataAccess::isFlyingBalloon() const {
     auto* actor = getActor();
     if (!actor)

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <prim/seadEnum.h>
+#include <prim/seadSafeString.h>
 
 namespace ksys::act {
 
@@ -66,5 +67,24 @@ enum class AttActionCode {
 SEAD_ENUM(AttActionType, None,Talk,Listen,Awake,Grab,Open,Pick,Catch,CheckCatch,CatchWeapon,Skin,Sleep,Sit,Lumber,Pushpull,Read,Check,Boot,BootPStop,Leave,Remind,Buy,Ride,Wakeboard,WakeboardRide,RideRito,RideZora,Cook,KillTime,Display,DisplayBow,DisplayShield,PickUp,Pray,PullOut,Waterfall,CommandWait,CommandCome,Thrust,Put,PickToEvent,Dummy)
 SEAD_ENUM(AttPriorityType, Default,Enemy,Npc,Obj,ObjLow,ObjMiddle,ObjHigh,Bullet)
 // clang-format on
+
+// TODO: incomplete
+class AttClient {
+public:
+    void setEnabled(bool enabled);
+};
+
+// TODO: incomplete
+class Attention {
+public:
+    const AttClient* getClientByName(const sead::SafeString& name) const;
+    AttClient* getClientByName(const sead::SafeString& name);
+
+    bool isClientEnabled(const sead::SafeString& name) const;
+    bool enableClient(const sead::SafeString& name);
+    bool disableClient(const sead::SafeString& name);
+    void enableAllClients();
+    void disableAllClients();
+};
 
 }  // namespace ksys::act
