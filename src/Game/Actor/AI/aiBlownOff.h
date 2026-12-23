@@ -9,6 +9,10 @@ class BlownOff : public ksys::act::ai::Ai {
 public:
     explicit BlownOff(const InitArg& arg);
 
+    bool isFinished() const override {
+        return mFlags.isOn(Flag::Finished) ||
+               (isCurrentChild("起き上がり") && getCurrentChild()->isFinished());
+    }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

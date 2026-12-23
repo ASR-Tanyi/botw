@@ -10,6 +10,7 @@ public:
     explicit NPCRoot(const InitArg& arg);
     ~NPCRoot() override;
 
+    bool hasPreDeleteCb() override { return true; }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void calc_() override;

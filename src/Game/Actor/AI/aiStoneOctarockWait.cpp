@@ -23,4 +23,8 @@ void StoneOctarockWait::loadParams_() {
     getStaticParam(&mNoticeTerrorLevel_s, "NoticeTerrorLevel");
 }
 
+bool StoneOctarockWait::isChangeable() const {
+    return getCurrentChild()->isChangeable() && isCurrentChild("通常");
+}
+
 }  // namespace uking::ai

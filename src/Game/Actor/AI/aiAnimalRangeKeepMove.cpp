@@ -28,4 +28,8 @@ void AnimalRangeKeepMove::loadParams_() {
     getStaticParam(&mBattleEndDist_s, "BattleEndDist");
 }
 
+bool AnimalRangeKeepMove::isChangeable() const {
+    return ksys::act::ai::Ai::isChangeable();
+}
+
 }  // namespace uking::ai

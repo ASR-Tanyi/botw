@@ -21,4 +21,14 @@ void EnemyPursuingAttackCheck::loadParams_() {
     getStaticParam(&mAttackAng_s, "AttackAng");
 }
 
+bool EnemyPursuingAttackCheck::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (isCurrentChild("通常戦闘") && getCurrentChild()->isFinished());
+}
+
+bool EnemyPursuingAttackCheck::isFailed() const {
+    return mFlags.isOn(Flag::Failed) ||
+           (isCurrentChild("通常戦闘") && getCurrentChild()->isFailed());
+}
+
 }  // namespace uking::ai

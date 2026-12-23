@@ -10,6 +10,14 @@ public:
     explicit EnemySearchHorse(const InitArg& arg);
     ~EnemySearchHorse() override;
 
+    bool isFailed() const override {
+        return mFlags.isOn(Flag::Failed) ||
+               (isCurrentChild("馬未発見") && getCurrentChild()->isFailed());
+    }
+    bool isFinished() const override {
+        return mFlags.isOn(Flag::Finished) ||
+               (isCurrentChild("馬未発見") && getCurrentChild()->isFinished());
+    }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

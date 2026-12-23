@@ -10,6 +10,13 @@ void GuardianMiniGuardSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void GuardianMiniGuardSelect::calc_() {
+    if (getCurrentChild()->isFinished())
+        setFinished();
+    else if (getCurrentChild()->isFailed())
+        setFailed();
+}
+
 void GuardianMiniGuardSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

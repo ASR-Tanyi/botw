@@ -28,4 +28,9 @@ void SeqThreeAction::loadParams_() {
     getStaticParam(&mIsNoChangeable_s, "IsNoChangeable");
 }
 
+bool SeqThreeAction::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (isCurrentChild("後行動") && getCurrentChild()->isFinished());
+}
+
 }  // namespace uking::ai

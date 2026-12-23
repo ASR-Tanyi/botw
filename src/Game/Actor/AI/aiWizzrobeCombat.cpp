@@ -14,6 +14,13 @@ void WizzrobeCombat::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+bool WizzrobeCombat::isChangeable() const {
+    if (ksys::act::ai::Ai::isChangeable())
+        return true;
+    const auto* child = getCurrentChild();
+    return child->isFinished() || child->isFailed();
+}
+
 void WizzrobeCombat::leave_() {
     ksys::act::ai::Ai::leave_();
 }

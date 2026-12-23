@@ -10,4 +10,14 @@ void TargetDirLRSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void TargetDirLRSelect::calc_() {
+    const auto* child = getCurrentChild();
+    if (child->isFinished() || child->isFailed()) {
+        if (getCurrentChild()->isFinished())
+            setFinished();
+        else
+            setFailed();
+    }
+}
+
 }  // namespace uking::ai

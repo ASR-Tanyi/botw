@@ -10,6 +10,10 @@ public:
     explicit ViewWait(const InitArg& arg);
     ~ViewWait() override;
 
+    bool isFinished() const override {
+        return mFlags.isOn(Flag::Finished) ||
+               (isCurrentChild("待機") && getCurrentChild()->isFinished());
+    }
     bool isChangeable() const override { return getCurrentChild()->isChangeable(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void calc_() override;

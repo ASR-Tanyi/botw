@@ -11,7 +11,10 @@ bool MimicFlagSelect::init_(sead::Heap* heap) {
 }
 
 void MimicFlagSelect::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    if (*mIsMimicry_m)
+        changeChild("擬態", params);
+    else
+        changeChild("通常", params);
 }
 
 void MimicFlagSelect::calc_() {}

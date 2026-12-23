@@ -10,6 +10,13 @@ void SetPartBind::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void SetPartBind::calc_() {
+    if (getCurrentChild()->isFinished())
+        setFinished();
+    else if (getCurrentChild()->isFailed())
+        setFailed();
+}
+
 void SetPartBind::leave_() {
     ksys::act::ai::Ai::leave_();
 }

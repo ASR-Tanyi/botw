@@ -12,7 +12,7 @@ bool SignalSendingMagneStickAcceptor::init_(sead::Heap* heap) {
 }
 
 void SignalSendingMagneStickAcceptor::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeChild("抜けた");
 }
 
 void SignalSendingMagneStickAcceptor::leave_() {

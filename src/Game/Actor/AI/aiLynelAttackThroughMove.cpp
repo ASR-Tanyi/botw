@@ -29,6 +29,11 @@ void LynelAttackThroughMove::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool LynelAttackThroughMove::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (isCurrentChild("通り過ぎ") && getCurrentChild()->isFinished());
+}
+
 bool LynelAttackThroughMove::isFailed() const {
     return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
 }

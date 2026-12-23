@@ -7,7 +7,7 @@ MimicryResetCheck::MimicryResetCheck(const InitArg& arg) : ksys::act::ai::Ai(arg
 MimicryResetCheck::~MimicryResetCheck() = default;
 
 void MimicryResetCheck::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeChild("行動", params);
 }
 
 void MimicryResetCheck::leave_() {

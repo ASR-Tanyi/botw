@@ -18,6 +18,10 @@ void PlayerLadder::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+bool PlayerLadder::isChangeable() const {
+    return isCurrentChild("登り終わり") && getCurrentChild()->isChangeable();
+}
+
 void PlayerLadder::loadParams_() {
     getStaticParam(&mLadderToClimbTime_s, "LadderToClimbTime");
 }

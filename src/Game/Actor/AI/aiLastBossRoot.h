@@ -10,6 +10,7 @@ public:
     explicit LastBossRoot(const InitArg& arg);
     ~LastBossRoot() override;
 
+    bool hasPreDeleteCb() override { return true; }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

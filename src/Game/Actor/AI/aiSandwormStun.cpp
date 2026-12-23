@@ -11,7 +11,7 @@ bool SandwormStun::init_(sead::Heap* heap) {
 }
 
 void SandwormStun::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeChild("気絶");
 }
 
 void SandwormStun::leave_() {

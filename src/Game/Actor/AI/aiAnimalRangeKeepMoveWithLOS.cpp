@@ -30,4 +30,8 @@ void AnimalRangeKeepMoveWithLOS::loadParams_() {
     getStaticParam(&mDistFailOnUnreachablePath_s, "DistFailOnUnreachablePath");
 }
 
+bool AnimalRangeKeepMoveWithLOS::isChangeable() const {
+    return ksys::act::ai::Ai::isChangeable();
+}
+
 }  // namespace uking::ai

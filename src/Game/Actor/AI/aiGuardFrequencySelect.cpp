@@ -10,6 +10,16 @@ void GuardFrequencySelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void GuardFrequencySelect::calc_() {
+    const auto* child = getCurrentChild();
+    if (child->isFinished() || child->isFailed()) {
+        if (getCurrentChild()->isFinished())
+            setFinished();
+        else
+            setFailed();
+    }
+}
+
 void GuardFrequencySelect::loadParams_() {}
 
 }  // namespace uking::ai

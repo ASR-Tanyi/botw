@@ -10,6 +10,13 @@ void AroundEnemyCheckSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void AroundEnemyCheckSelect::calc_() {
+    if (getCurrentChild()->isFinished())
+        setFinished();
+    else if (getCurrentChild()->isFailed())
+        setFailed();
+}
+
 void AroundEnemyCheckSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

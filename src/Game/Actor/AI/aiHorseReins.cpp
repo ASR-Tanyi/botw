@@ -5,7 +5,7 @@ namespace uking::ai {
 HorseReins::HorseReins(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
 void HorseReins::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeChild("再生");
 }
 
 void HorseReins::calc_() {}

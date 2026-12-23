@@ -22,4 +22,9 @@ bool EnemyBaseArrowAttack::isChangeable() const {
     return getCurrentChild()->isChangeable();
 }
 
+bool EnemyBaseArrowAttack::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (getCurrentChild()->isFinished() && isCurrentChild("攻撃"));
+}
+
 }  // namespace uking::ai

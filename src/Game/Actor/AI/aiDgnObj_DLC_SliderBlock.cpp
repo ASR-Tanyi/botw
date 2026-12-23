@@ -18,6 +18,10 @@ void DgnObj_DLC_SliderBlock::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+bool DgnObj_DLC_SliderBlock::updateForPreDelete() {
+    return true;
+}
+
 void DgnObj_DLC_SliderBlock::loadParams_() {}
 
 }  // namespace uking::ai

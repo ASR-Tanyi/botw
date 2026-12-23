@@ -16,4 +16,9 @@ void JumpAttack::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool JumpAttack::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (isCurrentChild("攻撃") && getCurrentChild()->isFinished());
+}
+
 }  // namespace uking::ai

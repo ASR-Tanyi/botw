@@ -11,7 +11,7 @@ bool GanonRecognizeRoot::init_(sead::Heap* heap) {
 }
 
 void GanonRecognizeRoot::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeChild("後半");
 }
 
 void GanonRecognizeRoot::leave_() {

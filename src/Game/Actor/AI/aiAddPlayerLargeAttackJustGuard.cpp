@@ -10,7 +10,7 @@ bool AddPlayerLargeAttackJustGuard::init_(sead::Heap* heap) {
 }
 
 void AddPlayerLargeAttackJustGuard::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeChild("行動");
 }
 
 void AddPlayerLargeAttackJustGuard::leave_() {

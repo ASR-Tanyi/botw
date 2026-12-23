@@ -11,6 +11,7 @@ public:
     explicit AssassinRoot(const InitArg& arg);
     ~AssassinRoot() override;
 
+    bool hasPreDeleteCb() override { return true; }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

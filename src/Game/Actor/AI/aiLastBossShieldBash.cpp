@@ -23,4 +23,9 @@ void LastBossShieldBash::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool LastBossShieldBash::isChangeable() const {
+    const auto* child = getCurrentChild();
+    return child && child->isChangeable();
+}
+
 }  // namespace uking::ai

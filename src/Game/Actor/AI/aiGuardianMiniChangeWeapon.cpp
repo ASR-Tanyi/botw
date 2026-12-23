@@ -26,4 +26,9 @@ void GuardianMiniChangeWeapon::loadParams_() {
     getStaticParam(&mDamageASName_s, "DamageASName");
 }
 
+bool GuardianMiniChangeWeapon::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (isCurrentChild("切替終了") && getCurrentChild()->isFinished());
+}
+
 }  // namespace uking::ai

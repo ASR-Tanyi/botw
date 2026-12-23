@@ -25,4 +25,11 @@ void ForestGiantChanceWait::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool ForestGiantChanceWait::isChangeable() const {
+    if (ksys::act::ai::Ai::isChangeable())
+        return true;
+    const auto* child = getCurrentChild();
+    return child->isFinished() || child->isFailed();
+}
+
 }  // namespace uking::ai

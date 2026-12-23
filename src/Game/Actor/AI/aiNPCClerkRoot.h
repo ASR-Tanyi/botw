@@ -11,6 +11,7 @@ public:
     explicit NPCClerkRoot(const InitArg& arg);
     ~NPCClerkRoot() override;
 
+    bool hasPreDeleteCb() override { return true; }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

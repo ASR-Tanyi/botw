@@ -11,7 +11,7 @@ bool AddViewTarget::init_(sead::Heap* heap) {
 }
 
 void AddViewTarget::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeChild("行動", params);
 }
 
 void AddViewTarget::calc_() {

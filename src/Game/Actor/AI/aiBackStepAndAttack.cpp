@@ -28,6 +28,11 @@ void BackStepAndAttack::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool BackStepAndAttack::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (isCurrentChild("攻撃") && getCurrentChild()->isFinished());
+}
+
 bool BackStepAndAttack::isFailed() const {
     return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
 }

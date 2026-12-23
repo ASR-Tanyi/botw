@@ -22,6 +22,13 @@ void RandomSelectTwoActionBase::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void RandomSelectTwoActionBase::calc_() {
+    if (getCurrentChild()->isFinished())
+        setFinished();
+    else if (getCurrentChild()->isFailed())
+        setFailed();
+}
+
 void RandomSelectTwoActionBase::leave_() {
     ksys::act::ai::Ai::leave_();
 }

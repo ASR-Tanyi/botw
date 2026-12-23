@@ -9,7 +9,7 @@ bool BlownOff::init_(sead::Heap* heap) {
 }
 
 void BlownOff::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeChild("ふっとび", params);
 }
 
 void BlownOff::leave_() {

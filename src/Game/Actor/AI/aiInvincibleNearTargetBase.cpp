@@ -26,4 +26,8 @@ void InvincibleNearTargetBase::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool InvincibleNearTargetBase::isChangeable() const {
+    return getCurrentChild()->isChangeable() && isCurrentChild("通常");
+}
+
 }  // namespace uking::ai

@@ -18,6 +18,10 @@ void HorseLoopTargetAndWaitAI::leave_() {
     HorseLoopTarget::leave_();
 }
 
+bool HorseLoopTargetAndWaitAI::handleMessage_(const ksys::Message& message) {
+    return false;
+}
+
 void HorseLoopTargetAndWaitAI::loadParams_() {
     HorseLoopTarget::loadParams_();
     getStaticParam(&mChangeWaitRate_s, "ChangeWaitRate");

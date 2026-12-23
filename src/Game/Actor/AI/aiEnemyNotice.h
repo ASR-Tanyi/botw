@@ -9,6 +9,12 @@ class EnemyNotice : public ksys::act::ai::Ai {
 public:
     explicit EnemyNotice(const InitArg& arg);
 
+    bool isFailed() const override {
+        return isCurrentChild("追跡") && getCurrentChild()->isFailed();
+    }
+    bool isFinished() const override {
+        return isCurrentChild("追跡") && getCurrentChild()->isFinished();
+    }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

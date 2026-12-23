@@ -16,4 +16,9 @@ bool BokoblinHoldArrow::isChangeable() const {
     return getCurrentChild()->isChangeable();
 }
 
+bool BokoblinHoldArrow::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (getCurrentChild()->isFinished() && isCurrentChild("発射"));
+}
+
 }  // namespace uking::ai

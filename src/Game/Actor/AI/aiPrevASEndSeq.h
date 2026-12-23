@@ -10,6 +10,14 @@ public:
     explicit PrevASEndSeq(const InitArg& arg);
     ~PrevASEndSeq() override;
 
+    bool isFailed() const override {
+        return mFlags.isOn(Flag::Failed) ||
+               (isCurrentChild("行動") && getCurrentChild()->isFailed());
+    }
+    bool isFinished() const override {
+        return mFlags.isOn(Flag::Finished) ||
+               (isCurrentChild("行動") && getCurrentChild()->isFinished());
+    }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

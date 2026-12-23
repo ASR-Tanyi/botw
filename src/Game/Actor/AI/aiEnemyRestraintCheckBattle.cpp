@@ -24,4 +24,13 @@ void EnemyRestraintCheckBattle::loadParams_() {
     getStaticParam(&mIsResetInterval_s, "IsResetInterval");
 }
 
+bool EnemyRestraintCheckBattle::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (isCurrentChild("戦闘") && getCurrentChild()->isFinished());
+}
+
+bool EnemyRestraintCheckBattle::isFailed() const {
+    return mFlags.isOn(Flag::Failed) || (isCurrentChild("戦闘") && getCurrentChild()->isFailed());
+}
+
 }  // namespace uking::ai

@@ -14,6 +14,7 @@ public:
     bool isFinished() const override { return getCurrentChild()->isFinished(); }
     bool isChangeable() const override { return getCurrentChild()->isChangeable(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
+    void calc_() override;
     void leave_() override;
 
 protected:

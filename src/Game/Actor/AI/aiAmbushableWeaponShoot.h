@@ -10,6 +10,12 @@ public:
     explicit AmbushableWeaponShoot(const InitArg& arg);
     ~AmbushableWeaponShoot() override;
 
+    bool isFailed() const override {
+        return getCurrentChild()->isFailed() || mFlags.isOn(Flag::Failed);
+    }
+    bool isFinished() const override {
+        return getCurrentChild()->isFinished() || mFlags.isOn(Flag::Finished);
+    }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

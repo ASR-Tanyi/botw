@@ -12,6 +12,9 @@ public:
 
     bool isFailed() const override { return getCurrentChild()->isFailed(); }
     bool isFinished() const override { return getCurrentChild()->isFinished(); }
+    bool isChangeable() const override {
+        return isCurrentChild("通常") && getCurrentChild()->isChangeable();
+    }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

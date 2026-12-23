@@ -11,7 +11,7 @@ bool SeqIfFailAction::init_(sead::Heap* heap) {
 }
 
 void SeqIfFailAction::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeChild("先行動", params);
 }
 
 void SeqIfFailAction::leave_() {
@@ -20,6 +20,10 @@ void SeqIfFailAction::leave_() {
 
 void SeqIfFailAction::loadParams_() {
     getStaticParam(&mIsEndChangeable_s, "IsEndChangeable");
+}
+
+bool SeqIfFailAction::isFailed() const {
+    return isCurrentChild("先行動失敗") && getCurrentChild()->isFailed();
 }
 
 }  // namespace uking::ai

@@ -29,4 +29,9 @@ void AppearFromTarget::loadParams_() {
     getAITreeVariable(&mIsStopFallCheck_a, "IsStopFallCheck");
 }
 
+bool AppearFromTarget::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (isCurrentChild("湧出") && getCurrentChild()->isFinished());
+}
+
 }  // namespace uking::ai

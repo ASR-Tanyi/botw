@@ -6,6 +6,10 @@ AddCarriedBase::AddCarriedBase(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
 AddCarriedBase::~AddCarriedBase() = default;
 
+bool AddCarriedBase::hasUpdateForPreDeleteCb() {
+    return true;
+}
+
 bool AddCarriedBase::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

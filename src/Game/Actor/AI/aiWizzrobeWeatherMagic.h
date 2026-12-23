@@ -10,6 +10,10 @@ public:
     explicit WizzrobeWeatherMagic(const InitArg& arg);
     ~WizzrobeWeatherMagic() override;
 
+    bool isFinished() const override {
+        return mFlags.isOn(Flag::Finished) ||
+               (isCurrentChild("発動") && getCurrentChild()->isFinished());
+    }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

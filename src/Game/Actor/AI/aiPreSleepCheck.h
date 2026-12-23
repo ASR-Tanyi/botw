@@ -10,6 +10,12 @@ public:
     explicit PreSleepCheck(const InitArg& arg);
     ~PreSleepCheck() override;
 
+    bool isFailed() const override {
+        return isCurrentChild("睡眠") && getCurrentChild()->isFailed();
+    }
+    bool isFinished() const override {
+        return isCurrentChild("睡眠") && getCurrentChild()->isFinished();
+    }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

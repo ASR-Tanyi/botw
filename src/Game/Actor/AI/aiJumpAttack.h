@@ -9,6 +9,7 @@ class JumpAttack : public ksys::act::ai::Ai {
 public:
     explicit JumpAttack(const InitArg& arg);
 
+    bool isFinished() const override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

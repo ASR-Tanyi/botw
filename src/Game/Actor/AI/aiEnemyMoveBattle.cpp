@@ -21,4 +21,9 @@ void EnemyMoveBattle::loadParams_() {
     getStaticParam(&mMoveDist_s, "MoveDist");
 }
 
+bool EnemyMoveBattle::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (getCurrentChild()->isFinished() && isCurrentChild("戦闘攻撃"));
+}
+
 }  // namespace uking::ai

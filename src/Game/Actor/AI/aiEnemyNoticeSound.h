@@ -10,6 +10,10 @@ public:
     explicit EnemyNoticeSound(const InitArg& arg);
     ~EnemyNoticeSound() override;
 
+    bool isFinished() const override {
+        return mFlags.isOn(Flag::Finished) ||
+               (isCurrentChild("行動") && getCurrentChild()->isFinished());
+    }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void calc_() override;
     void leave_() override;

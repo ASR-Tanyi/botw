@@ -11,7 +11,7 @@ bool SeqGroundHit::init_(sead::Heap* heap) {
 }
 
 void SeqGroundHit::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeChild("空中", params);
 }
 
 void SeqGroundHit::leave_() {

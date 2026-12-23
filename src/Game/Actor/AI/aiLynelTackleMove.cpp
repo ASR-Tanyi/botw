@@ -25,6 +25,11 @@ void LynelTackleMove::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool LynelTackleMove::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (isCurrentChild("通り過ぎ") && getCurrentChild()->isFinished());
+}
+
 bool LynelTackleMove::isFailed() const {
     return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
 }
