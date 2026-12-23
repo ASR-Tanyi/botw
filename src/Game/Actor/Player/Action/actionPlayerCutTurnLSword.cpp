@@ -1,4 +1,7 @@
 #include "Game/Actor/Player/Action/actionPlayerCutTurnLSword.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/actWeapon.h"
 
 namespace uking::action {
 
@@ -9,7 +12,14 @@ void PlayerCutTurnLSword::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerCutTurnLSword::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_c4c.reset(0x20);
+    getPlayer()->_14c0 = false;
+    getPlayer()->_1de8.reset(5.0f);
+    auto* actor = mActor;
+    const s32 weapon_idx = act::getPlayerSwordSlotIndex(actor);
+    act::WeaponAttackRequest request;
+    request.type = 1;
+    ai::setEquippedWeaponAttackRequest(actor, weapon_idx, request);
 }
 
 void PlayerCutTurnLSword::loadParams_() {

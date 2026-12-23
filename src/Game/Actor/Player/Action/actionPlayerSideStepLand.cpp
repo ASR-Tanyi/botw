@@ -9,7 +9,7 @@ void PlayerSideStepLand::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerSideStepLand::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_1d70.reset(0);
 }
 
 void PlayerSideStepLand::calc_() {

@@ -14,9 +14,11 @@ public:
     void leave_() override;
     void loadParams_() override;
     bool isChangeable() const override { return true; }
+    bool isFinished() const override;
 
 protected:
     void calc_() override;
+    bool isBackJumpASFinished() const;
 
     // static_param at offset 0x20
     const float* mBJSpeedF_s{};

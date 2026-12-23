@@ -3,6 +3,8 @@
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
 #include <prim/seadSafeString.h>
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Map/mapObject.h"
 
 namespace al {
 class ByamlIter;
@@ -95,6 +97,14 @@ ArrowType arrowTypeFromString(const sead::SafeString& name);
 
 ZukanType getZukanType(al::ByamlIter* iter);
 ZukanType getZukanType(Actor* actor);
+
+/// Checks whether an actor is being controlled by an event.
+inline bool isInDemoMaybe(const Actor* actor) {
+    if (actor->get1a0())
+        return true;
+    const auto* object = actor->getMapObject();
+    return object && object->getFlags0().isOn(map::Object::Flag0::_20000);
+}
 
 bool isPlayerProfile(const ActorLinkConstDataAccess& accessor);
 bool isPlayerProfile(Actor* actor);

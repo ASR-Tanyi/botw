@@ -5,7 +5,14 @@ namespace uking::action {
 PlayerDestinationMove::PlayerDestinationMove(const InitArg& arg) : PlayerGuidedMove(arg) {}
 
 void PlayerDestinationMove::enter_(ksys::act::ai::InlineParamPack* params) {
+    const sead::Vector3f dest_pos{*mDestPosX_d, *mDestPosY_d, *mDestPosZ_d};
+    mOffset = dest_pos - getPlayer()->mPos;
     PlayerGuidedMove::enter_(params);
+}
+
+bool PlayerDestinationMove::getTargetPos(sead::Vector3f* pos) const {
+    pos->set(*mDestPosX_d, *mDestPosY_d, *mDestPosZ_d);
+    return true;
 }
 
 void PlayerDestinationMove::leave_() {

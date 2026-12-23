@@ -18,6 +18,9 @@ public:
 
 protected:
     void calc_() override;
+    void updateAnimation() override;
+    bool isAnimFinished() override;
+    bool usesPartBind() override { return *mUsePartBind_d; }
 
     // dynamic_param at offset 0x40
     bool* mIsWaitASFinish_d{};

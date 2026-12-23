@@ -11,7 +11,9 @@ void PlayerCutReverse::enter_(ksys::act::ai::InlineParamPack* params) {
 void PlayerCutReverse::leave_() {}
 
 void PlayerCutReverse::calc_() {
-    PlayerAction::calc_();
+    getPlayer()->applyAnimDrivenVelocityToMove();
+    checkASFinishedOrHoldEvent();
+    getPlayer()->actionCommon();
 }
 
 }  // namespace uking::action

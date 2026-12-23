@@ -9,7 +9,7 @@ void PlayerBackJumpLand::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerBackJumpLand::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_1d70.reset(0);
 }
 
 void PlayerBackJumpLand::calc_() {

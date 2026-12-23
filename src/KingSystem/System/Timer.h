@@ -13,7 +13,8 @@ struct Timer {
     Timer& operator=(const Timer&) = default;
 
     void reset(f32 value_, f32 rate_ = -1.0) {
-        value = previous_value = value_;
+        value = value_;
+        previous_value = value_;
         rate = rate_;
     }
 

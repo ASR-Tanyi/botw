@@ -17,6 +17,9 @@ public:
 
 protected:
     void calc_() override;
+    virtual void updateAnimation();
+    virtual bool isAnimFinished() { return true; }
+    virtual bool usesPartBind() { return true; }
 
     // dynamic_param at offset 0x20
     float* mDestPosX_d{};
@@ -24,7 +27,7 @@ protected:
     float* mDestPosY_d{};
     // dynamic_param at offset 0x30
     float* mDestPosZ_d{};
-    f32 mYaw = 0;
+    act::AngleIdx mYaw;
 };
 
 }  // namespace uking::action

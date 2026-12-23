@@ -26,4 +26,10 @@ void PlayerBackJump::calc_() {
     PlayerAction::calc_();
 }
 
+bool PlayerBackJump::isFinished() const {
+    if (getPlayer()->isSurfingOnGround())
+        return isBackJumpASFinished();
+    return false;
+}
+
 }  // namespace uking::action

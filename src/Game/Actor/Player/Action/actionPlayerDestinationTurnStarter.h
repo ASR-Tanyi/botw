@@ -19,8 +19,11 @@ public:
 
 protected:
     void calc_() override;
+    virtual void updateAnimation();
+    virtual bool isAnimFinished() { return true; }
+    virtual bool usesPartBind() { return true; }
 
-    f32 mYaw = 0;
+    act::AngleIdx mYaw;
     ksys::act::BaseProcLink _28;
 };
 

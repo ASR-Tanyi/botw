@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerDestinationTurnWithAnim.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
 
 namespace uking::action {
 
@@ -28,6 +29,12 @@ void PlayerDestinationTurnWithAnim::loadParams_() {
 
 void PlayerDestinationTurnWithAnim::calc_() {
     PlayerDestinationTurn::calc_();
+}
+
+bool PlayerDestinationTurnWithAnim::isAnimFinished() {
+    if (*mIsWaitASFinish_d)
+        return mActor->getASList()->isFinishedMaybe(0, 0);
+    return true;
 }
 
 }  // namespace uking::action

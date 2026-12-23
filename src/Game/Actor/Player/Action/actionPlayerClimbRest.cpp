@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerClimbRest.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::action {
 
@@ -18,6 +19,10 @@ void PlayerClimbRest::loadParams_() {
 
 void PlayerClimbRest::calc_() {
     PlayerAction::calc_();
+}
+
+bool PlayerClimbRest::handleMessage_(const ksys::Message& message) {
+    return message.getType() == ksys::MessageType(0x7800005);
 }
 
 }  // namespace uking::action

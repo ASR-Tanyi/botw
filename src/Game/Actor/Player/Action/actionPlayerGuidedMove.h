@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool getTargetPos(sead::Vector3f* pos) const { return false; }
 
     // static_param at offset 0x20
     const float* mDecSpdDist_s{};
@@ -30,7 +31,7 @@ protected:
     f32 _40 = 99999.0f;
     s32 _44 = 0;
     bool _48 = true;
-    sead::Vector3f _4c = sead::Vector3f::zero;
+    sead::Vector3f mOffset = sead::Vector3f::zero;
 };
 
 }  // namespace uking::action

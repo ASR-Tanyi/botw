@@ -9,7 +9,7 @@ void PlayerDamage::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerDamage::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->stopMoving();
 }
 
 void PlayerDamage::loadParams_() {
@@ -32,7 +32,11 @@ void PlayerDamage::loadParams_() {
 }
 
 void PlayerDamage::calc_() {
-    PlayerAction::calc_();
+    if (!getPlayer()->stillAliveImpl())
+        event::callPlayerGameOverDemo(getPlayer());
+    getPlayer()->mMoveSpeed.chase(0, getPlayer()->_1800);
+    checkASFinishedOrHoldEvent();
+    getPlayer()->actionCommon();
 }
 
 }  // namespace uking::action

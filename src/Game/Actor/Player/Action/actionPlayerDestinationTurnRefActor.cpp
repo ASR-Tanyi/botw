@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerDestinationTurnRefActor.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
 
 namespace uking::action {
 
@@ -18,7 +19,15 @@ void PlayerDestinationTurnRefActor::loadParams_() {
 }
 
 void PlayerDestinationTurnRefActor::calc_() {
-    PlayerAction::calc_();
+    if (getPlayer()->setYawMtx(mYaw, -1, -1, -1.0f) && isAnimFinished())
+        setFinished();
+    getPlayer()->stopMoving();
+    getPlayer()->actionCommon();
+}
+
+void PlayerDestinationTurnRefActor::updateAnimation() {
+    if (mActor->getASList()->getCurrentASName(0, 0) != "DemoWait")
+        getPlayer()->switchToAnimSequenceMaybe("DemoWait", true, -1.0f);
 }
 
 }  // namespace uking::action

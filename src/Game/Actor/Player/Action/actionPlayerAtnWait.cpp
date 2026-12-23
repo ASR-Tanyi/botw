@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerAtnWait.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
 
 namespace uking::action {
 
@@ -9,7 +10,9 @@ void PlayerAtnWait::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerAtnWait::leave_() {
-    PlayerAction::leave_();
+    if (getPlayer()->getASList()->getCurrentASName(1, 1) == "WaitAttentionUpper")
+        getPlayer()->stopUpperBodyAS(true);
+    getPlayer()->stopSlot0Layer1AS(-1.0f);
 }
 
 void PlayerAtnWait::loadParams_() {

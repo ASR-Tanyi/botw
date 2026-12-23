@@ -6,6 +6,8 @@ PlayerBowFall::PlayerBowFall(const InitArg& arg) : PlayerFall(arg) {}
 
 void PlayerBowFall::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerFall::enter_(params);
+    getPlayer()->_cec.set(0x20000000);
+    getPlayer()->_cf0.set(4);
 }
 
 void PlayerBowFall::leave_() {}

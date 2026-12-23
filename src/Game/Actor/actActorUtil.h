@@ -211,6 +211,10 @@ void dampRigidBodyAngularVelocity(ksys::phys::RigidBody* body, f32 ratio);
 
 void setWarpEffectValueWithLinkedEnemies(ksys::act::Actor* actor, f32 value, bool x);
 
+void setActorMaxFallSpeed60(ksys::act::Actor* actor);
+/// Always returns 0.
+s32 getPlayerSwordSlotIndex(ksys::act::Actor* actor);
+
 void setTgIgnoreObstacle(ksys::act::Actor* actor, bool ignore);
 
 /// Returns a comma separated list of the tags of items that can be obtained.

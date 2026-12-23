@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerDemoAirWait.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -9,7 +10,8 @@ void PlayerDemoAirWait::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerDemoAirWait::leave_() {
-    PlayerAction::leave_();
+    if (auto* controller = mActor->getCharacterController())
+        controller->sub_7100F5F458(1);
 }
 
 void PlayerDemoAirWait::calc_() {

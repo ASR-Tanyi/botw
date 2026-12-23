@@ -398,6 +398,7 @@ public:
     sead::TypedBitFlag<ActorFlag2>& getActorFlags2() { return mActorFlags2; }
     const sead::TypedBitFlag<ActorFlag2>& getActorFlags2() const { return mActorFlags2; }
 
+    void* get1a0() const { return _1a0; }
     sead::BitFlag16& getDrawDistanceFlags() { return mDrawDistanceFlags; }
 
     void onAiEnter(const char* name, const char* context);
