@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionJumpToTarget.h"
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -32,6 +33,10 @@ protected:
     const float* mPosOffsetDist_s{};
     // static_param at offset 0x100
     const bool* mIsCheckNoChangeAS_s{};
+    act::IgnoreSmallHitDamageCallback _108;
+    f32 _130{};
+    f32 _134{};
+    f32 _138{};
 };
 
 }  // namespace uking::action

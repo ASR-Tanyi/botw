@@ -1,6 +1,10 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -34,6 +38,14 @@ protected:
     const float* mCheckStopSpeed_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
+    ksys::VFRVec3f _60;
+    ksys::Timer mTimer;
+    s32 _90{};
+    s32 _94{};
+    f32 _98{};
+    sead::Matrix33f _9c;
+    ksys::VFRValue _c0;
+    ksys::act::CCAccessor mCCAccessor;
 };
 
 }  // namespace uking::action

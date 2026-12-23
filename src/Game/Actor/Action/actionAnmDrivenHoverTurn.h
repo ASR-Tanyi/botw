@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionAnmDrivenHoverBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -29,6 +30,8 @@ protected:
     const float* mFinRotate_s{};
     // dynamic_param at offset 0x70
     sead::Vector3f* mTargetPos_d{};
+    sead::Matrix33f _78;
+    f32 _9c{};
 };
 
 }  // namespace uking::action

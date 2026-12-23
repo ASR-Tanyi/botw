@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionActionEx.h"
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -32,6 +34,14 @@ protected:
     const bool* mCheckRotEvent_s{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mTargetPos_d{};
+    f32 _58{};
+    sead::Matrix33f _5c;
+    act::IgnoreSmallHitDamageCallback _80;
+    void* _a8{};
+    s32 _b0{};
+    f32 _b4{};
+    f32 _b8{};
+    s8 _bc = -1;
 };
 
 }  // namespace uking::action

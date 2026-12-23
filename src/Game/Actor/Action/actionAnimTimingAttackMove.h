@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -30,6 +31,11 @@ protected:
     sead::SafeString mRigidBodyName_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
+    ksys::VFRValue _60;
+    s32 _6c{};
+    bool _70{};
+    bool _71 = true;
+    bool _72 = true;
 };
 
 }  // namespace uking::action

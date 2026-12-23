@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionBindAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::action {
 
@@ -23,6 +24,8 @@ protected:
     bool* mIsKeepParentActor_d{};
     // dynamic_param at offset 0xe0
     ksys::act::BaseProcLink* mParentActor_d{};
+    ksys::act::BaseProcLink _e8;
+    bool _f8{};
 };
 
 }  // namespace uking::action

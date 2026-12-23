@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -36,6 +37,7 @@ protected:
     const bool* mUseDesiredMoveDir_s{};
     // static_param at offset 0x60
     const bool* mIsAutoGearDownEnabled_s{};
+    ksys::Timer mTimer{0, 0};
 };
 
 }  // namespace uking::action

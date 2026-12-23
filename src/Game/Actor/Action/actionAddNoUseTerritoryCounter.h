@@ -26,6 +26,12 @@ protected:
     const float* mTerritoryArea_m{};
     // aitree_variable at offset 0x38
     bool* mIsUseTerritory_a{};
+    s32 _40 = -1;
+    ksys::act::Actor* _48 = mActor;
+    f32 _50{};
+    f32 _54 = -1.0f;
+    s32 _58{};
+    s32 _5c{};
 };
 
 }  // namespace uking::action

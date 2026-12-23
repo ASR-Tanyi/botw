@@ -1,7 +1,10 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionWaterFloatBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -37,6 +40,11 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // static_param at offset 0xa0
     const bool* mIsCheckCliff_s{};
+    ksys::VFRValue _a8;
+    ksys::VFRValue _b4;
+    sead::Matrix33f _c0;
+    ksys::Timer _e4;
+    ksys::Timer _f0;
 };
 
 }  // namespace uking::action

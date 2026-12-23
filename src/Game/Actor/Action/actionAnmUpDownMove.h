@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 
 namespace uking::action {
 
@@ -27,6 +28,10 @@ protected:
     const float* mAccRatio_s{};
     // static_param at offset 0x38
     sead::SafeString mASName_s{};
+    f32 _48{};
+    f32 _4c{};
+    f32 _50{};
+    ksys::act::CCAccessor mCCAccessor;
 };
 
 }  // namespace uking::action

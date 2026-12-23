@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -34,6 +35,13 @@ protected:
     float* mXRotateAngle_d{};
     // dynamic_param at offset 0x58
     ksys::act::BaseProcLink* mParentActor_d{};
+    s32 _60{};
+    bool _64{};
+    f32 _68{};
+    s32 _6c{};
+    s32 _70{};
+    s32 _74{};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

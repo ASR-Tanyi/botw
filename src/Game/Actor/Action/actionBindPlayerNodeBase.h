@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionActionEx.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actModelBindInfo.h"
 
 namespace uking::action {
 
@@ -23,6 +24,7 @@ protected:
     const sead::Vector3f* mPosOffset_s{};
     // static_param at offset 0x30
     const sead::Vector3f* mRotOffsetXyz_s{};
+    ksys::act::ModelBindInfo _38;
 };
 
 }  // namespace uking::action

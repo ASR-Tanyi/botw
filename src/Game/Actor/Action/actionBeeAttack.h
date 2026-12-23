@@ -21,6 +21,9 @@ protected:
 
     // static_param at offset 0xc0
     const float* mThroughDist_s{};
+    f32 _c8;
+    f32 _cc;
+    f32 _d0;
 };
 
 }  // namespace uking::action

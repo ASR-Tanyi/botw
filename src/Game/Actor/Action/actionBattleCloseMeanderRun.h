@@ -23,6 +23,22 @@ protected:
     const float* mMeanderSpeed_s{};
     // static_param at offset 0xb8
     const float* mJumpUpSpeedReduceRatio_s{};
+    s32 _c0{};
+    void* _c4{};
+    f32 _cc{};
+    f32 _d0{};
+    f32 _d4{};
+    f32 _d8{};
+    f32 _dc{};
+    s32 _e0{};
+    s32 _e4{};
+    s32 _e8{};
+    s32 _ec{};
+    s32 _f0{};
+    s32 _f4{};
+    bool _f8{};
+    bool _f9{};
+    bool _fa{};
 };
 
 }  // namespace uking::action

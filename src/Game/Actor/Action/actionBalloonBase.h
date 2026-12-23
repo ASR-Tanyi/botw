@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include "KingSystem/ActorSystem/actActorTimer.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::action {
 
@@ -18,8 +21,7 @@ public:
 protected:
     void calc_() override;
 
-    // FIXME: remove this
-    u8 pad_0x20[0x10];
+    ksys::act::BaseProcLink _20;
     // static_param at offset 0x30
     const float* mUpLimitSpeed_s{};
     // static_param at offset 0x38
@@ -48,6 +50,16 @@ protected:
     int* mBalloonHungActorBaseProcID_a{};
     // aitree_variable at offset 0x98
     bool* mIsFlyingBalloon_a{};
+    f32 _a0 = 1.0f;
+    f32 _a4{};
+    f32 _a8{};
+    f32 _ac = 1.0f;
+    f32 _b0 = 1.0f;
+    bool _b4{};
+    bool _b5{};
+    ksys::act::BaseProcLink _b8;
+    ksys::act::ActorTimer _c8{mActor, 0, 0};
+    sead::Vector3f _e0 = sead::Vector3f::zero;
 };
 
 }  // namespace uking::action

@@ -19,8 +19,16 @@ protected:
     void calc_() override;
     void calcConveyorVelocity();
 
-    // FIXME: remove this
-    u8 pad_0x20[0x28];
+    f32 _1c{};
+    f32 _20{};
+    f32 _24{};
+    f32 _28{};
+    f32 _2c{};
+    f32 _30{};
+    f32 _34{};
+    f32 _38{};
+    f32 _3c{};
+    f32 _40{};
     // static_param at offset 0x48
     const float* mASRate_s{};
     // static_param at offset 0x50

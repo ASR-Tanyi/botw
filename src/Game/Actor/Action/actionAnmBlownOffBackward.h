@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionAnmBlownOff.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -18,6 +19,8 @@ public:
 
 protected:
     void calc_() override;
+
+    sead::Matrix33f _a4;
 };
 
 }  // namespace uking::action

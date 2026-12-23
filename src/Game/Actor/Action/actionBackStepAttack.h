@@ -1,7 +1,10 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionBackStepBase.h"
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -17,6 +20,10 @@ public:
 protected:
     void calc_() override;
 
+    ksys::VFRValue _c8{0.0f};
+    act::IgnoreSmallHitDamageCallback _d8;
+    sead::Vector3f _100{0, 0, 0};
+    f32 _10c{};
     // static_param at offset 0x110
     const int* mWeaponIdx_s{};
     // static_param at offset 0x118
@@ -27,6 +34,7 @@ protected:
     const float* mJustAvoidBackDist_s{};
     // static_param at offset 0x130
     const float* mJustAvoidAngle_s{};
+    s32 _138 = -1;
 };
 
 }  // namespace uking::action

@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -44,6 +46,20 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x80
     ksys::act::BaseProcLink* mParentActor_d{};
+    ksys::Timer _88;
+    ksys::Timer _94;
+    sead::Vector3f _a0;
+    f32 _ac;
+    f32 _b0;
+    f32 _b4;
+    f32 _b8;
+    f32 _bc;
+    f32 _c0;
+    f32 _c4{};
+    s32 _c8{};
+    bool _cc{};
+    s32 _d0{};
+    s32 _d4 = 3;
 };
 
 }  // namespace uking::action

@@ -36,6 +36,12 @@ protected:
     sead::SafeString mFlyDisappearASName_s{};
     // map_unit_param at offset 0x90
     sead::SafeString mPlacementType_m{};
+    bool _a0 = true;
+    bool _a1 = true;
+    bool _a2{};
+    f32 _a4;
+    s32 _a8;
+    f32 _ac;
 };
 
 }  // namespace uking::action

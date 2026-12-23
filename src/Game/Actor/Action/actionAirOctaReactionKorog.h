@@ -1,5 +1,7 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -24,6 +26,8 @@ protected:
     const float* mSpeed_s{};
     // static_param at offset 0x30
     sead::SafeString mAS_s{};
+    sead::Vector3f _40 = sead::Vector3f::zero;
+    sead::Matrix33f _4c;
 };
 
 }  // namespace uking::action

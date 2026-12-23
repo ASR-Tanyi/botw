@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -24,6 +26,10 @@ protected:
     const float* mSubActorSpeed_s{};
     // static_param at offset 0x30
     const float* mAddYSpeed_s{};
+    sead::Matrix33f _38;
+    ksys::Timer mTimer;
+    f32 _68;
+    f32 _70;
 };
 
 }  // namespace uking::action

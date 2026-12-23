@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -32,6 +33,11 @@ protected:
     sead::SafeString mWarpDestMapName_m{};
     // map_unit_param at offset 0x70
     sead::SafeString mWarpDestPosName_m{};
+    sead::Vector3f _80 = sead::Vector3f::zero;
+    sead::Vector3f _8c = sead::Vector3f::zero;
+    f32 _98{};
+    bool _9c = true;
+    bool _9d{};
 };
 
 }  // namespace uking::action

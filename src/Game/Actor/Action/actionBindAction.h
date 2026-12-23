@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actModelBindInfo.h"
 
 namespace uking::action {
 
@@ -15,6 +16,11 @@ public:
 
 protected:
     void calc_() override;
+
+    void* _20{};
+    void* _28{};
+    void* _30{};
+    ksys::act::ModelBindInfo _38;
 };
 
 }  // namespace uking::action

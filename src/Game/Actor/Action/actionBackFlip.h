@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionASPlayRotateTurnToTarget.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -29,6 +30,10 @@ protected:
     const float* mJumpHeight_s{};
     // static_param at offset 0x98
     const float* mNearGrHeight_s{};
+    void* _a0{};
+    sead::Matrix33f _a8;
+    bool _cc{};
+    bool _cd{};
 };
 
 }  // namespace uking::action
