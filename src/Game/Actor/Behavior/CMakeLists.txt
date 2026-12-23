@@ -201,22 +201,96 @@ target_sources(uking PRIVATE
   behaviorLynelGearAttackCollision.h
   behaviorLynelStandBody.cpp
   behaviorLynelStandBody.h
+  behaviorNPCTerrorNeckControl.cpp
+  behaviorNPCTerrorNeckControl.h
+  behaviorNavMeshNonAvoidPlayer.cpp
+  behaviorNavMeshNonAvoidPlayer.h
+  behaviorNeckBattleMode.cpp
+  behaviorNeckBattleMode.h
   behaviorNeckControlBase.cpp
   behaviorNeckControlBase.h
+  behaviorNeckParamChange.cpp
+  behaviorNeckParamChange.h
+  behaviorNeckRotateToPlayer.cpp
+  behaviorNeckRotateToPlayer.h
+  behaviorNeckRotateToPlayerAndNPC.cpp
+  behaviorNeckRotateToPlayerAndNPC.h
+  behaviorNoSensorBombLandNoise.cpp
+  behaviorNoSensorBombLandNoise.h
+  behaviorNoSensorHoldNoise.cpp
+  behaviorNoSensorHoldNoise.h
   behaviorNoSensorNoiseBase.cpp
   behaviorNoSensorNoiseBase.h
+  behaviorNoSensorWaterInNoise.cpp
+  behaviorNoSensorWaterInNoise.h
   behaviorNoiseWithSensor.cpp
   behaviorNoiseWithSensor.h
   behaviorNoisySwarmPattern.cpp
   behaviorNoisySwarmPattern.h
+  behaviorNpcClerkCheck.cpp
+  behaviorNpcClerkCheck.h
+  behaviorOctarockConstraint.cpp
+  behaviorOctarockConstraint.h
+  behaviorOctarockHideForm.cpp
+  behaviorOctarockHideForm.h
+  behaviorOctarockHideHPGage.cpp
+  behaviorOctarockHideHPGage.h
+  behaviorOffOcculutionCulling.cpp
+  behaviorOffOcculutionCulling.h
+  behaviorOffSmallRagdollReaction.cpp
+  behaviorOffSmallRagdollReaction.h
+  behaviorOnAnimalSupportNrmCalcFrontRay.cpp
+  behaviorOnAnimalSupportNrmCalcFrontRay.h
   behaviorOnChangeXLinkCreate.cpp
   behaviorOnChangeXLinkCreate.h
+  behaviorOnChangeXLinkCreateAtTarget.cpp
+  behaviorOnChangeXLinkCreateAtTarget.h
+  behaviorOnChangeXLinkCreateForLocator.cpp
+  behaviorOnChangeXLinkCreateForLocator.h
+  behaviorOnChangeXLinkCreateTrgDrop.cpp
+  behaviorOnChangeXLinkCreateTrgDrop.h
+  behaviorOnLeaveResetAttackInterval.cpp
+  behaviorOnLeaveResetAttackInterval.h
   behaviorOnStateXLinkCreate.cpp
   behaviorOnStateXLinkCreate.h
+  behaviorOnTrgGuardOffTargetXLinkCreate.cpp
+  behaviorOnTrgGuardOffTargetXLinkCreate.h
   behaviorOnTrgGuardOffTargetXLinkCreateBase.cpp
   behaviorOnTrgGuardOffTargetXLinkCreateBase.h
+  behaviorPartsMagneFollowRatioChanger.cpp
+  behaviorPartsMagneFollowRatioChanger.h
+  behaviorPlayASWithBurnState.cpp
+  behaviorPlayASWithBurnState.h
+  behaviorPlayerEmitInterest.cpp
+  behaviorPlayerEmitInterest.h
+  behaviorPlayerHoldNoise.cpp
+  behaviorPlayerHoldNoise.h
+  behaviorPlayerLandNoise.cpp
+  behaviorPlayerLandNoise.h
   behaviorPlayerLandNoiseBase.cpp
   behaviorPlayerLandNoiseBase.h
+  behaviorPlayerMoveNoise.cpp
+  behaviorPlayerMoveNoise.h
+  behaviorPlayerParasailAltitude.cpp
+  behaviorPlayerParasailAltitude.h
+  behaviorPlayerSlipXLinkEventBehavior.cpp
+  behaviorPlayerSlipXLinkEventBehavior.h
+  behaviorPlayerTriggerNoise.cpp
+  behaviorPlayerTriggerNoise.h
+  behaviorPosControl.cpp
+  behaviorPosControl.h
+  behaviorPriestBossUrbosasFuryEShock.cpp
+  behaviorPriestBossUrbosasFuryEShock.h
+  behaviorRagdollSmallDamageIdxChanger.cpp
+  behaviorRagdollSmallDamageIdxChanger.h
+  behaviorReduceUpwardVelocity.cpp
+  behaviorReduceUpwardVelocity.h
+  behaviorRemoveNavMeshObj.cpp
+  behaviorRemoveNavMeshObj.h
+  behaviorRequestEventResident.cpp
+  behaviorRequestEventResident.h
+  behaviorRumbleController.cpp
+  behaviorRumbleController.h
   behaviorSetAcceptOnlyBombDCCallback.cpp
   behaviorSetAcceptOnlyBombDCCallback.h
   behaviorSetAllNoDamageDCCallback.cpp
