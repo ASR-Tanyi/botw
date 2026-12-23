@@ -24,4 +24,12 @@ void NavViewMove::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool NavViewMove::isFinished() const {
+    return getCurrentChild()->isFinished();
+}
+
+bool NavViewMove::isFailed() const {
+    return getCurrentChild()->isFailed();
+}
+
 }  // namespace uking::ai

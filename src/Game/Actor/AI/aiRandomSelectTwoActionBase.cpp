@@ -6,6 +6,14 @@ RandomSelectTwoActionBase::RandomSelectTwoActionBase(const InitArg& arg) : ksys:
 
 RandomSelectTwoActionBase::~RandomSelectTwoActionBase() = default;
 
+bool RandomSelectTwoActionBase::isFailed() const {
+    return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+}
+
+bool RandomSelectTwoActionBase::isFinished() const {
+    return mFlags.isOn(Flag::Finished) || getCurrentChild()->isFinished();
+}
+
 bool RandomSelectTwoActionBase::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

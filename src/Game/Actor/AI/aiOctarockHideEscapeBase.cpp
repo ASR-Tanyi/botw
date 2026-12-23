@@ -6,6 +6,10 @@ OctarockHideEscapeBase::OctarockHideEscapeBase(const InitArg& arg) : ksys::act::
 
 OctarockHideEscapeBase::~OctarockHideEscapeBase() = default;
 
+bool OctarockHideEscapeBase::isChangeable() const {
+    return false;
+}
+
 bool OctarockHideEscapeBase::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

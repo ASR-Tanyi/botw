@@ -9,6 +9,7 @@ class Stole : public ksys::act::ai::Ai {
 public:
     explicit Stole(const InitArg& arg);
 
+    bool isChangeable() const override { return true; }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
 
 protected:

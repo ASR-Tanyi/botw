@@ -22,4 +22,8 @@ void TargetRepeat::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool TargetRepeat::isFailed() const {
+    return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+}
+
 }  // namespace uking::ai

@@ -10,6 +10,9 @@ public:
     explicit ViewMove(const InitArg& arg);
     ~ViewMove() override;
 
+    bool isFailed() const override {
+        return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+    }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

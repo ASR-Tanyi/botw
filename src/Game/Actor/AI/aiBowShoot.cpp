@@ -14,4 +14,8 @@ void BowShoot::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+bool BowShoot::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

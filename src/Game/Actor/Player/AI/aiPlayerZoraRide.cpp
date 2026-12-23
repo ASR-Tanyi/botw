@@ -18,6 +18,10 @@ void PlayerZoraRide::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+bool PlayerZoraRide::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 void PlayerZoraRide::loadParams_() {}
 
 }  // namespace uking::ai

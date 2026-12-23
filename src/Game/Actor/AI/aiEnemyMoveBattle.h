@@ -11,6 +11,7 @@ public:
     explicit EnemyMoveBattle(const InitArg& arg);
     ~EnemyMoveBattle() override;
 
+    bool isChangeable() const override { return getCurrentChild()->isChangeable(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

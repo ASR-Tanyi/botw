@@ -10,6 +10,7 @@ public:
     explicit EnemyRandomRepeatSideStep(const InitArg& arg);
     ~EnemyRandomRepeatSideStep() override;
 
+    bool isChangeable() const override { return getCurrentChild()->isChangeable(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;
 

@@ -12,6 +12,18 @@ void PlayerCutJump::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+bool PlayerCutJump::isFinished() const {
+    return getCurrentChild()->isFinished();
+}
+
+bool PlayerCutJump::isFailed() const {
+    return getCurrentChild()->isFailed();
+}
+
+bool PlayerCutJump::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 void PlayerCutJump::loadParams_() {}
 
 }  // namespace uking::ai

@@ -9,6 +9,7 @@ class EnemyBattle : public ksys::act::ai::Ai {
 public:
     explicit EnemyBattle(const InitArg& arg);
 
+    bool isChangeable() const override { return getCurrentChild()->isChangeable(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

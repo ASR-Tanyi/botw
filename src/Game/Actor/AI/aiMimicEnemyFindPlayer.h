@@ -11,6 +11,7 @@ public:
     explicit MimicEnemyFindPlayer(const InitArg& arg);
     ~MimicEnemyFindPlayer() override;
 
+    bool isChangeable() const override { return getCurrentChild()->isChangeable(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

@@ -10,6 +10,10 @@ public:
     explicit EnemyHideShootingBattle(const InitArg& arg);
     ~EnemyHideShootingBattle() override;
 
+    bool isFailed() const override {
+        return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+    }
+    bool isChangeable() const override { return getCurrentChild()->isChangeable(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

@@ -20,4 +20,8 @@ void MoriblinSpearNearBattle::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool MoriblinSpearNearBattle::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

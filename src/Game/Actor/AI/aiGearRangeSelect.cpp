@@ -23,4 +23,12 @@ void GearRangeSelect::loadParams_() {
     getStaticParam(&mCheckOnce_s, "CheckOnce");
 }
 
+bool GearRangeSelect::isFinished() const {
+    return getCurrentChild()->isFinished();
+}
+
+bool GearRangeSelect::isFailed() const {
+    return getCurrentChild()->isFailed();
+}
+
 }  // namespace uking::ai

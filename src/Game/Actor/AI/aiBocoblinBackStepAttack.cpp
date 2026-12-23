@@ -15,4 +15,8 @@ void BocoblinBackStepAttack::loadParams_() {
     getDynamicParam(&mAttackPer_d, "AttackPer");
 }
 
+bool BocoblinBackStepAttack::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

@@ -32,4 +32,8 @@ void NavMoveTarget::loadParams_() {
     getStaticParam(&mRotVibrateCheckTime_s, "RotVibrateCheckTime");
 }
 
+bool NavMoveTarget::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

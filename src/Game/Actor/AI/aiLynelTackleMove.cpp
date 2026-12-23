@@ -25,4 +25,12 @@ void LynelTackleMove::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool LynelTackleMove::isFailed() const {
+    return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+}
+
+bool LynelTackleMove::isChangeable() const {
+    return false;
+}
+
 }  // namespace uking::ai

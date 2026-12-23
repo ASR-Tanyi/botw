@@ -10,6 +10,9 @@ public:
     explicit CliffCheckSelect(const InitArg& arg);
     ~CliffCheckSelect() override;
 
+    bool isFailed() const override { return getCurrentChild()->isFailed(); }
+    bool isFinished() const override { return getCurrentChild()->isFinished(); }
+    bool isChangeable() const override { return getCurrentChild()->isChangeable(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;
 

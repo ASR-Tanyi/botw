@@ -26,4 +26,8 @@ void MoriblinSpearBattle::loadParams_() {
     getStaticParam(&mForceAttackDist_s, "ForceAttackDist");
 }
 
+bool MoriblinSpearBattle::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

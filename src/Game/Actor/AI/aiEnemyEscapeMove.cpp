@@ -20,4 +20,8 @@ void EnemyEscapeMove::leave_() {
 
 void EnemyEscapeMove::loadParams_() {}
 
+bool EnemyEscapeMove::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

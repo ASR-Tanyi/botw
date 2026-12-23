@@ -20,4 +20,12 @@ void DrawnWeaponSelector::leave_() {
 
 void DrawnWeaponSelector::loadParams_() {}
 
+bool DrawnWeaponSelector::isFinished() const {
+    return getCurrentChild()->isFinished();
+}
+
+bool DrawnWeaponSelector::isFailed() const {
+    return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+}
+
 }  // namespace uking::ai

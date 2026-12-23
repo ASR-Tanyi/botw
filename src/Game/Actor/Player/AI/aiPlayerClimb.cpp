@@ -16,6 +16,10 @@ void PlayerClimb::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+bool PlayerClimb::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 void PlayerClimb::loadParams_() {
     getStaticParam(&mNoClimbTime_s, "NoClimbTime");
 }

@@ -10,6 +10,9 @@ public:
     explicit DangerAvoidFlagSelect(const InitArg& arg);
     ~DangerAvoidFlagSelect() override;
 
+    bool isFinished() const override {
+        return mFlags.isOn(Flag::Finished) || getCurrentChild()->isFinished();
+    }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;
 

@@ -20,4 +20,8 @@ void EnemyHide::leave_() {
 
 void EnemyHide::loadParams_() {}
 
+bool EnemyHide::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

@@ -19,4 +19,8 @@ void LandHumEnemyFindBaitWeapon::loadParams_() {
     getDynamicParam(&mTargetWeapon_d, "TargetWeapon");
 }
 
+bool LandHumEnemyFindBaitWeapon::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

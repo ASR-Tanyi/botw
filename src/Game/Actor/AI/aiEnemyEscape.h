@@ -10,6 +10,7 @@ public:
     explicit EnemyEscape(const InitArg& arg);
     ~EnemyEscape() override;
 
+    bool isChangeable() const override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;
 

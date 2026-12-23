@@ -10,6 +10,10 @@ bool PlayerNormal::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }
 
+bool PlayerNormal::isChangeable() const {
+    return true;
+}
+
 void PlayerNormal::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }

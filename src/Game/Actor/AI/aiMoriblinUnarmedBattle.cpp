@@ -26,4 +26,8 @@ void MoriblinUnarmedBattle::loadParams_() {
     getStaticParam(&mPursuingAttackStartAng_s, "PursuingAttackStartAng");
 }
 
+bool MoriblinUnarmedBattle::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

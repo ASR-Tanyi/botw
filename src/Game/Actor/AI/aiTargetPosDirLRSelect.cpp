@@ -23,4 +23,12 @@ void TargetPosDirLRSelect::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool TargetPosDirLRSelect::isFinished() const {
+    return getCurrentChild()->isFinished();
+}
+
+bool TargetPosDirLRSelect::isFailed() const {
+    return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+}
+
 }  // namespace uking::ai

@@ -11,6 +11,7 @@ public:
     explicit MimicEnemyNormal(const InitArg& arg);
     ~MimicEnemyNormal() override;
 
+    bool isChangeable() const override { return getCurrentChild()->isChangeable(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

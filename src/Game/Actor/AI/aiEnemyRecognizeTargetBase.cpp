@@ -6,6 +6,10 @@ EnemyRecognizeTargetBase::EnemyRecognizeTargetBase(const InitArg& arg) : ksys::a
 
 EnemyRecognizeTargetBase::~EnemyRecognizeTargetBase() = default;
 
+bool EnemyRecognizeTargetBase::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 bool EnemyRecognizeTargetBase::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

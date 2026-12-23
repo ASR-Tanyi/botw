@@ -36,4 +36,8 @@ void BokoblinArrowBattle::loadParams_() {
     getStaticParam(&mIsUpdateNoticeState_s, "IsUpdateNoticeState");
 }
 
+bool BokoblinArrowBattle::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

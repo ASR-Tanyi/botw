@@ -20,4 +20,8 @@ void Arrow::leave_() {
 
 void Arrow::loadParams_() {}
 
+bool Arrow::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

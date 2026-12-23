@@ -24,4 +24,8 @@ void NavMove::loadParams_() {
     getStaticParam(&mTurnStartAng_s, "TurnStartAng");
 }
 
+bool NavMove::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

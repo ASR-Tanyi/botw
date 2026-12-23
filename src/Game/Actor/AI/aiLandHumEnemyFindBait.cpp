@@ -23,4 +23,8 @@ void LandHumEnemyFindBait::loadParams_() {
     getStaticParam(&mIsValidForceNeck_s, "IsValidForceNeck");
 }
 
+bool LandHumEnemyFindBait::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

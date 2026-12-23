@@ -10,6 +10,12 @@ public:
     explicit RangeAttackSelect(const InitArg& arg);
     ~RangeAttackSelect() override;
 
+    bool isFailed() const override {
+        return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+    }
+    bool isFinished() const override {
+        return mFlags.isOn(Flag::Finished) || getCurrentChild()->isFinished();
+    }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

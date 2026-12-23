@@ -12,4 +12,8 @@ void EnemyEscapeRoot::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void EnemyEscapeRoot::loadParams_() {}
 
+bool EnemyEscapeRoot::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

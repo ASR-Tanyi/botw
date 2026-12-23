@@ -9,6 +9,9 @@ class WeaponUsageSelect : public ksys::act::ai::Ai {
 public:
     explicit WeaponUsageSelect(const InitArg& arg);
 
+    bool isFailed() const override { return getCurrentChild()->isFailed(); }
+    bool isFinished() const override { return getCurrentChild()->isFinished(); }
+    bool isChangeable() const override { return getCurrentChild()->isChangeable(); }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

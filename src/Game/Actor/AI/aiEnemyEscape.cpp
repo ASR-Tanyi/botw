@@ -12,4 +12,8 @@ void EnemyEscape::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void EnemyEscape::loadParams_() {}
 
+bool EnemyEscape::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

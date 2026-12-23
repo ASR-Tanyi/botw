@@ -12,4 +12,8 @@ void BokoblinHoldArrow::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool BokoblinHoldArrow::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

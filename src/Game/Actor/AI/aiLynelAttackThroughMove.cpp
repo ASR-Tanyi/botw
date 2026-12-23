@@ -29,4 +29,8 @@ void LynelAttackThroughMove::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool LynelAttackThroughMove::isFailed() const {
+    return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+}
+
 }  // namespace uking::ai

@@ -10,6 +10,8 @@ public:
     explicit MimicryResetCheck(const InitArg& arg);
     ~MimicryResetCheck() override;
 
+    bool isFailed() const override { return getCurrentChild()->isFailed(); }
+    bool isFinished() const override { return getCurrentChild()->isFinished(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

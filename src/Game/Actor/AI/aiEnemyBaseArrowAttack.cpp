@@ -14,4 +14,8 @@ void EnemyBaseArrowAttack::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool EnemyBaseArrowAttack::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

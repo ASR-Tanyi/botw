@@ -10,6 +10,7 @@ public:
     explicit LandHumEnemyThrowWeapon(const InitArg& arg);
     ~LandHumEnemyThrowWeapon() override;
 
+    bool isChangeable() const override { return false; }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

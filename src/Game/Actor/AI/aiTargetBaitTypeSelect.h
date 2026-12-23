@@ -10,6 +10,8 @@ public:
     explicit TargetBaitTypeSelect(const InitArg& arg);
     ~TargetBaitTypeSelect() override;
 
+    bool isFailed() const override { return getCurrentChild()->isFailed(); }
+    bool isFinished() const override { return getCurrentChild()->isFinished(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;
 

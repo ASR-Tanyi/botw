@@ -23,4 +23,12 @@ void NearCreateAppearTypeSelect::loadParams_() {
     getMapUnitParam(&mNearCreateAppearType_m, "NearCreateAppearType");
 }
 
+bool NearCreateAppearTypeSelect::isFinished() const {
+    return mFlags.isOn(Flag::Finished) || getCurrentChild()->isFinished();
+}
+
+bool NearCreateAppearTypeSelect::isFailed() const {
+    return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+}
+
 }  // namespace uking::ai

@@ -7,6 +7,14 @@ RandomSelectThreeActionBase::RandomSelectThreeActionBase(const InitArg& arg)
 
 RandomSelectThreeActionBase::~RandomSelectThreeActionBase() = default;
 
+bool RandomSelectThreeActionBase::isFailed() const {
+    return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+}
+
+bool RandomSelectThreeActionBase::isFinished() const {
+    return mFlags.isOn(Flag::Finished) || getCurrentChild()->isFinished();
+}
+
 bool RandomSelectThreeActionBase::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

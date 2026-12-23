@@ -20,4 +20,12 @@ void OnNavFaceSelect::leave_() {
 
 void OnNavFaceSelect::loadParams_() {}
 
+bool OnNavFaceSelect::isFinished() const {
+    return getCurrentChild()->isFinished();
+}
+
+bool OnNavFaceSelect::isFailed() const {
+    return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+}
+
 }  // namespace uking::ai

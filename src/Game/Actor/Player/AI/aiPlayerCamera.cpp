@@ -16,4 +16,8 @@ void PlayerCamera::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+bool PlayerCamera::isChangeable() const {
+    return getCurrentChild()->isChangeable();
+}
+
 }  // namespace uking::ai

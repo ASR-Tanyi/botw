@@ -26,4 +26,8 @@ void LynelLineMoveAttack::loadParams_() {
     getDynamicParam(&mTargetVel_d, "TargetVel");
 }
 
+bool LynelLineMoveAttack::isFailed() const {
+    return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+}
+
 }  // namespace uking::ai
