@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Camera/Action/actionCameraAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -11,6 +12,13 @@ public:
     explicit CameraKeep(const InitArg& arg);
 
 protected:
+    bool isFinished() const override;
+    void enterImpl_() override;
+    void calcImpl_() override;
+    void updateFramesSinceEvent() override;
+
+    sead::Vector3f _4c = sead::Vector3f::zero;
+    s32 _58 = 1007871;
 };
 
 }  // namespace uking::action

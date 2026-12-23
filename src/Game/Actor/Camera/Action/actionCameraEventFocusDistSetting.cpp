@@ -3,7 +3,7 @@
 namespace uking::action {
 
 CameraEventFocusDistSetting::CameraEventFocusDistSetting(const InitArg& arg)
-    : ksys::act::ai::Action(arg) {}
+    : ksys::act::ai::Action(arg), act::CameraAccessor(this) {}
 
 CameraEventFocusDistSetting::~CameraEventFocusDistSetting() = default;
 

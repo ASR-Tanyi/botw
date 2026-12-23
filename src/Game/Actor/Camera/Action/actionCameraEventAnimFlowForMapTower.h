@@ -11,6 +11,7 @@ public:
     explicit CameraEventAnimFlowForMapTower(const InitArg& arg);
 
 protected:
+    void getSceneName(sead::BufferedSafeString* name) override;
 };
 
 }  // namespace uking::action

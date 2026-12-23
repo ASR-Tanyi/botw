@@ -10,6 +10,7 @@ public:
     explicit CameraEventPermitGfxNear(const InitArg& arg);
 
 protected:
+    bool oneShot_() override;
 };
 
 }  // namespace uking::action

@@ -3,7 +3,7 @@
 namespace uking::action {
 
 CameraEventOverwriteNear::CameraEventOverwriteNear(const InitArg& arg)
-    : ksys::act::ai::Action(arg) {}
+    : ksys::act::ai::Action(arg), act::CameraAccessor(this) {}
 
 CameraEventOverwriteNear::~CameraEventOverwriteNear() = default;
 

@@ -1,10 +1,11 @@
 #pragma once
 
+#include "Game/Actor/Camera/actCameraAccessor.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class CameraEventFocusDistSetting : public ksys::act::ai::Action {
+class CameraEventFocusDistSetting : public ksys::act::ai::Action, public act::CameraAccessor {
     SEAD_RTTI_OVERRIDE(CameraEventFocusDistSetting, ksys::act::ai::Action)
 public:
     explicit CameraEventFocusDistSetting(const InitArg& arg);
@@ -14,9 +15,6 @@ public:
 
 protected:
     void calc_() override;
-
-    // FIXME: remove this
-    u8 pad_0x20[0x10];
     // dynamic2_param at offset 0x30
     int* mClipIndex_d{};
     // dynamic2_param at offset 0x38

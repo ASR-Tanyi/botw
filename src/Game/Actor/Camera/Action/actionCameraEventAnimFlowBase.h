@@ -11,6 +11,11 @@ public:
     explicit CameraEventAnimFlowBase(const InitArg& arg);
 
 protected:
+    void resetElapsedTime() override;
+    void updateElapsedTime() override;
+    f32 getElapsedTime() override;
+
+    f32 mTimer{};
 };
 
 }  // namespace uking::action

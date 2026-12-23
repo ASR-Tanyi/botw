@@ -2,6 +2,10 @@
 
 namespace uking::action {
 
-CameraEventMultiTalk::CameraEventMultiTalk(const InitArg& arg) : CameraEvent(arg) {}
+CameraEventMultiTalk::CameraEventMultiTalk(const InitArg& arg) : CameraEvent(arg), mTargets() {}
+
+void CameraEventMultiTalk::enterEventImpl_() {
+    CameraEvent::enterEventImpl_();
+}
 
 }  // namespace uking::action

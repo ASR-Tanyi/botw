@@ -4,4 +4,32 @@ namespace uking::action {
 
 CameraEventAnimBase::CameraEventAnimBase(const InitArg& arg) : CameraEvent(arg) {}
 
+bool CameraEventAnimBase::handleMessage_(const ksys::Message& message) {
+    return CameraEvent::handleMessage_(message);
+}
+
+void CameraEventAnimBase::loadEventParamsImpl_() {
+    getDynamicParam(&mSceneName_d, "SceneName");
+    getDynamicParam(&mCameraName_d, "CameraName");
+    getDynamicParam_2(&mStartFrame_d, "StartFrame");
+    getDynamicParam_2(&mEndFrame_d, "EndFrame");
+    getDynamicParam_2(&mDOFStartFrame_d, "DOFStartFrame");
+    getDynamicParam_2(&mFocalLength_d, "FocalLength");
+    getDynamicParam_2(&mAperture_d, "Aperture");
+    getDynamicParam_2(&mDOFBlurStart_d, "DOFBlurStart");
+    getDynamicParam_2(&mDOFEndFrame_d, "DOFEndFrame");
+    getDynamicParam_2(&mFocalLengthEnd_d, "FocalLengthEnd");
+    getDynamicParam_2(&mApertureEnd_d, "ApertureEnd");
+    getDynamicParam_2(&mDOFBlurEnd_d, "DOFBlurEnd");
+    getDynamicParam_2(&mOverwriteAtDist_d, "OverwriteAtDist");
+    getDynamicParam_2(&mInterpolateCount_d, "InterpolateCount");
+    getDynamicParam_2(&mDOFUse_d, "DOFUse");
+    getDynamicParam_2(&mOverwriteAt_d, "OverwriteAt");
+    getDynamicParam_2(&mBgCheck_d, "BgCheck");
+}
+
+bool CameraEventAnimBase::isAccept1FrameDelay() {
+    return false;
+}
+
 }  // namespace uking::action

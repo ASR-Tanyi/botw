@@ -2,10 +2,12 @@
 
 namespace uking::action {
 
-CameraAction::CameraAction(const InitArg& arg) : ksys::act::ai::Action(arg) {}
+CameraAction::CameraAction(const InitArg& arg)
+    : ksys::act::ai::Action(arg), act::CameraAccessor(this) {}
 
 bool CameraAction::init_(sead::Heap* heap) {
-    return ksys::act::ai::Action::init_(heap);
+    mFlags.set(Flag::Changeable);
+    return initImpl_(heap);
 }
 
 void CameraAction::enter_(ksys::act::ai::InlineParamPack* params) {
@@ -18,10 +20,15 @@ void CameraAction::leave_() {
 
 void CameraAction::loadParams_() {
     getStaticParam(&mBowFlag_s, "BowFlag");
+    loadParamsImpl_();
 }
 
 void CameraAction::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+s64 CameraAction::isTalkCamera() {
+    return 0;
 }
 
 }  // namespace uking::action

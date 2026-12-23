@@ -11,6 +11,8 @@ public:
     explicit CameraEventIdling(const InitArg& arg);
 
 protected:
+    void enterEventImpl_() override;
+    void calcEventImpl_() override;
 };
 
 }  // namespace uking::action

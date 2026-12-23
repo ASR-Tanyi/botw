@@ -3,7 +3,7 @@
 namespace uking::action {
 
 CameraEventReserveConnectTime::CameraEventReserveConnectTime(const InitArg& arg)
-    : ksys::act::ai::Action(arg) {}
+    : ksys::act::ai::Action(arg), act::CameraAccessor(this) {}
 
 CameraEventReserveConnectTime::~CameraEventReserveConnectTime() = default;
 
