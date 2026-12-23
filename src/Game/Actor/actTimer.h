@@ -1,0 +1,57 @@
+#pragma once
+
+#include <basis/seadTypes.h>
+#include <random/seadGlobalRandom.h>
+#include "KingSystem/System/Timer.h"
+
+namespace ksys::act {
+class Actor;
+}
+
+namespace uking::act {
+
+/// A timer that only keeps track of its current value.
+struct SimpleTimer {
+    SimpleTimer() = default;
+    SimpleTimer(const SimpleTimer&) = default;
+    ~SimpleTimer() {}
+    SimpleTimer& operator=(const SimpleTimer&) = default;
+
+    void update(f32 rate = -1.0f) { ksys::Timer::update(&value, rate); }
+
+    f32 value{};
+};
+
+/// A timer with a random start value.
+struct RandomTimer : SimpleTimer {
+    void setRange(s32 min_, s32 max_) {
+        min = min_;
+        max = max_;
+    }
+
+    void reset() {
+        value = min == max ? min : sead::GlobalRandom::instance()->getS32Range(min, max);
+    }
+
+    s32 min{};
+    s32 max{};
+};
+
+/// Like SimpleTimer, but takes the time of the actor into account.
+struct SimpleActorTimer {
+    explicit SimpleActorTimer(ksys::act::Actor* actor_) : actor(actor_) {}
+
+    ksys::act::Actor* actor;
+    f32 value{};
+};
+
+/// Like RandomTimer, but takes the time of the actor into account.
+struct RandomActorTimer {
+    explicit RandomActorTimer(ksys::act::Actor* actor) : timer(actor) {}
+
+    SimpleActorTimer timer;
+    s32 min{};
+    s32 max{};
+};
+
+}  // namespace uking::act

@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
+#include "prim/seadSafeString.h"
 
 namespace uking::ai {
 
@@ -20,6 +23,11 @@ protected:
     const float* mRopeLength_s{};
     // static_param at offset 0x40
     sead::SafeString mRopeActorName_s{};
+    ksys::act::BaseProcHandle _50;
+    sead::FixedSafeString<64> _60;
+    sead::Vector3f _b8;
+    bool _c4 = false;
+    s32 _c8 = 0;
 };
 
 }  // namespace uking::ai

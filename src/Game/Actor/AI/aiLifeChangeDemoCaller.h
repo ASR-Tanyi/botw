@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/Event/evtResidentEvent.h"
 
 namespace uking::ai {
 
@@ -29,6 +30,9 @@ protected:
     sead::SafeString mDemoName_s{};
     // static_param at offset 0x60
     sead::SafeString mDemoEntryPoint_s{};
+    ksys::evt::ResidentEvent _70;
+    s32 _240 = 0;
+    bool _244 = false;
 };
 
 }  // namespace uking::ai

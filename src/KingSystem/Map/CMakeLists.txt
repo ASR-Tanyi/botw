@@ -26,4 +26,6 @@ target_sources(uking PRIVATE
   mapPlacementTree.h
   mapRail.cpp
   mapRail.h
+  mapRailMover.cpp
+  mapRailMover.h
 )

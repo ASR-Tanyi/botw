@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -58,6 +59,20 @@ protected:
     const float* mNoSearchFromTiredDist_s{};
     // aitree_variable at offset 0xd8
     bool* mIsTryingReturnRestreint_a{};
+    act::SimpleTimer _e0;
+    act::SimpleTimer mThreatenTimer;
+    bool _e8 = false;
+    bool _e9 = false;
+    bool _ea = false;
+    bool _eb = false;
+    void* _f0 = nullptr;
+    act::RandomTimer mRerouteTimer;
+    act::RandomActorTimer mLostTimer{mActor};
+    act::RandomTimer _120;
+    act::SimpleTimer _12c;
+    f32 _130 = -100000.0f;
+    f32 _134 = 0;
+    f32 _138 = 0;
 };
 
 }  // namespace uking::ai

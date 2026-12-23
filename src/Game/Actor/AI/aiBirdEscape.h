@@ -1,6 +1,8 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 
 namespace uking::ai {
 
@@ -27,6 +29,11 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // map_unit_param at offset 0x58
     const bool* mIsLocatorCreate_m{};
+    ksys::act::CCAccessor _60;
+    act::SimpleTimer _68;
+    s32 _6c = 0;
+    s32 _70 = 0;
+    bool _74 = false;
 };
 
 }  // namespace uking::ai

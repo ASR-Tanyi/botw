@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/Map/mapRailMover.h"
 
 namespace uking::ai {
 
@@ -18,6 +19,7 @@ public:
 protected:
     // static_param at offset 0x38
     const bool* mIsIgnoreNoWaitStopPoint_s{};
+    ksys::map::RailMover mRailMover;
 };
 
 }  // namespace uking::ai
