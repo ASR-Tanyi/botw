@@ -27,4 +27,21 @@ bool CameraEventAnim::isAccept1FrameDelay() {
     return *mAccept1FrameDelay_d;
 }
 
+s32 CameraEventAnim::getTargetActor() {
+    return mTargetActor;
+}
+
+void CameraEventAnim::initTargetActor() {
+    const s32 target_actor = *mTargetActor_d;
+    mTargetActor = target_actor >= -1 && target_actor < 4 ? target_actor : -1;
+}
+
+s32 CameraEventAnim::getTargetActorPosReferenceMode() {
+    return mPosReferenceMode;
+}
+
+s32 CameraEventAnim::getTargetActorDirReferenceMode() {
+    return mDirReferenceMode;
+}
+
 }  // namespace uking::action

@@ -1,11 +1,16 @@
 #include "Game/Actor/Camera/Action/actionCameraWaterfallClimb.h"
+#include "Game/Actor/Camera/actCamera.h"
 
 namespace uking::action {
 
 CameraWaterfallClimb::CameraWaterfallClimb(const InitArg& arg) : CameraAction(arg) {}
 
 void CameraWaterfallClimb::enterImpl_() {
-    CameraAction::enterImpl_();
+    _4c = 3;
+    _10c = false;
+    _94 = 0;
+    if (auto* camera = getCamera())
+        camera->getFlags1058().reset(1);
 }
 
 void CameraWaterfallClimb::loadParamsImpl_() {

@@ -36,6 +36,7 @@ protected:
     virtual bool isLockOnActive() { return false; }
     virtual s32 calcCandidateIdx() { return -1; }
     virtual bool isValidCandidateIdx(s32 idx) { return false; }
+    bool hasValidCandidate();
 
     sead::Vector3f _4c = sead::Vector3f::zero;
     sead::Vector3f _58 = sead::Vector3f::zero;

@@ -16,6 +16,7 @@ protected:
     void enterImpl_() override;
     void calcImpl_() override;
     void updateFramesSinceEvent() override;
+    bool isInterrupted() const;
 
     sead::Vector3f _4c = sead::Vector3f::zero;
     s32 _58 = 1007871;

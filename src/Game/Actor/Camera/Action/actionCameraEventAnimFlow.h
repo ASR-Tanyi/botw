@@ -34,9 +34,9 @@ protected:
     sead::SafeString mActorName_d{};
     // dynamic_param at offset 0x1b0
     sead::SafeString mUniqueName_d{};
-    u8 _1c0 = 4;
-    u8 _1c1 = 4;
-    u8 _1c2 = 4;
+    u8 mTargetActor = 4;
+    u8 mPosReferenceMode = 4;
+    u8 mDirReferenceMode = 4;
 };
 
 }  // namespace uking::action

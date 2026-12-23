@@ -1,4 +1,5 @@
 #include "Game/Actor/Camera/Action/actionCameraAiming.h"
+#include "Game/Actor/Camera/actCamera.h"
 
 namespace uking::action {
 
@@ -31,6 +32,11 @@ void CameraAiming::loadParamsImpl_() {
     getStaticParam(&mGyro_s, "gyro");
     getStaticParam(&mConnectType_s, "ConnectType");
     getStaticParam(&mConnect_s, "Connect");
+}
+
+void CameraAiming::leaveImpl_() {
+    if (auto* camera = getCamera())
+        camera->getFlags1058().reset(1);
 }
 
 }  // namespace uking::action

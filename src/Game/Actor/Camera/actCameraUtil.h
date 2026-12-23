@@ -31,6 +31,14 @@ private:
 namespace uking::act {
 
 f32 normalizeAngleDeg(f32 angle);
+f32 clampLatitudeDeg(f32 lat);
+f32 clampMinDistanceMaybe(f32 distance);
+f32 clampFovyRad(f32 fovy);
+f32 getCameraLockOnFitViewRateH();
+f32 getCameraLockOnFitViewRateV();
+f32 getCameraMagneCatchFitViewRateH();
+f32 getCameraMagneCatchFitViewRateV();
+bool isValidCameraSavePointIdxMaybe(s32 idx);
 
 struct CameraState {
     CameraState();
@@ -38,12 +46,14 @@ struct CameraState {
     sead::Vector3f pos;
     sead::Vector3f at;
     sead::Vector3f up;
-    f32 _24;
+    f32 fovy;
     f32 twist;
     f32 _2c;
     f32 _30;
     f32 _34;
 };
+
+void updateCameraUpFromTwist(CameraState* state);
 
 struct CameraEventMultiTalkTargetMaybe {
     CameraEventMultiTalkTargetMaybe();
@@ -73,6 +83,9 @@ class SineEaseTimer {
 public:
     SineEaseTimer();
     virtual ~SineEaseTimer() {}
+
+    void init(f32 duration, f32 progress);
+    void update();
 
     f32 mDuration;
     f32 mDurationScaleMaybe;

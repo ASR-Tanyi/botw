@@ -5,7 +5,8 @@ namespace uking::action {
 CameraTrackBase::CameraTrackBase(const InitArg& arg) : CameraAction(arg) {}
 
 bool CameraTrackBase::initImpl_(sead::Heap* heap) {
-    return CameraAction::initImpl_(heap);
+    _1bc = true;
+    return initTrackImpl_(heap);
 }
 
 void CameraTrackBase::loadParamsImpl_() {
@@ -31,6 +32,15 @@ void CameraTrackBase::loadParamsImpl_() {
     getStaticParam(&mFovyNear_s, "fovyNear");
     getStaticParam(&mFovyFar_s, "fovyFar");
     getStaticParam(&mFovyCus_s, "fovyCus");
+}
+
+bool CameraTrackBase::hasValidCandidate() {
+    return isValidCandidateIdx(_f4);
+}
+
+void CameraTrackBase::updateCurrentTarget() {
+    _a0 = _88;
+    _ac = _94;
 }
 
 }  // namespace uking::action

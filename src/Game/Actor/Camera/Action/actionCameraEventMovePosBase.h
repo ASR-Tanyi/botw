@@ -2,11 +2,16 @@
 
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
 #include "Game/Actor/Camera/Action/actionCameraEvent.h"
 #include "Game/Actor/Camera/actCameraUtil.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
+
+namespace ksys::act {
+class ActorLinkConstDataAccess;
+}
 
 namespace uking::action {
 
@@ -33,6 +38,8 @@ protected:
     void loadEventParamsImpl_() override;
     virtual f32 getPatternFovy(const MovePattern& pattern) { return 0.0f; }
     virtual bool isAccept1FrameDelay() { return true; }
+    void acquireTargetActor1Link(const ksys::act::ActorLinkConstDataAccess* accessor);
+    void acquireTargetActor2Link(const ksys::act::ActorLinkConstDataAccess* accessor);
 
     act::CameraState _4c;
     act::CameraState _84;
@@ -84,7 +91,7 @@ protected:
     s32 _350 = -1;
     bool _354{};
     bool _355{};
-    bool _356{};
+    sead::BitFlag8 _356{};
     u8 _357 = 2;
     u8 _358 = 2;
     u8 _359 = 4;

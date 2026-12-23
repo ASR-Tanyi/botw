@@ -1,4 +1,5 @@
 #include "Game/Actor/Camera/Action/actionCameraAction.h"
+#include "Game/Actor/Camera/actCamera.h"
 
 namespace uking::action {
 
@@ -29,6 +30,17 @@ void CameraAction::calc_() {
 
 s64 CameraAction::isTalkCamera() {
     return 0;
+}
+
+void CameraAction::updateCameraUpVector() {
+    if (auto* camera = getCamera())
+        act::updateCameraUpFromTwist(&camera->getState());
+}
+
+void CameraAction::updateFramesSinceEvent() {
+    auto* camera = getCamera();
+    if (camera && camera->getFramesSinceEvent() != 0xff)
+        ++camera->getFramesSinceEvent();
 }
 
 }  // namespace uking::action

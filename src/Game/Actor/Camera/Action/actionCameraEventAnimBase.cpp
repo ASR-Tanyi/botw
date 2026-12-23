@@ -1,4 +1,5 @@
 #include "Game/Actor/Camera/Action/actionCameraEventAnimBase.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 
 namespace uking::action {
 
@@ -30,6 +31,21 @@ void CameraEventAnimBase::loadEventParamsImpl_() {
 
 bool CameraEventAnimBase::isAccept1FrameDelay() {
     return false;
+}
+
+const sead::SafeString& CameraEventAnimBase::getActorName() {
+    return sead::SafeString::cEmptyString;
+}
+
+const sead::SafeString& CameraEventAnimBase::getUniqueName() {
+    return sead::SafeString::cEmptyString;
+}
+
+void CameraEventAnimBase::onTargetActorFound(const ksys::act::ActorLinkConstDataAccess* accessor) {
+    if (accessor && accessor->hasProc()) {
+        accessor->linkAcquire(&_50);
+        _90 = 2;
+    }
 }
 
 }  // namespace uking::action

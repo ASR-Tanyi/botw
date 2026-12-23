@@ -1,4 +1,5 @@
 #include "Game/Actor/Camera/Action/actionCameraRevolve.h"
+#include "Game/Actor/Camera/actCamera.h"
 
 namespace uking::action {
 
@@ -28,6 +29,11 @@ void CameraRevolve::loadParamsImpl_() {
     getStaticParam(&mFovy_s, "fovy");
     getStaticParam(&mFovyCus_s, "fovyCus");
     getStaticParam(&mStartCus_s, "startCus");
+}
+
+void CameraRevolve::leaveImpl_() {
+    if (auto* camera = getCamera())
+        camera->getFlags1058().reset(1);
 }
 
 }  // namespace uking::action

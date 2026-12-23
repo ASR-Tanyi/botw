@@ -1,4 +1,5 @@
 #include "Game/Actor/Camera/Action/actionCameraMotorcycleLockOnEmpty.h"
+#include "Game/Actor/Camera/actCamera.h"
 
 namespace uking::action {
 
@@ -32,6 +33,11 @@ void CameraMotorcycleLockOnEmpty::loadParamsImpl_() {
     getStaticParam(&mSwitchingCushionRate_s, "SwitchingCushionRate");
     getStaticParam(&mAtOffsetWorld_s, "AtOffsetWorld");
     getStaticParam(&mAtOffsetLocal_s, "AtOffsetLocal");
+}
+
+void CameraMotorcycleLockOnEmpty::leaveImpl_() {
+    if (auto* camera = getCamera())
+        camera->getFlags1058().reset(1);
 }
 
 }  // namespace uking::action

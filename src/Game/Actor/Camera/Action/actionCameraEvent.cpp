@@ -1,4 +1,5 @@
 #include "Game/Actor/Camera/Action/actionCameraEvent.h"
+#include "Game/Actor/Camera/actCamera.h"
 
 namespace uking::action {
 
@@ -18,6 +19,17 @@ void CameraEvent::leaveImpl_() {
 
 void CameraEvent::loadParamsImpl_() {
     loadEventParamsImpl_();
+}
+
+void CameraEvent::enterImpl_() {
+    if (auto* camera = getCamera())
+        camera->commitStateOffsets();
+    enterEventImpl_();
+}
+
+void CameraEvent::updateFramesSinceEvent() {
+    if (auto* camera = getCamera())
+        camera->getFramesSinceEvent() = 0;
 }
 
 }  // namespace uking::action

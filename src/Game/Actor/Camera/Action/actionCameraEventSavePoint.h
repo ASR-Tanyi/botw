@@ -16,7 +16,7 @@ protected:
 
     // static_param at offset 0x50
     const int* mSavePoint_s{};
-    bool _58{};
+    u8 _58{};
 };
 
 }  // namespace uking::action

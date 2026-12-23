@@ -1,4 +1,5 @@
 #include "Game/Actor/Camera/Action/actionCameraAiming2.h"
+#include "Game/Actor/Camera/actCamera.h"
 
 namespace uking::action {
 
@@ -35,6 +36,11 @@ void CameraAiming2::loadParamsImpl_() {
     getStaticParam(&mFovy_s, "Fovy");
     getStaticParam(&mGyro_s, "Gyro");
     getStaticParam(&mConnect_s, "Connect");
+}
+
+void CameraAiming2::leaveImpl_() {
+    if (auto* camera = getCamera())
+        camera->getFlags1058().reset(1);
 }
 
 }  // namespace uking::action

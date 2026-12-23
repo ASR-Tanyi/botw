@@ -6,6 +6,10 @@
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 
+namespace ksys::act {
+class ActorLinkConstDataAccess;
+}
+
 namespace uking::action {
 
 class CameraEventAnimBase : public CameraEvent {
@@ -34,6 +38,7 @@ protected:
     virtual s32 getTargetActorDirReferenceMode() { return 3; }
     virtual void initTargetActorDirReferenceMode() {}
     virtual bool isAccept1FrameDelay();
+    void onTargetActorFound(const ksys::act::ActorLinkConstDataAccess* accessor);
 
     ksys::act::BaseProcLink _50;
     sead::Matrix34f _60 = sead::Matrix34f::ident;

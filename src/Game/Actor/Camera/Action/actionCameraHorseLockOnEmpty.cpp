@@ -1,4 +1,5 @@
 #include "Game/Actor/Camera/Action/actionCameraHorseLockOnEmpty.h"
+#include "Game/Actor/Camera/actCamera.h"
 
 namespace uking::action {
 
@@ -29,6 +30,11 @@ void CameraHorseLockOnEmpty::loadParamsImpl_() {
     getStaticParam(&mStartCus_s, "startCus");
     getStaticParam(&mSpeedMin_s, "speedMin");
     getStaticParam(&mSpeedMax_s, "speedMax");
+}
+
+void CameraHorseLockOnEmpty::leaveImpl_() {
+    if (auto* camera = getCamera())
+        camera->getFlags1058().reset(1);
 }
 
 }  // namespace uking::action
