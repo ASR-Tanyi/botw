@@ -18,6 +18,10 @@ public:
 
 protected:
     void calc_() override;
+    void playFallAS() override;
+    void calcInAir(ksys::phys::CharacterController* controller) override;
+    void playOnGroundAS() override;
+    void calcOnGround(ksys::phys::CharacterController* controller) override;
 
     // static_param at offset 0x70
     const float* mHitImpactForceSmallSwordS_s{};

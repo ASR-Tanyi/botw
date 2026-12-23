@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionJumpToTarget.h"
 #include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
@@ -18,6 +19,7 @@ public:
 
 protected:
     void calc_() override;
+    const sead::Vector3f& getTargetPosOffset() const override;
 
     // static_param at offset 0xd0
     const int* mWeaponIdx_s{};
@@ -34,9 +36,7 @@ protected:
     // static_param at offset 0x100
     const bool* mIsCheckNoChangeAS_s{};
     act::IgnoreSmallHitDamageCallback _108;
-    f32 _130{};
-    f32 _134{};
-    f32 _138{};
+    sead::Vector3f mTargetPosOffset{0, 0, 0};
 };
 
 }  // namespace uking::action

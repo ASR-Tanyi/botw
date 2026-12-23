@@ -21,7 +21,7 @@ protected:
 
     // static_param at offset 0x70
     const float* mGravityScaleRate_s{};
-    f32 _78 = 1.0f;
+    f32 mPrevGravityFactor = 1.0f;
 };
 
 }  // namespace uking::action

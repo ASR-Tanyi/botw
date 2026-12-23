@@ -42,4 +42,23 @@ void FlyingActorDamageBase::calc_() {
     FlyingCharacterFreeFallBase::calc_();
 }
 
+void FlyingActorDamageBase::calcInAir(ksys::phys::CharacterController* controller) {
+    if (*mIsCheckFallASFinished_s && isFinishedAS(0, 0))
+        setFinished();
+    else
+        FlyingCharacterFreeFallBase::calcInAir(controller);
+}
+
+void FlyingActorDamageBase::playFallAS() {
+    if (mFallAS_s.isEmpty())
+        return;
+    playAS(mFallAS_s.cstr(), *mIsIgnoreSameAS4Fall_s, 0, 0, -1.0f);
+}
+
+void FlyingActorDamageBase::playOnGroundAS() {
+    if (mOnGroundAS_s.isEmpty())
+        return;
+    playAS(mOnGroundAS_s.cstr(), *mIsIgnoreSameAS4OnGround_s, 0, 0, -1.0f);
+}
+
 }  // namespace uking::action

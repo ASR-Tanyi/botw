@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionFlyingCharacterFreezeDie.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -25,6 +26,13 @@ void FlyingCharacterFreezeDie::loadParams_() {
 
 void FlyingCharacterFreezeDie::calc_() {
     FlyingCharacterFreeze::calc_();
+}
+
+bool FlyingCharacterFreezeDie::isFinished() const {
+    auto* actor = mActor;
+    if (act::hasSteepContact(actor, false))
+        return true;
+    return act::isBgGroundHit(actor, false);
 }
 
 }  // namespace uking::action

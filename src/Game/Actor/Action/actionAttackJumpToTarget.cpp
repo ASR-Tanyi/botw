@@ -29,4 +29,8 @@ void AttackJumpToTarget::calc_() {
     JumpToTarget::calc_();
 }
 
+const sead::Vector3f& AttackJumpToTarget::getTargetPosOffset() const {
+    return mTargetPosOffset;
+}
+
 }  // namespace uking::action

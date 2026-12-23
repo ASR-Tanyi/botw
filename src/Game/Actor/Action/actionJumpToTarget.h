@@ -18,6 +18,12 @@ public:
 
 protected:
     void calc_() override;
+    void playStartAS() override;
+    void playJumpingAS() override;
+    void playEndAS() override;
+    bool hasStartAS() const override;
+    bool hasJumpingAS() const override;
+    bool hasEndAS() const override;
 
     // static_param at offset 0xa0
     sead::SafeString mPreJumpAS_s{};

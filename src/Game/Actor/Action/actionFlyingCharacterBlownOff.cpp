@@ -33,4 +33,20 @@ void FlyingCharacterBlownOff::calc_() {
     FlyingCharacterFreeFallBase::calc_();
 }
 
+void FlyingCharacterBlownOff::onFallStart() {
+    if (mFallAS_s.isEmpty())
+        return;
+    playAS(mFallAS_s.cstr(), true, 0, 0, -1.0f);
+}
+
+void FlyingCharacterBlownOff::onLand() {
+    if (mOnGroundAS_s.isEmpty())
+        return;
+    playAS(mOnGroundAS_s.cstr(), true, 0, 0, -1.0f);
+}
+
+void FlyingCharacterBlownOff::calcInAir(ksys::phys::CharacterController* controller) {
+    FlyingCharacterFreeFallBase::calcInAir(controller);
+}
+
 }  // namespace uking::action

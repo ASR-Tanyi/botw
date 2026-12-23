@@ -4,6 +4,10 @@
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/ActorSystem/actCCAccessor.h"
 
+namespace ksys::phys {
+class CharacterController;
+}
+
 namespace uking::action {
 
 class FlyingCharacterFreeFallBase : public ksys::act::ai::Action {
@@ -19,6 +23,13 @@ public:
 
 protected:
     void calc_() override;
+    virtual void onFallStart();
+    virtual void playFallAS();
+    virtual void calcInAir(ksys::phys::CharacterController* controller);
+    virtual void onLand();
+    virtual void playOnGroundAS();
+    virtual void calcOnGround(ksys::phys::CharacterController* controller);
+    virtual bool isOnGround();
 
     // static_param at offset 0x20
     const float* mPosReduceRatio_s{};
@@ -28,8 +39,8 @@ protected:
     const bool* mIsControlRotation_s{};
     // static_param at offset 0x38
     const bool* mIsSetBackLastState_s{};
-    sead::Matrix33f _40;
-    bool _64{};
+    sead::Matrix33f mRotMtx;
+    bool mIsOnGround{};
     ksys::act::CCAccessor mCCAccessor;
 };
 

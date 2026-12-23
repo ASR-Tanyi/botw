@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionFlyingBirdDie.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -11,7 +12,10 @@ bool FlyingBirdDie::init_(sead::Heap* heap) {
 }
 
 void FlyingBirdDie::enter_(ksys::act::ai::InlineParamPack* params) {
+    mTimer = ksys::Timer(*mEnableHitGroundCheckTimer_s, *mEnableHitGroundCheckTimer_s);
+    mIsFallStarted = false;
     FlyingActorDamageBase::enter_(params);
+    act::disableAttClientsAndTgtBodyContact(mActor);
 }
 
 void FlyingBirdDie::leave_() {
@@ -26,6 +30,24 @@ void FlyingBirdDie::loadParams_() {
 
 void FlyingBirdDie::calc_() {
     FlyingActorDamageBase::calc_();
+}
+
+void FlyingBirdDie::onFallStart() {
+    if (*mIsChangeStateFallOnce_s)
+        mIsFallStarted = true;
+}
+
+bool FlyingBirdDie::isOnGround() {
+    if (mIsFallStarted && mIsOnGround)
+        return true;
+
+    if (mTimer.value <= sead::Mathf::epsilon())
+        return FlyingActorDamageBase::isOnGround();
+
+    mTimer.update();
+    if (mTimer.value <= sead::Mathf::epsilon())
+        return FlyingActorDamageBase::isOnGround();
+    return false;
 }
 
 }  // namespace uking::action

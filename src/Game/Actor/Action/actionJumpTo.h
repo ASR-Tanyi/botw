@@ -20,6 +20,20 @@ public:
 
 protected:
     void calc_() override;
+    virtual void playStartAS() = 0;
+    virtual void playJumpingAS() = 0;
+    virtual void playEndAS() = 0;
+    virtual bool hasStartAS() const;
+    virtual bool hasJumpingAS() const;
+    virtual bool hasEndAS() const;
+    virtual void updateMoveVelocity();
+    virtual void rotateToJumpDir();
+    virtual void applyPosReduceRatio();
+    virtual void applyRotReduceRatio();
+    virtual void startJump();
+    virtual void onLand();
+    virtual const sead::Vector3f& getTargetPosOffset() const;
+    bool isWaterDepthOverParam() const;
 
     // static_param at offset 0x20
     const float* mMaxSpeed_s{};
@@ -35,10 +49,10 @@ protected:
     const float* mInWaterDepth_s{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mTargetPos_d{};
-    ksys::VFRValue _58{0.0f};
-    sead::Matrix33f _64;
-    sead::Vector3f _88{0, 0, 0};
-    f32 _94{};
+    ksys::VFRValue mMoveSpeed{0.0f};
+    sead::Matrix33f mRotMtx;
+    sead::Vector3f mMoveDir{0, 0, 0};
+    f32 mPrevGravity{};
     s32 _98 = -1;
 };
 

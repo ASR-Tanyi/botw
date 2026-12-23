@@ -1,4 +1,7 @@
 #include "Game/Actor/Action/actionJumpTo.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -30,6 +33,60 @@ void JumpTo::loadParams_() {
 
 void JumpTo::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+bool JumpTo::hasStartAS() const {
+    return true;
+}
+
+bool JumpTo::hasJumpingAS() const {
+    return true;
+}
+
+bool JumpTo::hasEndAS() const {
+    return true;
+}
+
+void JumpTo::updateMoveVelocity() {
+    auto* controller = mActor->getCharacterController();
+    if (!controller)
+        return;
+    controller->setMoveSpeed(mMoveSpeed.value * 30.0f);
+    act::setCharacterControllerFrontDir(controller, mMoveDir);
+}
+
+void JumpTo::applyPosReduceRatio() {
+    auto* controller = mActor->getCharacterController();
+    if (!controller)
+        return;
+    mMoveSpeed *= *mPosReduceRatioOnGround_s;
+    mMoveSpeed.updateStats();
+    controller->setMoveSpeed(mMoveSpeed.value * 30.0f);
+    act::setCharacterControllerFrontDir(controller, mMoveDir);
+}
+
+void JumpTo::applyRotReduceRatio() {
+    if (auto* controller = mActor->getCharacterController())
+        act::dampCharacterControllerAngularVelocity(controller, *mRotReduceRatioOnGround_s);
+}
+
+void JumpTo::onLand() {}
+
+const sead::Vector3f& JumpTo::getTargetPosOffset() const {
+    return sead::Vector3f::zero;
+}
+
+bool JumpTo::isWaterDepthOverParam() const {
+    const f32 min_depth = *mInWaterDepth_s;
+    if (min_depth >= 0) {
+        f32 depth = 0;
+        if (mActor->get68f()) {
+            const f32 y = mActor->getMtx()(1, 3);
+            depth = mActor->get6f0() - y;
+        }
+        return depth >= min_depth;
+    }
+    return false;
 }
 
 }  // namespace uking::action

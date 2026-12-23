@@ -297,6 +297,7 @@ void setCharacterControllerMoveSpeedPerFrame(ksys::phys::CharacterController* co
                                              f32 speed);
 void dampLinearVelocity(ksys::act::Actor* actor, f32 ratio);
 void dampHorizontalLinearVelocity(ksys::act::Actor* actor, f32 ratio);
+void ensureFreeMovingState(ksys::phys::CharacterController* controller);
 void dampCharacterUpwardVelocity(ksys::phys::CharacterController* controller, f32 ratio);
 void dampCharacterControllerLinearVelocity(ksys::phys::CharacterController* controller, f32 ratio);
 /// Does not change the velocity along the specified direction.

@@ -12,6 +12,7 @@ bool AttackWithAS::init_(sead::Heap* heap) {
 
 void AttackWithAS::enter_(ksys::act::ai::InlineParamPack* params) {
     TurnGiantAttack::enter_(params);
+    playAS(mASName_s.cstr(), false, 0, 0, -1.0f);
 }
 
 void AttackWithAS::leave_() {

@@ -29,4 +29,28 @@ void JumpToTarget::calc_() {
     JumpTo::calc_();
 }
 
+void JumpToTarget::playStartAS() {
+    playAS(mPreJumpAS_s.cstr(), false, 0, 0, -1.0f);
+}
+
+void JumpToTarget::playJumpingAS() {
+    playAS(mJumpAS_s.cstr(), false, 0, 0, -1.0f);
+}
+
+void JumpToTarget::playEndAS() {
+    playAS(mLandAS_s.cstr(), false, 0, 0, -1.0f);
+}
+
+bool JumpToTarget::hasStartAS() const {
+    return !mPreJumpAS_s.isEmpty();
+}
+
+bool JumpToTarget::hasJumpingAS() const {
+    return !mJumpAS_s.isEmpty();
+}
+
+bool JumpToTarget::hasEndAS() const {
+    return !mLandAS_s.isEmpty();
+}
+
 }  // namespace uking::action

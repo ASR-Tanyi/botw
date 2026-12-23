@@ -19,13 +19,15 @@ public:
 
 protected:
     void calc_() override;
+    void onFallStart() override;
+    bool isOnGround() override;
 
     // static_param at offset 0xf8
     const float* mEnableHitGroundCheckTimer_s{};
     // static_param at offset 0x100
     const bool* mIsChangeStateFallOnce_s{};
     ksys::Timer mTimer;
-    bool _114{};
+    bool mIsFallStarted{};
 };
 
 }  // namespace uking::action

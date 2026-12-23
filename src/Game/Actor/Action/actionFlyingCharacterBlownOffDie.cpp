@@ -29,4 +29,8 @@ void FlyingCharacterBlownOffDie::calc_() {
     FlyingCharacterBlownOff::calc_();
 }
 
+void FlyingCharacterBlownOffDie::onLand() {
+    playAS("LargeDamage", false, 0, 0, -1.0f);
+}
+
 }  // namespace uking::action

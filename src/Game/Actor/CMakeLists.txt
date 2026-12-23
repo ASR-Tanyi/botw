@@ -41,6 +41,8 @@ target_sources(uking PRIVATE
   actCombatActor.h
   actAttentionBinder.cpp
   actAttentionBinder.h
+  actBoneRotationHandle.cpp
+  actBoneRotationHandle.h
   actDragon.cpp
   actDragon.h
   actDynamicActor.h

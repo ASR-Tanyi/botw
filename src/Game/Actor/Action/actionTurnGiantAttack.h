@@ -1,5 +1,8 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
+#include "Game/Actor/actBoneRotationHandle.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -17,6 +20,9 @@ public:
 
 protected:
     void calc_() override;
+    void updateBoneAnchorOrDampVelocity();
+    void bindBoneAndCalcLocalOffset();
+    void turnAndMoveToBoneAnchor();
 
     // static_param at offset 0x20
     const float* mRotSpeed_s{};
@@ -28,6 +34,11 @@ protected:
     sead::SafeString mRotBaseBoneName_s{};
     // dynamic_param at offset 0x48
     sead::Vector3f* mTargetPos_d{};
+    sead::Vector3f mBoneAnchorPos;
+    sead::Vector3f mBoneAnchorLocalOffset;
+    sead::Matrix33f mRotMtx;
+    f32 mCurrentRotSpeed{};
+    act::BoneRotationHandle mBoneRotationHandle;
 };
 
 }  // namespace uking::action

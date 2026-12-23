@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionTurnGiantAttack.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -11,11 +12,16 @@ bool TurnGiantAttack::init_(sead::Heap* heap) {
 }
 
 void TurnGiantAttack::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    if (mRotBaseBoneName_s.isEmpty())
+        return;
+    mBoneRotationHandle.setName(mRotBaseBoneName_s);
+    mBoneRotationHandle.setAxesMaybe(false, true, false);
 }
 
 void TurnGiantAttack::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (mRotBaseBoneName_s.isEmpty())
+        return;
+    mActor->removeBoneHandle(&mBoneRotationHandle);
 }
 
 void TurnGiantAttack::loadParams_() {
@@ -27,7 +33,7 @@ void TurnGiantAttack::loadParams_() {
 }
 
 void TurnGiantAttack::calc_() {
-    ksys::act::ai::Action::calc_();
+    updateBoneAnchorOrDampVelocity();
 }
 
 }  // namespace uking::action
