@@ -45,6 +45,7 @@ class UMii;
 namespace phys {
 class StaticCompoundRigidBodyGroup;
 class InstanceSet;
+class NavMeshCharacter;
 class Reaction;
 class RigidBody;
 class RigidBodySet;
@@ -231,7 +232,7 @@ public:
     virtual void m42();
     virtual void m43();
     virtual void m44();
-    virtual void m45();
+    virtual phys::NavMeshCharacter* getNavMeshCharacter();
     virtual void m46();
     virtual void m47();
     virtual void m48();
