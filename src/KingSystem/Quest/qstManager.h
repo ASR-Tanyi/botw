@@ -34,6 +34,7 @@ public:
                       bool copy_name, bool force_run_telop, bool setAocVersionFlag1);
 
     bool isQuestActor(act::Actor* actor) const;
+    bool sub_7100FD76B0() const;
     static act::BaseProc* sub_7100FD5848(const sead::SafeString& s1, const sead::SafeString& s2);
 
 private:

@@ -40,7 +40,8 @@ public:
     bool init(Actor* actor, const res::AttClientList::Client* client, sead::Heap* heap);
 
     const sead::SafeString& getName() const;
-    /// System clients force the associated client to be enabled.
+    /// Checks whether the name of this client starts with "SystemOn". These clients are disabled by
+    /// default. The actor enables one of them while it is activated by the corresponding map link.
     bool isSystemClient() const;
     bool isInitialized() const;
 
@@ -58,7 +59,7 @@ public:
     void setEnabled(bool enabled);
     bool isEnabled() const;
     void setForceState(ForceState state);
-    /// Checks whether this is the system client that is associated with the specified client.
+    /// @param name Name without the "SystemOn" prefix
     bool isSystemClientFor(const sead::SafeString& name) const;
 
     u32 getPrevFlags() const;

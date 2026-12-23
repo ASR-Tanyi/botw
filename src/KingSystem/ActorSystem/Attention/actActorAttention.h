@@ -53,6 +53,8 @@ public:
     void nullsub_3794();
 
 private:
+    bool init(const res::AttClientList* res, const CreateArg& arg);
+
     const res::AttClientList* mRes = nullptr;
     Actor* mActor = nullptr;
     sead::Buffer<AttClient> mClients;

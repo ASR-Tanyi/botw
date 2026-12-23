@@ -1,9 +1,12 @@
 #include "KingSystem/ActorSystem/Attention/actAttClient.h"
+#include <cmath>
 #include <gfx/seadCamera.h>
 #include "KingSystem/ActorSystem/Attention/actAttention.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
+#include "KingSystem/ActorSystem/actActorTemplate.h"
 #include "KingSystem/Camera/CameraMgr.h"
+#include "KingSystem/Quest/qstManager.h"
 
 namespace ksys::act {
 
@@ -27,6 +30,36 @@ const sead::SafeString& AttClient::getName() const {
 
 bool AttClient::isSystemClient() const {
     return mClient && mClient->name.ref().startsWith("SystemOn");
+}
+
+// NON_MATCHING: block order
+void AttClient::initPriority() {
+    if (!mClient || !mClient->client)
+        return;
+
+    const sead::SafeString& priority_str = mClient->client->getPriorityTypeParam();
+    if (priority_str == AttPriorityType::text(AttPriorityType::Default)) {
+        const char* default_priority = nullptr;
+        if (ActorTemplate::instance()->getAttDefPriority(&default_priority,
+                                                         mActor->getProfile().cstr())) {
+            for (s32 i = AttPriorityType::Enemy; i < AttPriorityType::size(); ++i) {
+                if (sead::SafeString(AttPriorityType::text(i)) == default_priority) {
+                    mPriority = i;
+                    return;
+                }
+            }
+        }
+        mPriority = AttPriorityType::Obj;
+        return;
+    }
+
+    for (s32 i = AttPriorityType::Enemy; i < AttPriorityType::size(); ++i) {
+        if (sead::SafeString(AttPriorityType::text(i)) == priority_str) {
+            mPriority = i;
+            return;
+        }
+    }
+    mPriority = AttPriorityType::Obj;
 }
 
 bool AttClient::isInitialized() const {
@@ -181,7 +214,7 @@ bool AttClient::check(Actor* player, const res::AttPlayerParam* player_param, bo
 
     const ActorLinkConstDataAccess accessor{player};
     return mClient->client->check(mActor, accessor, mCheckMtx, mActorScale, player_param, x,
-                                  false) == -1;
+                                  false) == res::AttClient::CheckSuccess;
 }
 
 f32 AttClient::calcMaxRange() const {
@@ -193,6 +226,66 @@ f32 AttClient::calcMaxRange() const {
 
     ActorLinkConstDataAccess player;
     return mClient->client->calcMaxRange(player, mActor->getScale());
+}
+
+bool AttClient::check(const CheckArg* arg) const {
+    if (arg) {
+        const ActorLinkConstDataAccess player{arg->actor};
+        return mClient->client->check(mActor, player, mCheckMtx, mActorScale, arg->player_param,
+                                      arg->_10, arg->_11) == res::AttClient::CheckSuccess;
+    }
+
+    if (!mClient || !mClient->client)
+        return false;
+
+    auto* attention = Attention::instance();
+    if (!attention)
+        return false;
+
+    ActorLinkConstDataAccess player;
+    attention->acquirePlayer(&player);
+    if (!player.hasProc())
+        return false;
+
+    if (mClient->client->check(mActor, player, mCheckMtx, mActorScale, nullptr,
+                               attention->isActive(this),
+                               attention->isLockOnTarget(this)) != res::AttClient::CheckSuccess) {
+        return false;
+    }
+
+    auto* quest_mgr = qst::Manager::instance();
+    if (!quest_mgr)
+        return false;
+    if (quest_mgr->sub_7100FD76B0() && _62 && !quest_mgr->isQuestActor(mActor))
+        return false;
+    return true;
+}
+
+f32 AttClient::calcScore(ActorLinkConstDataAccess& player) const {
+    if (!mClient || !mClient->client || !mActor)
+        return -1.0f;
+
+    const auto diff = mActor->getPreviousPos() - player.getPreviousPos();
+    const f32 distance_score = std::exp2(-diff.length());
+
+    sead::Vector3f front;
+    player.getActorMtx().getBase(front, 2);
+    if (front.x == 0.0f && front.z == 0.0f) {
+        const f32 y = front.y;
+        player.getActorMtx().getBase(front, 1);
+        if (y > 0.0f)
+            front.negate();
+    }
+    front.y = 0.0f;
+
+    const sead::Vector3f dir{diff.x, 0.0f, diff.z};
+    const f32 dot = dir.dot(front);
+    sead::Vector3f cross;
+    cross.setCross(front, dir);
+    const f32 angle = std::atan2(cross.length(), dot);
+    const f32 angle_score = (std::cos(angle) + 1.0f) * 0.5f;
+    const f32 score = distance_score * (angle_score * 0.9f + 0.1f);
+    return mScoreMin + (mScoreMax - mScoreMin) * score;
 }
 
 void AttClient::setAppealCallback(sead::IDelegate* callback) {

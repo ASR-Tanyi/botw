@@ -147,6 +147,8 @@ public:
     const sead::Vector3f& getVelocity() const { return mVelocity; }
     const sead::Vector3f& getAngVelocity() const { return mAngVelocity; }
     const sead::Vector3f& getScale() const { return mScale; }
+    const sead::Vector3f& getPreviousPos() const;
+    gsys::Model* getModel() const { return mModel; }
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }
     phys::InstanceSet* getPhysics() const { return mPhysics; }
@@ -162,6 +164,7 @@ public:
     void setDeleteDistance(f32 distance) { mDeleteDistanceSq = sead::Mathf::square(distance); }
 
     phys::CharacterController* getCharacterController();
+    phys::RigidBody* getPhysicsMainBody() const;
     const phys::RigidBody* findPhysicsBody(const char* group_name,
                                            const char* body_name) const;
     phys::RigidBodySet* getRigidBody(const char* name) const;

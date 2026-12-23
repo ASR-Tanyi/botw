@@ -74954,7 +74954,7 @@ Address,Quality,Size,Name
 0x0000007100d71278,U,001692,_ZN4ksys3act9AttClient4initEPNS0_5ActorEPKNS_3res13AttClientList6ClientEPN4sead4HeapE
 0x0000007100d71914,O,000012,_ZNK4ksys3act9AttClient7getNameEv
 0x0000007100d71920,O,000100,_ZNK4ksys3act9AttClient14isSystemClientEv
-0x0000007100d71984,U,001984,_ZN4ksys3act9AttClient12initPriorityEv
+0x0000007100d71984,m,001984,_ZN4ksys3act9AttClient12initPriorityEv
 0x0000007100d72144,O,000032,_ZNK4ksys3act9AttClient13isInitializedEv
 0x0000007100d72164,O,000020,_ZN4ksys3act9AttClient12resetEnabledEv
 0x0000007100d72178,O,000072,_ZN4ksys3act9AttClient14updateCheckMtxEv
@@ -74978,14 +74978,14 @@ Address,Quality,Size,Name
 0x0000007100d72544,O,000016,_ZNK4ksys3act9AttClient13getActionCodeEv
 0x0000007100d72554,O,000268,_ZNK4ksys3act9AttClient5checkEPNS0_5ActorEPKNS_3res14AttPlayerParamEb
 0x0000007100d72660,m,000128,_ZNK4ksys3act9AttClient12calcMaxRangeEv
-0x0000007100d726e0,U,000392,_ZNK4ksys3act9AttClient5checkEPKNS1_8CheckArgE
+0x0000007100d726e0,O,000392,_ZNK4ksys3act9AttClient5checkEPKNS1_8CheckArgE
 0x0000007100d72868,U,000404,_ZN4ksys3act9AttClient12updateAppealEb
-0x0000007100d729fc,U,000436,_ZNK4ksys3act9AttClient9calcScoreERNS0_24ActorLinkConstDataAccessE
+0x0000007100d729fc,O,000436,_ZNK4ksys3act9AttClient9calcScoreERNS0_24ActorLinkConstDataAccessE
 0x0000007100d72bb0,O,000008,_ZN4ksys3act9AttClient17setAppealCallbackEPN4sead9IDelegateE
 0x0000007100d72bb8,O,000428,_ZN4ksys3act15AttPriorityType5text_Ei
 0x0000007100d72d64,O,000104,_ZN4ksys3act14ActorAttentionD1Ev
-0x0000007100d72dcc,U,000544,_ZN4ksys3act14ActorAttention4makeERKNS1_9CreateArgE
-0x0000007100d72fec,U,000392,_ZN4ksys3act14ActorAttention14updateMaxRangeEv
+0x0000007100d72dcc,m,000544,_ZN4ksys3act14ActorAttention4makeERKNS1_9CreateArgE
+0x0000007100d72fec,O,000392,_ZN4ksys3act14ActorAttention14updateMaxRangeEv
 0x0000007100d73174,O,000008,_ZNK4ksys3act14ActorAttention13getNumClientsEv
 0x0000007100d7317c,O,000328,_ZNK4ksys3act14ActorAttention15getClientByNameERKN4sead14SafeStringBaseIcEE
 0x0000007100d732c4,O,000328,_ZN4ksys3act14ActorAttention15getClientByNameERKN4sead14SafeStringBaseIcEE
@@ -84984,7 +84984,7 @@ Address,Quality,Size,Name
 0x0000007100fd7594,O,000124,_ZNK4ksys3qst7Manager12isQuestActorEPNS_3act5ActorE
 0x0000007100fd7610,U,000128,QuestMgr::__auto1
 0x0000007100fd7690,U,000032,
-0x0000007100fd76b0,U,000036,QuestMgr::__auto2
+0x0000007100fd76b0,U,000036,_ZNK4ksys3qst7Manager14sub_7100FD76B0Ev
 0x0000007100fd76d4,U,000332,ksys::qst::Manager::resetAndLoadQuestInfo
 0x0000007100fd7820,U,000120,
 0x0000007100fd7898,U,000024,ksys::qst::Manager::stuffPrepareFirstTimeGenStage
@@ -92715,7 +92715,7 @@ Address,Quality,Size,Name
 0x00000071011d7b48,U,000092,Actor::preSleep
 0x00000071011d7ba4,U,000092,Actor::preWakeUp
 0x00000071011d7c00,O,000024,_ZN4ksys3act5Actor22getCharacterControllerEv
-0x00000071011d7c18,U,000056,ksys::act::Actor::getPhysicsMainBody
+0x00000071011d7c18,U,000056,_ZNK4ksys3act5Actor18getPhysicsMainBodyEv
 0x00000071011d7c50,U,000024,Actor::m45
 0x00000071011d7c68,U,000444,ksys::act::Actor::updateMtxFromPhysics
 0x00000071011d7e24,U,000068,
@@ -92762,7 +92762,7 @@ Address,Quality,Size,Name
 0x00000071011da834,U,000016,
 0x00000071011da844,U,000036,Actor::boneHandleStuff
 0x00000071011da868,U,000016,
-0x00000071011da878,U,000008,Actor::getPreviousPos
+0x00000071011da878,U,000008,_ZNK4ksys3act5Actor14getPreviousPosEv
 0x00000071011da880,U,000336,ksys::act::Actor::setMtx
 0x00000071011da9d0,U,000040,Actor::m86
 0x00000071011da9f8,U,000456,

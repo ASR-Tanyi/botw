@@ -40,6 +40,7 @@ public:
     act::AttActionCode getActionCode() const { return mActionCode; }
     act::AttPriorityType getPriorityType() const { return mPriorityType; }
     const sead::SafeString& getPriorityTypeStr() const { return mPriorityTypeStr; }
+    const sead::SafeString& getPriorityTypeParam() const { return mPriorityTypeParam.ref(); }
     const sead::Buffer<AttCheck*>& getChecks() const { return mChecks; }
 
     int getNumChecks() const;

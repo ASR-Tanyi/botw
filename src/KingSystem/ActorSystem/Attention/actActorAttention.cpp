@@ -11,6 +11,84 @@ ActorAttention::~ActorAttention() {
     mClients.freeBuffer();
 }
 
+KSYS_ALWAYS_INLINE inline bool ActorAttention::init(const res::AttClientList* res,
+                                                    const CreateArg& arg) {
+    mRes = res;
+    mActor = arg.actor;
+
+    const s32 num_clients = res->getClients().size();
+    if (num_clients > 0) {
+        mClients.tryAllocBuffer(num_clients, arg.heap);
+        if (!mClients.isBufferReady())
+            return false;
+
+        for (auto it = mClients.begin(), end = mClients.end(); it != end; ++it) {
+            if (!it->init(arg.actor, &res->getClients()[it.getIndex()], arg.heap))
+                return false;
+        }
+    }
+
+    if (mRes && mActor && mRes->isForceEdit()) {
+        const sead::SafeString& node = mRes->getAttPos().node.ref();
+        if (!node.isEmpty() && mActor->getModel())
+            mBoneAccessKey.search(mActor->getModel(), node);
+    }
+    return true;
+}
+
+// NON_MATCHING: order of two additions, and one extra null check when the allocation fails
+ActorAttention* ActorAttention::make(const CreateArg& arg) {
+    if (!arg.actor || !arg.param || !arg.heap)
+        return nullptr;
+
+    auto* res = arg.param->getRes().mAttClientList;
+    if (!res)
+        return nullptr;
+
+    auto* attention = new (arg.heap) ActorAttention;
+    if (!attention)
+        return nullptr;
+
+    if (!attention->init(res, arg)) {
+        delete attention;
+        return nullptr;
+    }
+
+    attention->updateMaxRange();
+    return attention;
+}
+
+void ActorAttention::updateMaxRange() {
+    f32 max_range = -1.0f;
+    for (auto& client : mClients)
+        max_range = sead::Mathf::max(max_range, client.calcMaxRange());
+
+    f32 body_radius = 0.0f;
+    if (mActor) {
+        if (auto* body = mActor->getPhysicsMainBody()) {
+            sead::BoundBox3f aabb{sead::Vector3f::zero, sead::Vector3f::ones};
+            body->getAabbInLocal(&aabb);
+            const sead::Vector3f min{sead::Mathf::abs(aabb.getMin().x),
+                                     sead::Mathf::abs(aabb.getMin().y),
+                                     sead::Mathf::abs(aabb.getMin().z)};
+            const sead::Vector3f max{sead::Mathf::abs(aabb.getMax().x),
+                                     sead::Mathf::abs(aabb.getMax().y),
+                                     sead::Mathf::abs(aabb.getMax().z)};
+            const sead::Vector3f extents{sead::Mathf::max(min.x, max.x),
+                                         sead::Mathf::max(min.y, max.y),
+                                         sead::Mathf::max(min.z, max.z)};
+            body_radius = extents.length();
+        }
+    }
+
+    if (mClients.size() == 0)
+        mMaxRange = 0.0f;
+    else if (max_range < 0.0f)
+        mMaxRange = 1000.0f;
+    else
+        mMaxRange = max_range + body_radius + 10.0f;
+}
+
 s32 ActorAttention::getNumClients() const {
     return mClients.size();
 }
