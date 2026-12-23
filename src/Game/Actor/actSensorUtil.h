@@ -1,0 +1,95 @@
+#pragma once
+
+#include <basis/seadTypes.h>
+#include <math/seadMatrix.h>
+#include <prim/seadSafeString.h>
+
+namespace ksys::act {
+class Actor;
+}
+
+namespace ksys::phys {
+class RigidBody;
+class SystemGroupHandler;
+}  // namespace ksys::phys
+
+namespace uking::act {
+
+class AtkSensor;
+struct AttackInfo;
+struct BodyHit;
+struct GroundContact;
+struct SensorAttackInfo;
+class TgtSensor;
+
+// See the ksys::act versions of these functions.
+const sead::SafeString& getStr_Atk();
+const sead::SafeString& getStr_Tgt();
+const sead::SafeString& getStr_Body();
+const sead::SafeString& getStr_Chemical();
+const sead::SafeString& getStr_EntitySensor();
+const sead::SafeString& getStr_Secure();
+const sead::SafeString& getStr_Lod();
+const sead::SafeString& getStr_GeneralSensor();
+
+// Hits. The "sensor attack" functions are about hits that were dealt by the attack bodies of the
+// actor, and the "attack" functions are about hits that were received by the target bodies.
+const SensorAttackInfo* getSensorAttackInfo(ksys::act::Actor* actor, s32 idx);
+bool hasSensorAttackInfo(ksys::act::Actor* actor);
+s32 getNumSensorAttackInfo(ksys::act::Actor* actor);
+bool hasSensorAttackOfType(ksys::act::Actor* actor);
+TgtSensor* getActorTgtSensor(ksys::act::Actor* actor);
+const AttackInfo* getAttackInfo(ksys::act::Actor* actor, s32 idx);
+s32 getNumAttackInfo(ksys::act::Actor* actor);
+AtkSensor* getActorAttackSensor(ksys::act::Actor* actor);
+
+// Attack bodies
+
+/// @param mtx Optional
+void addAttackRigidBodyToWorld(ksys::phys::RigidBody* body, const sead::Matrix34f* mtx);
+void addAtkBodyToWorldByName(ksys::act::Actor* actor, const sead::SafeString& name,
+                             const sead::Matrix34f* mtx);
+void addAtkRigidBodiesToWorld(ksys::act::Actor* actor);
+void removeAttackRigidBodyFromWorld(ksys::phys::RigidBody* body);
+void resetAttackRigidBodyContactLayer(ksys::phys::RigidBody* body, ksys::act::Actor* other_actor,
+                                      ksys::phys::SystemGroupHandler* handler);
+void enableAtkSensorBodyByName(ksys::act::Actor* actor, const sead::SafeString& name,
+                               ksys::phys::SystemGroupHandler* handler);
+void enableAtkSensorBodiesWithGroupHandler(ksys::act::Actor* actor,
+                                           ksys::phys::SystemGroupHandler* handler);
+void setBodyContactLayerSensorNoHit(ksys::phys::RigidBody* body,
+                                    ksys::phys::SystemGroupHandler* handler);
+void setAtkBodyNoHitByName(ksys::act::Actor* actor, const sead::SafeString& name,
+                           ksys::phys::SystemGroupHandler* handler);
+void setAtkBodiesNoHit(ksys::act::Actor* actor, ksys::phys::SystemGroupHandler* handler);
+void activateAtkSensorBodyByName(ksys::act::Actor* actor, const sead::SafeString& name);
+
+// Target bodies
+
+void addRigidBodyToWorldIfNeeded(ksys::phys::RigidBody* body);
+void addTgtBodyToWorldByName(ksys::act::Actor* actor, const sead::SafeString& name);
+void addTgtRigidBodiesToWorld(ksys::act::Actor* actor);
+void removeRigidBodyFromWorldIfNeeded(ksys::phys::RigidBody* body);
+void removeTgtBodyFromWorldByName(ksys::act::Actor* actor, const sead::SafeString& name);
+void removeTgtRigidBodiesFromWorld(ksys::act::Actor* actor);
+void resetActorRigidBodyFromParam(ksys::act::Actor* actor, ksys::phys::RigidBody* body);
+void setRigidBodySensorQueryOnly(ksys::phys::RigidBody* body);
+void setTgtRigidBodyQueryOnlyByName(ksys::act::Actor* actor, const sead::SafeString& name);
+void setTgtBodyContactLayerSensorQueryOnly(ksys::act::Actor* actor);
+
+// Contacts
+
+void copyActorAtkAttackInfos(ksys::act::Actor* actor, ksys::act::Actor* source);
+bool actorHasContactCollector(ksys::act::Actor* actor);
+BodyHit* getBodyHit(ksys::act::Actor* actor, s32 idx);
+/// @param ignore_parent Whether to return false if the actor is on the actor that created it
+bool hasBodyHitsForActor(ksys::act::Actor* actor, bool ignore_parent);
+s32 getNumBodyHitsForActor(ksys::act::Actor* actor);
+bool hasBodyHitCollisionForActor(ksys::act::Actor* actor);
+void setAtIgnoreObstacle(ksys::act::Actor* actor, bool ignore);
+GroundContact* getSteepContact(ksys::act::Actor* actor, s32 idx);
+s32 getNumSteepContactsForActor(ksys::act::Actor* actor);
+GroundContact* getOnGroundContactForActor(ksys::act::Actor* actor, s32 idx);
+s32 getNumOnGroundContactsForActor(ksys::act::Actor* actor);
+
+}  // namespace uking::act

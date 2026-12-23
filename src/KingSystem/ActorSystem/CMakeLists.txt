@@ -31,12 +31,14 @@ target_sources(uking PRIVATE
 
     actActor.cpp
     actActor.h
+    actActorAtkBase.h
     actActorBind.cpp
     actActorBind.h
     actActorBoneControl.cpp
     actActorBoneControl.h
     actActorCaptureMgr.cpp
     actActorCaptureMgr.h
+    actActorContactCollectorBase.h
     actActorCreator.cpp
     actActorCreator.h
     actActorEditorNode.cpp

@@ -68,7 +68,9 @@ class RootAi;
 
 class LifeRecoverInfo;
 class Actor;
+class ActorAtkBase;
 class ActorBoneControl;
+class ActorContactCollectorBase;
 class ActorCreator;
 class ActorParam;
 class ActorAttention;
@@ -187,6 +189,7 @@ public:
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }
     phys::InstanceSet* getPhysics() const { return mPhysics; }
+    BaseProcLink& getCreateArgLink() { return mCreateArgBaseProcLink; }
     PhysicsUserTag& getPhysicsUserTag() { return mPhysicsUserTag; }
     AwarenessInstance* getAwareness() const { return mAwareness; }
     Unk3* get598() const { return _598; }
@@ -315,8 +318,8 @@ public:
     virtual void m122();
     virtual void m123();
     virtual void onPlacementObjReset();
-    virtual void getAtk();
-    virtual void m126();
+    virtual ActorAtkBase* getAtk();
+    virtual ActorContactCollectorBase* getContactCollector();
     virtual IDamageManager* getDamageMgr();
     virtual void m128();
     virtual void m129();

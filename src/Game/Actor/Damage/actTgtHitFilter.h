@@ -11,8 +11,10 @@ class Actor;
 namespace uking::act {
 
 /// Decides which hits on the target bodies of an actor are ignored.
-class TgtHitFilter {
+class TgtHitFilter : public sead::TListNode<TgtHitFilter*> {
 public:
+    TgtHitFilter() : sead::TListNode<TgtHitFilter*>(this) {}
+
     struct HitInfoMaybe {
         u8 _0[0x18];
         u8 type_flags;
@@ -21,9 +23,6 @@ public:
     // FIXME: figure out the other parameters
     virtual bool shouldIgnoreHit(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6,
                                  const HitInfoMaybe& info) = 0;
-
-private:
-    sead::TListNode<TgtHitFilter*> mListNode{this};
 };
 KSYS_CHECK_SIZE_NX150(TgtHitFilter, 0x28);
 

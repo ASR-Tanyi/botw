@@ -32,7 +32,7 @@ class ClothSet;
 class CollisionInfo;
 class ContactPointInfo;
 class NavMeshCharacter;
-class ParamSet;
+struct ParamSet;
 class RagdollInstance;
 class RigidBodySet;
 class SystemGroupHandler;
@@ -80,9 +80,13 @@ public:
     RagdollInstance* getRagdollInstance() const { return mRagdollInstance; }
     bool hasActiveBody() const;
     bool hasRagdollContactPointInfo() const;
+    RigidBodySet* getRigidBodySet(s32 idx) { return mRigidBodySets[idx]; }
     RigidBodySet* findRigidBodySet(const sead::SafeString& name);
     s32 findRigidBodySetIdx(const sead::SafeString& name) const;
     const RigidBodySet* findRigidBodySet(const sead::SafeString& name) const;
+    /// Resets the contact layer and the ground hit of a body.
+    bool resetBodyFromParam(RigidBody* body);
+    bool resetBodySetFromParam(RigidBodySet* bodies);
     void* findX(const sead::SafeString& a1, const sead::SafeString& a2) const;
     RigidBody* findRigidBody(const sead::SafeString& name) const;
     s32 findContactPointInfo(const sead::SafeString& name) const;

@@ -212,7 +212,7 @@ void attackWithDirTypeString(ksys::act::Actor* actor, s32 weapon_idx, s32 attack
     request.attack_flags = attack_flags;
     request._8 = a3;
     request._c = a5;
-    request.dir = act::parseAttackDirType(dir_type);
+    request.dir = act::parseAttackDirType(&dir_type);
     request._18 = a7;
     request._1c = a8;
     request._20 = a9;
@@ -246,7 +246,7 @@ void attackWithDirTypeStringNoCol(ksys::act::Actor* actor, s32 weapon_idx, s32 a
     request.attack_flags = attack_flags;
     request._8 = a3;
     request._c = a5;
-    request.dir = act::parseAttackDirType(dir_type);
+    request.dir = act::parseAttackDirType(&dir_type);
     request._18 = a7;
     request._1c = a8;
     request._20 = a9;
@@ -269,7 +269,7 @@ void startWeaponAttackWithDirMaybe(ksys::act::Actor* actor, s32 weapon_idx, s32 
     request.attack_flags = attack_flags;
     request._8 = a3;
     request._c = a5;
-    request.dir = act::parseAttackDirType(dir_type);
+    request.dir = act::parseAttackDirType(&dir_type);
     request._18 = a7;
     if (a6)
         request._14 = *a6;

@@ -151,10 +151,20 @@ enum class WeaponType {
 
 enum class AttackDirType {
     Invalid = -1,
+    Upper = 0,
+    Lower = 1,
+    Left = 2,
+    Right = 3,
+    Stab = 4,
+    Toss = 5,
+    Clap = 6,
+    Rush = 7,
+    ShakeOff = 8,
+    Dive = 9,
 };
 
 /// @return AttackDirType::Invalid if the name is unknown.
-AttackDirType parseAttackDirType(const sead::SafeString& name);
+AttackDirType parseAttackDirType(const sead::SafeString* name);
 
 /// Starts or ends an attack.
 struct WeaponAttackRequest {
