@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -32,6 +33,23 @@ protected:
     const sead::Vector3f* mActMoveVec_s{};
     // aitree_variable at offset 0x50
     void* mCRBOffsetUnit_a{};
+    void* mCRBOffsetUnit{};
+    f32 _60;
+    f32 _64;
+    f32 _68;
+    s32 _6c;
+    f32 _70;
+    f32 _74;
+    f32 _78;
+    s32 _7c;
+    f32 _80;
+    f32 _84;
+    f32 _88;
+    s32 _8c;
+    s32 _90{};
+    bool _94{};
+    f32 _98 = 1.0f;
+    sead::Vector3f _9c = sead::Vector3f::zero;
 };
 
 }  // namespace uking::action

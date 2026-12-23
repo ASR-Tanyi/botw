@@ -1,7 +1,10 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionFork.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -49,6 +52,10 @@ protected:
     const float* mBaseRotRatio_s{};
     // static_param at offset 0xa0
     const bool* mIsViewHitDir_s{};
+    bool _a8{};
+    sead::Vector3f _ac = sead::Vector3f::zero;
+    ksys::VFRValue _b8;
+    sead::Matrix33f _c4;
 };
 
 }  // namespace uking::action

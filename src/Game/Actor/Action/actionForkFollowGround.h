@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -28,6 +30,15 @@ protected:
     const float* mUpdateTargetUpDirMinAngle_s{};
     // static_param at offset 0x40
     const float* mUpdateTargetUpDirRatio_s{};
+    f32 _48;
+    f32 _4c;
+    f32 _50;
+    f32 _54;
+    f32 _58;
+    f32 _5c;
+    ksys::Timer mTimer;
+    sead::Matrix33f _6c;
+    f32 _90{};
 };
 
 }  // namespace uking::action

@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionForkEmitExpandField.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::action {
 
@@ -25,6 +26,7 @@ protected:
     const bool* mIsReuseActor_s{};
     // static_param at offset 0xa0
     const bool* mIsSetPartsLink_s{};
+    ksys::act::BaseProcLink _a8;
 };
 
 }  // namespace uking::action

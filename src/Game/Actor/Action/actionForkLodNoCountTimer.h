@@ -27,6 +27,12 @@ protected:
     const float* mCamDist_s{};
     // static_param at offset 0x48
     const bool* mIsTrgStart_s{};
+    s32 _50 = -1;
+    ksys::act::Actor* _58 = mActor;
+    f32 _60{};
+    f32 _64 = -1.0f;
+    s32 _68{};
+    s32 _6c{};
 };
 
 }  // namespace uking::action

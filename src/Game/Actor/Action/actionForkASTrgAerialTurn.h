@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -30,6 +31,8 @@ protected:
     const bool* mIsUpdateRotSpd_s{};
     // dynamic_param at offset 0x48
     sead::Vector3f* mTargetPos_d{};
+    sead::Vector3f _50 = sead::Vector3f::zero;
+    f32 mTimer{};
 };
 
 }  // namespace uking::action

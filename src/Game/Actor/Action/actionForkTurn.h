@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -42,6 +43,7 @@ protected:
     const bool* mIsChangeable_s{};
     // static_param at offset 0x78
     const bool* mIsUpFollow_s{};
+    ksys::VFRValue _80;
 };
 
 }  // namespace uking::action

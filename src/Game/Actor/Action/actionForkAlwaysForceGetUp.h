@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -28,6 +29,9 @@ protected:
     const float* mRotSpdMax_s{};
     // static_param at offset 0x40
     const bool* mIsUseCRBOffsetUnit_s{};
+    sead::Matrix34f _48;
+    void* mCRBOffsetUnit{};
+    bool _80{};
 };
 
 }  // namespace uking::action

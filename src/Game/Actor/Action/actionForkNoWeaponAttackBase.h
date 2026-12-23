@@ -1,5 +1,6 @@
 #pragma once
 
+#include <prim/seadSafeString.h>
 #include "Game/Actor/Action/actionForkAttackWithWeaponOrWithout.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -28,6 +29,9 @@ protected:
     const bool* mIsImpulseLarge_s{};
     // static_param at offset 0x68
     const bool* mIsUseAttackParam_s{};
+    sead::SafeString _70{};
+    sead::SafeString _80{};
+    sead::SafeString _90{};
     // static_param at offset 0xa0
     sead::SafeString mChmName1_s{};
 };

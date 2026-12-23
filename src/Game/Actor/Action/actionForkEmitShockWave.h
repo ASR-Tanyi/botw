@@ -1,6 +1,8 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -42,6 +44,9 @@ protected:
     sead::SafeString mShockWaveActorName_s{};
     // static_param at offset 0x80
     sead::SafeString mShockWavePartsKey_s{};
+    bool _90{};
+    ksys::act::BaseProcLink _98;
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

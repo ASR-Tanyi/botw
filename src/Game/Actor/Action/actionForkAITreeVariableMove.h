@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -44,6 +45,12 @@ protected:
     sead::Vector3f* mDestinationPos_a{};
     // aitree_variable at offset 0x80
     sead::Vector3f* mFacePos_a{};
+    sead::Vector3f _88{0, 0, 0};
+    sead::Vector3f _94{0, 0, 0};
+    sead::Vector3f _a0{0, 0, 0};
+    s32 _ac{};
+    bool _b0{};
+    bool _b1{};
 };
 
 }  // namespace uking::action
