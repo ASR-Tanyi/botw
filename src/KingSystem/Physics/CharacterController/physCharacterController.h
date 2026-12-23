@@ -24,6 +24,7 @@ public:
     void sub_7100F605F0();
     void sub_7100F60604();
     void sub_7100F60AE0();
+    void enableContactLayer(ContactLayer);
     void disableContactLayer(ContactLayer);
 
     const sead::Vector3f& getGravity() const { return mGravity; }
