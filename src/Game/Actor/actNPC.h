@@ -1,0 +1,54 @@
+#pragma once
+
+#include <basis/seadTypes.h>
+#include <prim/seadBitFlag.h>
+#include "Game/Actor/actEnemy.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/actActorWeapons.h"
+
+namespace uking::act {
+
+// TODO: incomplete
+class NPCBase : public ksys::act::Actor {
+    SEAD_RTTI_OVERRIDE(NPCBase, ksys::act::Actor)
+public:
+    explicit NPCBase(const CreateArg& arg);
+    ~NPCBase() override;
+
+    // FIXME: type
+    void* getTravelerRouteMover() const { return mTravelerRouteMover; }
+
+protected:
+    /* 0x840 */ void* mTravelerRouteMover = nullptr;
+    /* 0x848 */ u8 _848[0xc78 - 0x848];
+};
+KSYS_CHECK_SIZE_NX150(NPCBase, 0xc78);
+
+// TODO: incomplete
+class NPC : public NPCBase {
+    SEAD_RTTI_OVERRIDE(NPC, NPCBase)
+public:
+    explicit NPC(const CreateArg& arg);
+    ~NPC() override;
+
+    ksys::act::ActorWeapons* getWeapons() override { return &mWeapons; }
+
+    virtual bool equipWeapon(s32 idx, ksys::act::WeaponBase* weapon, bool a3, bool a4);
+    // FIXME: parameters
+    virtual void calcDamage();
+
+    NoticedActorLinks& getNoticedActorLinks() { return mNoticedActorLinks; }
+    sead::BitFlag32& getFlags() { return mFlags; }
+
+protected:
+    /* 0x0c78 */ u8 _c78[0xd00 - 0xc78];
+    /* 0x0d00 */ ksys::act::ActorWeapons mWeapons;
+    /* 0x0da0 */ u8 _da0[0xe90 - 0xda0];
+    /* 0x0e90 */ NoticedActorLinks mNoticedActorLinks;
+    /* 0x0f28 */ u8 _f28[0xfe8 - 0xf28];
+    /* 0x0fe8 */ sead::BitFlag32 mFlags;
+    /* 0x0fec */ u8 _fec[0x1200 - 0xfec];
+};
+KSYS_CHECK_SIZE_NX150(NPC, 0x1200);
+
+}  // namespace uking::act

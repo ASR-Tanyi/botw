@@ -1,6 +1,11 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <container/seadBuffer.h>
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
+#include "Game/Actor/actCombatActor.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace ksys::act {
 class ActorLinkConstDataAccess;
@@ -10,11 +15,79 @@ class BaseProcAccessor;
 namespace uking::act {
 
 // TODO: incomplete
-class Enemy {
+struct EnemyTargetInfo {
+    explicit EnemyTargetInfo(ksys::act::Actor* actor);
+    ~EnemyTargetInfo();
+
+    /// @param mtx Optional. The matrix of the target is used by default.
+    /// @param attention_pos Optional. The previous position of the target is used by default.
+    void set(const ksys::act::BaseProcLink& link, const sead::Matrix34f* mtx,
+             const sead::Vector3f* attention_pos);
+
+    void reset() {
+        link.reset();
+        state = 0;
+    }
+
+    /* 0x00 */ ksys::act::Actor* actor;
+    /* 0x08 */ ksys::act::BaseProcLink link;
+    /* 0x18 */ sead::Vector3f pos = sead::Vector3f::zero;
+    /* 0x24 */ sead::Matrix34f mtx = sead::Matrix34f::ident;
+    /* 0x54 */ sead::Vector3f attention_pos = sead::Vector3f::zero;
+    /* 0x60 */ ksys::act::BaseProcLink _60;
+    /* 0x70 */ sead::Vector3f notice_pos;
+    /* 0x7c */ s32 state = 0;
+    /* 0x80 */ u8 _80[0x120 - 0x80];
+    /* 0x120 */ u8 flags;
+};
+KSYS_CHECK_SIZE_NX150(EnemyTargetInfo, 0x128);
+
+/// Links to the actors that have been noticed by an enemy or an NPC.
+// TODO: incomplete
+struct NoticedActorLinks {
+    struct Entry {
+        ksys::act::BaseProcLink link;
+        u16 _10 = 0;
+        u8 _12 = 0;
+    };
+    KSYS_CHECK_SIZE_NX150(Entry, 0x18);
+
+    ksys::act::Actor* actor;
+    Entry entries[6];
+};
+KSYS_CHECK_SIZE_NX150(NoticedActorLinks, 0x98);
+
+// TODO: incomplete
+class Enemy : public CombatActor {
+    SEAD_RTTI_OVERRIDE(Enemy, CombatActor)
 public:
+    explicit Enemy(const CreateArg& arg);
+    ~Enemy() override;
+
     static bool testEnemyFlagsMaybe(const ksys::act::ActorLinkConstDataAccess& accessor, s32 flags);
     static bool isEnemyTargetAccMaybe(const ksys::act::ActorLinkConstDataAccess& accessor,
                                       ksys::act::BaseProcAccessor* target);
+
+    EnemyTargetInfo& getTargetInfo() { return mTargetInfo; }
+    NoticedActorLinks& getNoticedActorLinks() { return mNoticedActorLinks; }
+    ksys::act::BaseProcLink& getPlayerLinkMaybe() { return mPlayerLinkMaybe; }
+    s32 getFlags() const { return mFlags; }
+
+    // FIXME: figure out the return types and parameters
+    virtual void equipCreatedWeaponMaybe();
+    virtual void createDamageStatus();
+    virtual void createNavCostModifier();
+    virtual void modifyDamageReactionInfoMaybe();
+
+protected:
+    /* 0x0c38 */ sead::Buffer<ksys::act::BaseProcLink> _c38;
+    /* 0x0c48 */ EnemyTargetInfo mTargetInfo;
+    /* 0x0d70 */ NoticedActorLinks mNoticedActorLinks;
+    /* 0x0e08 */ ksys::act::BaseProcLink mPlayerLinkMaybe;
+    /* 0x0e18 */ u8 _e18[0xe84 - 0xe18];
+    /* 0x0e84 */ s32 mFlags = 0;
+    /* 0x0e88 */ u8 _e88[0x14c8 - 0xe88];
 };
+KSYS_CHECK_SIZE_NX150(Enemy, 0x14c8);
 
 }  // namespace uking::act

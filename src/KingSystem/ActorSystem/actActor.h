@@ -22,6 +22,11 @@ namespace gsys {
 class Model;
 }  // namespace gsys
 
+namespace uking::act {
+class Rideable;
+class RideInfo;
+}  // namespace uking::act
+
 namespace ksys {
 
 namespace as {
@@ -62,14 +67,16 @@ class RootAi;
 
 class LifeRecoverInfo;
 class Actor;
+class ActorBoneControl;
 class ActorCreator;
 class ActorParam;
 class ActorAttention;
+class ActorWeapons;
 class AwarenessInstance;
 class AwarenessSourceHolder;
 class BaseProcLink;
-class BoneControl;
 class Chemical;
+class HeldState;
 class ImpulseBaseProcLink;
 class IDamageManager;
 class ModelBindInfo;
@@ -156,6 +163,7 @@ public:
     const map::MubinIter& getMapObjIter() const { return mMapObjIter; }
     as::ASList* getASList() const { return mASList; }
     ActorAttention* getAttention() const { return mAttention; }
+    ActorBoneControl* getBoneControl() const { return mBoneControl; }
     Chemical* getChemical() const { return mChemical; }
     bool isFadeOutDeleting() const { return mFadeOutDeleteType != 0; }
 
@@ -268,9 +276,9 @@ public:
     virtual void m95();
     virtual void m96();
     virtual Chemical* getChemicalStuff();
-    virtual void getWeapons();
+    virtual ActorWeapons* getWeapons();
     virtual void getArmors();
-    virtual void m100();
+    virtual HeldState* getHeldState();
     virtual void m101();
     virtual int getExtraHeapSize();
     virtual void m103();
@@ -300,10 +308,10 @@ public:
     virtual IDamageManager* getDamageMgr();
     virtual void m128();
     virtual void m129();
-    virtual void getPlayerRideInfo();
-    virtual void getHorseOptionsMaybe();
-    virtual void m132();
-    virtual void getMotorcyclePriorityStuffMaybe();
+    virtual uking::act::RideInfo* getRideInfo();
+    virtual uking::act::Rideable* getRideable();
+    virtual uking::act::Rideable* getRideableUnchecked();
+    virtual BaseProcLink* getRiderLink();
     // FIXME: return type (uking::act::DropData?)
     virtual void* getDropData();
     virtual void m135();
@@ -442,7 +450,7 @@ protected:
     /* 0x578 */ phys::InstanceSet* mPhysics = nullptr;
     /* 0x580 */ PhysicsConstraints mConstraints;
     /* 0x598 */ Unk3* _598 = nullptr;
-    /* 0x5a0 */ BoneControl* mBoneControl = nullptr;
+    /* 0x5a0 */ ActorBoneControl* mBoneControl = nullptr;
     /* 0x5a8 */ phys::StaticCompoundRigidBodyGroup* mFieldBodyGroup = nullptr;
     /* 0x5b0 */ void* _5b0 = nullptr;
     /* 0x5b8 */ sead::Heap* mDualHeap = nullptr;   // TODO: rename

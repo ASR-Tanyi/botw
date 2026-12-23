@@ -1,7 +1,7 @@
 #pragma once
 
 #include <prim/seadSafeString.h>
-#include "KingSystem/ActorSystem/actActor.h"
+#include "Game/Actor/actCombatActor.h"
 
 namespace ksys::act {
 class ActorLinkConstDataAccess;
@@ -9,8 +9,9 @@ class ActorLinkConstDataAccess;
 
 namespace uking::act {
 
-// TODO
-class PlayerBase : public ksys::act::Actor {
+// TODO: incomplete
+class PlayerBase : public CombatActor {
+    SEAD_RTTI_OVERRIDE(PlayerBase, CombatActor)
 public:
     // FIXME: name for x and name+type for y
     void switchEquipment(const sead::SafeString& slot, int frames, int x = -1,

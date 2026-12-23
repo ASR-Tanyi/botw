@@ -3,6 +3,7 @@
 #include <basis/seadTypes.h>
 #include <prim/seadSafeString.h>
 #include <prim/seadTypedBitFlag.h>
+#include "KingSystem/ActorSystem/Profiles/actWeaponBase.h"
 #include "KingSystem/ActorSystem/actActor.h"
 
 namespace ksys::act {
@@ -148,7 +149,8 @@ enum class WeaponType {
 };
 
 // TODO: incomplete
-class Weapon : public ksys::act::Actor {
+class Weapon : public ksys::act::WeaponBase {
+    SEAD_RTTI_OVERRIDE(Weapon, ksys::act::WeaponBase)
 public:
     static WeaponType getWeaponType(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool hasChemicalEnergyForUseMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
@@ -156,8 +158,10 @@ public:
     WeaponType getType() const { return mType; }
 
 private:
-    u8 _83c[0xcf0 - 0x83c];
-    WeaponType mType;
+    /* 0xab8 */ u8 _ab8[0xcf0 - 0xab8];
+    /* 0xcf0 */ WeaponType mType;
+    /* 0xcf4 */ u8 _cf4[0x1038 - 0xcf4];
 };
+KSYS_CHECK_SIZE_NX150(Weapon, 0x1038);
 
 }  // namespace uking::act

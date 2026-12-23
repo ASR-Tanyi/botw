@@ -24,8 +24,10 @@ target_sources(uking PRIVATE
   actActorFactory.h
   actActorUtil.cpp
   actActorUtil.h
+  actCombatActor.h
   actDragon.cpp
   actDragon.h
+  actDynamicActor.h
   actEnemy.h
   actFlyHeightMinCheck.cpp
   actFlyHeightMinCheck.h
@@ -35,6 +37,7 @@ target_sources(uking PRIVATE
   actMessage3DText.h
   actMessageSender.cpp
   actMessageSender.h
+  actNPC.h
   actPlayerCreateMgr.cpp
   actPlayerCreateMgr.h
   actPlayerCreateTrace.cpp
