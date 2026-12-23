@@ -1,4 +1,7 @@
 #include "Game/Actor/Action/actionNavMeshMoveBase.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -24,7 +27,35 @@ void NavMeshMoveBase::loadParams_() {
 }
 
 void NavMeshMoveBase::calc_() {
-    ActionEx::calc_();
+    updateMoveSpeed();
+    updateRotation();
+    if (isTargetInAttackRange())
+        setFinished();
+}
+
+const sead::Vector3f& NavMeshMoveBase::getTargetPos() const {
+    return *mTargetPos_d;
+}
+
+void NavMeshMoveBase::setRotationMtx(const sead::Matrix34f& mtx) {
+    if (auto* controller = mActor->getCharacterController())
+        controller->setRotationMaybe(mtx);
+}
+
+void NavMeshMoveBase::applyMoveVelocity(ksys::phys::CharacterController* controller,
+                                        const sead::Vector3f& dir, f32 speed) {
+    if (!controller)
+        return;
+    controller->setMoveSpeed(speed * 30.0f);
+    act::setCharacterControllerFrontDir(controller, dir);
+}
+
+f32 NavMeshMoveBase::getSpeed() const {
+    return *mSpeed_s;
+}
+
+f32 NavMeshMoveBase::getRotSpd() const {
+    return *mRotSpd_s;
 }
 
 }  // namespace uking::action

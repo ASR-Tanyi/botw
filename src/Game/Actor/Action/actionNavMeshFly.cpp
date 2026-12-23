@@ -30,4 +30,8 @@ void NavMeshFly::calc_() {
     NavMeshMoveBase::calc_();
 }
 
+void NavMeshFly::playMoveAS() {
+    playAS(mASName_s.cstr(), true, 0, 0, -1.0f);
+}
+
 }  // namespace uking::action

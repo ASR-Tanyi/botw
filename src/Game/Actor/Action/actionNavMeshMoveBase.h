@@ -6,6 +6,10 @@
 #include "KingSystem/System/Timer.h"
 #include "KingSystem/System/VFRValue.h"
 
+namespace ksys::phys {
+class CharacterController;
+}
+
 namespace uking::action {
 
 class NavMeshMoveBase : public ActionEx {
@@ -19,6 +23,16 @@ public:
 
 protected:
     void calc_() override;
+    virtual void updateMoveSpeed();
+    virtual void updateRotation();
+    virtual void playMoveAS() = 0;
+    virtual const sead::Vector3f& getTargetPos() const;
+    virtual void applyMoveVelocity(ksys::phys::CharacterController* controller,
+                                   const sead::Vector3f& dir, f32 speed);
+    virtual void setRotationMtx(const sead::Matrix34f& mtx);
+    bool isTargetInAttackRange() const;
+    f32 getSpeed() const;
+    f32 getRotSpd() const;
 
     // static_param at offset 0x20
     const int* mWeaponIdx_s{};
