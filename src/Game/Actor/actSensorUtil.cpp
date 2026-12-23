@@ -66,7 +66,7 @@ const sead::SafeString& getStr_GeneralSensor() {
     return ksys::act::getStr_GeneralSensor();
 }
 
-const SensorAttackInfo* getSensorAttackInfo(ksys::act::Actor* actor, s32 idx) {
+SensorAttackInfo* getSensorAttackInfo(ksys::act::Actor* actor, s32 idx) {
     auto* atk = getActorAtk(actor);
     return atk ? atk->getSensorAttackInfo(idx) : nullptr;
 }
@@ -99,7 +99,7 @@ TgtSensor* getActorTgtSensor(ksys::act::Actor* actor) {
     return atk ? atk->getTgtSensor() : nullptr;
 }
 
-const AttackInfo* getAttackInfo(ksys::act::Actor* actor, s32 idx) {
+AttackInfo* getAttackInfo(ksys::act::Actor* actor, s32 idx) {
     auto* atk = getActorAtk(actor);
     return atk ? atk->getAttackInfo(idx) : nullptr;
 }

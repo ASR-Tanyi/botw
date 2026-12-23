@@ -24,20 +24,20 @@ struct HitInfoBaseMaybe {
 };
 KSYS_CHECK_SIZE_NX150(HitInfoBaseMaybe, 0x50);
 
-/// Information about a hit on one of the target bodies of an actor.
+/// Information about something that was hit by the attack of an actor.
 // TODO: incomplete
 struct AttackInfo : HitInfoBaseMaybe {
     void assign(AttackInfo& other) {
-        actor_link.operator=(other.actor_link);
+        target.operator=(other.target);
         HitInfoBaseMaybe::operator=(other);
     }
 
-    ksys::act::BaseProcLink actor_link;
+    ksys::act::BaseProcLink target;
     u8 _60[0x78 - 0x60];
 };
 KSYS_CHECK_SIZE_NX150(AttackInfo, 0x78);
 
-/// Information about a hit that was dealt by one of the attack bodies of an actor.
+/// Information about an attack that has hit an actor.
 // TODO: incomplete
 struct SensorAttackInfo : HitInfoBaseMaybe {
     bool hasAttackType(u32 types) const;

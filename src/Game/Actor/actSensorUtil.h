@@ -32,14 +32,14 @@ const sead::SafeString& getStr_Secure();
 const sead::SafeString& getStr_Lod();
 const sead::SafeString& getStr_GeneralSensor();
 
-// Hits. The "sensor attack" functions are about hits that were dealt by the attack bodies of the
-// actor, and the "attack" functions are about hits that were received by the target bodies.
-const SensorAttackInfo* getSensorAttackInfo(ksys::act::Actor* actor, s32 idx);
+// Hits. The "sensor attack" functions are about attacks that have hit the actor, and the "attack"
+// functions are about things that were hit by the attack of the actor.
+SensorAttackInfo* getSensorAttackInfo(ksys::act::Actor* actor, s32 idx);
 bool hasSensorAttackInfo(ksys::act::Actor* actor);
 s32 getNumSensorAttackInfo(ksys::act::Actor* actor);
 bool hasSensorAttackOfType(ksys::act::Actor* actor);
 TgtSensor* getActorTgtSensor(ksys::act::Actor* actor);
-const AttackInfo* getAttackInfo(ksys::act::Actor* actor, s32 idx);
+AttackInfo* getAttackInfo(ksys::act::Actor* actor, s32 idx);
 s32 getNumAttackInfo(ksys::act::Actor* actor);
 AtkSensor* getActorAttackSensor(ksys::act::Actor* actor);
 

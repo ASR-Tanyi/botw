@@ -50,9 +50,9 @@ public:
     s32 getNumAttackInfo() const;
     s32 getNumSensorAttackInfo() const;
     /// Returns a dummy object if there is no such hit.
-    const AttackInfo* getAttackInfo(s32 idx) const;
+    AttackInfo* getAttackInfo(s32 idx) const;
     /// Returns a dummy object if there is no such hit.
-    const SensorAttackInfo* getSensorAttackInfo(s32 idx) const;
+    SensorAttackInfo* getSensorAttackInfo(s32 idx) const;
     void copyAttackInfosFrom(ActorAtk& other);
 
     void addTgtHitFilter(TgtHitFilter* filter);

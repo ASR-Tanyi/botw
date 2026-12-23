@@ -5,7 +5,7 @@ namespace uking::act {
 void AttackHitList::reset() {
     for (s32 i = 0; i < num; ++i) {
         hits[i].resetFlags();
-        hits[i].actor_link.reset();
+        hits[i].target.reset();
     }
     num = 0;
     _3c2 = false;
