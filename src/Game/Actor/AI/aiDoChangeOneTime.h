@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actAttentionBinder.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -16,6 +17,8 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    act::AttentionBinder _38{0x1800029};
 };
 
 }  // namespace uking::ai

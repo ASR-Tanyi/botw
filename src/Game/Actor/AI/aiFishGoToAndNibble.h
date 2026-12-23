@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadBoundBox.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -30,6 +31,17 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x68
     ksys::act::BaseProcLink* mTargetActor_d{};
+    s32 _70 = 0;
+    s32 _74 = 0;
+    s32 _78 = 0;
+    s32 _7c = 0;
+    s32 _80 = 0;
+    f32 _84 = -1.0f;
+    sead::BoundBox3f _88;
+    sead::BoundBox3f _a0;
+    f32 _b8 = 0.0f;
+    void* _c0 = nullptr;
+    bool _c8 = false;
 };
 
 }  // namespace uking::ai

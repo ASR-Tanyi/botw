@@ -1,5 +1,6 @@
 #pragma once
 
+#include "KingSystem/ActorSystem/actActorTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -28,6 +29,12 @@ protected:
     const float* mFrontCheckLength_s{};
     // dynamic_param at offset 0x60
     sead::Vector3f* mTargetPos_d{};
+    ksys::act::ActorTimer _68{mActor};
+    f32 _80 = 0.0f;
+    f32 _84 = 1.0f;
+    f32 _88 = 10.0f;
+    bool _8c = false;
+    bool _8d = false;
 };
 
 }  // namespace uking::ai

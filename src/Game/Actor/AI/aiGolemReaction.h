@@ -1,6 +1,8 @@
 #pragma once
 
+#include "KingSystem/ActorSystem/actActorTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -50,6 +52,9 @@ protected:
     float* mGolemClimbedTime_a{};
     // aitree_variable at offset 0x118
     void* mGolemChemicalController_a{};
+    bool _120 = true;
+    ksys::act::ActorTimer _128{mActor};
+    ksys::act::BaseProcLink _140;
 };
 
 }  // namespace uking::ai

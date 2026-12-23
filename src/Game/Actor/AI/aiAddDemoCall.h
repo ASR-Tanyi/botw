@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actMessageSender.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -26,6 +27,8 @@ protected:
     sead::SafeString mEntryPoint_s{};
     // static_param at offset 0x58
     sead::SafeString mDemoName_s{};
+    act::MessageSenderDemoCall _68{mActor};
+    bool _98 = false;
 };
 
 }  // namespace uking::ai

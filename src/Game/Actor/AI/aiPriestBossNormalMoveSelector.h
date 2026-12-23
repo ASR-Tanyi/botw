@@ -19,6 +19,9 @@ public:
 protected:
     // dynamic_param at offset 0x40
     sead::Vector3f* mMoveTargetPos_d{};
+    s32 _48 = 0;
+    s32 _4c = 0;
+    s32 _50 = -1;
 };
 
 }  // namespace uking::ai

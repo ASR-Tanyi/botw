@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiShootingEnemyBattle.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -25,6 +26,11 @@ protected:
     const int* mSlowTime_s{};
     // static_param at offset 0xe0
     const int* mSlowTimeRand_s{};
+    ksys::Timer _e8;
+    s32 _f4 = 0;
+    s32 _f8 = 0;
+    s32 _fc = 0;
+    s32 _100 = 0;
 };
 
 }  // namespace uking::ai

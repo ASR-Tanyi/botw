@@ -27,6 +27,8 @@ protected:
     const sead::Vector3f* mChaseDist_s{};
     // static_param at offset 0x88
     const sead::Vector3f* mChaseDistOffset_s{};
+    bool _90 = false;
+    s32 _94 = 0;
 };
 
 }  // namespace uking::ai

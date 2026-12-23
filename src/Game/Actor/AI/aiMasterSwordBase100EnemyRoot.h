@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actAttentionBinder.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -18,6 +19,8 @@ public:
 protected:
     // static_param at offset 0x38
     const float* mKillAttentionWaitFrame_s{};
+    act::AttentionBinder _40{0x1800029};
+    f32 _80 = 0.0f;
 };
 
 }  // namespace uking::ai

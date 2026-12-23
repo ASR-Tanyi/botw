@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -18,6 +19,10 @@ public:
 protected:
     // static_param at offset 0x38
     const float* mScaleToLiftUp_s{};
+    act::MessageReceiverGrab _40;
+    act::MessageReceiverLifted _80;
+    bool _d0 = false;
+    bool _d1 = false;
 };
 
 }  // namespace uking::ai

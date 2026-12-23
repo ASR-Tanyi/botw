@@ -1,6 +1,8 @@
 #pragma once
 
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -33,6 +35,8 @@ protected:
     bool* mIsOpenDoor_a{};
     // aitree_variable at offset 0xa0
     bool* mIsOpenToInside_a{};
+    act::MessageReceiverOpenDoor _a8;
+    ksys::Timer _e8;
 };
 
 }  // namespace uking::ai

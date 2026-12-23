@@ -40,6 +40,7 @@ protected:
     f32 mFinishFloatDelayTimer = 0.0f;
     s32 mFinishFloatDelayTimerMin = 0;
     s32 mFinishFloatDelayTimerMax = 0;
+    f32 _8c = -1.0f;
 };
 
 }  // namespace uking::ai

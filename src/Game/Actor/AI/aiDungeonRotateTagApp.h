@@ -19,6 +19,9 @@ public:
 protected:
     // map_unit_param at offset 0x38
     const float* mTiltAngle_m{};
+    f32 _40 = 0.0f;
+    s32 _44 = -1;
+    s32 _48 = -1;
 };
 
 }  // namespace uking::ai

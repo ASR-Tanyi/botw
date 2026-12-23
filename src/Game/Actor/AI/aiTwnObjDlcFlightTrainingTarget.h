@@ -18,6 +18,9 @@ public:
 protected:
     // static_param at offset 0x38
     const float* mLimitTime_s{};
+    s32 _40 = 0;
+    bool _44 = true;
+    bool _45 = false;
 };
 
 }  // namespace uking::ai

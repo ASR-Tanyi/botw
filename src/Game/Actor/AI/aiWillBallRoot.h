@@ -1,6 +1,8 @@
 #pragma once
 
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -34,6 +36,13 @@ protected:
     const bool* mIsExplode_s{};
     // map_unit_param at offset 0x78
     const int* mCount_m{};
+    ksys::act::BaseProcLink _80;
+    act::MessageReceiverBallOperateMaybe _90;
+    act::MessageReceiverCallCancelMaybe _120;
+    f32 _170 = 0.0f;
+    bool _174 = false;
+    bool _175 = false;
+    bool _176 = false;
 };
 
 }  // namespace uking::ai

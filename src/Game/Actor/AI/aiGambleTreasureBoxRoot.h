@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -20,6 +21,7 @@ protected:
     bool* mIsOpenTreasureBox_a{};
     // aitree_variable at offset 0x40
     sead::SafeString* mDropActorName_a{};
+    act::MessageReceiverOpenDoor _48;
 };
 
 }  // namespace uking::ai

@@ -22,6 +22,7 @@ protected:
     bool* mIsNeedUnEquipWeapon_d{};
     // dynamic_param at offset 0x48
     ksys::act::BaseProcLink* mTerrorEmitter_d{};
+    s32 _50 = 0;
 };
 
 }  // namespace uking::ai

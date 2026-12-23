@@ -1,6 +1,8 @@
 #pragma once
 
+#include <gsys/gsysModelAccessKey.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -52,6 +54,16 @@ protected:
     const sead::Vector3f* mChaseDistOffset_s{};
     // dynamic_param at offset 0xd0
     bool* mIsAttackPatternFixed_d{};
+    bool _d8 = false;
+    bool _d9 = false;
+    bool _da = false;
+    bool _db = false;
+    bool _dc = false;
+    s32 _e0 = 0;
+    s32 _e4 = 0;
+    s32 _e8 = 0;
+    gsys::BoneAccessKeyEx _f0;
+    ksys::Timer _128;
 };
 
 }  // namespace uking::ai

@@ -8,8 +8,6 @@ bool MessageReceiverBlowOffSpin::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000021, &mPayload);
 }
 
-MessageReceiverBlowOffSpin::~MessageReceiverBlowOffSpin() = default;
-
 bool MessageReceiverNestSwarmMaybe::receive(const ksys::Message& message) {
     if (message.getType() != ksys::MessageType(0x8000010))
         return false;
@@ -26,8 +24,6 @@ bool MessageReceiverNestSwarmMaybe::receive(const ksys::Message& message) {
     return true;
 }
 
-MessageReceiverNestSwarmMaybe::~MessageReceiverNestSwarmMaybe() = default;
-
 bool MessageReceiverPreyDead::receive(const ksys::Message& message) {
     if (message.getType() != ksys::MessageType(0x80000a4))
         return false;
@@ -41,8 +37,6 @@ bool MessageReceiverPreyDead::receive(const ksys::Message& message) {
     setReceived(message);
     return true;
 }
-
-MessageReceiverPreyDead::~MessageReceiverPreyDead() = default;
 
 bool MessageReceiverEnemyNotice::receive(const ksys::Message& message) {
     if (message.getType() != ksys::MessageType(0x8000006))
@@ -60,25 +54,17 @@ bool MessageReceiverEnemyNotice::receive(const ksys::Message& message) {
     return true;
 }
 
-MessageReceiverEnemyNotice::~MessageReceiverEnemyNotice() = default;
-
 bool MessageReceiverTargetNotice::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000007, &mPayload);
 }
-
-MessageReceiverTargetNotice::~MessageReceiverTargetNotice() = default;
 
 bool MessageReceiverCallCancelMaybe::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000008, &mPayload);
 }
 
-MessageReceiverCallCancelMaybe::~MessageReceiverCallCancelMaybe() = default;
-
 bool MessageReceiverRepairWeapon::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000022);
 }
-
-MessageReceiverRepairWeapon::~MessageReceiverRepairWeapon() = default;
 
 bool MessageReceiverGrab::receive(const ksys::Message& message) {
     if (AttentionBinder::receive(message))
@@ -119,25 +105,17 @@ bool MessageReceiverDemoCall::receive(const ksys::Message& message) {
     return true;
 }
 
-MessageReceiverDemoCall::~MessageReceiverDemoCall() = default;
-
 bool MessageReceiverDetonateBomb::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x800000a);
 }
-
-MessageReceiverDetonateBomb::~MessageReceiverDetonateBomb() = default;
 
 bool MessageReceiver8000047::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000047, &mPayload);
 }
 
-MessageReceiver8000047::~MessageReceiver8000047() = default;
-
 bool MessageReceiverCancelBomb::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000004);
 }
-
-MessageReceiverCancelBomb::~MessageReceiverCancelBomb() = default;
 
 bool MessageReceiverAttackerNotice::receive(const ksys::Message& message) {
     if (message.getType() != ksys::MessageType(0x8000017))
@@ -154,31 +132,21 @@ bool MessageReceiverAttackerNotice::receive(const ksys::Message& message) {
     return true;
 }
 
-MessageReceiverAttackerNotice::~MessageReceiverAttackerNotice() = default;
-
 bool MessageReceiverTrapActivateOrder::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000029, &mPayload);
 }
-
-MessageReceiverTrapActivateOrder::~MessageReceiverTrapActivateOrder() = default;
 
 bool MessageReceiverBroadCast::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000040, &mPayload);
 }
 
-MessageReceiverBroadCast::~MessageReceiverBroadCast() = default;
-
 bool MessageReceiverAttackJustGuarded::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x800003e);
 }
 
-MessageReceiverAttackJustGuarded::~MessageReceiverAttackJustGuarded() = default;
-
 bool MessageReceiverAttackGuarded::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x800003f);
 }
-
-MessageReceiverAttackGuarded::~MessageReceiverAttackGuarded() = default;
 
 bool MessageReceiverBombRegisterMaybe::receive(const ksys::Message& message) {
     if (message.getType() != ksys::MessageType(0x800003c))
@@ -193,13 +161,9 @@ bool MessageReceiverBombRegisterMaybe::receive(const ksys::Message& message) {
     return true;
 }
 
-MessageReceiverBombRegisterMaybe::~MessageReceiverBombRegisterMaybe() = default;
-
 bool MessageReceiverRepairParts::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x800001f, &mPayload);
 }
-
-MessageReceiverRepairParts::~MessageReceiverRepairParts() = default;
 
 bool MessageReceiverBallOperateMaybe::receive(const ksys::Message& message) {
     if (message.getType() != ksys::MessageType(0x8000037))
@@ -215,7 +179,5 @@ bool MessageReceiverBallOperateMaybe::receive(const ksys::Message& message) {
     setReceived(message);
     return true;
 }
-
-MessageReceiverBallOperateMaybe::~MessageReceiverBallOperateMaybe() = default;
 
 }  // namespace uking::act

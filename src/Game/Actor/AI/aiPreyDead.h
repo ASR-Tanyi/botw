@@ -1,6 +1,8 @@
 #pragma once
 
+#include "Game/Actor/actMessageSender.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -19,6 +21,11 @@ protected:
     const float* mSendRadius_s{};
     // static_param at offset 0x40
     const bool* mIsEmitForceEscapeSignal_s{};
+    act::MessageSenderPreyDead _48{mActor};
+    ksys::Timer _90;
+    s32 _9c;
+    s32 _a0;
+    s32 _a4;
 };
 
 }  // namespace uking::ai

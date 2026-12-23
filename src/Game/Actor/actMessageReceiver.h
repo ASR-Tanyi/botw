@@ -9,7 +9,7 @@ namespace uking::act {
 
 class MessageReceiverBlowOffSpin : public MessageReceiver {
 public:
-    ~MessageReceiverBlowOffSpin() override;
+    ~MessageReceiverBlowOffSpin() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override { mPayload.reset(); }
 
@@ -18,7 +18,7 @@ public:
 
 class MessageReceiverNestSwarmMaybe : public MessageReceiver {
 public:
-    ~MessageReceiverNestSwarmMaybe() override;
+    ~MessageReceiverNestSwarmMaybe() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 
@@ -27,7 +27,7 @@ public:
 
 class MessageReceiverPreyDead : public MessageReceiver {
 public:
-    ~MessageReceiverPreyDead() override;
+    ~MessageReceiverPreyDead() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 
@@ -36,7 +36,7 @@ public:
 
 class MessageReceiverEnemyNotice : public MessageReceiver {
 public:
-    ~MessageReceiverEnemyNotice() override;
+    ~MessageReceiverEnemyNotice() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override { mPayload.getData().reset(); }
 
@@ -45,7 +45,7 @@ public:
 
 class MessageReceiverTargetNotice : public MessageReceiver {
 public:
-    ~MessageReceiverTargetNotice() override;
+    ~MessageReceiverTargetNotice() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 
@@ -54,7 +54,7 @@ public:
 
 class MessageReceiverCallCancelMaybe : public MessageReceiver {
 public:
-    ~MessageReceiverCallCancelMaybe() override;
+    ~MessageReceiverCallCancelMaybe() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 
@@ -63,7 +63,7 @@ public:
 
 class MessageReceiverRepairWeapon : public MessageReceiver {
 public:
-    ~MessageReceiverRepairWeapon() override;
+    ~MessageReceiverRepairWeapon() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 };
@@ -84,21 +84,21 @@ public:
 
 class MessageReceiverDemoCall : public MessageReceiver {
 public:
-    ~MessageReceiverDemoCall() override;
+    ~MessageReceiverDemoCall() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 };
 
 class MessageReceiverDetonateBomb : public MessageReceiver {
 public:
-    ~MessageReceiverDetonateBomb() override;
+    ~MessageReceiverDetonateBomb() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 };
 
 class MessageReceiver8000047 : public MessageReceiver {
 public:
-    ~MessageReceiver8000047() override;
+    ~MessageReceiver8000047() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override { mPayload.set({}); }
 
@@ -107,14 +107,14 @@ public:
 
 class MessageReceiverCancelBomb : public MessageReceiver {
 public:
-    ~MessageReceiverCancelBomb() override;
+    ~MessageReceiverCancelBomb() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 };
 
 class MessageReceiverAttackerNotice : public MessageReceiver {
 public:
-    ~MessageReceiverAttackerNotice() override;
+    ~MessageReceiverAttackerNotice() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 
@@ -123,7 +123,7 @@ public:
 
 class MessageReceiverTrapActivateOrder : public MessageReceiver {
 public:
-    ~MessageReceiverTrapActivateOrder() override;
+    ~MessageReceiverTrapActivateOrder() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 
@@ -132,7 +132,7 @@ public:
 
 class MessageReceiverBroadCast : public MessageReceiver {
 public:
-    ~MessageReceiverBroadCast() override;
+    ~MessageReceiverBroadCast() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 
@@ -141,21 +141,21 @@ public:
 
 class MessageReceiverAttackJustGuarded : public MessageReceiver {
 public:
-    ~MessageReceiverAttackJustGuarded() override;
+    ~MessageReceiverAttackJustGuarded() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 };
 
 class MessageReceiverAttackGuarded : public MessageReceiver {
 public:
-    ~MessageReceiverAttackGuarded() override;
+    ~MessageReceiverAttackGuarded() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 };
 
 class MessageReceiverBombRegisterMaybe : public MessageReceiver {
 public:
-    ~MessageReceiverBombRegisterMaybe() override;
+    ~MessageReceiverBombRegisterMaybe() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 
@@ -164,7 +164,7 @@ public:
 
 class MessageReceiverRepairParts : public MessageReceiver {
 public:
-    ~MessageReceiverRepairParts() override;
+    ~MessageReceiverRepairParts() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 
@@ -173,11 +173,49 @@ public:
 
 class MessageReceiverBallOperateMaybe : public MessageReceiver {
 public:
-    ~MessageReceiverBallOperateMaybe() override;
+    ~MessageReceiverBallOperateMaybe() override { ; }
     bool receive(const ksys::Message& message) override;
     void resetPayload() override {}
 
     MessagePayload<MessageBallOperateDataMaybe> mPayload;
+};
+
+class MessageReceiverLifted : public MessageReceiver {
+public:
+    bool receive(const ksys::Message& message) override {
+        return receiveImpl(message, 0x5800000, &mPayload);
+    }
+    void resetPayload() override {}
+
+    MessagePayload<ksys::act::BaseProcLink> mPayload;
+};
+
+class MessageReceiverDetonateSwallowedBomb : public MessageReceiver {
+public:
+    bool receive(const ksys::Message& message) override {
+        return receiveImpl(message, 0x8000042, &mPayload);
+    }
+    void resetPayload() override {}
+
+    MessagePayload<ksys::act::BaseProcLink> mPayload;
+};
+
+class MessageReceiverDropOre : public MessageReceiver {
+public:
+    bool receive(const ksys::Message& message) override { return receiveImpl(message, 0x80000aa); }
+    void resetPayload() override {}
+};
+
+class MessageReceiver8000045 : public MessageReceiver {
+public:
+    bool receive(const ksys::Message& message) override { return receiveImpl(message, 0x8000045); }
+    void resetPayload() override {}
+};
+
+class MessageReceiverStopOrderMaybe : public MessageReceiver {
+public:
+    bool receive(const ksys::Message& message) override { return receiveImpl(message, 0x8000046); }
+    void resetPayload() override {}
 };
 
 }  // namespace uking::act

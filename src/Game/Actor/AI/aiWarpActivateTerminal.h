@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actAttentionBinder.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -27,6 +28,8 @@ protected:
     const int* mRemainsTerminalType_m{};
     // map_unit_param at offset 0x60
     const int* mRemainsTerminalIndex_m{};
+    act::AttentionBinder _68{0x1800029};
+    bool _a8 = false;
 };
 
 }  // namespace uking::ai

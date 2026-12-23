@@ -18,6 +18,9 @@ public:
 protected:
     // dynamic_param at offset 0x38
     bool* mIsPlayDamageAnm_d{};
+    s32 _40 = 0;
+    s32 _44 = 0;
+    s32 _48 = 0;
 };
 
 }  // namespace uking::ai

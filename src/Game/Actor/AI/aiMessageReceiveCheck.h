@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Game/Actor/AI/aiMessageReceiveCheckBasic.h"
+#include "Game/Actor/actMessageReceiver.h"
+#include "Game/Actor/actMessageSender.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -20,6 +22,8 @@ public:
 protected:
     // static_param at offset 0x40
     const int* mMsgType_s{};
+    act::MessageReceiver8000045 _48;
+    act::MessageSenderBroadCast _80{mActor};
 };
 
 }  // namespace uking::ai

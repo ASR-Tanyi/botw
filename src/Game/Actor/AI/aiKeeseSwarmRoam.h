@@ -19,6 +19,11 @@ public:
 protected:
     // dynamic_param at offset 0x60
     sead::Vector3f* mCentralPos_d{};
+    void* _68 = nullptr;
+    void* _70 = nullptr;
+    void* _78 = nullptr;
+    void* _80 = nullptr;
+    void* _88 = nullptr;
 };
 
 }  // namespace uking::ai

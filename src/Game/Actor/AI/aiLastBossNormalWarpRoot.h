@@ -31,6 +31,7 @@ protected:
     bool* mIsPartsWarpEffectSync_d{};
     // dynamic_param at offset 0x70
     sead::Vector3f* mTargetPos_d{};
+    bool _78 = false;
 };
 
 }  // namespace uking::ai

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actMessageSender.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -23,6 +24,7 @@ protected:
     const bool* mOnlyOne_s{};
     // static_param at offset 0x40
     const bool* mIsBroadCastOnlyOne_s{};
+    act::MessageSenderDemoCall _48{mActor};
 };
 
 }  // namespace uking::ai

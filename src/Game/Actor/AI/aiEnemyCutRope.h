@@ -26,6 +26,9 @@ protected:
     const bool* mCutFlyAttack_s{};
     // dynamic_param at offset 0x58
     ksys::act::BaseProcLink* mTargetActor_d{};
+    s32 _60 = 0;
+    s32 _64 = 0;
+    s32 _68 = 3;
 };
 
 }  // namespace uking::ai

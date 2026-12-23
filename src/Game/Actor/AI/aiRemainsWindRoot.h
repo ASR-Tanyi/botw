@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiRemainsRoot.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -17,6 +18,13 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    ksys::act::BaseProcLink _50;
+    s32 _60 = 0;
+    s32 _64 = 0;
+    s32 _68 = 0;
+    s32 _6c = 0;
+    bool _70 = false;
 };
 
 }  // namespace uking::ai

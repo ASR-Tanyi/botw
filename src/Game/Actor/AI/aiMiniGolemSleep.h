@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/AI/aiSleepNormal.h"
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -20,6 +21,7 @@ public:
 protected:
     // aitree_variable at offset 0x60
     void* mGolemChemicalController_a{};
+    act::MessageReceiverEnemyNotice _68;
 };
 
 }  // namespace uking::ai

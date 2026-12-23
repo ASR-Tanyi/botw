@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -27,6 +28,12 @@ protected:
     const bool* mUseViewPointSimpleOffset_s{};
     // dynamic_param at offset 0x60
     sead::Vector3f* mTargetPos_d{};
+    void* _68 = nullptr;
+    s32 _70 = 0;
+    s32 _74 = 0;
+    void* _78 = nullptr;
+    sead::Vector3f _80;
+    bool _8c = false;
 };
 
 }  // namespace uking::ai

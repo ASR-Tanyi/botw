@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiGuardianAI.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
@@ -17,6 +18,10 @@ public:
     void loadParams_() override;
 
 protected:
+    sead::Vector3f _38 = sead::Vector3f::zero;
+    sead::Vector3f _44 = sead::Vector3f::zero;
+    void* _50 = nullptr;
+    sead::Vector3f _58 = sead::Vector3f::zero;
     // static_param at offset 0x68
     const int* mLostCountMax_s{};
     // static_param at offset 0x70

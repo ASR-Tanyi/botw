@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actMessageSender.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -22,6 +23,7 @@ protected:
     const float* mWaitDist_s{};
     // dynamic_param at offset 0x48
     ksys::act::BaseProcLink* mTargetActor_d{};
+    act::MessageSenderCallCancelMaybe _50{mActor};
 };
 
 }  // namespace uking::ai

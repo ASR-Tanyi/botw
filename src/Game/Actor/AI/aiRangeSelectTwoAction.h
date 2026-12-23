@@ -18,6 +18,8 @@ protected:
     const float* mFarDist_s{};
     // static_param at offset 0x60
     const float* mBaseDist_s{};
+    s32 _68 = 0;
+    s32 _6c = 0;
 };
 
 }  // namespace uking::ai

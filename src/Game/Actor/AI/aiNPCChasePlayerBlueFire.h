@@ -1,5 +1,6 @@
 #pragma once
 
+#include "KingSystem/ActorSystem/actActorTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -24,6 +25,7 @@ protected:
     const float* mLeaveDist_s{};
     // static_param at offset 0x50
     const float* mLostDist_s{};
+    ksys::act::ActorTimer _58{mActor};
 };
 
 }  // namespace uking::ai

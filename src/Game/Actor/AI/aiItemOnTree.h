@@ -32,6 +32,13 @@ protected:
     sead::SafeString mAttOnTree_s{};
     // static_param at offset 0x90
     sead::SafeString mAttOnGround_s{};
+    s32 _a0 = 0;
+    s32 _a4 = 0;
+    s32 _a8 = 0;
+    f32 _ac = 0.0f;
+    f32 _b0 = 0.0f;
+    bool _b4 = false;
+    bool _b5 = false;
 };
 
 }  // namespace uking::ai

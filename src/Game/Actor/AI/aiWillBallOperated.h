@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -30,6 +31,8 @@ protected:
     sead::Vector3f* mBasePos_d{};
     // dynamic_param at offset 0x68
     ksys::act::BaseProcLink* mTargetActor_d{};
+    f32 _70 = 0.0f;
+    act::MessageReceiverBallOperateMaybe _78;
 };
 
 }  // namespace uking::ai

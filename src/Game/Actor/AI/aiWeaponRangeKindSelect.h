@@ -20,6 +20,8 @@ public:
 protected:
     // static_param at offset 0x38
     const int* mWeaponIdx_s{};
+    s32 _40 = 0;
+    s32 _44 = 0;
 };
 
 }  // namespace uking::ai

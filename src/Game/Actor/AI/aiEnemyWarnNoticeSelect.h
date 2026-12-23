@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -49,6 +50,17 @@ protected:
     ksys::act::BaseProcLink* mTargetActor_d{};
     // aitree_variable at offset 0x98
     bool* mIsTrgChangeUnderWaterState_a{};
+    f32 _a0 = 0.0f;
+    s32 _a4 = 0;
+    s32 _a8 = 0;
+    f32 _ac = 0.0f;
+    s32 _b0 = 0;
+    s32 _b4 = 0;
+    act::MessageReceiverEnemyNotice _b8;
+    f32 _130 = 0.0f;
+    s32 _134 = 0;
+    bool _138 = false;
+    bool _139 = false;
 };
 
 }  // namespace uking::ai

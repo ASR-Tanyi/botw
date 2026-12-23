@@ -1,5 +1,7 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -26,6 +28,9 @@ protected:
     sead::SafeString mHitColName_s{};
     // static_param at offset 0x58
     const float* mRefSpeedRatioByJustGuard_s{};
+    sead::Vector3f _60 = sead::Vector3f::zero;
+    f32 _6c = 0.0f;
+    act::MessageReceiverAttackJustGuarded _70;
 };
 
 }  // namespace uking::ai

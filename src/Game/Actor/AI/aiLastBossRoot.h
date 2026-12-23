@@ -34,6 +34,21 @@ protected:
     sead::SafeString mAuraWallEntry_s{};
     // static_param at offset 0x90
     sead::SafeString mAuraDemoDownEntry_s{};
+    sead::SafeString _a0;
+    s32 _b0 = 0;
+    bool _b4 = false;
+    bool _b5 = false;
+    bool _b6 = false;
+    s32 _b8 = 0;
+    s32 _bc = 0;
+    s32 _c0 = 0;
+    s32 _c4 = 0;
+    s32 _c8 = 0;
+    s32 _cc = 0;
+    s32 _d0 = 0;
+    s32 _d4 = 0;
+    s32 _d8 = 0;
+    s32 _dc = 0;
 };
 
 }  // namespace uking::ai

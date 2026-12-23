@@ -24,6 +24,8 @@ protected:
     const float* mRotRadAccel_s{};
     // static_param at offset 0x50
     const float* mReverseDotTh_s{};
+    s8 _58 = -1;
+    f32 _5c = 0.0f;
 };
 
 }  // namespace uking::ai

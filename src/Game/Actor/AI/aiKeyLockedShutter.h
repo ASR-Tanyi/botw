@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -13,6 +14,8 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    act::MessageReceiverOpenDoor _38;
 };
 
 }  // namespace uking::ai

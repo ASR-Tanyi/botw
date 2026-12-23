@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -16,6 +17,9 @@ public:
 protected:
     // static_param at offset 0x38
     const bool* mIsGetItem_s{};
+    s32 _40 = 0;
+    bool _44 = false;
+    act::MessageReceiverLifted _48;
 };
 
 }  // namespace uking::ai

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -24,6 +25,10 @@ protected:
     const sead::Vector3f* mPosOffset_s{};
     // static_param at offset 0x50
     const sead::Vector3f* mRotOffset_s{};
+    sead::Matrix34f _58 = sead::Matrix34f::ident;
+    bool _88 = false;
+    bool _89;
+    f32 _8c;
 };
 
 }  // namespace uking::ai

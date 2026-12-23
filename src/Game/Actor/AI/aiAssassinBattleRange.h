@@ -27,6 +27,9 @@ protected:
     const float* mScapeGoatPer_s{};
     // static_param at offset 0xb0
     const float* mServiceDist_s{};
+    f32 _b8 = 0.0f;
+    f32 _bc = 0.0f;
+    bool _c0 = false;
 };
 
 }  // namespace uking::ai

@@ -33,6 +33,7 @@ protected:
     sead::SafeString mShootActorKey_s{};
     // static_param at offset 0x108
     sead::SafeString mVacuumPartsKey_s{};
+    s32 _118 = 0;
 };
 
 }  // namespace uking::ai

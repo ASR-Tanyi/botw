@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -22,6 +23,13 @@ protected:
     sead::SafeString mXLinkKey_s{};
     // aitree_variable at offset 0x50
     bool* mIsIgniteCarriedBomb_a{};
+    act::MessageReceiverGrab _58;
+    act::MessageReceiverDetonateBomb _98;
+    act::MessageReceiverCancelBomb _d0;
+    act::MessageReceiverBombRegisterMaybe _108;
+    act::MessageReceiverLifted _148;
+    void* _198 = nullptr;
+    bool _1a0 = false;
 };
 
 }  // namespace uking::ai
