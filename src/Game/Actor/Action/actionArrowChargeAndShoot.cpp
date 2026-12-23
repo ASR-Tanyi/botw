@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionArrowChargeAndShoot.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/Action/actionWeaponRequest.h"
 
 namespace uking::action {
 
@@ -15,7 +17,8 @@ void ArrowChargeAndShoot::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ArrowChargeAndShoot::leave_() {
-    ShootArrow::leave_();
+    if (ai::isEquippedWeaponArrowNocked(mActor, *mWeaponIdx_s))
+        requestWeaponAction(mActor, *mWeaponIdx_s, 5);
 }
 
 void ArrowChargeAndShoot::loadParams_() {
@@ -24,6 +27,8 @@ void ArrowChargeAndShoot::loadParams_() {
 
 void ArrowChargeAndShoot::calc_() {
     ShootArrow::calc_();
+    if (ai::checkASTriggerEvent(mActor, 0x37, nullptr, 0, 0))
+        requestWeaponAction(mActor, *mWeaponIdx_s, 4);
 }
 
 }  // namespace uking::action

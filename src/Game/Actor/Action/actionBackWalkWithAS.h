@@ -16,6 +16,7 @@ public:
 
 protected:
     void calc_() override;
+    void finishIfASDone();
 
     // static_param at offset 0xc0
     sead::SafeString mASName_s{};

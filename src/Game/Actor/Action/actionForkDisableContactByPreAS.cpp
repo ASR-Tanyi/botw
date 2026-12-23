@@ -52,6 +52,16 @@ void ForkDisableContactByPreAS::loadParams_() {
 
 void ForkDisableContactByPreAS::calc_() {
     ForkDisableContact::calc_();
+    _13c = false;
+    _130.update();
+}
+
+bool ForkDisableContactByPreAS::shouldEnableContacts() {
+    return _13c;
+}
+
+bool ForkDisableContactByPreAS::shouldKeepContactsEnabled() {
+    return !(_130.value <= sead::Mathf::epsilon());
 }
 
 }  // namespace uking::action

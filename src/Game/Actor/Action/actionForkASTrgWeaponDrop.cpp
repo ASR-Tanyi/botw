@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkASTrgWeaponDrop.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -44,7 +45,8 @@ void ForkASTrgWeaponDrop::loadParams_() {
 }
 
 void ForkASTrgWeaponDrop::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (ai::checkASTriggerEvent(mActor, 0x46, nullptr, 0, 0))
+        dropWeaponsBySlot();
 }
 
 }  // namespace uking::action

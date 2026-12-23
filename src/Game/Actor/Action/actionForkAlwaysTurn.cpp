@@ -27,4 +27,8 @@ void ForkAlwaysTurn::calc_() {
     ForkTurn::calc_();
 }
 
+void ForkAlwaysTurn::getTargetPos(sead::Vector3f* pos) {
+    *pos = *mTargetPos_d;
+}
+
 }  // namespace uking::action

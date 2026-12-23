@@ -1,8 +1,13 @@
 #pragma once
 
+#include <container/seadSafeArray.h>
 #include <prim/seadSafeString.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/System/Timer.h"
+
+namespace ksys::phys {
+class RigidBody;
+}
 
 namespace uking::action {
 
@@ -18,26 +23,21 @@ public:
     void loadParams_() override;
 
 protected:
+    struct Body {
+        ksys::phys::RigidBody* body = nullptr;
+        bool is_disabled = true;
+    };
     void calc_() override;
+    virtual bool shouldEnableContacts() = 0;
+    virtual bool shouldKeepContactsEnabled() = 0;
     void disableActorContactLayers();
+    void disableContacts();
+    void enableContacts();
 
-    sead::SafeString _20{};
-    sead::SafeString _30{};
-    sead::SafeString _40{};
-    sead::SafeString _50{};
-    sead::SafeString _60{};
+    sead::SafeArray<sead::SafeString, 5> mBodyNames_s;
     // static_param at offset 0x70
     const int* mRecoverDelayTimeMin_s{};
-    void* _78{};
-    bool _80 = true;
-    void* _88{};
-    bool _90 = true;
-    void* _98{};
-    bool _a0 = true;
-    void* _a8{};
-    bool _b0 = true;
-    void* _b8{};
-    bool _c0 = true;
+    sead::SafeArray<Body, 5> mBodies;
     ksys::Timer mTimer;
 };
 

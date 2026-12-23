@@ -24,7 +24,6 @@ struct AttackInfo {
 };
 KSYS_CHECK_SIZE_NX150(AttackInfo, 0x78);
 
-bool hasAttackInfo(ksys::act::Actor* actor);
 s32 getNumAttackInfo(ksys::act::Actor* actor);
 /// Returns null if the actor cannot attack.
 AttackInfo* getAttackInfo(ksys::act::Actor* actor, s32 idx);

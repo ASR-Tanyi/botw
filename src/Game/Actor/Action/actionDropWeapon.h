@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void dropWeaponWithVelocity();
 
     // static_param at offset 0x48
     const int* mWeaponIdx_s{};

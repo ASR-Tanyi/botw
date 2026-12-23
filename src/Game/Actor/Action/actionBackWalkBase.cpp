@@ -1,11 +1,20 @@
 #include "Game/Actor/Action/actionBackWalkBase.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
 BackWalkBase::BackWalkBase(const InitArg& arg) : ActionEx(arg) {}
 
 void BackWalkBase::enter_(ksys::act::ai::InlineParamPack* params) {
-    ActionEx::enter_(params);
+    if (!mActor->getCharacterController())
+        return;
+
+    mTimer = ksys::Timer(*mTime_s, *mTime_s);
+    _a4 = ksys::Timer(20.0f, 20.0f);
+    act::initActorRotationMatrix2(&mRotMtx, mActor);
+    mRotSpeed.value = mRotSpeed.prev_value = mActor->getAngVelocity().length();
+    mFlags.set(Flag::Changeable);
 }
 
 void BackWalkBase::leave_() {

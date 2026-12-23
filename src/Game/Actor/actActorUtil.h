@@ -12,6 +12,10 @@ class ActorLinkConstDataAccess;
 class BaseProcLink;
 }  // namespace ksys::act
 
+namespace ksys::as {
+class ASList;
+}
+
 namespace ksys::map {
 class Object;
 }
@@ -100,6 +104,11 @@ const sead::SafeString& getWeaponSubType(ksys::act::BaseProcLink* link);
 const sead::SafeString& getWeaponSubType(const ksys::act::ActorLinkConstDataAccess& accessor);
 
 void getActorGravity(sead::Vector3f* gravity, ksys::act::Actor* actor);
+inline sead::Vector3f getActorGravity(ksys::act::Actor* actor) {
+    sead::Vector3f gravity;
+    getActorGravity(&gravity, actor);
+    return gravity;
+}
 void getActorGravityPerFrame(sead::Vector3f* gravity, ksys::act::Actor* actor);
 f32 getActorGravityFactor(ksys::act::Actor* actor);
 void setActorGravityFactor(ksys::act::Actor* actor, f32 factor);
@@ -299,7 +308,12 @@ void setCharacterControllerFrontDir(ksys::phys::CharacterController* controller,
 void setCharacterControllerMoveSpeedPerFrame(ksys::phys::CharacterController* controller,
                                              f32 speed);
 void dampLinearVelocity(ksys::act::Actor* actor, f32 ratio);
-void dampHorizontalLinearVelocity(ksys::act::Actor* actor, f32 ratio);
+// The gravity is not used.
+void dampHorizontalLinearVelocity(ksys::act::Actor* actor, const sead::Vector3f& gravity,
+                                  f32 ratio);
+void applyAnimDrivenSpeedToCharacterController(ksys::as::ASList* as_list,
+                                               ksys::phys::CharacterController* controller,
+                                               f32 rate);
 void ensureFreeMovingState(ksys::phys::CharacterController* controller);
 void dampCharacterUpwardVelocity(ksys::phys::CharacterController* controller, f32 ratio);
 void dampCharacterControllerLinearVelocity(ksys::phys::CharacterController* controller, f32 ratio);

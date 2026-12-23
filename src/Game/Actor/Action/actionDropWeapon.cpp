@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionDropWeapon.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -29,6 +30,8 @@ void DropWeapon::loadParams_() {
 
 void DropWeapon::calc_() {
     OnetimeStopASPlay::calc_();
+    if (ai::checkASTriggerEvent(mActor, 0x46, nullptr, 0, 0))
+        dropWeaponWithVelocity();
 }
 
 }  // namespace uking::action

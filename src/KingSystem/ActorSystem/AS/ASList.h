@@ -28,6 +28,12 @@ public:
     bool checkHoldEventEnd(ASEventInfo* info, s32 event_id, bool check_speed) const;
     bool checkHoldEvent(ASEventInfo* info, s32 event_id, bool check_speed) const;
     bool sub_7101163940() const;
+    // 0x0000007101162fe8
+    bool sub_7101162FE8() const;
+    // 0x00000071011631bc
+    void setRateMaybe(f32 rate);
+    // 0x0000007101163298
+    void setFrameMaybe(f32 frame);
 
     bool isFinishedMaybe() const { return mFlags & 1; }
 
@@ -64,10 +70,15 @@ public:
     s64 x_2(u32 a1, int a2, bool m, u32 a4);
     u8 sub_710115D3B8();
 
+    s32 getNumSeqBanks(s32 slot) const {
+        return slot < mSlots.size() ? mSlots[slot].players.size() : 0;
+    }
+
     /// @return true if there is no such slot or bank.
     bool isFinishedMaybe(s32 slot, s32 seq_bank) const;
 
     void callPlayer(s32 slot, s32 seq_bank, void (ASPlayer::*fn)());
+    void callPlayer(s32 slot, s32 seq_bank, void (ASPlayer::*fn)(f32), f32 value);
     f32 callPlayer(s32 slot, s32 seq_bank, f32 (ASPlayer::*fn)() const) const;
     bool callPlayer(s32 slot, s32 seq_bank, bool (ASPlayer::*fn)() const) const;
     /// @param info [out] Optional

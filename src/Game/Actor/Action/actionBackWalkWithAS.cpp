@@ -8,6 +8,9 @@ BackWalkWithAS::~BackWalkWithAS() = default;
 
 void BackWalkWithAS::enter_(ksys::act::ai::InlineParamPack* params) {
     NormalBackWalk::enter_(params);
+    if (mASName_s.isEmpty())
+        return;
+    playAS(mASName_s.cstr(), true, 0, 0, -1.0f);
 }
 
 void BackWalkWithAS::loadParams_() {
@@ -17,6 +20,12 @@ void BackWalkWithAS::loadParams_() {
 
 void BackWalkWithAS::calc_() {
     NormalBackWalk::calc_();
+    finishIfASDone();
+}
+
+void BackWalkWithAS::finishIfASDone() {
+    if (isFinishedAS(0, 0) && !mASName_s.isEmpty())
+        setFinished();
 }
 
 }  // namespace uking::action

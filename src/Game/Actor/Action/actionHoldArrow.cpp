@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionHoldArrow.h"
+#include "Game/Actor/Action/actionWeaponRequest.h"
 
 namespace uking::action {
 
@@ -10,6 +11,7 @@ void HoldArrow::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void HoldArrow::leave_() {
     StopBase::leave_();
+    requestWeaponAction(mActor, *mWeaponIdx_s, 5);
 }
 
 bool HoldArrow::isChangeable() const {
@@ -23,6 +25,7 @@ void HoldArrow::loadParams_() {
 
 void HoldArrow::calc_() {
     StopBase::calc_();
+    requestWeaponAction(mActor, *mWeaponIdx_s, 4);
 }
 
 }  // namespace uking::action

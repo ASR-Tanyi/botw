@@ -18,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+    bool shouldEnableContacts() override;
+    bool shouldKeepContactsEnabled() override;
 };
 
 }  // namespace uking::action

@@ -19,6 +19,7 @@ public:
 
 protected:
     void calc_() override;
+    f32 getRotRatio() override;
 
     // static_param at offset 0x148
     const float* mRotRatio_s{};

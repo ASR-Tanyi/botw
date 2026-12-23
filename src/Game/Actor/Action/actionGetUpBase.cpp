@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionGetUpBase.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
 
 namespace uking::action {
 
@@ -34,6 +36,19 @@ void GetUpBase::loadParams_() {
 
 void GetUpBase::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+bool GetUpBase::checkGetUpStart() {
+    ksys::as::ASEventInfo info;
+    if (!ai::checkASHoldEventStart(mActor, 0x29, &info, 0, 0))
+        return false;
+    _40 = info.duration;
+    mTimer.reset(info.duration);
+    return true;
+}
+
+f32 GetUpBase::getRotRatio() {
+    return 0.08f;
 }
 
 }  // namespace uking::action

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionDieAnm.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -10,6 +11,9 @@ bool DieAnm::init_(sead::Heap* heap) {
 
 void DieAnm::enter_(ksys::act::ai::InlineParamPack* params) {
     StopBase::enter_(params);
+    if (!mASName_s.isEmpty())
+        playAS(mASName_s.cstr(), false, 0, 0, -1.0f);
+    act::disableAttClientsAndTgtBodyContact(mActor);
 }
 
 void DieAnm::leave_() {
@@ -23,6 +27,8 @@ void DieAnm::loadParams_() {
 
 void DieAnm::calc_() {
     StopBase::calc_();
+    if (isFinishedAS(0, 0))
+        setFinished();
 }
 
 }  // namespace uking::action

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionHorseRideChargeCommand.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -24,6 +25,16 @@ void HorseRideChargeCommand::loadParams_() {
 
 void HorseRideChargeCommand::calc_() {
     HorseRideSetGearCommand::calc_();
+}
+
+bool HorseRideChargeCommand::sendCommand(ksys::act::Actor* horse) {
+    auto* target = ai::getEnemyTargetLink(mActor);
+    if (!target)
+        return false;
+    mChargeSender.setTarget(*target, 0);
+    if (!mChargeSender.sendMessageToActor(horse, true))
+        return false;
+    return HorseRideSetGearCommand::sendCommand(horse);
 }
 
 }  // namespace uking::action

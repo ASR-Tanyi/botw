@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkOnEnterWeaponUse.h"
+#include "Game/Actor/Action/actionWeaponRequest.h"
 
 namespace uking::action {
 
@@ -11,7 +12,8 @@ bool ForkOnEnterWeaponUse::init_(sead::Heap* heap) {
 }
 
 void ForkOnEnterWeaponUse::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    requestWeaponAction(mActor, *mWeaponIdx_s, 1);
+    mFlags.set(Flag::Changeable);
 }
 
 void ForkOnEnterWeaponUse::leave_() {

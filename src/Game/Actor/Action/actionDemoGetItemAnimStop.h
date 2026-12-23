@@ -15,6 +15,7 @@ public:
     void loadParams_() override;
 
 protected:
+    bool oneShot_() override;
     // static_param at offset 0x20
     sead::SafeString mWaitASKeyName_s{};
 };

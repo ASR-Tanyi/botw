@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionHorseRideBase.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -25,6 +26,10 @@ void HorseRideBase::loadParams_() {
 
 void HorseRideBase::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+void HorseRideBase::setBoneControlLookAtPosFlag(const sead::Vector3f& pos) {
+    ai::setBoneControlLookAtPosFlag10Maybe(mActor, pos);
 }
 
 }  // namespace uking::action

@@ -18,9 +18,14 @@ public:
 
 protected:
     void calc_() override;
+    bool shouldEnableContacts() override;
+    bool shouldKeepContactsEnabled() override;
 
     // static_param at offset 0xd8
     const int* mDisableTime_s{};
+    sead::SafeArray<sead::SafeString, 5> mPreASNames_s;
+    ksys::Timer _130;
+    bool _13c = false;
 };
 
 }  // namespace uking::action

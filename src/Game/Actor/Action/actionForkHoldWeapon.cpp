@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkHoldWeapon.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -25,7 +26,8 @@ void ForkHoldWeapon::loadParams_() {
 }
 
 void ForkHoldWeapon::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (ai::checkASTriggerEvent(mActor, 0x54, nullptr, *mTargetBone_s, *mSeqBank_s))
+        ai::requestHoldWeapon(mActor, *mWeaponIdx_s);
 }
 
 }  // namespace uking::action

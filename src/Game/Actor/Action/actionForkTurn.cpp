@@ -1,5 +1,7 @@
 #include "Game/Actor/Action/actionForkTurn.h"
+#include <math/seadMathCalcCommon.h>
 #include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -38,5 +40,27 @@ void ForkTurn::loadParams_() {
 void ForkTurn::calc_() {
     ksys::act::ai::Action::calc_();
 }
+
+bool ForkTurn::isRotationApplied() {
+    return true;
+}
+
+void ForkTurn::limitTurnDir(sead::Vector3f* dir) {}
+
+void ForkTurn::applyPosReduceRatio(f32 ratio) {
+    auto* actor = mActor;
+    act::dampHorizontalLinearVelocity(actor, act::getActorGravity(actor), ratio);
+}
+
+void ForkTurn::getUpDir(sead::Vector3f* dir) {
+    sead::Vector3f gravity;
+    act::getActorGravity(&gravity, mActor);
+    sead::Vector3f up = -gravity;
+    if (up.normalize() < sead::Mathf::epsilon())
+        up.set(sead::Vector3f::ey);
+    dir->set(up);
+}
+
+void ForkTurn::getTargetPos(sead::Vector3f* pos) {}
 
 }  // namespace uking::action

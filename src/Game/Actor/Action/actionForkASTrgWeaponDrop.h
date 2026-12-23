@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    void dropWeaponsBySlot();
 
     void* _20{};
     void* _28{};

@@ -1,4 +1,8 @@
 #include "Game/Actor/Action/actionForkDisableContact.h"
+#include <math/seadMathCalcCommon.h>
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -7,7 +11,17 @@ ForkDisableContact::ForkDisableContact(const InitArg& arg) : ksys::act::ai::Acti
 ForkDisableContact::~ForkDisableContact() = default;
 
 bool ForkDisableContact::init_(sead::Heap* heap) {
-    return ksys::act::ai::Action::init_(heap);
+    for (s32 i = 0; i < 5; ++i) {
+        auto* body =
+            mActor->findPhysicsBody(ksys::act::getStr_Body().cstr(), mBodyNames_s[i].cstr());
+        if (!body) {
+            body = mActor->findPhysicsBody(ksys::act::getStr_EntitySensor().cstr(),
+                                           mBodyNames_s[i].cstr());
+        }
+        mBodies[i].body = const_cast<ksys::phys::RigidBody*>(body);
+        mBodies[i].is_disabled = true;
+    }
+    return true;
 }
 
 void ForkDisableContact::enter_(ksys::act::ai::InlineParamPack* params) {
@@ -49,7 +63,29 @@ void ForkDisableContact::loadParams_() {
 }
 
 void ForkDisableContact::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (shouldEnableContacts()) {
+        enableContacts();
+        mTimer.reset(*mRecoverDelayTimeMin_s);
+        return;
+    }
+    if (shouldKeepContactsEnabled())
+        return;
+    if (mTimer.value <= sead::Mathf::epsilon())
+        disableContacts();
+    else
+        mTimer.update();
+}
+
+void ForkDisableContact::enableContacts() {
+    for (auto& entry : mBodies) {
+        if (auto* body = entry.body) {
+            body->enableContactLayer(ksys::phys::ContactLayer::EntityPlayer);
+            body->enableContactLayer(ksys::phys::ContactLayer::EntityNPC);
+            body->enableContactLayer(ksys::phys::ContactLayer::EntityNPC_NoHitPlayer);
+            body->enableContactLayer(ksys::phys::ContactLayer::EntityRagdoll);
+        }
+        entry.is_disabled = false;
+    }
 }
 
 }  // namespace uking::action

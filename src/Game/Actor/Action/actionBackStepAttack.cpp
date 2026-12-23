@@ -1,5 +1,6 @@
 #include "Game/Actor/Action/actionBackStepAttack.h"
 #include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/Action/actionWeaponRequest.h"
 
 namespace uking::action {
 
@@ -13,6 +14,8 @@ void BackStepAttack::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void BackStepAttack::leave_() {
     BackStepBase::leave_();
+    ai::removeDamageCallback(mActor, &_d8);
+    requestWeaponAttackEnd(mActor, *mWeaponIdx_s);
 }
 
 void BackStepAttack::loadParams_() {

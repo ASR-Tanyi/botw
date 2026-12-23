@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionTurnGiantAttack.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/actActorUtil.h"
 #include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
@@ -34,6 +36,21 @@ void TurnGiantAttack::loadParams_() {
 
 void TurnGiantAttack::calc_() {
     updateBoneAnchorOrDampVelocity();
+}
+
+void TurnGiantAttack::updateBoneAnchorOrDampVelocity() {
+    if (ai::checkASHoldEventStart(mActor, 0x29, nullptr, 0, 0))
+        bindBoneAndCalcLocalOffset();
+    if (ai::checkASHoldEventActive(mActor, 0x29, nullptr, 0, 0)) {
+        turnAndMoveToBoneAnchor();
+        return;
+    }
+    if (auto* controller = mActor->getCharacterController()) {
+        const f32 speed_ratio = *mStopSpeedRatio_s;
+        act::dampCharacterControllerVelocityExceptAlongDir(controller, -sead::Vector3f::ey,
+                                                           speed_ratio);
+        act::dampCharacterControllerAngularVelocity(controller, *mStopRotSpeedRatio_s);
+    }
 }
 
 }  // namespace uking::action

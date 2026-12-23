@@ -23,6 +23,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool checkGetUpStart();
+    virtual f32 getRotRatio();
 
     s32 _1c{};
     s32 _20 = -1;

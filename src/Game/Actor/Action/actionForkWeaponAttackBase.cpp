@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkWeaponAttackBase.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -28,6 +29,14 @@ void ForkWeaponAttackBase::loadParams_() {
 
 void ForkWeaponAttackBase::calc_() {
     ForkAttackWithWeaponOrWithout::calc_();
+}
+
+bool ForkWeaponAttackBase::checkAttackEventStart(ksys::as::ASEventInfo* info) {
+    return ai::checkASAttackEventStart(mActor, info, *mTargetBone_s, *mSeqBank_s);
+}
+
+bool ForkWeaponAttackBase::checkAttackEventEnd() {
+    return ai::checkASAttackEventEnd(mActor, nullptr, *mTargetBone_s, *mSeqBank_s);
 }
 
 }  // namespace uking::action

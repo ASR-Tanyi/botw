@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void initSpawnedActorTransformAndVelocity();
 
     // static_param at offset 0x48
     const float* mIgniteSpeed_s{};

@@ -1,7 +1,15 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionActionEx.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
+
+namespace ksys::phys {
+class CharacterController;
+}
 
 namespace uking::action {
 
@@ -17,6 +25,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual void updateMoveWhileTurning(ksys::phys::CharacterController* controller) = 0;
+    virtual void updateMove(ksys::phys::CharacterController* controller) = 0;
 
     // static_param at offset 0x20
     const float* mSpeed_s{};
@@ -36,6 +46,10 @@ protected:
     const bool* mIsCliffCheck_s{};
     // dynamic_param at offset 0x60
     sead::Vector3f* mTargetPos_d{};
+    ksys::VFRValue mRotSpeed;
+    sead::Matrix33f mRotMtx;
+    ksys::Timer mTimer{0, 0};
+    ksys::Timer _a4{0, 0};
 };
 
 }  // namespace uking::action

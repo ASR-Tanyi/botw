@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkBoneControlFrontGround.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -24,7 +25,11 @@ void ForkBoneControlFrontGround::loadParams_() {
 }
 
 void ForkBoneControlFrontGround::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (!ai::checkASHoldEventActive(mActor, 0x2c, nullptr, 0, 0))
+        return;
+    sead::Vector3f pos;
+    getGroundPosBelowTargetOffset(&pos, 1.0f);
+    ai::setBoneControlLookAtPos(mActor, pos);
 }
 
 }  // namespace uking::action

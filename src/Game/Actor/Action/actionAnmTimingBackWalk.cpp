@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionAnmTimingBackWalk.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -25,7 +27,17 @@ void AnmTimingBackWalk::loadParams_() {
 }
 
 void AnmTimingBackWalk::calc_() {
-    BackWalkWithAS::calc_();
+    if (ai::checkASHoldEventActive(mActor, 0x2f, nullptr, 0, 0)) {
+        BackWalkWithAS::calc_();
+        return;
+    }
+
+    finishIfASDone();
+
+    auto* actor = mActor;
+    const sead::Vector3f gravity = act::getActorGravity(actor) * (1.0f / (30.0f * 30.0f));
+    act::dampHorizontalLinearVelocity(actor, gravity, *mPosReduceRatio_s);
+    act::reduceAngularVelocityByRatio(actor, *mAngReduceRatio_s);
 }
 
 }  // namespace uking::action

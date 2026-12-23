@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    bool isChangeable() const override;
 
     // static_param at offset 0x90
     sead::SafeString mAS_s{};

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkASTrgShootSkyArrow.h"
+#include "Game/Actor/Action/actionWeaponRequest.h"
 
 namespace uking::action {
 
@@ -16,7 +17,7 @@ void ForkASTrgShootSkyArrow::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ForkASTrgShootSkyArrow::leave_() {
-    ksys::act::ai::Action::leave_();
+    requestWeaponAction(mActor, *mWeaponIdx_s, 5);
 }
 
 void ForkASTrgShootSkyArrow::loadParams_() {

@@ -18,6 +18,9 @@ public:
 
 protected:
     void calc_() override;
+    void updateMoveWhileTurning(ksys::phys::CharacterController* controller) override;
+    void updateMove(ksys::phys::CharacterController* controller) override;
+    ksys::VFRValue mMoveSpeed{0.0f};
 };
 
 }  // namespace uking::action

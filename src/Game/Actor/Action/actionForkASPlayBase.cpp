@@ -1,4 +1,7 @@
 #include "Game/Actor/Action/actionForkASPlayBase.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -29,6 +32,21 @@ void ForkASPlayBase::loadParams_() {
 
 void ForkASPlayBase::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+bool ForkASPlayBase::isChangeable() const {
+    switch (*mChangeableTiming_s) {
+    case 2:
+        if (mActor->getASList()->callPlayer(*mTargetBone_s, *mSeqBank_s,
+                                            &ksys::as::ASPlayer::sub_7101162FE8))
+            return true;
+        break;
+    case 3:
+        if (!ai::checkASHoldEventActive(mActor, 0x16, nullptr, *mTargetBone_s, *mSeqBank_s))
+            return true;
+        break;
+    }
+    return ksys::act::ai::Action::isChangeable();
 }
 
 }  // namespace uking::action

@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionAttackJumpToTarget.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/Action/actionWeaponRequest.h"
 
 namespace uking::action {
 
@@ -12,6 +14,8 @@ void AttackJumpToTarget::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void AttackJumpToTarget::leave_() {
     JumpToTarget::leave_();
+    ai::removeDamageCallback(mActor, &_108);
+    requestWeaponAttackEnd(mActor, *mWeaponIdx_s);
 }
 
 void AttackJumpToTarget::loadParams_() {

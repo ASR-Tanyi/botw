@@ -1,5 +1,6 @@
 #include "Game/Actor/Action/actionHorseRideSearch.h"
 #include <math/seadMathCalcCommon.h>
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -13,6 +14,11 @@ bool HorseRideSearch::init_(sead::Heap* heap) {
 
 void HorseRideSearch::enter_(ksys::act::ai::InlineParamPack* params) {
     HorseRideBase::enter_(params);
+    mTimer.reset(5.0f);
+    setASAndSyncSecondSlot("HorseSearch", true);
+    mFlags.reset(Flag::Changeable);
+    if (auto* horse = ai::getRideHorseActor(mActor))
+        mMessageSender.sendMessageToActor(horse, true);
 }
 
 void HorseRideSearch::leave_() {

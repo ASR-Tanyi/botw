@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void startAimBeam(const char* as_name) override;
 
     // static_param at offset 0x160
     const bool* mIsChangeable_s{};

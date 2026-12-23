@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkDisableContactForAttack.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -25,6 +26,14 @@ void ForkDisableContactForAttack::loadParams_() {
 
 void ForkDisableContactForAttack::calc_() {
     ForkDisableContact::calc_();
+}
+
+bool ForkDisableContactForAttack::shouldEnableContacts() {
+    return ai::checkASAttackEventStart(mActor, nullptr, 0, 0);
+}
+
+bool ForkDisableContactForAttack::shouldKeepContactsEnabled() {
+    return ai::checkASAttackEventActive(mActor, nullptr, 0, 0);
 }
 
 }  // namespace uking::action

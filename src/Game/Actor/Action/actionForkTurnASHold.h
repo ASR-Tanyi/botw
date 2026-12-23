@@ -13,6 +13,7 @@ public:
 
 protected:
     void calc_() override;
+    bool isRotationApplied() override;
 };
 
 }  // namespace uking::action

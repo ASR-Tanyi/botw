@@ -3152,6 +3152,7 @@ target_sources(uking PRIVATE
   actionWeaponDrawn.h
   actionWeaponHold.cpp
   actionWeaponHold.h
+  actionWeaponRequest.h
   actionWeaponTrueFormEftCtrl.cpp
   actionWeaponTrueFormEftCtrl.h
   actionWildHorseCreate.cpp

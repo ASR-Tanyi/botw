@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionStopBase.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -18,7 +19,10 @@ void StopBase::loadParams_() {
 }
 
 void StopBase::calc_() {
-    ActionEx::calc_();
+    auto* actor = mActor;
+    const sead::Vector3f gravity = act::getActorGravity(actor) * (1.0f / (30.0f * 30.0f));
+    act::dampHorizontalLinearVelocity(actor, gravity, *mPosReduceRatio_s);
+    act::reduceAngularVelocityByRatio(actor, *mAngReduceRatio_s);
 }
 
 }  // namespace uking::action

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionGanonThrowFireBall.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -11,7 +12,8 @@ bool GanonThrowFireBall::init_(sead::Heap* heap) {
 }
 
 void GanonThrowFireBall::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    playAS(mASName_s.cstr(), false, 0, 0, -1.0f);
+    placePartsActorAtWeaponL(0);
 }
 
 void GanonThrowFireBall::leave_() {
@@ -33,7 +35,20 @@ bool GanonThrowFireBall::isFinished() const {
 }
 
 void GanonThrowFireBall::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (ai::checkASTriggerEvent(mActor, 0x47, nullptr, 0, 0))
+        throwBall(0);
+    if (isFinishedAS(0, 0))
+        setFinished();
+}
+
+const sead::SafeString& GanonThrowFireBall::getBallActorName(s32 idx) const {
+    return mThrowPartsName_d;
+}
+
+void GanonThrowFireBall::getBallSpawnOffset(sead::Vector3f* offset, s32 idx) const {
+    offset->x = 0;
+    offset->y = *mBallAppearOffset_s;
+    offset->z = 0;
 }
 
 }  // namespace uking::action

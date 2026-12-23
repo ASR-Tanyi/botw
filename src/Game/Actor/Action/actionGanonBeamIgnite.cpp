@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionGanonBeamIgnite.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -35,6 +36,8 @@ void GanonBeamIgnite::loadParams_() {
 
 void GanonBeamIgnite::calc_() {
     OnetimeStopASPlay::calc_();
+    if (ai::checkASTriggerEvent(mActor, 0x47, nullptr, 0, 0))
+        initSpawnedActorTransformAndVelocity();
 }
 
 }  // namespace uking::action

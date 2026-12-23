@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionHorseRideAttack.h"
+#include "Game/Actor/Action/actionWeaponRequest.h"
 
 namespace uking::action {
 
@@ -17,6 +18,7 @@ void HorseRideAttack::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void HorseRideAttack::leave_() {
+    requestWeaponAttackEnd(mActor, *mWeaponIdx_s);
     HorseRideLookWait::leave_();
 }
 

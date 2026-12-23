@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkASTrgChargeArrow.h"
+#include "Game/Actor/Action/actionWeaponRequest.h"
 
 namespace uking::action {
 
@@ -15,7 +16,7 @@ void ForkASTrgChargeArrow::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ForkASTrgChargeArrow::leave_() {
-    ksys::act::ai::Action::leave_();
+    requestWeaponAction(mActor, *mWeaponIdx_s, 5);
 }
 
 void ForkASTrgChargeArrow::loadParams_() {

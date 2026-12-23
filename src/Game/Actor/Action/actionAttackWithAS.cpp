@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionAttackWithAS.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
 
 namespace uking::action {
 
@@ -26,6 +28,18 @@ void AttackWithAS::loadParams_() {
 
 void AttackWithAS::calc_() {
     TurnGiantAttack::calc_();
+
+    ksys::as::ASEventInfo info;
+    if (ai::checkASAttackEventStart(mActor, &info, 0, 0))
+        onAttackEventStart(&info);
+    if (ai::checkASAttackEventEnd(mActor, nullptr, 0, 0))
+        onAttackEventEnd();
+    if (isFinishedAS(0, 0))
+        setFinished();
 }
+
+void AttackWithAS::onAttackEventStart(ksys::as::ASEventInfo* info) {}
+
+void AttackWithAS::onAttackEventEnd() {}
 
 }  // namespace uking::action

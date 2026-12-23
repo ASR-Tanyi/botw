@@ -1,5 +1,8 @@
 #include "Game/Actor/Action/actionGiantDownSwingAttack.h"
 
+#include "Game/Actor/Action/actionWeaponRequest.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
+
 namespace uking::action {
 
 GiantDownSwingAttack::GiantDownSwingAttack(const InitArg& arg) : AttackWithAS(arg) {}
@@ -25,6 +28,15 @@ void GiantDownSwingAttack::loadParams_() {
 
 void GiantDownSwingAttack::calc_() {
     AttackWithAS::calc_();
+}
+
+void GiantDownSwingAttack::onAttackEventStart(ksys::as::ASEventInfo* info) {
+    ai::attackWithDirTypeString(mActor, *mWeaponIdx_s, 0xc, 1.0f, &info->value, 1.0f, nullptr, 1, 1,
+                                0, 1);
+}
+
+void GiantDownSwingAttack::onAttackEventEnd() {
+    requestWeaponAttackEnd(mActor, *mWeaponIdx_s);
 }
 
 }  // namespace uking::action

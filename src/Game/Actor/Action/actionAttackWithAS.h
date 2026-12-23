@@ -3,6 +3,10 @@
 #include "Game/Actor/Action/actionTurnGiantAttack.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
+namespace ksys::as {
+struct ASEventInfo;
+}
+
 namespace uking::action {
 
 class AttackWithAS : public TurnGiantAttack {
@@ -18,6 +22,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual void onAttackEventStart(ksys::as::ASEventInfo* info);
+    virtual void onAttackEventEnd();
 
     // static_param at offset 0x128
     sead::SafeString mASName_s{};

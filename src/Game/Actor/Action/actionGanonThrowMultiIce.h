@@ -18,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+    const sead::SafeString& getBallActorName(s32 idx) const override;
+    void getBallSpawnOffset(sead::Vector3f* offset, s32 idx) const override;
 
     // static_param at offset 0xd0
     const int* mThrowNumAtSameTiming_s{};
@@ -37,6 +39,9 @@ protected:
     sead::SafeString mThrowPartsName7_d{};
     // dynamic_param at offset 0x148
     sead::SafeString mThrowPartsName8_d{};
+    s32 _158;
+    s32 _15c;
+    bool _160{};
 };
 
 }  // namespace uking::action

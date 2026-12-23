@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionEquipHornUseBase.h"
+#include "Game/Actor/Action/actionWeaponRequest.h"
 #include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
@@ -17,10 +18,14 @@ void EquipHornUseBase::onPreDelete() {
 
 void EquipHornUseBase::enter_(ksys::act::ai::InlineParamPack* params) {
     TimeredASPlay::enter_(params);
+    requestWeaponAction(mActor, *mWeaponIdx_s, 1);
+    mTimer = *mSignalOnTime_s;
+    _74 = false;
 }
 
 void EquipHornUseBase::leave_() {
     TimeredASPlay::leave_();
+    requestWeaponAction(mActor, *mWeaponIdx_s, 0);
 }
 
 void EquipHornUseBase::loadParams_() {

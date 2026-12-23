@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkFixedAngleVacuumShootTarget.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -35,7 +36,8 @@ void ForkFixedAngleVacuumShootTarget::loadParams_() {
 }
 
 void ForkFixedAngleVacuumShootTarget::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (ai::checkASTriggerEvent(mActor, 0x47, nullptr, 0, 0))
+        shootPartsActorFromBone();
 }
 
 }  // namespace uking::action

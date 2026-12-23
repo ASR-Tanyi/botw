@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionGetCapturedActor.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -11,6 +13,8 @@ bool GetCapturedActor::init_(sead::Heap* heap) {
 }
 
 void GetCapturedActor::enter_(ksys::act::ai::InlineParamPack* params) {
+    playAS("Wait", false, 0, 0, -1.0f);
+    mActor->getASList()->callPlayer(0, 0, &ksys::as::ASPlayer::setRateMaybe, 0.0f);
     GetItem::enter_(params);
 }
 

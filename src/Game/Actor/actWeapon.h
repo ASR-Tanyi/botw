@@ -190,7 +190,7 @@ struct WeaponActionRequest {
     sead::Vector3f _8{0, 0, 0};
     sead::Vector3f _14{0, 0, 0};
     ksys::act::BaseProcLink _20;
-    f32 _30;
+    f32 _30 = 1.0;
     f32 _34 = 1.0;
     s32 _38 = -1;
     /// Whether _8 is valid.

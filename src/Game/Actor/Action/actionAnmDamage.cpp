@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionAnmDamage.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
 
 namespace uking::action {
 
@@ -25,6 +27,11 @@ void AnmDamage::loadParams_() {
 
 void AnmDamage::calc_() {
     SmallDamageBase::calc_();
+}
+
+bool AnmDamage::isChangeable() const {
+    ksys::as::ASEventInfo info;
+    return ai::checkASHoldEventActive(mActor, 2, &info, 0, 0);
 }
 
 }  // namespace uking::action

@@ -15,6 +15,7 @@ public:
 
 protected:
     void calc_() override;
+    bool getArrowNum(s32* num) const;
 };
 
 }  // namespace uking::action
