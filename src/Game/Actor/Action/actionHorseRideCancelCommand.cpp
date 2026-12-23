@@ -26,4 +26,8 @@ void HorseRideCancelCommand::calc_() {
     HorseRideCommand::calc_();
 }
 
+bool HorseRideCancelCommand::sendCommand(ksys::act::Actor* horse) {
+    return mMessageSender.sendMessageToActor(horse, true);
+}
+
 }  // namespace uking::action

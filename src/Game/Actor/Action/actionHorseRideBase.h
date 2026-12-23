@@ -20,6 +20,7 @@ protected:
     bool isFinishedParamAS() const;
     void setBoneControlLookAtPosFlag(const sead::Vector3f& pos);
     void clearBoneControlLookAtAndPosFlag();
+    void setASAndSyncSecondSlot(const char* name, bool ignore_same);
 
     // static_param at offset 0x20
     const int* mUpperBodyASSlot_s{};

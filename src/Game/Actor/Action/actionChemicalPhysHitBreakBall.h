@@ -12,6 +12,7 @@ public:
     ~ChemicalPhysHitBreakBall() override;
 
 protected:
+    bool shouldDelete() override;
 };
 
 }  // namespace uking::action

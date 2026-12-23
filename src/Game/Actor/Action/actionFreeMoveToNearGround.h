@@ -20,6 +20,8 @@ public:
 
 protected:
     void calc_() override;
+    f32 getMoveSpeed() override;
+    bool getGroundContactDir(sead::Vector3f* dir) const;
 
     // static_param at offset 0xd0
     const float* mReduceSpeedRateWithWind_s{};
@@ -27,7 +29,7 @@ protected:
     const float* mWindVelocityLimit4Reduce_s{};
     ksys::Timer mTimer;
     ksys::VFRValue _ec;
-    f32 _f8{};
+    f32 mCurrentMoveSpeed{};
 };
 
 }  // namespace uking::action

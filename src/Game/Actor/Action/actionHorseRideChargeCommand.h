@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/Action/actionHorseRideMessageSender.h"
 #include "Game/Actor/Action/actionHorseRideSetGearCommand.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -18,6 +19,9 @@ public:
 
 protected:
     void calc_() override;
+    bool sendCommand(ksys::act::Actor* horse) override;
+
+    MessageSenderHorseRideCharge mChargeSender{mActor};
 };
 
 }  // namespace uking::action

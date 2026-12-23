@@ -354,6 +354,8 @@ public:
     void emitBasicSigOn();
     void emitBasicSigOff();
 
+    void setModelBindInfo(ModelBindInfo* info);
+    void resetModelBindInfo(ModelBindInfo* info);
     void setRevivalFlagForUsed(bool used);
     /// @param force Whether to set the value even if the property is not assigned
     void xlinkEventOn(u32 property_idx, s32 value, bool force);

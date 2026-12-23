@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionHorseRideSearch.h"
+#include <math/seadMathCalcCommon.h>
 
 namespace uking::action {
 
@@ -28,6 +29,10 @@ bool HorseRideSearch::isFinished() const {
 
 void HorseRideSearch::calc_() {
     HorseRideBase::calc_();
+    if (mTimer.value <= sead::Mathf::epsilon())
+        mFlags.set(Flag::Changeable);
+    else
+        mTimer.update();
 }
 
 }  // namespace uking::action

@@ -18,6 +18,9 @@ public:
 
 protected:
     void calc_() override;
+    s32 getAttackAttr() override;
+    s32 getAttackPower() override;
+    s32 getAttackPowerForPlayer() override;
 
     // static_param at offset 0x90
     const int* mDeleteTime_s{};

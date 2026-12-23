@@ -4,6 +4,10 @@
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/System/VFRValue.h"
 
+namespace ksys::phys {
+class CharacterController;
+}
+
 namespace uking::action {
 
 class FreeMove : public ksys::act::ai::Action {
@@ -20,12 +24,19 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool initMove(ksys::phys::CharacterController* controller);
+    virtual void calcMove(ksys::phys::CharacterController* controller);
+    virtual bool isMoveFinished();
+    virtual bool isMoveFailed();
+    virtual f32 getMoveSpeed();
+    virtual void updateMoveSpeed(f32 speed, ksys::phys::CharacterController* controller);
+    void setMoveSpeedMaybe(f32 speed);
 
     f32 _1c;
     f32 _20;
     f32 _24;
-    sead::Vector3f _28;
-    ksys::VFRValue _34;
+    sead::Vector3f mMoveDir;
+    ksys::VFRValue mMoveSpeed;
     s32 _40{};
     s32 _44{};
     s32 _48{};
@@ -47,7 +58,7 @@ protected:
     const bool* mAllowPitchRotation_s{};
     // static_param at offset 0x90
     sead::SafeString mASKeyName_s{};
-    s32 _a0{};
+    s32 mPrevState{};
 };
 
 }  // namespace uking::action

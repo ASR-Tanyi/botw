@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionHorseRideShoot.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -12,9 +13,14 @@ bool HorseRideShoot::init_(sead::Heap* heap) {
 
 void HorseRideShoot::enter_(ksys::act::ai::InlineParamPack* params) {
     HorseRideBase::enter_(params);
+    setASAndSyncSecondSlot(mASName_s.cstr(), true);
+    setBoneControlLookAtPosFlag(*mTargetPos_d);
+    _78 = false;
 }
 
 void HorseRideShoot::leave_() {
+    ai::clearBoneControlNeckOnlyLookAtMaybe(mActor);
+    clearBoneControlLookAtAndPosFlag();
     HorseRideBase::leave_();
 }
 

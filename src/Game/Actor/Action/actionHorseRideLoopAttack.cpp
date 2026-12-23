@@ -12,6 +12,11 @@ bool HorseRideLoopAttack::init_(sead::Heap* heap) {
 
 void HorseRideLoopAttack::enter_(ksys::act::ai::InlineParamPack* params) {
     HorseRideBase::enter_(params);
+    if (!mASName_s.isEmpty())
+        setASAndSyncSecondSlot(mASName_s.cstr(), true);
+    mFlags.reset(Flag::Changeable);
+    mTimer.reset(0.0f, 1.0f);
+    _7c = 0;
 }
 
 void HorseRideLoopAttack::leave_() {

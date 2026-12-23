@@ -18,6 +18,7 @@ public:
     // TODO: figure out what the attribute and the state are. The name is a guess based on
     // uking::act::isActorDeadOrDying.
     bool isBurntOutMaybe();
+    void sub_7100D91098(bool on);
 
     bool isOnFire() const { return _b8 & 4; }
     f32 getVoltage() const { return mVoltage; }

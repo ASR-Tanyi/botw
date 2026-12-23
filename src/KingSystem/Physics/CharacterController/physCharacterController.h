@@ -15,6 +15,11 @@ public:
     void sub_7100F5EC44();
     // 0x0000007100f5e7f0
     void setMoveSpeed(f32 speed);
+    // 0x0000007100f5ef00
+    f32 getMoveSpeed() const;
+    // 0x0000007100f5edbc
+    void setFrontDir(const sead::Vector3f& dir);
+    const sead::Vector3f& getFrontDir() const { return mFrontDir; }
     // 0x0000007100f5ee1c
     void setGravity(const sead::Vector3f& gravity);
     // 0x0000007100f5f598
@@ -51,7 +56,9 @@ public:
 
 private:
     // TODO: incomplete
-    u8 _0[0x70];
+    u8 _0[0x60];
+    f32 mMoveSpeed;
+    sead::Vector3f mFrontDir;
     sead::Vector3f mGravity;
     u8 _7c[0x110 - 0x7c];
     f32 mGravityFactor;

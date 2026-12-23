@@ -12,6 +12,9 @@ bool HorseRideLookWait::init_(sead::Heap* heap) {
 
 void HorseRideLookWait::enter_(ksys::act::ai::InlineParamPack* params) {
     HorseRideBase::enter_(params);
+    if (!mASName_s.isEmpty())
+        setASAndSyncSecondSlot(mASName_s.cstr(), true);
+    mFlags.set(Flag::Changeable);
 }
 
 void HorseRideLookWait::leave_() {

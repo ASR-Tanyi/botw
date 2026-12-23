@@ -1,7 +1,9 @@
 #pragma once
 
 #include "Game/Actor/Action/actionHorseRideBase.h"
+#include "Game/Actor/Action/actionHorseRideMessageSender.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -19,6 +21,8 @@ public:
 
 protected:
     void calc_() override;
+    ksys::Timer mTimer;
+    MessageSenderHorseRideStop mMessageSender{mActor};
 };
 
 }  // namespace uking::action

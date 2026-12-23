@@ -26,4 +26,11 @@ void HorseRideMoveToCommand::calc_() {
     HorseRideSetGearCommand::calc_();
 }
 
+bool HorseRideMoveToCommand::sendCommand(ksys::act::Actor* horse) {
+    mMoveToSender.mPayload.set(*mTargetPos_d);
+    if (!mMoveToSender.sendMessageToActor(horse, true))
+        return false;
+    return HorseRideSetGearCommand::sendCommand(horse);
+}
+
 }  // namespace uking::action

@@ -1,4 +1,8 @@
 #include "Game/Actor/Action/actionChemicalElectricWaterBall.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/actActorParam.h"
+#include "KingSystem/Resource/Actor/resResourceGParamList.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectAttack.h"
 
 namespace uking::action {
 
@@ -28,6 +32,18 @@ void ChemicalElectricWaterBall::loadParams_() {
 
 void ChemicalElectricWaterBall::calc_() {
     ChemicalAttack::calc_();
+}
+
+s32 ChemicalElectricWaterBall::getAttackAttr() {
+    return ChemicalAttack::getAttackAttr() | 8;
+}
+
+s32 ChemicalElectricWaterBall::getAttackPower() {
+    return mActor->getParam()->getRes().mGParamList->getAttack()->mPower.ref();
+}
+
+s32 ChemicalElectricWaterBall::getAttackPowerForPlayer() {
+    return mActor->getParam()->getRes().mGParamList->getAttack()->mPowerForPlayer.ref();
 }
 
 }  // namespace uking::action

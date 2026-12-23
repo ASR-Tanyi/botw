@@ -19,6 +19,7 @@ public:
 
 protected:
     void calc_() override;
+    bool isMoveFinished() override;
 
     // static_param at offset 0xa8
     const int* mTargetUpdateInterval_s{};
@@ -27,7 +28,12 @@ protected:
     // dynamic_param at offset 0xb8
     sead::Vector3f* mTargetPos_d{};
     ksys::Timer mTimer;
-    f32 _cc;
+
+private:
+    void resetTimer() {
+        const f32 interval = *mTargetUpdateInterval_s + 0.5f;
+        mTimer = ksys::Timer(interval, interval);
+    }
 };
 
 }  // namespace uking::action

@@ -27,4 +27,8 @@ void HorseRideCommand::calc_() {
     HorseRideOneTimeCommandBase::calc_();
 }
 
+bool HorseRideCommand::sendCommand(ksys::act::Actor* horse) {
+    return true;
+}
+
 }  // namespace uking::action

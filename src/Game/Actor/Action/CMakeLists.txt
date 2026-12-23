@@ -1707,6 +1707,7 @@ target_sources(uking PRIVATE
   actionHorseRideLookWait.h
   actionHorseRideLoopAttack.cpp
   actionHorseRideLoopAttack.h
+  actionHorseRideMessageSender.h
   actionHorseRideMoveToCommand.cpp
   actionHorseRideMoveToCommand.h
   actionHorseRideOneTimeASPlay.cpp

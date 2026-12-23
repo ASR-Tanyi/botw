@@ -18,6 +18,14 @@ public:
 
 protected:
     void calc_() override;
+    virtual void updateMove();
+    virtual bool shouldDelete();
+    virtual f32 getRange();
+    virtual s32 getAttackType();
+    virtual s32 getAttackAttr();
+    virtual s32 getAttackPower();
+    virtual s32 getAttackPowerForPlayer();
+    virtual s32 getAttackDirType();
 
     // static_param at offset 0x20
     const int* mAttackIntensity_s{};
@@ -33,10 +41,8 @@ protected:
     const float* mRange_m{};
     // map_unit_param at offset 0x50
     sead::SafeString mRigidBodyName_m{};
-    f32 _60;
-    f32 _64;
-    f32 _68;
-    sead::Vector3f _6c;
+    sead::Vector3f mStartPos;
+    sead::Vector3f mVelocity;
     f32 _78{};
     f32 _7c = 1.0f;
 };

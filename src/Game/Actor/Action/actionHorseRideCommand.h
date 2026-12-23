@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool sendCommand(ksys::act::Actor* horse);
 
     // static_param at offset 0x50
     const int* mCommandTiming_s{};

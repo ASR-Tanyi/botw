@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionFreeMoveToTarget.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -12,6 +13,7 @@ bool FreeMoveToTarget::init_(sead::Heap* heap) {
 
 void FreeMoveToTarget::enter_(ksys::act::ai::InlineParamPack* params) {
     FreeMove::enter_(params);
+    resetTimer();
 }
 
 void FreeMoveToTarget::leave_() {
@@ -26,7 +28,18 @@ void FreeMoveToTarget::loadParams_() {
 }
 
 void FreeMoveToTarget::calc_() {
+    mTimer.update();
+    if (mTimer.hasEnded(0.0f)) {
+        if (auto* controller = mActor->getCharacterController())
+            initMove(controller);
+        resetTimer();
+    }
     FreeMove::calc_();
+}
+
+bool FreeMoveToTarget::isMoveFinished() {
+    const sead::Vector3f diff = mActor->getMtx().getTranslation() - *mTargetPos_d;
+    return diff.squaredLength() <= sead::Mathf::square(*mFinishRadius_s);
 }
 
 }  // namespace uking::action

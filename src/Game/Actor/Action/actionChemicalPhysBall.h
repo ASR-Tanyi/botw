@@ -20,13 +20,16 @@ public:
 
 protected:
     void calc_() override;
+    void updateMove() override;
+    bool shouldDelete() override;
+    virtual f32 getDeleteTime();
 
     // static_param at offset 0x90
     const int* mDeleteTime_s{};
-    sead::Vector3f _98 = sead::Vector3f::zero;
-    f32 _a4{};
+    sead::Vector3f mPrevPos = sead::Vector3f::zero;
+    f32 mMoveDistance{};
     ksys::Timer mTimer{0, 0};
-    bool _b4{};
+    bool mHasDeleteTime{};
 };
 
 }  // namespace uking::action

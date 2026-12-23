@@ -27,4 +27,8 @@ void HorseRideAngryGear1Coomand::calc_() {
     HorseRideCommand::calc_();
 }
 
+bool HorseRideAngryGear1Coomand::sendCommand(ksys::act::Actor* horse) {
+    return mMessageSender.sendMessageToActor(horse, true);
+}
+
 }  // namespace uking::action

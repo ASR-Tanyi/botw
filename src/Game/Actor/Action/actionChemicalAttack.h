@@ -18,6 +18,9 @@ public:
 
 protected:
     void calc_() override;
+    f32 getRange() override;
+    s32 getAttackType() override;
+    s32 getAttackAttr() override;
 
     // static_param at offset 0x80
     const bool* mIsUseMyRange_s{};

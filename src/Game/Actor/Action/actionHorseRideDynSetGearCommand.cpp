@@ -28,4 +28,15 @@ void HorseRideDynSetGearCommand::calc_() {
     HorseRideCommand::calc_();
 }
 
+bool HorseRideDynSetGearCommand::sendCommand(ksys::act::Actor* horse) {
+    const s32 gear = *mGear_d;
+    if (gear > 0) {
+        mSetGearSender.mGear = gear;
+        return mSetGearSender.sendMessageToActor(horse, true);
+    }
+    if (gear == 0)
+        return mGearZeroSender.sendMessageToActor(horse, true);
+    return true;
+}
+
 }  // namespace uking::action

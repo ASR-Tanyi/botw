@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionHorseRideTurnCommand.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -24,6 +25,14 @@ void HorseRideTurnCommand::loadParams_() {
 
 void HorseRideTurnCommand::calc_() {
     HorseRideCommand::calc_();
+}
+
+bool HorseRideTurnCommand::sendCommand(ksys::act::Actor* horse) {
+    const sead::Vector3f pos = mActor->getMtx().getTranslation();
+    sead::Vector3f dir = *mTargetPos_d - pos;
+    dir.normalize();
+    mMessageSender.mPayload.set(dir);
+    return mMessageSender.sendMessageToActor(horse, true);
 }
 
 }  // namespace uking::action
