@@ -15,6 +15,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool checkASFinishedOrHoldEvent();
 
     bool mIsChangeable = false;
 };

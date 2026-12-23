@@ -20,7 +20,8 @@ public:
 protected:
     void calc_() override;
 
-    void initLookAtParams();
+    // TODO: add the other virtual functions
+    virtual void initLookAtParams();
 
     f32 _20 = 0;
     f32 _24 = 1.5f;
