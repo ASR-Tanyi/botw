@@ -291,24 +291,58 @@ target_sources(uking PRIVATE
   behaviorRequestEventResident.h
   behaviorRumbleController.cpp
   behaviorRumbleController.h
+  behaviorSandwormBgmControl.cpp
+  behaviorSandwormBgmControl.h
+  behaviorSandwormTeraPach.cpp
+  behaviorSandwormTeraPach.h
+  behaviorSandwormTeraShapeChanger.cpp
+  behaviorSandwormTeraShapeChanger.h
+  behaviorSandwormTeraUpdateTypeSetter.cpp
+  behaviorSandwormTeraUpdateTypeSetter.h
+  behaviorSealNoPlayerNotice.cpp
+  behaviorSealNoPlayerNotice.h
+  behaviorSealNoticePlayerSound.cpp
+  behaviorSealNoticePlayerSound.h
+  behaviorSendControlFireMessage.cpp
+  behaviorSendControlFireMessage.h
   behaviorSetAcceptOnlyBombDCCallback.cpp
   behaviorSetAcceptOnlyBombDCCallback.h
   behaviorSetAllNoDamageDCCallback.cpp
   behaviorSetAllNoDamageDCCallback.h
   behaviorSetAllOneDamageDCCallback.cpp
   behaviorSetAllOneDamageDCCallback.h
+  behaviorSetAnimalSupportNormalCalc.cpp
+  behaviorSetAnimalSupportNormalCalc.h
+  behaviorSetAttension.cpp
+  behaviorSetAttension.h
+  behaviorSetAttensionASEvent.cpp
+  behaviorSetAttensionASEvent.h
   behaviorSetBasicThrownEnemyDCCallback.cpp
   behaviorSetBasicThrownEnemyDCCallback.h
+  behaviorSetBattleNodeBasisSelfPosBattle.cpp
+  behaviorSetBattleNodeBasisSelfPosBattle.h
+  behaviorSetBoneControlNoSlow.cpp
+  behaviorSetBoneControlNoSlow.h
+  behaviorSetChemicalOffensive.cpp
+  behaviorSetChemicalOffensive.h
   behaviorSetChemicalPowerBase.cpp
   behaviorSetChemicalPowerBase.h
+  behaviorSetCollisionImpulseScale.cpp
+  behaviorSetCollisionImpulseScale.h
   behaviorSetDamageCallback.cpp
   behaviorSetDamageCallback.h
   behaviorSetDefenselessDCCallback.cpp
   behaviorSetDefenselessDCCallback.h
   behaviorSetDefenselessInAirDCCallback.cpp
   behaviorSetDefenselessInAirDCCallback.h
+  behaviorSetEnableResetToInitialState.cpp
+  behaviorSetEnableResetToInitialState.h
+  behaviorSetEnemyChemicalPower.cpp
+  behaviorSetEnemyChemicalPower.h
   behaviorSetFixedNoActionDCCallBack.cpp
   behaviorSetFixedNoActionDCCallBack.h
+  behaviorSetForceSmallRagdoll.cpp
+  behaviorSetForceSmallRagdoll.h
   behaviorSetGuardJustDamageCallback.cpp
   behaviorSetGuardJustDamageCallback.h
   behaviorSetIgnoreDrownDCCallBack.cpp
@@ -323,8 +357,20 @@ target_sources(uking PRIVATE
   behaviorSetIgnoreReboundDCCallback.h
   behaviorSetIgnoreSmallHitDCCallBack.cpp
   behaviorSetIgnoreSmallHitDCCallBack.h
+  behaviorSetInfRotSpeedToSpineController.cpp
+  behaviorSetInfRotSpeedToSpineController.h
+  behaviorSetIsAffectWeak.cpp
+  behaviorSetIsAffectWeak.h
+  behaviorSetIsCalcSkipProhibited.cpp
+  behaviorSetIsCalcSkipProhibited.h
   behaviorSetJustAvoidHit1DamageDCCB.cpp
   behaviorSetJustAvoidHit1DamageDCCB.h
+  behaviorSetLocalBoneOffset.cpp
+  behaviorSetLocalBoneOffset.h
+  behaviorSetLocalBoneOffsetRandom.cpp
+  behaviorSetLocalBoneOffsetRandom.h
+  behaviorSetMotionType.cpp
+  behaviorSetMotionType.h
   behaviorSetNoReactionDCCallBack.cpp
   behaviorSetNoReactionDCCallBack.h
   behaviorSetNoWeakHitReactionDCCallBack.cpp
@@ -333,8 +379,28 @@ target_sources(uking PRIVATE
   behaviorSetPlayerLargeAttackDeathDCCB.h
   behaviorSetPopPoolDamageAttrDCCallback.cpp
   behaviorSetPopPoolDamageAttrDCCallback.h
+  behaviorSetRagdollBodyForceKeyframed.cpp
+  behaviorSetRagdollBodyForceKeyframed.h
+  behaviorSetStaticSystemGroupHandler.cpp
+  behaviorSetStaticSystemGroupHandler.h
+  behaviorSetTransBoneForAnimeDriven.cpp
+  behaviorSetTransBoneForAnimeDriven.h
+  behaviorSetWindForceScale.cpp
+  behaviorSetWindForceScale.h
+  behaviorSetXLinkProperty.cpp
+  behaviorSetXLinkProperty.h
+  behaviorShortRangeBattleAlignment.cpp
+  behaviorShortRangeBattleAlignment.h
   behaviorShowMessage3D.cpp
   behaviorShowMessage3D.h
+  behaviorShowRandomMessage3D.cpp
+  behaviorShowRandomMessage3D.h
+  behaviorSignalControl.cpp
+  behaviorSignalControl.h
+  behaviorSimpleAtvUnitDlgStop.cpp
+  behaviorSimpleAtvUnitDlgStop.h
+  behaviorSimpleAtvUnitOpDlgRestWpTimeR3.cpp
+  behaviorSimpleAtvUnitOpDlgRestWpTimeR3.h
   behaviorSimpleAtvUnitOpDlgRestWpTimeR3Base.cpp
   behaviorSimpleAtvUnitOpDlgRestWpTimeR3Base.h
   behaviorSimpleAtvUnitOpenDlgBase.cpp
@@ -343,12 +409,54 @@ target_sources(uking PRIVATE
   behaviorSimpleAtvUnitOpenDlgRnd3.h
   behaviorSimpleAtvUnitOpenSimpleDialog.cpp
   behaviorSimpleAtvUnitOpenSimpleDialog.h
+  behaviorSiteBossSetFlinchFlag.cpp
+  behaviorSiteBossSetFlinchFlag.h
+  behaviorSoundStateLoad.cpp
+  behaviorSoundStateLoad.h
+  behaviorSpeedEmitInterest.cpp
+  behaviorSpeedEmitInterest.h
+  behaviorSpeedTerror.cpp
+  behaviorSpeedTerror.h
+  behaviorStopUpdateAwarenessBasePos.cpp
+  behaviorStopUpdateAwarenessBasePos.h
+  behaviorSubAS.cpp
+  behaviorSubAS.h
   behaviorSwarmPatternBase.cpp
   behaviorSwarmPatternBase.h
+  behaviorSwarmPatternBeeAttack.cpp
+  behaviorSwarmPatternBeeAttack.h
+  behaviorSwarmPatternCross.cpp
+  behaviorSwarmPatternCross.h
+  behaviorSwarmPatternDisc.cpp
+  behaviorSwarmPatternDisc.h
+  behaviorSwarmPatternDoubleRing.cpp
+  behaviorSwarmPatternDoubleRing.h
+  behaviorSwarmPatternHoldHomePos.cpp
+  behaviorSwarmPatternHoldHomePos.h
+  behaviorSwarmPatternMovingSphere.cpp
+  behaviorSwarmPatternMovingSphere.h
+  behaviorSyncASFrameToAnimalUnit.cpp
+  behaviorSyncASFrameToAnimalUnit.h
+  behaviorTargetFindSpreadToTag.cpp
+  behaviorTargetFindSpreadToTag.h
   behaviorTerrorBehavior.cpp
   behaviorTerrorBehavior.h
+  behaviorTriggerNoise.cpp
+  behaviorTriggerNoise.h
   behaviorUnderSelectedReactionNoAction.cpp
   behaviorUnderSelectedReactionNoAction.h
+  behaviorViewLastAttackerPos.cpp
+  behaviorViewLastAttackerPos.h
+  behaviorWeaponChemicalReset.cpp
+  behaviorWeaponChemicalReset.h
   behaviorXLinkCreateBase.cpp
   behaviorXLinkCreateBase.h
+  behaviorXLinkCreateForSandworm.cpp
+  behaviorXLinkCreateForSandworm.h
+  behaviorXLinkCreateModelTracks.cpp
+  behaviorXLinkCreateModelTracks.h
+  behaviorXLinkCreateToParts.cpp
+  behaviorXLinkCreateToParts.h
+  behaviorYunBoIconInfo.cpp
+  behaviorYunBoIconInfo.h
 )
