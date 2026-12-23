@@ -218,8 +218,9 @@ public:
     void setFlag(ActorFlag flag, bool on);
     bool deleteEx(DeleteType type, DeleteReason reason, bool* ok = nullptr);
 
-    void setProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f& vel,
-                       const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
+    /// @param vel,ang_vel,scale Optional
+    void setProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f* vel,
+                       const sead::Vector3f* ang_vel, const sead::Vector3f* scale,
                        bool is_life_infinite, int i, int life) const;
 
     // FIXME: figure out return types, parameters and names
