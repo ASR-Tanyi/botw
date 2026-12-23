@@ -163,6 +163,28 @@ public:
     template <typename T>
     bool getStaticParam(T* value, const sead::SafeString& key) const;
 
+    /// Set a dynamic parameter of this action and of its current child actions.
+    bool setDynamicParam(const s32& value, const sead::SafeString& key) const {
+        return setDynamicParamImpl(value, key, &ParamPack::setGeneric<s32, AIDefParamType::Int>);
+    }
+
+    bool setDynamicParam(const f32& value, const sead::SafeString& key) const {
+        return setDynamicParamImpl(value, key, &ParamPack::setGeneric<f32, AIDefParamType::Float>);
+    }
+
+    bool setDynamicParam(const sead::Vector3f& value, const sead::SafeString& key) const {
+        return setDynamicParamImpl(value, key,
+                                   &ParamPack::setGeneric<sead::Vector3f, AIDefParamType::Vec3>);
+    }
+
+    bool setDynamicParam(const bool& value, const sead::SafeString& key) const {
+        return setDynamicParamImpl(value, key, &ParamPack::setGeneric<bool, AIDefParamType::Bool>);
+    }
+
+    bool setDynamicParam(const BaseProcLink& value, const sead::SafeString& key) const {
+        return setDynamicParamImpl(value, key, &ParamPack::setActor);
+    }
+
 protected:
     void logMissingParam(const sead::SafeString& param) const;
 
@@ -226,6 +248,27 @@ protected:
         logMissingParam(key);
         *value = *default_value;
         return false;
+    }
+
+    template <typename T>
+    bool setDynamicParamImpl(const T& value, const sead::SafeString& key,
+                             bool (ParamPack::*setter)(const T& value, const sead::SafeString& key)
+                                 const) const {
+        bool success = false;
+        auto* action = this;
+        do {
+            if (action->mFlags.isOn(Flag::_80)) {
+                for (s32 i = 0, n = action->getNumChildren(); i < n; ++i)
+                    success |= action->getChild(i)->setDynamicParamImpl(value, key, setter);
+                break;
+            }
+
+            success |= (action->mParams.*setter)(value, key);
+            if (action->mFlags.isOff(Flag::DynamicParamChild))
+                break;
+            action = action->getCurrentChild();
+        } while (action);
+        return success;
     }
 
     template <AIDefParamType Type, typename T>
