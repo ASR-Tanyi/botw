@@ -4,6 +4,7 @@
 #include <container/seadListImpl.h>
 #include <container/seadObjArray.h>
 #include <container/seadPtrArray.h>
+#include <container/seadSafeArray.h>
 #include <hostio/seadHostIONode.h>
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
@@ -58,6 +59,7 @@ public:
 
     const sead::SafeString& getName() const { return mName; }
     const ParamSet* getParamSet() const { return mParamSet; }
+    SystemGroupHandler* getGroupHandler(ContactLayerType type) const { return _188[int(type)]; }
     CharacterController* getCharacterController() const { return mCharacterController; }
 
     void setFlag2();
@@ -132,7 +134,7 @@ private:
     sead::ListNode _160;
     u32 _170{};
     SystemGroupHandler* _178[2];
-    SystemGroupHandler* _188[2];
+    sead::SafeArray<SystemGroupHandler*, 2> _188;
 };
 KSYS_CHECK_SIZE_NX150(InstanceSet, 0x198);
 

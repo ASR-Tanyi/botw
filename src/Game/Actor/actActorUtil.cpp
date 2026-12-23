@@ -8,9 +8,13 @@
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
 #include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/ActorSystem/actRayCastUtil.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
 #include "KingSystem/Physics/CharacterController/physCharacterController.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
+#include "KingSystem/Physics/System/physRayCastBodyQuery.h"
+#include "KingSystem/Physics/System/physRayCastForRequest.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectBow.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectEnemyRace.h"
@@ -485,6 +489,253 @@ bool isHorizontalDirWithinAngle(const sead::Vector3f& to, const sead::Vector3f& 
     diff.y = 0.0f;
     diff.normalize();
     return diff.dot(dir) >= sead::Mathf::cos(angle);
+}
+
+bool isPosInMtxFrontConeHorizontal(const sead::Vector3f& pos, const sead::Matrix34f& mtx,
+                                   f32 angle) {
+    sead::Vector3f front;
+    mtx.getBase(front, 2);
+    const sead::Vector3f mtx_pos = mtx.getTranslation();
+    front.y = 0.0f;
+    front.normalize();
+
+    sead::Vector3f diff = pos;
+    diff -= mtx_pos;
+    diff.y = 0.0f;
+    diff.normalize();
+
+    return front.dot(diff) >= sead::Mathf::cos(angle);
+}
+
+static bool rayCastLineOfSight(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset) {
+    sead::Vector3f start = from;
+    sead::Vector3f end = to;
+    start.y += y_offset;
+    end.y += y_offset;
+
+    ksys::phys::RayCastBodyQuery query(nullptr, ksys::phys::GroundHit::HitAll);
+    ksys::act::enableGroundLayers(&query);
+    query.setStartAndEnd(start, end);
+    query.setGroundHit(ksys::phys::GroundHit::LineOfSight);
+    return query.worldRayCast(ksys::phys::ContactLayerType::Entity);
+}
+
+bool isPosInConeAndUnobstructed(const sead::Vector3f& pos, const sead::Vector3f& eye_pos,
+                                const sead::Vector3f& dir, f32 max_distance, f32 min_height,
+                                f32 max_height, f32 angle, f32 min_distance, f32 y_offset) {
+    sead::Vector3f diff = pos;
+    diff -= eye_pos;
+    const f32 height = diff.y;
+    diff.y = 0.0f;
+    const f32 distance = diff.normalize();
+
+    const f32 dot = diff.dot(dir);
+    const f32 cos_angle = sead::Mathf::cos(angle);
+    if (distance > min_distance && dot < cos_angle)
+        return false;
+    if (height < min_height || height > max_height || distance > max_distance)
+        return false;
+
+    return !rayCastLineOfSight(eye_pos, pos, y_offset);
+}
+
+static void getHitInfo(const ksys::phys::RayCast& ray_cast, sead::Vector3f* hit_pos,
+                       sead::Vector3f* hit_normal, ksys::phys::MaterialMask* hit_material) {
+    if (hit_pos)
+        ray_cast.getHitPosition(hit_pos);
+    if (hit_normal)
+        ray_cast.getHitNormal(hit_normal);
+    if (hit_material)
+        *hit_material = ray_cast.getHitMaterialMask();
+}
+
+bool rayCastGroundAndWater(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                           sead::Vector3f* hit_pos, sead::Vector3f* hit_normal,
+                           ksys::phys::MaterialMask* hit_material) {
+    sead::Vector3f start = from;
+    sead::Vector3f end = to;
+    start.y += y_offset;
+    end.y += y_offset;
+
+    ksys::phys::RayCastBodyQuery query(nullptr, ksys::phys::GroundHit::HitAll);
+    ksys::act::enableGroundLayers(&query);
+    ksys::act::enableWaterLayer(&query);
+    query.setStartAndEnd(start, end);
+    if (!query.worldRayCast(ksys::phys::ContactLayerType::Entity))
+        return false;
+
+    getHitInfo(query, hit_pos, hit_normal, hit_material);
+    return true;
+}
+
+bool rayCastGroundObjectRope(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                             ksys::phys::RayCast::NormalCheckingMode mode, sead::Vector3f* hit_pos,
+                             sead::Vector3f* hit_normal, ksys::phys::MaterialMask* hit_material) {
+    sead::Vector3f start = from;
+    sead::Vector3f end = to;
+    start.y += y_offset;
+    end.y += y_offset;
+
+    ksys::phys::RayCastBodyQuery query(nullptr, ksys::phys::GroundHit::HitAll);
+    ksys::act::enableGroundObjectRopeLayers(&query);
+    query.setStartAndEnd(start, end);
+    query.setNormalCheckingMode(mode);
+    if (!query.worldRayCast(ksys::phys::ContactLayerType::Entity))
+        return false;
+
+    getHitInfo(query, hit_pos, hit_normal, hit_material);
+    return true;
+}
+
+bool rayCastGroundObjectRope(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                             ksys::phys::RayCast::NormalCheckingMode mode, ksys::act::Actor* actor,
+                             sead::Vector3f* hit_pos, sead::Vector3f* hit_normal,
+                             ksys::phys::MaterialMask* hit_material) {
+    sead::Vector3f start = from;
+    sead::Vector3f end = to;
+    start.y += y_offset;
+    end.y += y_offset;
+
+    ksys::phys::RayCastBodyQuery query(nullptr, ksys::phys::GroundHit::HitAll);
+    ksys::act::enableGroundObjectRopeLayers(&query);
+    query.setStartAndEnd(start, end);
+    query.setNormalCheckingMode(mode);
+    if (auto* handler = getActorGroupHandler(actor, ksys::phys::ContactLayerType::Entity))
+        query.setGroupHandler(handler);
+    if (!query.worldRayCast(ksys::phys::ContactLayerType::Entity))
+        return false;
+
+    getHitInfo(query, hit_pos, hit_normal, hit_material);
+    return true;
+}
+
+ksys::phys::SystemGroupHandler* getActorGroupHandler(ksys::act::Actor* actor,
+                                                     ksys::phys::ContactLayerType type) {
+    if (!actor || !actor->getPhysics())
+        return nullptr;
+    return actor->getPhysics()->getGroupHandler(type);
+}
+
+bool rayCastGroundObject(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                         ksys::phys::RayCast::NormalCheckingMode mode, sead::Vector3f* hit_pos,
+                         sead::Vector3f* hit_normal, ksys::phys::MaterialMask* hit_material) {
+    sead::Vector3f start = from;
+    sead::Vector3f end = to;
+    start.y += y_offset;
+    end.y += y_offset;
+
+    ksys::phys::RayCastBodyQuery query(nullptr, ksys::phys::GroundHit::HitAll);
+    ksys::act::enableGroundObjectLayers(&query);
+    query.setStartAndEnd(start, end);
+    query.setNormalCheckingMode(mode);
+    if (!query.worldRayCast(ksys::phys::ContactLayerType::Entity))
+        return false;
+
+    getHitInfo(query, hit_pos, hit_normal, hit_material);
+    return true;
+}
+
+bool rayCastGround(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                   sead::Vector3f* hit_pos, sead::Vector3f* hit_normal,
+                   ksys::phys::MaterialMask* hit_material) {
+    sead::Vector3f start = from;
+    sead::Vector3f end = to;
+    start.y += y_offset;
+    end.y += y_offset;
+
+    ksys::phys::RayCastBodyQuery query(nullptr, ksys::phys::GroundHit::HitAll);
+    ksys::act::enableGroundLayers(&query);
+    query.setStartAndEnd(start, end);
+    if (!query.worldRayCast(ksys::phys::ContactLayerType::Entity))
+        return false;
+
+    getHitInfo(query, hit_pos, hit_normal, hit_material);
+    return true;
+}
+
+bool rayCastGround(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                   ksys::phys::RayCast::NormalCheckingMode mode, sead::Vector3f* hit_pos,
+                   sead::Vector3f* hit_normal, ksys::phys::MaterialMask* hit_material) {
+    sead::Vector3f start = from;
+    sead::Vector3f end = to;
+    start.y += y_offset;
+    end.y += y_offset;
+
+    ksys::phys::RayCastBodyQuery query(nullptr, ksys::phys::GroundHit::HitAll);
+    ksys::act::enableGroundLayers(&query);
+    query.setStartAndEnd(start, end);
+    query.setNormalCheckingMode(mode);
+    if (!query.worldRayCast(ksys::phys::ContactLayerType::Entity))
+        return false;
+
+    getHitInfo(query, hit_pos, hit_normal, hit_material);
+    return true;
+}
+
+bool rayCastGround(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                   ksys::phys::RayCast::NormalCheckingMode mode, ksys::act::Actor* actor,
+                   sead::Vector3f* hit_pos, sead::Vector3f* hit_normal,
+                   ksys::phys::MaterialMask* hit_material) {
+    sead::Vector3f start = from;
+    sead::Vector3f end = to;
+    start.y += y_offset;
+    end.y += y_offset;
+
+    ksys::phys::RayCastBodyQuery query(nullptr, ksys::phys::GroundHit::HitAll);
+    ksys::act::enableGroundLayers(&query);
+    query.setStartAndEnd(start, end);
+    query.setNormalCheckingMode(mode);
+    if (auto* handler = getActorGroupHandler(actor, ksys::phys::ContactLayerType::Entity))
+        query.setGroupHandler(handler);
+    if (!query.worldRayCast(ksys::phys::ContactLayerType::Entity))
+        return false;
+
+    getHitInfo(query, hit_pos, hit_normal, hit_material);
+    return true;
+}
+
+bool requestRayCastGround(ksys::phys::RayCastForRequest* ray_cast, const sead::Vector3f& from,
+                          const sead::Vector3f& to, ksys::phys::RayCast::NormalCheckingMode mode) {
+    if (ray_cast->isRequestQueued())
+        return false;
+
+    ray_cast->setStartAndEnd(from, to);
+    ksys::act::enableGroundLayers(ray_cast);
+    ray_cast->setNormalCheckingMode(mode);
+    ray_cast->submitRequest(ksys::phys::ContactLayerType::Entity);
+    return true;
+}
+
+bool isPosInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, const sead::Vector3f& pos,
+                                          f32 min_height, f32 max_height, f32 max_distance,
+                                          f32 angle, f32 y_offset) {
+    if (!actor)
+        return false;
+
+    const sead::Vector3f target = pos;
+    const sead::Vector3f actor_pos = actor->getMtx().getTranslation();
+    const sead::Vector3f front = actor->getMtx().getBase(2);
+
+    sead::Vector3f diff = target - actor_pos;
+    const f32 height = diff.y;
+    diff.y = 0.0f;
+    const f32 distance = diff.normalize();
+    if (height < min_height || height > max_height || distance > max_distance)
+        return false;
+    if (front.dot(diff) >= sead::Mathf::cos(angle))
+        return !rayCastGround(actor_pos, target, y_offset, nullptr, nullptr, nullptr);
+    return false;
+}
+
+bool isPlayerInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, f32 min_height,
+                                             f32 max_height, f32 max_distance, f32 angle,
+                                             f32 y_offset) {
+    ksys::act::ActorLinkConstDataAccess player;
+    PlayerInfo::acquirePlayer(&player);
+    sead::Vector3f pos;
+    player.getActorMtx().getTranslation(pos);
+    return isPosInActorFrontConeAndUnobstructed(actor, pos, min_height, max_height, max_distance,
+                                                angle, y_offset);
 }
 
 }  // namespace uking::act

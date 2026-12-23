@@ -3,12 +3,17 @@
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
 #include <prim/seadSafeString.h>
+#include "KingSystem/Physics/System/physRayCast.h"
 
 namespace ksys::act {
 class Actor;
 class ActorLinkConstDataAccess;
 class BaseProcLink;
 }  // namespace ksys::act
+
+namespace ksys::phys {
+class RayCastForRequest;
+}
 
 namespace uking::act {
 
@@ -95,5 +100,58 @@ void setActorGravityFactor(ksys::act::Actor* actor, f32 factor);
 /// Checks whether the horizontal direction from `from` to `to` is within `angle` of `dir`.
 bool isHorizontalDirWithinAngle(const sead::Vector3f& to, const sead::Vector3f& from,
                                 const sead::Vector3f& dir, f32 angle);
+
+/// Checks whether a position is in front of a matrix, ignoring the vertical axis.
+bool isPosInMtxFrontConeHorizontal(const sead::Vector3f& pos, const sead::Matrix34f& mtx,
+                                   f32 angle);
+
+/// Checks whether a position is in a view cone (ignoring the vertical axis for the angle) and that
+/// nothing is in the way.
+/// @param min_distance The angle is not checked if the position is closer than this.
+/// @param y_offset Vertical offset for the line of sight check
+bool isPosInConeAndUnobstructed(const sead::Vector3f& pos, const sead::Vector3f& eye_pos,
+                                const sead::Vector3f& dir, f32 max_distance, f32 min_height,
+                                f32 max_height, f32 angle, f32 min_distance, f32 y_offset);
+
+// Ray casts. All output parameters are optional, and y_offset is added to both ends of the ray.
+// These return true if something was hit.
+bool rayCastGroundAndWater(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                           sead::Vector3f* hit_pos, sead::Vector3f* hit_normal,
+                           ksys::phys::MaterialMask* hit_material);
+bool rayCastGroundObjectRope(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                             ksys::phys::RayCast::NormalCheckingMode mode, sead::Vector3f* hit_pos,
+                             sead::Vector3f* hit_normal, ksys::phys::MaterialMask* hit_material);
+/// @param actor If not null, bodies that belong to this actor will be ignored.
+bool rayCastGroundObjectRope(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                             ksys::phys::RayCast::NormalCheckingMode mode, ksys::act::Actor* actor,
+                             sead::Vector3f* hit_pos, sead::Vector3f* hit_normal,
+                             ksys::phys::MaterialMask* hit_material);
+ksys::phys::SystemGroupHandler* getActorGroupHandler(ksys::act::Actor* actor,
+                                                     ksys::phys::ContactLayerType type);
+bool rayCastGroundObject(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                         ksys::phys::RayCast::NormalCheckingMode mode, sead::Vector3f* hit_pos,
+                         sead::Vector3f* hit_normal, ksys::phys::MaterialMask* hit_material);
+bool rayCastGround(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                   sead::Vector3f* hit_pos, sead::Vector3f* hit_normal,
+                   ksys::phys::MaterialMask* hit_material);
+bool rayCastGround(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                   ksys::phys::RayCast::NormalCheckingMode mode, sead::Vector3f* hit_pos,
+                   sead::Vector3f* hit_normal, ksys::phys::MaterialMask* hit_material);
+/// @param actor If not null, bodies that belong to this actor will be ignored.
+bool rayCastGround(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
+                   ksys::phys::RayCast::NormalCheckingMode mode, ksys::act::Actor* actor,
+                   sead::Vector3f* hit_pos, sead::Vector3f* hit_normal,
+                   ksys::phys::MaterialMask* hit_material);
+/// @return false if the ray cast is already being processed.
+bool requestRayCastGround(ksys::phys::RayCastForRequest* ray_cast, const sead::Vector3f& from,
+                          const sead::Vector3f& to, ksys::phys::RayCast::NormalCheckingMode mode);
+
+/// See isPosInConeAndUnobstructed. The angle is always checked.
+bool isPosInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, const sead::Vector3f& pos,
+                                          f32 min_height, f32 max_height, f32 max_distance,
+                                          f32 angle, f32 y_offset);
+bool isPlayerInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, f32 min_height,
+                                             f32 max_height, f32 max_distance, f32 angle,
+                                             f32 y_offset);
 
 }  // namespace uking::act

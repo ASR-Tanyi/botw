@@ -44,6 +44,8 @@ target_sources(uking PRIVATE
     actActorTemplate.h
     actActorUtil.cpp
     actActorUtil.h
+    actRayCastUtil.cpp
+    actRayCastUtil.h
     actAiAction.cpp
     actAiAction.h
     actAiActionBase.cpp

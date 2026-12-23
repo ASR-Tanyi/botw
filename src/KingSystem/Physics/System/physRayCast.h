@@ -57,6 +57,8 @@ public:
     GroundHit getGroundHit() const;
 
     void setIgnoredGroundHit(GroundHit ground_hit);
+    void setGroupHandler(SystemGroupHandler* handler) { mGroupHandler = handler; }
+    void setNormalCheckingMode(NormalCheckingMode mode) { mNormalCheckingMode = mode; }
     // TODO: rename
     void set9A(bool value);
 
@@ -79,6 +81,7 @@ public:
     bool shapeRayCast(RigidBody* rigid_body);
     bool phantomRayCast(Phantom* phantom);
 
+    const MaterialMask& getHitMaterialMask() const { return mMaterialMask; }
     void getHitPosition(sead::Vector3f* position) const;
     bool getHitTriangleNormal(sead::Vector3f* normal, const hkpShape* hit_shape,
                               u32 shape_key) const;
