@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionBackStepAttack.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -6,6 +7,8 @@ BackStepAttack::BackStepAttack(const InitArg& arg) : BackStepBase(arg) {}
 
 void BackStepAttack::enter_(ksys::act::ai::InlineParamPack* params) {
     BackStepBase::enter_(params);
+    _138 = -1;
+    ai::addDamageCallback(mActor, 4, &_d8);
 }
 
 void BackStepAttack::leave_() {
@@ -23,6 +26,22 @@ void BackStepAttack::loadParams_() {
 
 void BackStepAttack::calc_() {
     BackStepBase::calc_();
+}
+
+void BackStepAttack::playStartAS() {
+    playAS("BackStepStart", false, 0, 0, -1.0f);
+}
+
+void BackStepAttack::playLoopAS() {
+    playAS("BackStep", false, 0, 0, -1.0f);
+}
+
+void BackStepAttack::playPreLandAS() {
+    playAS("BackStepPreLand", false, 0, 0, -1.0f);
+}
+
+void BackStepAttack::playEndAS() {
+    playAS("AttackStep", false, 0, 0, -1.0f);
 }
 
 }  // namespace uking::action

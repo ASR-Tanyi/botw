@@ -1,8 +1,18 @@
 #pragma once
 
 #include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/System/Timer.h"
+
+namespace ksys::act {
+// FIXME: this is an element of the list at offset 0x8 in AwarenessInstance
+struct AwarenessTargetMaybe;
+}  // namespace ksys::act
+
+namespace ksys::phys {
+class CharacterController;
+}
 
 namespace uking::action {
 
@@ -19,6 +29,15 @@ public:
 
 protected:
     void calc_() override;
+    virtual void calcAvoidNearbyActorsOffset(sead::Vector3f* offset);
+    virtual ksys::act::AwarenessTargetMaybe* getNearbyActor(s32 idx) const;
+    virtual bool isIgnoredNearbyActor(ksys::act::AwarenessTargetMaybe* target) const;
+    virtual f32 getSpeed() const;
+    virtual void applyRotationToCharacterController(const sead::Matrix34f& mtx);
+    virtual bool moveCharacterController(f32 ratio, ksys::phys::CharacterController* controller,
+                                         const sead::Vector3f& dir);
+    virtual s32 checkNavMeshAhead(f32 distance) const;
+    virtual bool isFacingUphill() const;
 
     // static_param at offset 0x20
     const int* mWeaponIdx_s{};
@@ -34,11 +53,9 @@ protected:
     const float* mBaseRotRatio_s{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mTargetPos_d{};
-    f32 _58;
-    f32 _5c;
-    sead::Matrix33f _60;
-    s32 _84;
-    f32 _88{};
+    sead::Vector3f mAvoidOffset;
+    sead::Matrix33f mRotMtx;
+    f32 mRotSpeed{};
     ksys::Timer mTimer{0, 0};
 };
 

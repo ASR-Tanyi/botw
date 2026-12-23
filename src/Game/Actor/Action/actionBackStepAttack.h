@@ -19,6 +19,10 @@ public:
 
 protected:
     void calc_() override;
+    void playStartAS() override;
+    void playLoopAS() override;
+    void playPreLandAS() override;
+    void playEndAS() override;
 
     ksys::VFRValue _c8{0.0f};
     act::IgnoreSmallHitDamageCallback _d8;

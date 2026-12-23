@@ -13,6 +13,16 @@ public:
     bool sub_7100F5E954();
     void sub_7100F5EC30();
     void sub_7100F5EC44();
+    // 0x0000007100f5e7f0
+    void setMoveSpeed(f32 speed);
+    // 0x0000007100f5ee1c
+    void setGravity(const sead::Vector3f& gravity);
+    // 0x0000007100f5f598
+    void getLinearVelocity(sead::Vector3f* velocity) const;
+    // 0x0000007100f5fc8c
+    void setRotationMaybe(const sead::Matrix34f& mtx);
+    void sub_7100F62B70(f32 value);
+    f32 sub_7100F62B78() const;
     /// @return false if there is no ground.
     bool sub_7100F5F234(sead::Vector3f* normal);
     void sub_7100F5F458(int state);

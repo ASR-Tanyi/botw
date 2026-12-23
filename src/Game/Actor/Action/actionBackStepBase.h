@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void calcJumpVelocity(f32* speed, sead::Vector3f* dir) const override;
 
     // static_param at offset 0xc0
     const float* mJumpDist_s{};

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionActionEx.h"
 #include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
@@ -19,6 +20,19 @@ public:
 
 protected:
     void calc_() override;
+    virtual void rotateToTarget();
+    virtual void getDirToTarget(sead::Vector3f* dir, const sead::Vector3f& normal) const;
+    virtual void playStartAS() = 0;
+    virtual void playLoopAS() = 0;
+    virtual void playPreLandAS() = 0;
+    virtual void playEndAS() = 0;
+    virtual void updateMoveVelocity();
+    virtual void applyStopSpeedRatio();
+    virtual void applyStopRotSpeedRatio();
+    virtual void calcJumpVelocity(f32* speed, sead::Vector3f* dir) const = 0;
+    virtual f32 getJumpHeight() const;
+    bool isNearGroundWhileFalling() const;
+    void startJump();
 
     // static_param at offset 0x20
     const float* mStopSpeedRatio_s{};
@@ -37,8 +51,7 @@ protected:
     f32 _58{};
     sead::Matrix33f _5c;
     act::IgnoreSmallHitDamageCallback _80;
-    void* _a8{};
-    s32 _b0{};
+    sead::Vector3f _a8{0, 0, 0};
     f32 _b4{};
     f32 _b8{};
     s8 _bc = -1;

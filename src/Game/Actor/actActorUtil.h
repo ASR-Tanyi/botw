@@ -295,6 +295,9 @@ void setCharacterControllerFrontDir(ksys::phys::CharacterController* controller,
                                     const sead::Vector3f& dir);
 void setCharacterControllerMoveSpeedPerFrame(ksys::phys::CharacterController* controller,
                                              f32 speed);
+void dampLinearVelocity(ksys::act::Actor* actor, f32 ratio);
+void dampHorizontalLinearVelocity(ksys::act::Actor* actor, f32 ratio);
+void dampCharacterUpwardVelocity(ksys::phys::CharacterController* controller, f32 ratio);
 void dampCharacterControllerLinearVelocity(ksys::phys::CharacterController* controller, f32 ratio);
 /// Does not change the velocity along the specified direction.
 void dampCharacterControllerVelocityExceptAlongDir(ksys::phys::CharacterController* controller,

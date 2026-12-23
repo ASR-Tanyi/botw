@@ -16,6 +16,9 @@ public:
 
 protected:
     void calc_() override;
+    void calcAvoidNearbyActorsOffset(sead::Vector3f* offset) override;
+    f32 getSpeed() const override;
+    virtual void playRunAS();
 
     // static_param at offset 0xa8
     const float* mMeanderWidth_s{};
@@ -24,7 +27,8 @@ protected:
     // static_param at offset 0xb8
     const float* mJumpUpSpeedReduceRatio_s{};
     s32 _c0{};
-    void* _c4{};
+    f32 _c4{};
+    f32 _c8{};
     f32 _cc{};
     f32 _d0{};
     f32 _d4{};

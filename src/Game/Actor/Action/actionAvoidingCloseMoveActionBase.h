@@ -19,8 +19,10 @@ public:
 
 protected:
     void calc_() override;
+    bool moveCharacterController(f32 ratio, ksys::phys::CharacterController* controller,
+                                 const sead::Vector3f& dir) override;
 
-    ksys::VFRValue _98;
+    ksys::VFRValue mMoveSpeed;
 };
 
 }  // namespace uking::action
