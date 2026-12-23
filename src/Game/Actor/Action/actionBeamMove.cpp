@@ -1,5 +1,5 @@
 #include "Game/Actor/Action/actionBeamMove.h"
-#include "Game/Actor/actAttackInfo.h"
+#include "Game/Actor/actHitInfo.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
@@ -44,11 +44,11 @@ void BeamMove::calc_() {
 }
 
 bool BeamMove::shouldReflect(act::AttackInfo* info) {
-    return info->_18.isOn(0xa);
+    return (info->flags & 0xa) != 0;
 }
 
 bool BeamMove::shouldDeflect(act::AttackInfo* info) {
-    return info->_18.isOn(1);
+    return (info->flags & 1) != 0;
 }
 
 void BeamMove::getReflectDir(sead::Vector3f* dir) {
@@ -60,7 +60,7 @@ void BeamMove::stopAtHitPos(act::AttackInfo* info) {
         return;
     sead::Matrix34f mtx;
     mMainBody->getTransform(&mtx);
-    mtx.setTranslation(info->hit_pos);
+    mtx.setTranslation(info->pos);
     mMainBody->setTransform(mtx);
     mAtkBody->setTransform(mtx);
     mMainBody->setLinearVelocity(sead::Vector3f::zero);

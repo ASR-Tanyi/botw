@@ -1,5 +1,6 @@
 #include "Game/Actor/Action/actionArrowShootMove.h"
 #include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/actSensorUtil.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
