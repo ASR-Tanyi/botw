@@ -19,6 +19,15 @@ public:
 
 protected:
     void calc_() override;
+    virtual const sead::Vector3f& getTargetPos() const { return getTargetPosParam(); }
+    virtual const sead::Vector3f& getTeleportPos() const;
+    virtual const sead::Vector3f& getLookAtPos() const { return getTargetPosParam(); }
+    virtual s32 getWaitTimeRand() const { return *mWaitTime_s; }
+    virtual void updateTeleportPos() {}
+    virtual void onTeleportEnd();
+    virtual void faceDir(const sead::Vector3f& dir);
+    virtual bool findValidPos(const sead::Vector3f& pos, sead::Vector3f* out);
+    const sead::Vector3f& getTargetPosParam() const;
 
     // static_param at offset 0x20
     const int* mWaitTime_s{};

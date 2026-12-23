@@ -154,6 +154,8 @@ public:
         sead::BitFlag32 _14;
         s32 _18;
         s32 _1c;
+        u8 _20[0x26 - 0x20];
+        sead::BitFlag16 _26;
     };
 
     explicit Actor(const CreateArg& arg);

@@ -19,13 +19,15 @@ public:
 
 protected:
     void calc_() override;
+    const sead::Vector3f& getTeleportPos() const override;
+    void updateTeleportPos() override;
 
     // static_param at offset 0x78
     const float* mDistXZ_s{};
     // static_param at offset 0x80
     const float* mDistY_s{};
-    sead::Vector3f _88 = sead::Vector3f::zero;
-    sead::Vector3f _94 = sead::Vector3f::zero;
+    sead::Vector3f mTeleportPos = sead::Vector3f::zero;
+    sead::Vector3f mTeleportOffset = sead::Vector3f::zero;
 };
 
 }  // namespace uking::action

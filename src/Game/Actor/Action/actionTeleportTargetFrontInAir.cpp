@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionTeleportTargetFrontInAir.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -12,11 +14,22 @@ bool TeleportTargetFrontInAir::init_(sead::Heap* heap) {
 }
 
 void TeleportTargetFrontInAir::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    auto* actor = mActor;
+    act::disableActorPhysicsAndTargeting(actor, &mPhysicsState, false, false);
+    if (auto* x = actor->get598())
+        x->_26.set(1);
+    mState = 0;
+    _60 = sead::Vector3f::zero;
+    if (!actor->getCharacterController() && !actor->getMainBody()) {
+        mState = 4;
+        setFailed();
+    }
 }
 
 void TeleportTargetFrontInAir::leave_() {
-    ksys::act::ai::Action::leave_();
+    act::restoreActorPhysicsAndTargeting(mActor, &mPhysicsState, false);
+    if (auto* x = mActor->get598())
+        x->_26.reset(1);
 }
 
 void TeleportTargetFrontInAir::loadParams_() {

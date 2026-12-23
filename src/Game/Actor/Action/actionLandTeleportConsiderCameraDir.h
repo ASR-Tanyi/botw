@@ -18,9 +18,12 @@ public:
 
 protected:
     void calc_() override;
+    const sead::Vector3f& getTeleportPos() const override;
+    void updateTeleportPos() override;
 
     // static_param at offset 0xc0
     const float* mCameraDirCoeff_s{};
+    sead::Vector3f mTeleportPosWithCameraDir = sead::Vector3f::zero;
 };
 
 }  // namespace uking::action

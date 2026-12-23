@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionLandTeleport.h"
+#include <random/seadGlobalRandom.h>
 
 namespace uking::action {
 
@@ -28,6 +29,19 @@ void LandTeleport::loadParams_() {
 
 void LandTeleport::calc_() {
     TeleportBase::calc_();
+}
+
+const sead::Vector3f& LandTeleport::getTeleportPos() const {
+    return mTeleportPos;
+}
+
+void LandTeleport::calcTeleportOffset() {
+    mTeleportOffset = sead::Vector3f::zero;
+    const s32 rand = sead::GlobalRandom::instance()->getU32(360);
+    const f32 angle = rand / 360.0f * sead::Mathf::pi2();
+    mTeleportOffset.x = sead::Mathf::cos(angle) * *mDistXZ_s;
+    mTeleportOffset.z = sead::Mathf::sin(angle) * *mDistXZ_s;
+    mTeleportOffset.y = 1;
 }
 
 }  // namespace uking::action

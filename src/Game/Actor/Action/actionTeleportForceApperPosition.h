@@ -16,9 +16,13 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool isFinished() const override;
 
 protected:
     void calc_() override;
+    const sead::Vector3f& getTargetPos() const override;
+    const sead::Vector3f& getTeleportPos() const override;
+    s32 getWaitTimeRand() const override { return *mTimeRand_s; }
 
     // static_param at offset 0x78
     const int* mArriveAtTargetTimeOut_s{};
@@ -30,8 +34,8 @@ protected:
     sead::SafeString mHideEffectName_s{};
     // dynamic_param at offset 0xa0
     sead::Vector3f* mAppearPosition_d{};
-    ksys::Timer _a8{0, 0};
-    bool _b4 = false;
+    ksys::Timer mArriveTimer{0, 0};
+    bool mIsWaitingForArrival = false;
 };
 
 }  // namespace uking::action

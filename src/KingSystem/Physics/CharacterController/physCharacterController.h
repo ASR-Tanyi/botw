@@ -7,6 +7,7 @@
 namespace ksys::phys {
 
 class UserTag;
+class RigidBody;
 
 class CharacterController {
 public:
@@ -47,6 +48,41 @@ public:
     void setEntityMotionFlag8(bool set);
     // 0x0000007100f5eda8
     UserTag* getUserTag() const;
+
+    // 0x0000007100f5e754
+    void sub_7100F5E754(bool on);
+    // 0x0000007100f5e764
+    void clearEntityMotionFlag10(bool clear);
+    // 0x0000007100f5edd8
+    void sub_7100F5EDD8(f32 value);
+    // 0x0000007100f5ede0
+    void sub_7100F5EDE0(f32 value);
+    // 0x0000007100f5ede8
+    void sub_7100F5EDE8(const sead::Vector3f& dir);
+    // 0x0000007100f5ef08
+    void sub_7100F5EF08(bool on);
+    // 0x0000007100f5f0e4
+    s32 getState() const;
+    // 0x0000007100f5f270
+    bool changeFormMaybe(s32 form);
+    // 0x0000007100f5f6e0
+    void getPosition(sead::Vector3f* pos) const;
+    // 0x0000007100f61a34
+    RigidBody* getRigidBody() const;
+    // 0x0000007100f62bb0
+    bool sub_7100F62BB0();
+    // 0x0000007100f62bb8
+    bool sub_7100F62BB8();
+    // 0x0000007100f62c14
+    void setMaxImpulse(f32 max);
+    // 0x0000007100f62ca8
+    void clearEntityMotionFlag4(bool clear);
+    // 0x0000007100f63388
+    void sub_7100F63388(bool a1, s32 a2);
+    // 0x0000007100f63554
+    void sub_7100F63554(bool a1);
+    // 0x0000007100f636b0
+    void sub_7100F636B0(bool a1);
 
     const sead::Vector3f& getGravity() const { return mGravity; }
     f32 getGravityFactor() const { return mGravityFactor; }

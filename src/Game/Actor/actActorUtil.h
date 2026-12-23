@@ -186,6 +186,11 @@ struct ActorPhysicsStateMaybe {
     bool _a = true;
 };
 
+void disableActorPhysicsAndTargeting(ksys::act::Actor* actor, ActorPhysicsStateMaybe* state,
+                                     bool keep_life_gauge, bool a4);
+void restoreActorPhysicsAndTargeting(ksys::act::Actor* actor, ActorPhysicsStateMaybe* state,
+                                     bool keep_life_gauge);
+
 void disableAttClientsAndTgtBodyContact(ksys::act::Actor* actor);
 void restoreTgtBodyContactLayer(ksys::act::Actor* actor);
 void resetTgtBodyFromParamByName(ksys::act::Actor* actor, const sead::SafeString& name);

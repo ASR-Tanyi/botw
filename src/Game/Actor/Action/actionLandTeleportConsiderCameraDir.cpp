@@ -28,4 +28,8 @@ void LandTeleportConsiderCameraDir::calc_() {
     LandTeleport::calc_();
 }
 
+const sead::Vector3f& LandTeleportConsiderCameraDir::getTeleportPos() const {
+    return mTeleportPosWithCameraDir;
+}
+
 }  // namespace uking::action
