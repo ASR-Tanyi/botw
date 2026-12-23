@@ -78,6 +78,8 @@ public:
     f32 getIntervalRatio(u32 core) const { return *mIntervalRatios[core]; }
     f32 getIntervalRatio() const { return getIntervalRatio(sead::CoreInfo::getCurrentCoreId()); }
 
+    f32 getTimeMultiplier(s32 idx) const { return mTimeSpeedMultipliers(idx).value; }
+
     template <typename T>
     static inline void add(T* value, const T& v) {
         *value += v * instance()->getDeltaFrame();

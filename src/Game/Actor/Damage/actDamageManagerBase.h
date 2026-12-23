@@ -83,7 +83,6 @@ public:
 
     virtual s32 isDamageSourceObjectMaybe() { return 0; }
 
-    // FIXME: Incomplete. Call isSlowTimeMaybe
     virtual bool isSlowTime();
 
     virtual s32 getAttackDirType() { return 0; }

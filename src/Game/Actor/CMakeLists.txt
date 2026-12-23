@@ -18,6 +18,8 @@ target_sources(uking PRIVATE
   aiQueryFactories.h
   actActorFactory.cpp
   actActorFactory.h
+  actActorUtil.cpp
+  actActorUtil.h
   actDragon.cpp
   actDragon.h
   actPlayerCreateMgr.cpp

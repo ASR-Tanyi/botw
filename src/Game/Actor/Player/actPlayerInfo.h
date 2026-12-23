@@ -7,7 +7,8 @@
 
 namespace ksys::act {
 class Actor;
-}
+class ActorLinkConstDataAccess;
+}  // namespace ksys::act
 
 namespace uking::act {
 
@@ -26,6 +27,8 @@ class PlayerInfo : public PlayerInfoBase {
 
 public:
     ksys::act::BaseProcLink& getPlayerLink() { return mPlayerLink; }
+    /// Acquires the player actor. Returns false if there is no player.
+    static bool acquirePlayer(ksys::act::ActorLinkConstDataAccess* accessor);
     bool init();
     void setAndAcquirePlayer(PlayerBase* player);  // requires CombatActor and PlayerBase
     void resetPlayer(PlayerBase* player);
@@ -119,5 +122,7 @@ private:
     f32 _3a8 = -1;
 };
 KSYS_CHECK_SIZE_NX150(PlayerInfo, 0x3B0);
+
+bool hasPlayerProc();
 
 }  // namespace uking::act

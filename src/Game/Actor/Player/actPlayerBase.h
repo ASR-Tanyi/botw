@@ -3,6 +3,10 @@
 #include <prim/seadSafeString.h>
 #include "KingSystem/ActorSystem/actActor.h"
 
+namespace ksys::act {
+class ActorLinkConstDataAccess;
+}
+
 namespace uking::act {
 
 // TODO
@@ -14,6 +18,11 @@ public:
 
     // FIXME: name for x
     void setExtraLife(s32 extra_life, f32 x);
+
+    static bool isSlowStartInterval(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool isDead(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool isDamageOrDeathActionActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool isSlowTimeActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
 };
 
 }  // namespace uking::act

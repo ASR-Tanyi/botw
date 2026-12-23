@@ -1,5 +1,6 @@
 #include "Game/Actor/Damage/actDamageManagerBase.h"
 #include "Game/AOC/aocHardModeManager.h"
+#include "Game/Actor/actActorUtil.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
@@ -186,6 +187,10 @@ bool DamageManagerBase::addDamage(s64, s32 damage, s32 df48, s32 minDmg, s32 f50
     mField_40 = f40;
 
     return true;
+}
+
+bool DamageManagerBase::isSlowTime() {
+    return isSlowTimeMaybe();
 }
 
 s32 DamageManagerBase::getDamageFromTypeIndex(s32 damageTypeMaybe) {
