@@ -9,6 +9,7 @@ namespace ksys {
 struct VFRValue {
     VFRValue();
     explicit VFRValue(const f32& value);
+    ~VFRValue() {}
 
     void updateStats();
     void operator+=(const f32& rhs);
@@ -30,6 +31,7 @@ struct VFRValue {
 struct VFRVec3f {
     VFRVec3f();
     explicit VFRVec3f(const sead::Vector3f& value);
+    ~VFRVec3f() {}
 
     void updateStats();
     void operator*=(f32 scalar);
