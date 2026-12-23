@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionWillBallAttack.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -16,6 +17,7 @@ void WillBallAttack::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void WillBallAttack::leave_() {
     WillBallBase::leave_();
+    ai::stopThrownPhysics(mActor);
 }
 
 void WillBallAttack::loadParams_() {

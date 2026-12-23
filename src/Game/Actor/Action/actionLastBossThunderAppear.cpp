@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionLastBossThunderAppear.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -15,7 +16,7 @@ void LastBossThunderAppear::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void LastBossThunderAppear::leave_() {
-    ksys::act::ai::Action::leave_();
+    act::removeAtkBodyFromWorldByName(mActor, "AtkCommon");
 }
 
 void LastBossThunderAppear::loadParams_() {

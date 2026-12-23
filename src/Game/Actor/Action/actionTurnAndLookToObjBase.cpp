@@ -29,4 +29,15 @@ void TurnAndLookToObjBase::loadParams_() {
 
 void TurnAndLookToObjBase::calc_() {}
 
+void TurnAndLookToObjBase::initLookAtParams() {
+    mObjectId = *mObjectId_d;
+    mFaceId = *mFaceId_d;
+    _38.set(sead::Vector3f::zero);
+    _68.set(sead::Vector3f::zero);
+    _44 = false;
+    mIsValid = *mIsValid_d;
+    mActorName = mActorName_d;
+    mUniqueName = mUniqueName_d;
+}
+
 }  // namespace uking::action

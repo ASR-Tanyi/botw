@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionOnCliffWait.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -15,7 +17,8 @@ void OnCliffWait::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void OnCliffWait::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (auto* controller = mActor->getCharacterController())
+        controller->sub_7100F5F458(_40);
 }
 
 void OnCliffWait::loadParams_() {

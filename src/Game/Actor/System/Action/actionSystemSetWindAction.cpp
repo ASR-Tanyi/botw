@@ -1,4 +1,5 @@
 #include "Game/Actor/System/Action/actionSystemSetWindAction.h"
+#include "KingSystem/World/worldManager.h"
 
 namespace uking::action {
 
@@ -13,7 +14,7 @@ void SystemSetWindAction::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void SystemSetWindAction::leave_() {
-    ksys::act::ai::Action::leave_();
+    ksys::world::Manager::instance()->resetManualWind();
 }
 
 void SystemSetWindAction::loadParams_() {
@@ -25,7 +26,10 @@ void SystemSetWindAction::loadParams_() {
 }
 
 void SystemSetWindAction::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (auto* mgr = ksys::world::Manager::instance()) {
+        const f32 power = *mWindPower_d;
+        mgr->setManualWind(false, {*mWindDirX_d, *mWindDirY_d, *mWindDirZ_d}, power);
+    }
 }
 
 }  // namespace uking::action

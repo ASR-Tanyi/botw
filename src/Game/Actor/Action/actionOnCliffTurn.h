@@ -21,6 +21,7 @@ protected:
 
     // static_param at offset 0x90
     sead::SafeString mASName_s{};
+    s32 _a0 = 0;
 };
 
 }  // namespace uking::action

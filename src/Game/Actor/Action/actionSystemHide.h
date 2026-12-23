@@ -22,6 +22,9 @@ protected:
     const bool* mIsOnAttention_s{};
     // static_param at offset 0x28
     sead::SafeString mASName_s{};
+    s32 _38 = -1;
+    bool _3c = false;
+    bool _3d = false;
 };
 
 }  // namespace uking::action

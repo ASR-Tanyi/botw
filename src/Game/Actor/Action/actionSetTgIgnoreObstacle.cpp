@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionSetTgIgnoreObstacle.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -11,7 +12,7 @@ bool SetTgIgnoreObstacle::init_(sead::Heap* heap) {
 }
 
 void SetTgIgnoreObstacle::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    act::setTgIgnoreObstacle(mActor, true);
 }
 
 void SetTgIgnoreObstacle::leave_() {

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionWaterDepthMoveBase.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -15,7 +16,7 @@ void WaterDepthMoveBase::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void WaterDepthMoveBase::leave_() {
-    ksys::act::ai::Action::leave_();
+    mCCAccessor.resetMotionType(mActor->getCharacterController());
 }
 
 void WaterDepthMoveBase::loadParams_() {

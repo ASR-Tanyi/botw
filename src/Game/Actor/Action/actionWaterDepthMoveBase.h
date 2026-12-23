@@ -1,6 +1,8 @@
 #pragma once
 
+#include "Game/Actor/actWaterExitReactionState.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 
 namespace uking::action {
 
@@ -32,6 +34,13 @@ protected:
     const float* mWaterFloatCycleTime_s{};
     // static_param at offset 0x50
     sead::SafeString mASName_s{};
+    f32 _60 = 0;
+    f32 _64 = 0;
+    f32 _68 = 0;
+    f32 mDepth = 0;
+    f32 _70 = 0;
+    ksys::act::CCAccessor mCCAccessor;
+    act::WaterExitReactionState mWaterExitReactionState;
 };
 
 }  // namespace uking::action

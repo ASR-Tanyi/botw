@@ -34,6 +34,12 @@ protected:
     const bool* mUseParentRevDirRot_s{};
     // static_param at offset 0x58
     sead::SafeString mSignASName_s{};
+    bool _68 = false;
+    f32 _6c = 0;
+    f32 _70 = 0;
+    f32 _74 = 0;
+    bool _78 = false;
+    f32 _7c = 1.0f;
 };
 
 }  // namespace uking::action

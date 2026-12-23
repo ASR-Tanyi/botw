@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionMoveMainRidigBody.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -15,7 +17,8 @@ void MoveMainRidigBody::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void MoveMainRidigBody::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (auto* body = mActor->getMainBody())
+        body->clearFlag2000000(_60);
 }
 
 void MoveMainRidigBody::loadParams_() {

@@ -22,6 +22,7 @@ protected:
     const bool* mIsIgnoreSameKey_s{};
     // static_param at offset 0x28
     sead::SafeString mASName_s{};
+    void* _38{};
 };
 
 }  // namespace uking::action

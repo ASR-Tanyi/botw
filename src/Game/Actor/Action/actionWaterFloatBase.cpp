@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionWaterFloatBase.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -15,7 +16,9 @@ void WaterFloatBase::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void WaterFloatBase::leave_() {
-    ksys::act::ai::Action::leave_();
+    auto* actor = mActor;
+    mCCAccessor.resetRigidBodyMotion(actor);
+    mCCAccessor.resetMotionType(actor->getCharacterController());
 }
 
 void WaterFloatBase::loadParams_() {

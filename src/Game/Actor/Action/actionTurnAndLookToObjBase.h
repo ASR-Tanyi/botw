@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Player/Action/actionPlayerAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -19,6 +20,20 @@ public:
 protected:
     void calc_() override;
 
+    void initLookAtParams();
+
+    f32 _20 = 0;
+    f32 _24 = 1.5f;
+    f32 _28 = 100.0f;
+    f32 _2c = 3.0f;
+    s32 mObjectId = 0;
+    s32 mFaceId = 0;
+    sead::Vector3f _38 = sead::Vector3f::zero;
+    bool _44 = false;
+    bool mIsValid = false;
+    sead::SafeString mActorName = "";
+    sead::SafeString mUniqueName = "";
+    sead::Vector3f _68 = sead::Vector3f::zero;
     // dynamic_param at offset 0x78
     int* mObjectId_d{};
     // dynamic_param at offset 0x80

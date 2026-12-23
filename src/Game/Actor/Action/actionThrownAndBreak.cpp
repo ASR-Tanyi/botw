@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionThrownAndBreak.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -16,6 +17,7 @@ void ThrownAndBreak::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void ThrownAndBreak::leave_() {
     Thrown::leave_();
+    ai::callDeleteAndCreateDropAndEmit(mActor, 0);
 }
 
 void ThrownAndBreak::loadParams_() {

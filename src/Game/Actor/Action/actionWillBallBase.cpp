@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionWillBallBase.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -15,7 +17,8 @@ void WillBallBase::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void WillBallBase::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (auto* body = mActor->getMainBody())
+        body->setGravityFactor(mGravityFactor);
 }
 
 void WillBallBase::loadParams_() {

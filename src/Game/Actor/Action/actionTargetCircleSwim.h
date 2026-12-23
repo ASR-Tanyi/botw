@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionTargetCircle.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 
 namespace uking::action {
 
@@ -26,6 +27,7 @@ protected:
     const float* mInWaterDepth_s{};
     // static_param at offset 0xa0
     const float* mChangeDepthSpeed_s{};
+    ksys::act::CCAccessor mCCAccessor;
 };
 
 }  // namespace uking::action

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNavMeshSwim.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -12,9 +13,11 @@ bool NavMeshSwim::init_(sead::Heap* heap) {
 
 void NavMeshSwim::enter_(ksys::act::ai::InlineParamPack* params) {
     NavMeshMoveBase::enter_(params);
+    mCCAccessor.changeMotionType(mActor->getCharacterController(), ksys::act::MotionType::Hover);
 }
 
 void NavMeshSwim::leave_() {
+    mCCAccessor.resetMotionType(mActor->getCharacterController());
     NavMeshMoveBase::leave_();
 }
 

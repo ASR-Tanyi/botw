@@ -1,4 +1,5 @@
 target_sources(uking PRIVATE
+  aiActorUtil.h
   aiActorWaterDepthSelect.cpp
   aiActorWaterDepthSelect.h
   aiAddBasicLinkOn.cpp

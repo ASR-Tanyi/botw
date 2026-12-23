@@ -26,7 +26,8 @@ void NullASPlay::loadParams_() {
 }
 
 void NullASPlay::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (isFinishedAS(*mTargetIdx_s, *mSeqBankIdx_s))
+        setFinished();
 }
 
 }  // namespace uking::action

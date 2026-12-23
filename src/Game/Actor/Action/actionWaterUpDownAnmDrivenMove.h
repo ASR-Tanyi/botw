@@ -1,6 +1,8 @@
 #pragma once
 
+#include "Game/Actor/actWaterExitReactionState.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 
 namespace uking::action {
 
@@ -28,6 +30,9 @@ protected:
     const float* mRotReduceRatio_s{};
     // static_param at offset 0x40
     sead::SafeString mASName_s{};
+    f32 _50 = 1.0f;
+    ksys::act::CCAccessor mCCAccessor;
+    act::WaterExitReactionState mWaterExitReactionState;
 };
 
 }  // namespace uking::action

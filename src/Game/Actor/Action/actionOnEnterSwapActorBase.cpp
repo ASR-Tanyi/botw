@@ -16,6 +16,7 @@ void OnEnterSwapActorBase::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void OnEnterSwapActorBase::leave_() {
     Fork::leave_();
+    mSwapActorLink.reset();
 }
 
 void OnEnterSwapActorBase::loadParams_() {

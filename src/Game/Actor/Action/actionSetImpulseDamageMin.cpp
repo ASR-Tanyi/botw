@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionSetImpulseDamageMin.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -15,7 +16,7 @@ void SetImpulseDamageMin::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void SetImpulseDamageMin::leave_() {
-    ksys::act::ai::Action::leave_();
+    ai::stopThrownPhysics(mActor);
 }
 
 void SetImpulseDamageMin::loadParams_() {

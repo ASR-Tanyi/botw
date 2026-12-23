@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -22,6 +23,8 @@ protected:
     float* mDynStopTime_d{};
     // dynamic_param at offset 0x28
     sead::Vector3f* mDynStopPos_d{};
+    f32 _30 = 0;
+    sead::Vector3f mUpDir = sead::Vector3f::ey;
 };
 
 }  // namespace uking::action

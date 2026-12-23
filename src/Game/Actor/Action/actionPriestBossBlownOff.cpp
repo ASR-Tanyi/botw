@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionPriestBossBlownOff.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -12,6 +14,8 @@ void PriestBossBlownOff::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void PriestBossBlownOff::leave_() {
     BlownOff::leave_();
+    if (auto* controller = mActor->getCharacterController())
+        controller->sub_7100F60604();
 }
 
 void PriestBossBlownOff::loadParams_() {

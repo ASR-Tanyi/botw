@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionFork.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::action {
 
@@ -21,6 +22,7 @@ protected:
 
     // static_param at offset 0x30
     const bool* mOnGroundPos_s{};
+    ksys::act::BaseProcLink mSwapActorLink;
 };
 
 }  // namespace uking::action

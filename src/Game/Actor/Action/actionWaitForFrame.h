@@ -22,6 +22,8 @@ protected:
     const int* mValidInput_s{};
     // dynamic_param at offset 0x28
     int* mFrame_d{};
+    f32 mTimer = 0;
+    u32 mInputMask = 0;
 };
 
 }  // namespace uking::action

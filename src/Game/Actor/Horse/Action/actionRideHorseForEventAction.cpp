@@ -1,4 +1,6 @@
 #include "Game/Actor/Horse/Action/actionRideHorseForEventAction.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -11,7 +13,8 @@ bool RideHorseForEventAction::init_(sead::Heap* heap) {
 }
 
 void RideHorseForEventAction::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    if (auto* controller = mActor->getCharacterController())
+        controller->sub_7100F5F458(3);
 }
 
 void RideHorseForEventAction::leave_() {

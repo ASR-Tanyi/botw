@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNeckSpin.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -15,6 +16,7 @@ void NeckSpin::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void NeckSpin::leave_() {
+    ai::clearBoneControlLookAnglesMaybe(mActor);
     StopASPlay::leave_();
 }
 

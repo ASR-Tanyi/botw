@@ -16,7 +16,7 @@ void WaterUpDownAnmDrivenMove::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void WaterUpDownAnmDrivenMove::leave_() {
-    ksys::act::ai::Action::leave_();
+    mCCAccessor.resetMotionType(mCCAccessor.getCharacterController(mActor));
 }
 
 void WaterUpDownAnmDrivenMove::loadParams_() {

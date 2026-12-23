@@ -13,6 +13,7 @@ bool PriestBossShadowCloneVanish::init_(sead::Heap* heap) {
 
 void PriestBossShadowCloneVanish::enter_(ksys::act::ai::InlineParamPack* params) {
     PriestBossCloneFastWarp::enter_(params);
+    mDelayTimer.value = mDelayTimer.previous_value = *mDelayFrames_s;
 }
 
 void PriestBossShadowCloneVanish::leave_() {

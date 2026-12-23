@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionRemainsWaterChaseBulletFall.h"
+#include <math/seadMathCalcCommon.h>
 
 namespace uking::action {
 
@@ -27,7 +28,9 @@ void RemainsWaterChaseBulletFall::loadParams_() {
 }
 
 void RemainsWaterChaseBulletFall::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (mEndTimer.value <= sead::Mathf::epsilon())
+        return;
+    mEndTimer.update();
 }
 
 }  // namespace uking::action

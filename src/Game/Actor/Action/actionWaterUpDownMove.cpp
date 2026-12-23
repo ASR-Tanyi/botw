@@ -12,6 +12,7 @@ bool WaterUpDownMove::init_(sead::Heap* heap) {
 
 void WaterUpDownMove::enter_(ksys::act::ai::InlineParamPack* params) {
     WaterDepthMoveBase::enter_(params);
+    mDepth = *mStartDepth_s;
 }
 
 void WaterUpDownMove::leave_() {

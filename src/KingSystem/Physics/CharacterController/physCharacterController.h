@@ -10,6 +10,7 @@ public:
     bool sub_7100F5E954();
     void sub_7100F5EC30();
     void sub_7100F5EC44();
+    void sub_7100F5F458(int state);
     void sub_7100F5F6FC(const sead::Vector3f& velocity);
     void sub_7100F5F938(const sead::Matrix34f& mtx);
     void sub_7100F5FB24(const sead::Vector3f& velocity);

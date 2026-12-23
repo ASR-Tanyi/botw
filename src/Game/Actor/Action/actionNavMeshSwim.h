@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionNavMeshMoveBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 
 namespace uking::action {
 
@@ -25,6 +26,7 @@ protected:
     const float* mFloatDepth_s{};
     // static_param at offset 0xb8
     sead::SafeString mASName_s{};
+    ksys::act::CCAccessor mCCAccessor;
 };
 
 }  // namespace uking::action

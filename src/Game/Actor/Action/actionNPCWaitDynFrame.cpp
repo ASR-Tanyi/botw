@@ -12,6 +12,7 @@ bool NPCWaitDynFrame::init_(sead::Heap* heap) {
 
 void NPCWaitDynFrame::enter_(ksys::act::ai::InlineParamPack* params) {
     NPCWaitFrame::enter_(params);
+    mTimer = ksys::Timer(*mDynWaitFrame_d, *mDynWaitFrame_d);
 }
 
 void NPCWaitDynFrame::leave_() {

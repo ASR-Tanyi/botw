@@ -20,6 +20,7 @@ protected:
 
     // static_param at offset 0x20
     const int* mWaitFrame_s{};
+    f32 mTimer = 0;
 };
 
 }  // namespace uking::action

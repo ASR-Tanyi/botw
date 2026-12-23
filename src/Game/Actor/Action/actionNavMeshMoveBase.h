@@ -1,7 +1,10 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionActionEx.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -34,6 +37,11 @@ protected:
     const bool* mIsCheckCliff_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
+    ksys::VFRValue mSpeed{0.0f};
+    sead::Matrix33f mRotMtx;
+    ksys::Timer _90{0, 0};
+    f32 _9c = 0;
+    f32 _a0 = 0;
 };
 
 }  // namespace uking::action
