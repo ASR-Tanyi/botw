@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -29,6 +30,8 @@ protected:
     const bool* mCheckOnce_s{};
     // dynamic_param at offset 0x48
     sead::Vector3f* mTargetPos_d{};
+    ksys::Timer mTurnTimer;
+    bool mIsTurnTimerActive = false;
 };
 
 }  // namespace uking::ai

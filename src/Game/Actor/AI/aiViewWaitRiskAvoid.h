@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiViewWait.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -26,6 +27,7 @@ protected:
     const float* mSpaceAngle_s{};
     // static_param at offset 0x78
     const float* mSpaceDist_s{};
+    ksys::Timer mAvoidTimer;
 };
 
 }  // namespace uking::ai

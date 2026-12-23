@@ -20,6 +20,7 @@ protected:
     const float* mTurnThreshold_s{};
     // static_param at offset 0x40
     const float* mLockonTurnThreshold_s{};
+    void* _48 = nullptr;
 };
 
 }  // namespace uking::ai

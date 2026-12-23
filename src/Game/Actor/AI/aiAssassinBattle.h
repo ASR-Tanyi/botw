@@ -38,6 +38,12 @@ protected:
     const float* mNearTiredOffset_s{};
     // map_unit_param at offset 0x88
     const float* mTerritoryArea_m{};
+    f32 mTiredTimer = 0.0f;
+    s32 mTiredTimerMin = 0;
+    s32 mTiredTimerMax = 0;
+    bool _9c = false;
+    bool _9d = false;
+    bool _9e = false;
 };
 
 }  // namespace uking::ai

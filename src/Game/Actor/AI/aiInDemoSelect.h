@@ -26,6 +26,10 @@ protected:
     sead::SafeString mDemoFile_s{};
     // static_param at offset 0x60
     sead::SafeString mDemoEntryPoint_s{};
+    f32 mDemoRetDelayTimer = 0.0f;
+    s32 mDemoRetDelayTimerMin = 0;
+    s32 mDemoRetDelayTimerMax = 0;
+    bool _7c = false;
 };
 
 }  // namespace uking::ai

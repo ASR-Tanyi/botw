@@ -36,6 +36,9 @@ protected:
     const float* mHeightOffset_s{};
     // dynamic_param at offset 0x80
     sead::Vector3f* mCentralPos_d{};
+    s32 mHeightLevel = 0;
+    s32 mMoveCount = 0;
+    s32 mMoveCountMax = 1;
 };
 
 }  // namespace uking::ai

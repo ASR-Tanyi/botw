@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadBoundBox.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -24,6 +25,9 @@ protected:
     const sead::Vector3f* mInsideAreaWidth02_s{};
     // static_param at offset 0x50
     const sead::Vector3f* mInsideAreaCenter02_s{};
+    bool _58 = false;
+    sead::BoundBox3f mInsideArea;
+    sead::BoundBox3f mInsideArea02;
 };
 
 }  // namespace uking::ai

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -18,6 +19,7 @@ public:
 protected:
     // static_param at offset 0x38
     sead::SafeString mRailName_s{};
+    sead::Matrix34f mMtxs[3];
 };
 
 }  // namespace uking::ai

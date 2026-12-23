@@ -22,6 +22,8 @@ protected:
     const float* mOverlapDistance_s{};
     // dynamic_param at offset 0x48
     ksys::act::BaseProcLink* mLeaderActor_d{};
+    f32 mBoundaryDistanceSq = 0.0f;
+    f32 mOverlapDistanceSq = 0.0f;
 };
 
 }  // namespace uking::ai

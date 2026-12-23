@@ -24,6 +24,7 @@ protected:
     bool* mIsPrevBeam_d{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mTargetPos_d{};
+    s32 mPrevAttack = 0;
 };
 
 }  // namespace uking::ai

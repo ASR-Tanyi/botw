@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiSleepNormal.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
@@ -21,6 +22,8 @@ protected:
     const bool* mUseAwarenessWakeUp_s{};
     // static_param at offset 0x68
     const bool* mUseNoticeActiveWakeUp_s{};
+    sead::Vector3f _70 = sead::Vector3f::zero;
+    bool _7c = false;
 };
 
 }  // namespace uking::ai

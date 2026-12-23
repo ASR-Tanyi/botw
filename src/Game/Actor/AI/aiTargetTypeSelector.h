@@ -18,6 +18,7 @@ public:
 protected:
     // aitree_variable at offset 0x38
     bool* mIsTrgTargetChangeToPlayer_a{};
+    s32 mTargetType = -1;
 };
 
 }  // namespace uking::ai

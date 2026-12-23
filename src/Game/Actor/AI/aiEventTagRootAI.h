@@ -16,8 +16,9 @@ public:
     void loadParams_() override;
 
 protected:
-    // FIXME: remove this
-    u8 pad_0x38[0x10];
+    s32 mPrevState = 0;
+    s32 mState = 0;
+    s32 mCounter = 0;
     // map_unit_param at offset 0x48
     const bool* mLaunchEventByOnSignal_m{};
     // map_unit_param at offset 0x50
@@ -28,6 +29,7 @@ protected:
     sead::SafeString mEventFlowName_m{};
     // map_unit_param at offset 0x70
     sead::SafeString mEventFlowEntryName_m{};
+    bool _80 = false;
 };
 
 }  // namespace uking::ai

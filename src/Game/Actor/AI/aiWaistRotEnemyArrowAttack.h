@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiEnemyBaseArrowAttack.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
@@ -20,6 +21,8 @@ public:
 protected:
     // static_param at offset 0x50
     const int* mRandomPredictFrame_s{};
+    sead::Vector3f _58{0, 0, 0};
+    f32 mPredictFrame = 0.0f;
 };
 
 }  // namespace uking::ai

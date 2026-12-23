@@ -17,6 +17,7 @@ public:
     void loadParams_() override;
 
 protected:
+    bool mIsAtHit = false;
 };
 
 }  // namespace uking::ai

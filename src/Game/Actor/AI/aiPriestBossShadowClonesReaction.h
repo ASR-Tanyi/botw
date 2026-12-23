@@ -20,6 +20,7 @@ public:
 protected:
     // aitree_variable at offset 0x68
     void* mPriestBossMetaAIUnit_a{};
+    bool _70 = false;
 };
 
 }  // namespace uking::ai

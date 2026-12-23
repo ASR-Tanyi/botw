@@ -26,6 +26,9 @@ protected:
     const float* mMoveDistMin_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
+    f32 mKeepTimer = 0.0f;
+    s32 mKeepTimerMin = 0;
+    s32 mKeepTimerMax = 0;
 };
 
 }  // namespace uking::ai

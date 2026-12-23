@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiSimpleEscapeFromTarget.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
@@ -22,6 +23,7 @@ protected:
     const float* mCheckDist_s{};
     // static_param at offset 0x70
     sead::SafeString mAnchorName_s{};
+    sead::Vector3f mAnchorPos;
 };
 
 }  // namespace uking::ai

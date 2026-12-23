@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiOctarockHideEscapeBase.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
@@ -20,6 +21,7 @@ public:
 protected:
     // static_param at offset 0x60
     const float* mEscapeDist_s{};
+    sead::Vector3f mEscapePos;
 };
 
 }  // namespace uking::ai

@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiSwarmEscapeDie.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
 
 namespace uking::ai {
 
@@ -19,6 +20,7 @@ public:
 protected:
     // static_param at offset 0x70
     sead::SafeString mStopActorName_s{};
+    ksys::act::BaseProcHandle mStopActorHandle;
 };
 
 }  // namespace uking::ai

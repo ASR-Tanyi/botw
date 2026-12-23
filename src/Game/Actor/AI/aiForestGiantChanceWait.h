@@ -25,6 +25,8 @@ protected:
     const float* mTurnStartAngle_s{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mTargetPos_d{};
+    s32 mChanceCount = 0;
+    bool _5c = false;
 };
 
 }  // namespace uking::ai

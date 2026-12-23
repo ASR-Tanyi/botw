@@ -20,6 +20,9 @@ protected:
     const int* mCtrlDgnRemainsElectricBodyPart_m{};
     // map_unit_param at offset 0x40
     const float* mInitDgnRotRad_m{};
+    s32 _48 = 0;
+    s32 mPrevState = 0;
+    s32 mState = -1;
 };
 
 }  // namespace uking::ai

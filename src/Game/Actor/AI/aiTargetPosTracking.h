@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -26,6 +27,8 @@ protected:
     const bool* mIsStoppedByJustAvoid_s{};
     // dynamic_param at offset 0x48
     sead::Vector3f* mTargetPos_d{};
+    sead::Vector3f mPos;
+    bool _5c = false;
 };
 
 }  // namespace uking::ai

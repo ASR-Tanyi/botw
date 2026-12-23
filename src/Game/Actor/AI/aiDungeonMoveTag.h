@@ -19,6 +19,8 @@ protected:
     const float* mInitDgnMoveDis_m{};
     // map_unit_param at offset 0x40
     const float* mMoveDis_m{};
+    s8 mState = 0;
+    bool _49 = false;
 };
 
 }  // namespace uking::ai

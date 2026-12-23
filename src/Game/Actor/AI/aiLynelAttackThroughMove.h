@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -34,6 +35,11 @@ protected:
     const float* mFrontAngle_s{};
     // dynamic_param at offset 0x70
     sead::Vector3f* mTargetPos_d{};
+    sead::Vector3f mStartPos;
+    sead::Vector3f mDestPos;
+    f32 mCliffFailTimer = 0.0f;
+    s32 mCliffFailTimerMin = 0;
+    s32 mCliffFailTimerMax = 0;
 };
 
 }  // namespace uking::ai

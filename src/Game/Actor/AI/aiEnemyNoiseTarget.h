@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -41,6 +43,14 @@ protected:
     const float* mUnReachableToRepathDist_s{};
     // static_param at offset 0x98
     const float* mTooFarPathDist_s{};
+    f32 mLostTimer = 0.0f;
+    s32 mLostTimerMin = 0;
+    s32 mLostTimerMax = 0;
+    sead::Vector3f mNoisePos;
+    s32 _b8 = 0;
+    sead::Vector3f mUnreachablePos;
+    ksys::act::BaseProcLink mShield;
+    bool _d8 = false;
 };
 
 }  // namespace uking::ai

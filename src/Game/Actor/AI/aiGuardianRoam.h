@@ -21,6 +21,8 @@ protected:
     const int* mMoveTime_s{};
     // static_param at offset 0x40
     const float* mMoveRadius_s{};
+    f32 mMoveAngle = 0.0f;
+    f32 mMoveTimer = 0.0f;
 };
 
 }  // namespace uking::ai

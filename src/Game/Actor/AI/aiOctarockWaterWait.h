@@ -33,6 +33,13 @@ protected:
     const float* mMinHeightFromWater_s{};
     // aitree_variable at offset 0x68
     void* mOctarockFormChangeUnit_a{};
+    f32 mNoRiseTimer = 0.0f;
+    f32 mRiseDelayTimer = 0.0f;
+    s32 mRiseDelayTimerMin = 0;
+    s32 mRiseDelayTimerMax = 0;
+    f32 mFinishFloatDelayTimer = 0.0f;
+    s32 mFinishFloatDelayTimerMin = 0;
+    s32 mFinishFloatDelayTimerMax = 0;
 };
 
 }  // namespace uking::ai

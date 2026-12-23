@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -28,6 +29,8 @@ protected:
     const bool* mIsAbleToReverse_s{};
     // map_unit_param at offset 0x60
     const int* mRotAxis_m{};
+    sead::Matrix33f mInvHomeMtx;
+    void* _90 = nullptr;
 };
 
 }  // namespace uking::ai

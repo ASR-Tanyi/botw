@@ -21,6 +21,7 @@ public:
 protected:
     // static_param at offset 0x38
     const int* mCounter_s{};
+    s32 mCount = 0;
 };
 
 }  // namespace uking::ai

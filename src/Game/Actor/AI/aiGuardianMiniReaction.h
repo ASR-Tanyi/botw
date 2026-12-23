@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiEnemyDefaultReaction.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -41,6 +42,11 @@ protected:
     const bool* mIsChangeWeapon_s{};
     // aitree_variable at offset 0xf0
     int* mGuardianMiniChanceTimeState_a{};
+    bool _f8;
+    bool _f9;
+    bool _fa;
+    s32 _fc = 0;
+    ksys::act::BaseProcLink _100;
 };
 
 }  // namespace uking::ai

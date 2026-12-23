@@ -20,6 +20,8 @@ protected:
     const int* mTimer_s{};
     // static_param at offset 0x40
     const float* mForceEndLifeRatio_s{};
+    f32 mTimer = 0.0f;
+    bool mIsFirstCalc = false;
 };
 
 }  // namespace uking::ai

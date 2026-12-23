@@ -24,6 +24,12 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x40
     ksys::act::BaseProcLink* mTargetActor_d{};
+    f32 _48 = 0.0f;
+    s32 _4c = 0;
+    s32 _50 = 0;
+    f32 _54 = 0.0f;
+    s32 _58;
+    s32 _5c;
 };
 
 }  // namespace uking::ai

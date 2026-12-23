@@ -16,6 +16,7 @@ public:
     void loadParams_() override;
 
 protected:
+    s32 mState = 0;
 };
 
 }  // namespace uking::ai

@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -28,6 +30,9 @@ protected:
     const bool* mIsInterpolateYUp_s{};
     // dynamic_param at offset 0x60
     sead::Vector3f* mTargetPos_d{};
+    s32 _68 = 3;
+    sead::Vector3f _6c;
+    ksys::Timer mApproachTimer;
 };
 
 }  // namespace uking::ai

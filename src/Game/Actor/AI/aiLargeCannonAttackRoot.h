@@ -18,6 +18,7 @@ public:
 protected:
     // static_param at offset 0x38
     const float* mAttackWaitTime_s{};
+    f32 mAttackWaitTimer = 0.0f;
 };
 
 }  // namespace uking::ai

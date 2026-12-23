@@ -52,6 +52,10 @@ protected:
     sead::SafeString mlabelName2_s{};
     // static_param at offset 0xb8
     sead::SafeString mlabelName3_s{};
+    void* _c8 = nullptr;
+    f32 mTimer = 0.0f;
+    u8 _d4 = 0;
+    bool _d5 = false;
 };
 
 }  // namespace uking::ai

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -39,6 +40,13 @@ protected:
     sead::Vector3f* mAttPos_d{};
     // aitree_variable at offset 0x90
     bool* mIsWizzrobeInBattleAreaFlag_a{};
+    sead::Vector3f _98;
+    sead::Vector3f mMoveOffset;
+    sead::Vector3f mStartPos{0, 0, 0};
+    s32 mMoveCount = 0;
+    s32 mMoveCountMax = 0;
+    s32 _c4 = 0;
+    bool _c8 = false;
 };
 
 }  // namespace uking::ai

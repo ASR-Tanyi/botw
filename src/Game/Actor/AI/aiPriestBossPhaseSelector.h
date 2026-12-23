@@ -19,6 +19,9 @@ public:
 protected:
     // static_param at offset 0x40
     const bool* mIsSelectOnlyOnce_s{};
+    s32 mPhase = 4;
+    s32 mPrevPhase = 4;
+    bool _50 = false;
 };
 
 }  // namespace uking::ai

@@ -21,6 +21,9 @@ protected:
     const float* mAttackHeightMin_s{};
     // static_param at offset 0x70
     const float* mAttackHeightMax_s{};
+    f32 _78 = 0.0f;
+    s32 _7c = 0;
+    s32 _80 = 0;
 };
 
 }  // namespace uking::ai

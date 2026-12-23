@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -20,6 +21,10 @@ protected:
     const float* mSearchKorokDis_s{};
     // static_param at offset 0x40
     const float* mSearchRefreshFrame_s{};
+    bool _48 = false;
+    bool _49 = false;
+    f32 mSearchTimer = 0.0f;
+    sead::Vector3f mKorokPosMaybe = sead::Vector3f::zero;
 };
 
 }  // namespace uking::ai

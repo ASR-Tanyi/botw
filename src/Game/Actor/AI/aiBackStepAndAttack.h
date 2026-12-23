@@ -32,6 +32,8 @@ protected:
     const float* mNoBackStepRange_s{};
     // dynamic_param at offset 0x68
     sead::Vector3f* mTargetPos_d{};
+    s32 mBackStepCount = 0;
+    s32 mTurnCount = 0;
 };
 
 }  // namespace uking::ai

@@ -17,6 +17,7 @@ public:
     void loadParams_() override;
 
 protected:
+    void* _e0 = nullptr;
 };
 
 }  // namespace uking::ai

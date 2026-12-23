@@ -1,7 +1,12 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiItemRoot.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+
+namespace ksys::phys {
+class RigidBody;
+}  // namespace ksys::phys
 
 namespace uking::ai {
 
@@ -51,6 +56,15 @@ protected:
     bool* mIsInitFromCarryBox_a{};
     // aitree_variable at offset 0x120
     bool* mIsInsideObserverArea_a{};
+    ksys::phys::RigidBody* mMainBody = nullptr;
+    sead::Vector3f mStartPos;
+    sead::Vector3f _13c;
+    f32 mFlyStartTime = 0.0f;
+    u8 mFlags = 0;
+    f32 _150 = 0.0f;
+    f32 _154 = 0.0f;
+    s32 _158 = 0;
+    s32 _15c = 0;
 };
 
 }  // namespace uking::ai
