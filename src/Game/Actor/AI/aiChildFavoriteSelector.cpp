@@ -14,6 +14,10 @@ void ChildFavoriteSelector::enter_(ksys::act::ai::InlineParamPack* params) {
     ChildSelector::enter_(params);
 }
 
+void ChildFavoriteSelector::calc_() {
+    ChildSelector::calc_();
+}
+
 void ChildFavoriteSelector::leave_() {
     ChildSelector::leave_();
 }

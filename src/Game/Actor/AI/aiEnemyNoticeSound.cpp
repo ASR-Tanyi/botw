@@ -14,6 +14,10 @@ void EnemyNoticeSound::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+void EnemyNoticeSound::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void EnemyNoticeSound::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }

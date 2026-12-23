@@ -14,6 +14,10 @@ void ReuseBulletPartsRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void ReuseBulletPartsRoot::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void ReuseBulletPartsRoot::leave_() {
     ksys::act::ai::Ai::leave_();
 }

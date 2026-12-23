@@ -14,6 +14,10 @@ void EnemyChemTargetAction::enter_(ksys::act::ai::InlineParamPack* params) {
     EnemyTargetAction::enter_(params);
 }
 
+void EnemyChemTargetAction::calc_() {
+    EnemyTargetAction::calc_();
+}
+
 void EnemyChemTargetAction::leave_() {
     EnemyTargetAction::leave_();
 }

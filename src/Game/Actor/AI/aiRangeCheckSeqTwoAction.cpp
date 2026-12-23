@@ -14,6 +14,10 @@ void RangeCheckSeqTwoAction::enter_(ksys::act::ai::InlineParamPack* params) {
     SeqTargetTwoAction::enter_(params);
 }
 
+void RangeCheckSeqTwoAction::calc_() {
+    SeqTargetTwoAction::calc_();
+}
+
 void RangeCheckSeqTwoAction::leave_() {
     SeqTargetTwoAction::leave_();
 }

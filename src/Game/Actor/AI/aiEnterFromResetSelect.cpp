@@ -14,6 +14,8 @@ void EnterFromResetSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void EnterFromResetSelect::calc_() {}
+
 void EnterFromResetSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

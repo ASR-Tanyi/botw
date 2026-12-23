@@ -14,6 +14,8 @@ void EscapeOrWaitSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void EscapeOrWaitSelect::calc_() {}
+
 void EscapeOrWaitSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

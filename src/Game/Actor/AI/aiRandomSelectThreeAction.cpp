@@ -15,6 +15,10 @@ void RandomSelectThreeAction::enter_(ksys::act::ai::InlineParamPack* params) {
     RandomSelectThreeActionBase::enter_(params);
 }
 
+void RandomSelectThreeAction::calc_() {
+    RandomSelectThreeActionBase::calc_();
+}
+
 void RandomSelectThreeAction::leave_() {
     RandomSelectThreeActionBase::leave_();
 }

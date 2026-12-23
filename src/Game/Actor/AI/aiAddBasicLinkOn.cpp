@@ -14,6 +14,8 @@ void AddBasicLinkOn::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void AddBasicLinkOn::calc_() {}
+
 void AddBasicLinkOn::leave_() {
     ksys::act::ai::Ai::leave_();
 }

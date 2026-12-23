@@ -10,6 +10,10 @@ void CliffCheckSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void CliffCheckSelect::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void CliffCheckSelect::loadParams_() {
     getStaticParam(&mCheckDist_s, "CheckDist");
     getStaticParam(&mCheckAngle_s, "CheckAngle");

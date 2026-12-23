@@ -14,6 +14,10 @@ void PriestBossPhase::enter_(ksys::act::ai::InlineParamPack* params) {
     PriestBossMeta::enter_(params);
 }
 
+void PriestBossPhase::calc_() {
+    PriestBossMeta::calc_();
+}
+
 void PriestBossPhase::leave_() {
     PriestBossMeta::leave_();
 }

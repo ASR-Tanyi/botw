@@ -14,6 +14,10 @@ void AddViewTargetPos::enter_(ksys::act::ai::InlineParamPack* params) {
     AddViewTarget::enter_(params);
 }
 
+void AddViewTargetPos::calc_() {
+    AddViewTarget::calc_();
+}
+
 void AddViewTargetPos::leave_() {
     AddViewTarget::leave_();
 }

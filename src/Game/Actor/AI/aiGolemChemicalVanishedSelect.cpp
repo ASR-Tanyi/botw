@@ -15,6 +15,8 @@ void GolemChemicalVanishedSelect::enter_(ksys::act::ai::InlineParamPack* params)
     ksys::act::ai::Ai::enter_(params);
 }
 
+void GolemChemicalVanishedSelect::calc_() {}
+
 void GolemChemicalVanishedSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

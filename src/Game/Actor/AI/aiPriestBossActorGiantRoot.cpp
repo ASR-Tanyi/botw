@@ -14,6 +14,10 @@ void PriestBossActorGiantRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     PriestBossActorRoot::enter_(params);
 }
 
+void PriestBossActorGiantRoot::calc_() {
+    PriestBossActorRoot::calc_();
+}
+
 void PriestBossActorGiantRoot::leave_() {
     PriestBossActorRoot::leave_();
 }

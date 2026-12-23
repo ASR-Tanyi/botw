@@ -15,6 +15,10 @@ void LynelArrowAttackSelectOnce::enter_(ksys::act::ai::InlineParamPack* params) 
     LynelArrowAttackSelectBase::enter_(params);
 }
 
+void LynelArrowAttackSelectOnce::calc_() {
+    LynelArrowAttackSelectBase::calc_();
+}
+
 void LynelArrowAttackSelectOnce::leave_() {
     LynelArrowAttackSelectBase::leave_();
 }

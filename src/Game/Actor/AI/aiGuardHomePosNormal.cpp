@@ -14,6 +14,10 @@ void GuardHomePosNormal::enter_(ksys::act::ai::InlineParamPack* params) {
     LandHumEnemyNormal::enter_(params);
 }
 
+void GuardHomePosNormal::calc_() {
+    LandHumEnemyNormal::calc_();
+}
+
 void GuardHomePosNormal::leave_() {
     LandHumEnemyNormal::leave_();
 }

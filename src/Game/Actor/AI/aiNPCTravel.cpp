@@ -14,9 +14,7 @@ void NPCTravel::enter_(ksys::act::ai::InlineParamPack* params) {
     NPCScheduleMove::enter_(params);
 }
 
-void NPCTravel::leave_() {
-    NPCScheduleMove::leave_();
-}
+void NPCTravel::leave_() {}
 
 void NPCTravel::loadParams_() {
     NPCScheduleMove::loadParams_();

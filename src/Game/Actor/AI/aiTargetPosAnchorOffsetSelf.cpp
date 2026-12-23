@@ -14,6 +14,10 @@ void TargetPosAnchorOffsetSelf::enter_(ksys::act::ai::InlineParamPack* params) {
     TargetActorPos::enter_(params);
 }
 
+void TargetPosAnchorOffsetSelf::calc_() {
+    TargetActorPos::calc_();
+}
+
 void TargetPosAnchorOffsetSelf::leave_() {
     TargetActorPos::leave_();
 }

@@ -11,6 +11,7 @@ public:
 
     bool isChangeable() const override { return true; }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
+    void calc_() override;
 
 protected:
 };

@@ -14,6 +14,10 @@ void SeqTimeredTwoAction::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void SeqTimeredTwoAction::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void SeqTimeredTwoAction::leave_() {
     ksys::act::ai::Ai::leave_();
 }

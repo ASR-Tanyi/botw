@@ -14,6 +14,8 @@ void MainFieldDungeonSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void MainFieldDungeonSelect::calc_() {}
+
 void MainFieldDungeonSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

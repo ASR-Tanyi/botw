@@ -14,6 +14,8 @@ void DoubtItemSubTargetSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void DoubtItemSubTargetSelect::calc_() {}
+
 void DoubtItemSubTargetSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

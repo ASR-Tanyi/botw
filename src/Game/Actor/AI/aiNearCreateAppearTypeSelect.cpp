@@ -15,6 +15,8 @@ void NearCreateAppearTypeSelect::enter_(ksys::act::ai::InlineParamPack* params) 
     ksys::act::ai::Ai::enter_(params);
 }
 
+void NearCreateAppearTypeSelect::calc_() {}
+
 void NearCreateAppearTypeSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

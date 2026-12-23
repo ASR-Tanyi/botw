@@ -14,6 +14,10 @@ void BeamExplodeEitherHit::enter_(ksys::act::ai::InlineParamPack* params) {
     BeamExplode::enter_(params);
 }
 
+void BeamExplodeEitherHit::calc_() {
+    BeamExplode::calc_();
+}
+
 void BeamExplodeEitherHit::leave_() {
     BeamExplode::leave_();
 }

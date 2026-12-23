@@ -14,6 +14,10 @@ void TargetInAreaSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void TargetInAreaSelect::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void TargetInAreaSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

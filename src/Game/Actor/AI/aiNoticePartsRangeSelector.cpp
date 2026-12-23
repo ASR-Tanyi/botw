@@ -14,6 +14,10 @@ void NoticePartsRangeSelector::enter_(ksys::act::ai::InlineParamPack* params) {
     NewRangeSelect::enter_(params);
 }
 
+void NoticePartsRangeSelector::calc_() {
+    NewRangeSelect::calc_();
+}
+
 void NoticePartsRangeSelector::leave_() {
     NewRangeSelect::leave_();
 }

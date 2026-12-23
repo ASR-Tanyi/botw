@@ -14,6 +14,8 @@ void PrevASSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void PrevASSelect::calc_() {}
+
 void PrevASSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

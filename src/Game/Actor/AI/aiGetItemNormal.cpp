@@ -12,6 +12,10 @@ void GetItemNormal::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void GetItemNormal::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void GetItemNormal::leave_() {
     ksys::act::ai::Ai::leave_();
 }

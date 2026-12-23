@@ -14,6 +14,8 @@ void DamageTypeSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void DamageTypeSelect::calc_() {}
+
 void DamageTypeSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

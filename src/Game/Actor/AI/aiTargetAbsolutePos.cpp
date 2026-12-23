@@ -14,6 +14,10 @@ void TargetAbsolutePos::enter_(ksys::act::ai::InlineParamPack* params) {
     TargetActorPos::enter_(params);
 }
 
+void TargetAbsolutePos::calc_() {
+    TargetActorPos::calc_();
+}
+
 void TargetAbsolutePos::leave_() {
     TargetActorPos::leave_();
 }

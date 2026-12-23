@@ -15,6 +15,10 @@ void FlyingEnemyDistanceKeepMove::enter_(ksys::act::ai::InlineParamPack* params)
     ksys::act::ai::Ai::enter_(params);
 }
 
+void FlyingEnemyDistanceKeepMove::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void FlyingEnemyDistanceKeepMove::leave_() {
     ksys::act::ai::Ai::leave_();
 }

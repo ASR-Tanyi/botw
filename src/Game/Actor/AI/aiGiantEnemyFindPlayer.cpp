@@ -14,6 +14,10 @@ void GiantEnemyFindPlayer::enter_(ksys::act::ai::InlineParamPack* params) {
     EnemyBaseFindPlayer::enter_(params);
 }
 
+void GiantEnemyFindPlayer::calc_() {
+    EnemyBaseFindPlayer::calc_();
+}
+
 void GiantEnemyFindPlayer::leave_() {
     EnemyBaseFindPlayer::leave_();
 }

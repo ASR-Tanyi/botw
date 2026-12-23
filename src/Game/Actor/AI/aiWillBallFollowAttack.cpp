@@ -14,6 +14,10 @@ void WillBallFollowAttack::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void WillBallFollowAttack::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void WillBallFollowAttack::leave_() {
     ksys::act::ai::Ai::leave_();
 }

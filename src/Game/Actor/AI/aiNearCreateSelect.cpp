@@ -14,6 +14,8 @@ void NearCreateSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void NearCreateSelect::calc_() {}
+
 void NearCreateSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

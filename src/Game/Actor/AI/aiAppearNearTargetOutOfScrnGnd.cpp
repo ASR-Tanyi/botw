@@ -15,6 +15,10 @@ void AppearNearTargetOutOfScrnGnd::enter_(ksys::act::ai::InlineParamPack* params
     AppearFromTarget::enter_(params);
 }
 
+void AppearNearTargetOutOfScrnGnd::calc_() {
+    AppearFromTarget::calc_();
+}
+
 void AppearNearTargetOutOfScrnGnd::leave_() {
     AppearFromTarget::leave_();
 }

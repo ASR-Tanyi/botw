@@ -14,6 +14,10 @@ void NPCHeartsRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     NPCRoot::enter_(params);
 }
 
+void NPCHeartsRoot::calc_() {
+    NPCRoot::calc_();
+}
+
 void NPCHeartsRoot::leave_() {
     NPCRoot::leave_();
 }

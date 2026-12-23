@@ -14,6 +14,8 @@ void PriestBoss::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void PriestBoss::calc_() {}
+
 void PriestBoss::leave_() {
     ksys::act::ai::Ai::leave_();
 }

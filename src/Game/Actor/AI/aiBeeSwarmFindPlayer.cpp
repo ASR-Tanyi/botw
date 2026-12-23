@@ -14,6 +14,10 @@ void BeeSwarmFindPlayer::enter_(ksys::act::ai::InlineParamPack* params) {
     FlyingEnemyFindPlayer::enter_(params);
 }
 
+void BeeSwarmFindPlayer::calc_() {
+    FlyingEnemyFindPlayer::calc_();
+}
+
 void BeeSwarmFindPlayer::leave_() {
     FlyingEnemyFindPlayer::leave_();
 }

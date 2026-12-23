@@ -14,6 +14,10 @@ void ReflectableThrown::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void ReflectableThrown::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void ReflectableThrown::leave_() {
     ksys::act::ai::Ai::leave_();
 }

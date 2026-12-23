@@ -14,6 +14,10 @@ void StalGiantEnemyReaction::enter_(ksys::act::ai::InlineParamPack* params) {
     ForestGiantReaction::enter_(params);
 }
 
+void StalGiantEnemyReaction::calc_() {
+    ForestGiantReaction::calc_();
+}
+
 void StalGiantEnemyReaction::leave_() {
     ForestGiantReaction::leave_();
 }

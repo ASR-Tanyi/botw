@@ -14,6 +14,10 @@ void SandwormNormal::enter_(ksys::act::ai::InlineParamPack* params) {
     AwnSeal::enter_(params);
 }
 
+void SandwormNormal::calc_() {
+    AwnSeal::calc_();
+}
+
 void SandwormNormal::leave_() {
     AwnSeal::leave_();
 }

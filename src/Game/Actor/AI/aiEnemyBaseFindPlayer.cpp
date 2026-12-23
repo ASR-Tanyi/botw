@@ -18,6 +18,10 @@ void EnemyBaseFindPlayer::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+void EnemyBaseFindPlayer::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void EnemyBaseFindPlayer::loadParams_() {
     getStaticParam(&mSurpriseAttackPer_s, "SurpriseAttackPer");
     getStaticParam(&mWeaponIdx_s, "WeaponIdx");

@@ -15,6 +15,10 @@ void LastBossShootNormalArrowRoot::enter_(ksys::act::ai::InlineParamPack* params
     ksys::act::ai::Ai::enter_(params);
 }
 
+void LastBossShootNormalArrowRoot::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void LastBossShootNormalArrowRoot::leave_() {
     ksys::act::ai::Ai::leave_();
 }

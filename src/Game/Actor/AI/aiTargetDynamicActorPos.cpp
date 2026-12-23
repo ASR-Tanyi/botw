@@ -14,6 +14,10 @@ void TargetDynamicActorPos::enter_(ksys::act::ai::InlineParamPack* params) {
     TargetActorPos::enter_(params);
 }
 
+void TargetDynamicActorPos::calc_() {
+    TargetActorPos::calc_();
+}
+
 void TargetDynamicActorPos::leave_() {
     TargetActorPos::leave_();
 }

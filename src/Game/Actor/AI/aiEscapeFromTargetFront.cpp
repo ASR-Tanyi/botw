@@ -14,6 +14,10 @@ void EscapeFromTargetFront::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void EscapeFromTargetFront::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void EscapeFromTargetFront::leave_() {
     ksys::act::ai::Ai::leave_();
 }

@@ -14,6 +14,10 @@ void OctarockReaction::enter_(ksys::act::ai::InlineParamPack* params) {
     EnemyDefaultReaction::enter_(params);
 }
 
+void OctarockReaction::calc_() {
+    EnemyDefaultReaction::calc_();
+}
+
 void OctarockReaction::leave_() {
     EnemyDefaultReaction::leave_();
 }

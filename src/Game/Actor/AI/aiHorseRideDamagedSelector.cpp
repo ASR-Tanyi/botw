@@ -14,6 +14,8 @@ void HorseRideDamagedSelector::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void HorseRideDamagedSelector::calc_() {}
+
 void HorseRideDamagedSelector::leave_() {
     ksys::act::ai::Ai::leave_();
 }

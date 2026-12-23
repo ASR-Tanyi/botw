@@ -14,6 +14,10 @@ void SeqThreeAction::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void SeqThreeAction::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void SeqThreeAction::leave_() {
     ksys::act::ai::Ai::leave_();
 }

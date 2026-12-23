@@ -14,6 +14,10 @@ void SiteBossFlameBall::enter_(ksys::act::ai::InlineParamPack* params) {
     GanonFlameBall::enter_(params);
 }
 
+void SiteBossFlameBall::calc_() {
+    GanonFlameBall::calc_();
+}
+
 void SiteBossFlameBall::leave_() {
     GanonFlameBall::leave_();
 }

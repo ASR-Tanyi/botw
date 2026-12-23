@@ -14,6 +14,10 @@ void CircleMoveTarget::enter_(ksys::act::ai::InlineParamPack* params) {
     CircleMove::enter_(params);
 }
 
+void CircleMoveTarget::calc_() {
+    CircleMove::calc_();
+}
+
 void CircleMoveTarget::leave_() {
     CircleMove::leave_();
 }

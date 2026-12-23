@@ -15,6 +15,10 @@ void TargetPosDynParamRotFromMyPos::enter_(ksys::act::ai::InlineParamPack* param
     TargetActorPos::enter_(params);
 }
 
+void TargetPosDynParamRotFromMyPos::calc_() {
+    TargetActorPos::calc_();
+}
+
 void TargetPosDynParamRotFromMyPos::leave_() {
     TargetActorPos::leave_();
 }

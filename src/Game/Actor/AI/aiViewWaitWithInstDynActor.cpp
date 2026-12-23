@@ -14,6 +14,10 @@ void ViewWaitWithInstDynActor::enter_(ksys::act::ai::InlineParamPack* params) {
     ViewWait::enter_(params);
 }
 
+void ViewWaitWithInstDynActor::calc_() {
+    ViewWait::calc_();
+}
+
 void ViewWaitWithInstDynActor::leave_() {
     ViewWait::leave_();
 }

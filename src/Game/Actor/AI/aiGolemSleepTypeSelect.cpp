@@ -14,6 +14,8 @@ void GolemSleepTypeSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void GolemSleepTypeSelect::calc_() {}
+
 void GolemSleepTypeSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

@@ -15,6 +15,8 @@ void InForceEnemyLostAreaSelect::enter_(ksys::act::ai::InlineParamPack* params) 
     ksys::act::ai::Ai::enter_(params);
 }
 
+void InForceEnemyLostAreaSelect::calc_() {}
+
 void InForceEnemyLostAreaSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

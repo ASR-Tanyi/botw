@@ -15,6 +15,8 @@ void TrgTargetChangeToPlayerSelect::enter_(ksys::act::ai::InlineParamPack* param
     ksys::act::ai::Ai::enter_(params);
 }
 
+void TrgTargetChangeToPlayerSelect::calc_() {}
+
 void TrgTargetChangeToPlayerSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

@@ -14,6 +14,10 @@ void NewRangeSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void NewRangeSelect::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void NewRangeSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

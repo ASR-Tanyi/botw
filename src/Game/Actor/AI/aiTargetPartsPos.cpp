@@ -14,6 +14,10 @@ void TargetPartsPos::enter_(ksys::act::ai::InlineParamPack* params) {
     TargetActorPos::enter_(params);
 }
 
+void TargetPartsPos::calc_() {
+    TargetActorPos::calc_();
+}
+
 void TargetPartsPos::leave_() {
     TargetActorPos::leave_();
 }

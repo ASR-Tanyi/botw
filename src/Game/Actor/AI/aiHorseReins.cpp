@@ -8,6 +8,8 @@ void HorseReins::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void HorseReins::calc_() {}
+
 void HorseReins::loadParams_() {}
 
 }  // namespace uking::ai

@@ -14,6 +14,10 @@ void PriestBossActorEnemyRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     EnemyRoot::enter_(params);
 }
 
+void PriestBossActorEnemyRoot::calc_() {
+    EnemyRoot::calc_();
+}
+
 void PriestBossActorEnemyRoot::leave_() {
     EnemyRoot::leave_();
 }

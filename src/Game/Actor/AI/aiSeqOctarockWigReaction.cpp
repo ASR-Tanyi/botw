@@ -14,6 +14,10 @@ void SeqOctarockWigReaction::enter_(ksys::act::ai::InlineParamPack* params) {
     SeqThreeAction::enter_(params);
 }
 
+void SeqOctarockWigReaction::calc_() {
+    SeqThreeAction::calc_();
+}
+
 void SeqOctarockWigReaction::leave_() {
     SeqThreeAction::leave_();
 }

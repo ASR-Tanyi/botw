@@ -15,6 +15,8 @@ void ForestGiantClosestAttackSelect::enter_(ksys::act::ai::InlineParamPack* para
     ksys::act::ai::Ai::enter_(params);
 }
 
+void ForestGiantClosestAttackSelect::calc_() {}
+
 void ForestGiantClosestAttackSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

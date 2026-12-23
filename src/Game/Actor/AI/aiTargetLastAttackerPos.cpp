@@ -14,6 +14,10 @@ void TargetLastAttackerPos::enter_(ksys::act::ai::InlineParamPack* params) {
     TargetActorPos::enter_(params);
 }
 
+void TargetLastAttackerPos::calc_() {
+    TargetActorPos::calc_();
+}
+
 void TargetLastAttackerPos::leave_() {
     TargetActorPos::leave_();
 }

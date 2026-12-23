@@ -14,6 +14,10 @@ void BreathAttackEnemyBattle::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void BreathAttackEnemyBattle::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void BreathAttackEnemyBattle::leave_() {
     ksys::act::ai::Ai::leave_();
 }

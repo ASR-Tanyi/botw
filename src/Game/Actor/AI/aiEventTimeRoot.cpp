@@ -14,6 +14,8 @@ void EventTimeRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void EventTimeRoot::calc_() {}
+
 void EventTimeRoot::leave_() {
     ksys::act::ai::Ai::leave_();
 }

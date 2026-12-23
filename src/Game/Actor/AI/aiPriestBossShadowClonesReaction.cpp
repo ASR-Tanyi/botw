@@ -15,6 +15,10 @@ void PriestBossShadowClonesReaction::enter_(ksys::act::ai::InlineParamPack* para
     EnemyDefaultReaction::enter_(params);
 }
 
+void PriestBossShadowClonesReaction::calc_() {
+    EnemyDefaultReaction::calc_();
+}
+
 void PriestBossShadowClonesReaction::leave_() {
     EnemyDefaultReaction::leave_();
 }

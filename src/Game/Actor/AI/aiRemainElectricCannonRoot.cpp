@@ -14,6 +14,10 @@ void RemainElectricCannonRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     LargeCannonRoot::enter_(params);
 }
 
+void RemainElectricCannonRoot::calc_() {
+    LargeCannonRoot::calc_();
+}
+
 void RemainElectricCannonRoot::leave_() {
     LargeCannonRoot::leave_();
 }

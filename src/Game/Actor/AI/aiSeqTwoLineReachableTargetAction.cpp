@@ -15,6 +15,10 @@ void SeqTwoLineReachableTargetAction::enter_(ksys::act::ai::InlineParamPack* par
     SeqTwoLineReachableTarget::enter_(params);
 }
 
+void SeqTwoLineReachableTargetAction::calc_() {
+    SeqTwoLineReachableTarget::calc_();
+}
+
 void SeqTwoLineReachableTargetAction::leave_() {
     SeqTwoLineReachableTarget::leave_();
 }

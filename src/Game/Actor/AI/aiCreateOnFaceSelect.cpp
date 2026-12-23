@@ -14,6 +14,8 @@ void CreateOnFaceSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void CreateOnFaceSelect::calc_() {}
+
 void CreateOnFaceSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

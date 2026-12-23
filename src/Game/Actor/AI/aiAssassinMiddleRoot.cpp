@@ -14,6 +14,10 @@ void AssassinMiddleRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     EnemyRoot::enter_(params);
 }
 
+void AssassinMiddleRoot::calc_() {
+    EnemyRoot::calc_();
+}
+
 void AssassinMiddleRoot::leave_() {
     EnemyRoot::leave_();
 }

@@ -14,6 +14,8 @@ void PrevASOR2SelectTwo::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void PrevASOR2SelectTwo::calc_() {}
+
 void PrevASOR2SelectTwo::leave_() {
     ksys::act::ai::Ai::leave_();
 }

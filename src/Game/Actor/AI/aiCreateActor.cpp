@@ -14,6 +14,10 @@ void CreateActor::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void CreateActor::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void CreateActor::leave_() {
     ksys::act::ai::Ai::leave_();
 }

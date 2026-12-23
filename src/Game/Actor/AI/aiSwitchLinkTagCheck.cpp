@@ -14,6 +14,10 @@ void SwitchLinkTagCheck::enter_(ksys::act::ai::InlineParamPack* params) {
     SwitchAI::enter_(params);
 }
 
+void SwitchLinkTagCheck::calc_() {
+    SwitchAI::calc_();
+}
+
 void SwitchLinkTagCheck::leave_() {
     SwitchAI::leave_();
 }

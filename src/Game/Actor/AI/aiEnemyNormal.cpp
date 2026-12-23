@@ -14,6 +14,10 @@ void EnemyNormal::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void EnemyNormal::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void EnemyNormal::leave_() {
     ksys::act::ai::Ai::leave_();
 }

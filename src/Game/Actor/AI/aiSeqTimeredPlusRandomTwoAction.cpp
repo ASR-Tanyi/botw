@@ -15,6 +15,10 @@ void SeqTimeredPlusRandomTwoAction::enter_(ksys::act::ai::InlineParamPack* param
     SeqTimeredTwoAction::enter_(params);
 }
 
+void SeqTimeredPlusRandomTwoAction::calc_() {
+    SeqTimeredTwoAction::calc_();
+}
+
 void SeqTimeredPlusRandomTwoAction::leave_() {
     SeqTimeredTwoAction::leave_();
 }

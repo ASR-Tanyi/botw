@@ -15,6 +15,10 @@ void TargetPredictRotSpdTargetPos::enter_(ksys::act::ai::InlineParamPack* params
     TargetActorPos::enter_(params);
 }
 
+void TargetPredictRotSpdTargetPos::calc_() {
+    TargetActorPos::calc_();
+}
+
 void TargetPredictRotSpdTargetPos::leave_() {
     TargetActorPos::leave_();
 }

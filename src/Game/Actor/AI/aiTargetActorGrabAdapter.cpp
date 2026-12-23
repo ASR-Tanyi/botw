@@ -14,6 +14,10 @@ void TargetActorGrabAdapter::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void TargetActorGrabAdapter::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void TargetActorGrabAdapter::leave_() {
     ksys::act::ai::Ai::leave_();
 }

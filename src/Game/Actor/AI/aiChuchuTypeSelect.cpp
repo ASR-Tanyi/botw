@@ -14,6 +14,8 @@ void ChuchuTypeSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void ChuchuTypeSelect::calc_() {}
+
 void ChuchuTypeSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

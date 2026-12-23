@@ -14,6 +14,10 @@ void DgnObj_DLC_CogWheel2::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void DgnObj_DLC_CogWheel2::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void DgnObj_DLC_CogWheel2::leave_() {
     ksys::act::ai::Ai::leave_();
 }

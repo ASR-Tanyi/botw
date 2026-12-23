@@ -14,6 +14,10 @@ void OctarockHideEscape::enter_(ksys::act::ai::InlineParamPack* params) {
     OctarockHideEscapeBase::enter_(params);
 }
 
+void OctarockHideEscape::calc_() {
+    OctarockHideEscapeBase::calc_();
+}
+
 void OctarockHideEscape::leave_() {
     OctarockHideEscapeBase::leave_();
 }

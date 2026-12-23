@@ -14,6 +14,10 @@ void EnemyCalledAppear::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void EnemyCalledAppear::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void EnemyCalledAppear::leave_() {
     ksys::act::ai::Ai::leave_();
 }

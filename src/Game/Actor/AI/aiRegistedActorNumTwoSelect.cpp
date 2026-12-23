@@ -14,6 +14,10 @@ void RegistedActorNumTwoSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     RegistedActor::enter_(params);
 }
 
+void RegistedActorNumTwoSelect::calc_() {
+    RegistedActor::calc_();
+}
+
 void RegistedActorNumTwoSelect::leave_() {
     RegistedActor::leave_();
 }

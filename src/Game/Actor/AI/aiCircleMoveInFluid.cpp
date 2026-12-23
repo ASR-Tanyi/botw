@@ -14,6 +14,10 @@ void CircleMoveInFluid::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void CircleMoveInFluid::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void CircleMoveInFluid::leave_() {
     ksys::act::ai::Ai::leave_();
 }

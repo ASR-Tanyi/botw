@@ -14,6 +14,10 @@ void EnemyBaseArrowAttack::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+void EnemyBaseArrowAttack::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 bool EnemyBaseArrowAttack::isChangeable() const {
     return getCurrentChild()->isChangeable();
 }

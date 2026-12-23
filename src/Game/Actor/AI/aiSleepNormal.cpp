@@ -14,6 +14,10 @@ void SleepNormal::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void SleepNormal::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void SleepNormal::leave_() {
     ksys::act::ai::Ai::leave_();
 }

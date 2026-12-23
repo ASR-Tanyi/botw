@@ -14,6 +14,10 @@ void SeqTwoWeakPointOnFirstDo::enter_(ksys::act::ai::InlineParamPack* params) {
     SeqTwoAction::enter_(params);
 }
 
+void SeqTwoWeakPointOnFirstDo::calc_() {
+    SeqTwoAction::calc_();
+}
+
 void SeqTwoWeakPointOnFirstDo::leave_() {
     SeqTwoAction::leave_();
 }

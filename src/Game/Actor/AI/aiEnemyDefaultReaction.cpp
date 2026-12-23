@@ -4,6 +4,10 @@ namespace uking::ai {
 
 EnemyDefaultReaction::EnemyDefaultReaction(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
+void EnemyDefaultReaction::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void EnemyDefaultReaction::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }

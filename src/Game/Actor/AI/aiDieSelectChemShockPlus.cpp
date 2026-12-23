@@ -14,6 +14,10 @@ void DieSelectChemShockPlus::enter_(ksys::act::ai::InlineParamPack* params) {
     DieSelectChemicalPlus::enter_(params);
 }
 
+void DieSelectChemShockPlus::calc_() {
+    DieSelectChemicalPlus::calc_();
+}
+
 void DieSelectChemShockPlus::leave_() {
     DieSelectChemicalPlus::leave_();
 }

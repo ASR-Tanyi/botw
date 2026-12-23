@@ -14,6 +14,8 @@ void InitFromInCarryBoxSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void InitFromInCarryBoxSelect::calc_() {}
+
 void InitFromInCarryBoxSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

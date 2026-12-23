@@ -14,6 +14,10 @@ void ShootingEnemyBattle::enter_(ksys::act::ai::InlineParamPack* params) {
     EnemyBattle::enter_(params);
 }
 
+void ShootingEnemyBattle::calc_() {
+    EnemyBattle::calc_();
+}
+
 void ShootingEnemyBattle::leave_() {
     EnemyBattle::leave_();
 }

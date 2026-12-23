@@ -14,6 +14,10 @@ void RailMoveWithClose::enter_(ksys::act::ai::InlineParamPack* params) {
     BezierRailMove::enter_(params);
 }
 
+void RailMoveWithClose::calc_() {
+    BezierRailMove::calc_();
+}
+
 void RailMoveWithClose::leave_() {
     BezierRailMove::leave_();
 }

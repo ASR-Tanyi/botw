@@ -14,6 +14,10 @@ void DieSelectBombPlus::enter_(ksys::act::ai::InlineParamPack* params) {
     DieSelect::enter_(params);
 }
 
+void DieSelectBombPlus::calc_() {
+    DieSelect::calc_();
+}
+
 void DieSelectBombPlus::leave_() {
     DieSelect::leave_();
 }

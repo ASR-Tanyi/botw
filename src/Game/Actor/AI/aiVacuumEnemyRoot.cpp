@@ -14,6 +14,10 @@ void VacuumEnemyRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     EnemyRoot::enter_(params);
 }
 
+void VacuumEnemyRoot::calc_() {
+    EnemyRoot::calc_();
+}
+
 void VacuumEnemyRoot::leave_() {
     EnemyRoot::leave_();
 }

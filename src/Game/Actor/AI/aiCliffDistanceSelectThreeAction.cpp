@@ -15,6 +15,8 @@ void CliffDistanceSelectThreeAction::enter_(ksys::act::ai::InlineParamPack* para
     ksys::act::ai::Ai::enter_(params);
 }
 
+void CliffDistanceSelectThreeAction::calc_() {}
+
 void CliffDistanceSelectThreeAction::leave_() {
     ksys::act::ai::Ai::leave_();
 }

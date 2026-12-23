@@ -14,6 +14,8 @@ void MergedDungeonPartsRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void MergedDungeonPartsRoot::calc_() {}
+
 void MergedDungeonPartsRoot::leave_() {
     ksys::act::ai::Ai::leave_();
 }

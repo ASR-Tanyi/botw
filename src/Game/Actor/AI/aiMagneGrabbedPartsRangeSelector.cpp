@@ -15,6 +15,10 @@ void MagneGrabbedPartsRangeSelector::enter_(ksys::act::ai::InlineParamPack* para
     NewRangeSelect::enter_(params);
 }
 
+void MagneGrabbedPartsRangeSelector::calc_() {
+    NewRangeSelect::calc_();
+}
+
 void MagneGrabbedPartsRangeSelector::leave_() {
     NewRangeSelect::leave_();
 }

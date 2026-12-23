@@ -18,6 +18,10 @@ void SandwormReaction::leave_() {
     EnemyDefaultReaction::leave_();
 }
 
+void SandwormReaction::calc_() {
+    EnemyDefaultReaction::calc_();
+}
+
 void SandwormReaction::loadParams_() {
     EnemyDefaultReaction::loadParams_();
 }

@@ -14,6 +14,10 @@ void PrevASSkipSeq::enter_(ksys::act::ai::InlineParamPack* params) {
     SeqTwoAction::enter_(params);
 }
 
+void PrevASSkipSeq::calc_() {
+    SeqTwoAction::calc_();
+}
+
 void PrevASSkipSeq::leave_() {
     SeqTwoAction::leave_();
 }

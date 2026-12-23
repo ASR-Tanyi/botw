@@ -14,6 +14,10 @@ void MiniGolemSleep::enter_(ksys::act::ai::InlineParamPack* params) {
     SleepNormal::enter_(params);
 }
 
+void MiniGolemSleep::calc_() {
+    SleepNormal::calc_();
+}
+
 void MiniGolemSleep::leave_() {
     SleepNormal::leave_();
 }

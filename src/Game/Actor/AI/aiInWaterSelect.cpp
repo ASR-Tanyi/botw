@@ -14,6 +14,10 @@ void InWaterSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void InWaterSelect::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void InWaterSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

@@ -14,6 +14,10 @@ void PriestBossIronBall::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void PriestBossIronBall::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void PriestBossIronBall::leave_() {
     ksys::act::ai::Ai::leave_();
 }

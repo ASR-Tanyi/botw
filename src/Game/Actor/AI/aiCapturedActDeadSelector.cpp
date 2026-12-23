@@ -14,6 +14,8 @@ void CapturedActDeadSelector::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void CapturedActDeadSelector::calc_() {}
+
 void CapturedActDeadSelector::leave_() {
     ksys::act::ai::Ai::leave_();
 }

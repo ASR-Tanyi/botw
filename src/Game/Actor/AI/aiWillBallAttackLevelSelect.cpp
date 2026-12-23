@@ -14,6 +14,8 @@ void WillBallAttackLevelSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void WillBallAttackLevelSelect::calc_() {}
+
 void WillBallAttackLevelSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

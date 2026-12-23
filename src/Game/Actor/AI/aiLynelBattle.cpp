@@ -14,6 +14,10 @@ void LynelBattle::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void LynelBattle::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void LynelBattle::leave_() {
     ksys::act::ai::Ai::leave_();
 }

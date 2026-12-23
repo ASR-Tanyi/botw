@@ -15,6 +15,10 @@ void AssassinMiddleDlcGrabAdapter::enter_(ksys::act::ai::InlineParamPack* params
     TargetActorGrabAdapter::enter_(params);
 }
 
+void AssassinMiddleDlcGrabAdapter::calc_() {
+    TargetActorGrabAdapter::calc_();
+}
+
 void AssassinMiddleDlcGrabAdapter::leave_() {
     TargetActorGrabAdapter::leave_();
 }

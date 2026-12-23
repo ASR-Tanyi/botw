@@ -14,6 +14,10 @@ void WaterSurface4RemainsLava::enter_(ksys::act::ai::InlineParamPack* params) {
     WaterSurface::enter_(params);
 }
 
+void WaterSurface4RemainsLava::calc_() {
+    WaterSurface::calc_();
+}
+
 void WaterSurface4RemainsLava::leave_() {
     WaterSurface::leave_();
 }

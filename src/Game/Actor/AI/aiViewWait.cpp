@@ -10,6 +10,10 @@ void ViewWait::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void ViewWait::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void ViewWait::loadParams_() {
     getStaticParam(&mTurnStartAngle_s, "TurnStartAngle");
     getStaticParam(&mCheckOnce_s, "CheckOnce");

@@ -14,6 +14,10 @@ void CreateCarryActor::enter_(ksys::act::ai::InlineParamPack* params) {
     CreateActor::enter_(params);
 }
 
+void CreateCarryActor::calc_() {
+    CreateActor::calc_();
+}
+
 void CreateCarryActor::leave_() {
     CreateActor::leave_();
 }

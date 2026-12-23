@@ -14,6 +14,10 @@ void AppearFromTarget::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void AppearFromTarget::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void AppearFromTarget::leave_() {
     ksys::act::ai::Ai::leave_();
 }

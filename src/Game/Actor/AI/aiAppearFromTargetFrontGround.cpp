@@ -15,6 +15,10 @@ void AppearFromTargetFrontGround::enter_(ksys::act::ai::InlineParamPack* params)
     AppearFromTarget::enter_(params);
 }
 
+void AppearFromTargetFrontGround::calc_() {
+    AppearFromTarget::calc_();
+}
+
 void AppearFromTargetFrontGround::leave_() {
     AppearFromTarget::leave_();
 }

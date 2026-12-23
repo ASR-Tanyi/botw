@@ -14,6 +14,10 @@ void BeamExplode::enter_(ksys::act::ai::InlineParamPack* params) {
     SimpleBeamExplode::enter_(params);
 }
 
+void BeamExplode::calc_() {
+    SimpleBeamExplode::calc_();
+}
+
 void BeamExplode::leave_() {
     SimpleBeamExplode::leave_();
 }

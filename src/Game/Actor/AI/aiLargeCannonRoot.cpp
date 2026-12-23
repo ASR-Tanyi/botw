@@ -12,6 +12,10 @@ void LargeCannonRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void LargeCannonRoot::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void LargeCannonRoot::leave_() {
     ksys::act::ai::Ai::leave_();
 }

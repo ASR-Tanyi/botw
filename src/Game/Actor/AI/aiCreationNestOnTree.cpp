@@ -14,6 +14,10 @@ void CreationNestOnTree::enter_(ksys::act::ai::InlineParamPack* params) {
     ItemOnTree::enter_(params);
 }
 
+void CreationNestOnTree::calc_() {
+    ItemOnTree::calc_();
+}
+
 void CreationNestOnTree::leave_() {
     ItemOnTree::leave_();
 }

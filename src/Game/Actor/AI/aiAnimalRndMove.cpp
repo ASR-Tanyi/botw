@@ -14,6 +14,8 @@ void AnimalRndMove::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void AnimalRndMove::calc_() {}
+
 void AnimalRndMove::leave_() {
     ksys::act::ai::Ai::leave_();
 }

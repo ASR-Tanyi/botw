@@ -14,6 +14,10 @@ void SwitchDistance::enter_(ksys::act::ai::InlineParamPack* params) {
     SwitchAI::enter_(params);
 }
 
+void SwitchDistance::calc_() {
+    SwitchAI::calc_();
+}
+
 void SwitchDistance::leave_() {
     SwitchAI::leave_();
 }

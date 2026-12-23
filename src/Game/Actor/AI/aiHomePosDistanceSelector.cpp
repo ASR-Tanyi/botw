@@ -14,6 +14,8 @@ void HomePosDistanceSelector::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void HomePosDistanceSelector::calc_() {}
+
 void HomePosDistanceSelector::leave_() {
     ksys::act::ai::Ai::leave_();
 }

@@ -14,6 +14,8 @@ void MimicFlagSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void MimicFlagSelect::calc_() {}
+
 void MimicFlagSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

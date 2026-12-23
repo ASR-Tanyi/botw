@@ -14,6 +14,10 @@ void GolemWeakPointRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     WeakPointRoot::enter_(params);
 }
 
+void GolemWeakPointRoot::calc_() {
+    WeakPointRoot::calc_();
+}
+
 void GolemWeakPointRoot::leave_() {
     WeakPointRoot::leave_();
 }

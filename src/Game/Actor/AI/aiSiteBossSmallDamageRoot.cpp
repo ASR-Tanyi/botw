@@ -14,6 +14,8 @@ void SiteBossSmallDamageRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void SiteBossSmallDamageRoot::calc_() {}
+
 void SiteBossSmallDamageRoot::leave_() {
     ksys::act::ai::Ai::leave_();
 }

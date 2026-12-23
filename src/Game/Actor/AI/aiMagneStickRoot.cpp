@@ -14,6 +14,10 @@ void MagneStickRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void MagneStickRoot::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void MagneStickRoot::leave_() {
     ksys::act::ai::Ai::leave_();
 }

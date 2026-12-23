@@ -14,6 +14,8 @@ void HasPreActorSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void HasPreActorSelect::calc_() {}
+
 void HasPreActorSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

@@ -14,6 +14,10 @@ void TargetKnockBackBasePos::enter_(ksys::act::ai::InlineParamPack* params) {
     TargetActorPos::enter_(params);
 }
 
+void TargetKnockBackBasePos::calc_() {
+    TargetActorPos::calc_();
+}
+
 void TargetKnockBackBasePos::leave_() {
     TargetActorPos::leave_();
 }

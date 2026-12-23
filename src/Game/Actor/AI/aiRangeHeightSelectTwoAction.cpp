@@ -15,6 +15,10 @@ void RangeHeightSelectTwoAction::enter_(ksys::act::ai::InlineParamPack* params) 
     RangeSelectTwoAction::enter_(params);
 }
 
+void RangeHeightSelectTwoAction::calc_() {
+    RangeSelectTwoAction::calc_();
+}
+
 void RangeHeightSelectTwoAction::leave_() {
     RangeSelectTwoAction::leave_();
 }

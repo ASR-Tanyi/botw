@@ -15,6 +15,10 @@ void HorseCheckLineOfSightSelector::enter_(ksys::act::ai::InlineParamPack* param
     CheckLineOfSightSelector::enter_(params);
 }
 
+void HorseCheckLineOfSightSelector::calc_() {
+    CheckLineOfSightSelector::calc_();
+}
+
 void HorseCheckLineOfSightSelector::leave_() {
     CheckLineOfSightSelector::leave_();
 }

@@ -14,6 +14,10 @@ void WithoutWeaponArrow::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void WithoutWeaponArrow::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void WithoutWeaponArrow::leave_() {
     ksys::act::ai::Ai::leave_();
 }

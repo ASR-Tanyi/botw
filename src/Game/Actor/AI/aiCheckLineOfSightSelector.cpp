@@ -14,6 +14,10 @@ void CheckLineOfSightSelector::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void CheckLineOfSightSelector::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void CheckLineOfSightSelector::leave_() {
     ksys::act::ai::Ai::leave_();
 }

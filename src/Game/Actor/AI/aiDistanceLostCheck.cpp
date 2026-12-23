@@ -14,6 +14,10 @@ void DistanceLostCheck::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void DistanceLostCheck::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void DistanceLostCheck::leave_() {
     ksys::act::ai::Ai::leave_();
 }

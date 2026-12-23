@@ -4,6 +4,10 @@ namespace uking::ai {
 
 EnemyBattle::EnemyBattle(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
+void EnemyBattle::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void EnemyBattle::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }

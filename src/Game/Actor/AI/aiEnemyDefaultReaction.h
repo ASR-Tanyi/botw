@@ -14,6 +14,7 @@ public:
     void loadParams_() override;
 
     bool isChangeable() const override;
+    void calc_() override;
 
 protected:
     // static_param at offset 0x38

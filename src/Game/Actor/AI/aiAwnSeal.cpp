@@ -14,6 +14,10 @@ void AwnSeal::enter_(ksys::act::ai::InlineParamPack* params) {
     EnemyNormal::enter_(params);
 }
 
+void AwnSeal::calc_() {
+    EnemyNormal::calc_();
+}
+
 void AwnSeal::leave_() {
     EnemyNormal::leave_();
 }

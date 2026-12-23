@@ -15,6 +15,8 @@ void LastAttackerSpecialActionSelect::enter_(ksys::act::ai::InlineParamPack* par
     ksys::act::ai::Ai::enter_(params);
 }
 
+void LastAttackerSpecialActionSelect::calc_() {}
+
 void LastAttackerSpecialActionSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

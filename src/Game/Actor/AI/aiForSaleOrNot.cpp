@@ -14,6 +14,8 @@ void ForSaleOrNot::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void ForSaleOrNot::calc_() {}
+
 void ForSaleOrNot::leave_() {
     ksys::act::ai::Ai::leave_();
 }

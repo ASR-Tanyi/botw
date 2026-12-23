@@ -14,6 +14,10 @@ void WindGeneratorSignal::enter_(ksys::act::ai::InlineParamPack* params) {
     WindGenerator::enter_(params);
 }
 
+void WindGeneratorSignal::calc_() {
+    WindGenerator::calc_();
+}
+
 void WindGeneratorSignal::leave_() {
     WindGenerator::leave_();
 }

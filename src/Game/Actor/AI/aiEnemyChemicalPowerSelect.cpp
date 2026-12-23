@@ -14,6 +14,8 @@ void EnemyChemicalPowerSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void EnemyChemicalPowerSelect::calc_() {}
+
 void EnemyChemicalPowerSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

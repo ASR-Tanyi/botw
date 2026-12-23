@@ -14,6 +14,8 @@ void KokkoAngryTargetSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void KokkoAngryTargetSelect::calc_() {}
+
 void KokkoAngryTargetSelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

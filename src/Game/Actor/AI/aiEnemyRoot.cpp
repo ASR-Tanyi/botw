@@ -14,6 +14,10 @@ void EnemyRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void EnemyRoot::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void EnemyRoot::leave_() {
     ksys::act::ai::Ai::leave_();
 }

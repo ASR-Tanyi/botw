@@ -14,6 +14,10 @@ void TargetPosOffsetFromMyPos::enter_(ksys::act::ai::InlineParamPack* params) {
     OffsetTargetPos::enter_(params);
 }
 
+void TargetPosOffsetFromMyPos::calc_() {
+    OffsetTargetPos::calc_();
+}
+
 void TargetPosOffsetFromMyPos::leave_() {
     OffsetTargetPos::leave_();
 }

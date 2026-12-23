@@ -14,6 +14,10 @@ void RangeSelectAction::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void RangeSelectAction::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void RangeSelectAction::leave_() {
     ksys::act::ai::Ai::leave_();
 }

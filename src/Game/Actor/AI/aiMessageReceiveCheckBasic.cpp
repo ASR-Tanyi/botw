@@ -14,6 +14,10 @@ void MessageReceiveCheckBasic::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void MessageReceiveCheckBasic::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void MessageReceiveCheckBasic::leave_() {
     ksys::act::ai::Ai::leave_();
 }

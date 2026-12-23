@@ -14,6 +14,10 @@ void AddCarriedBase::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void AddCarriedBase::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void AddCarriedBase::leave_() {
     ksys::act::ai::Ai::leave_();
 }

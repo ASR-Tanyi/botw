@@ -15,6 +15,8 @@ void GiantStoneShootAngrySelect::enter_(ksys::act::ai::InlineParamPack* params) 
     ksys::act::ai::Ai::enter_(params);
 }
 
+void GiantStoneShootAngrySelect::calc_() {}
+
 void GiantStoneShootAngrySelect::leave_() {
     ksys::act::ai::Ai::leave_();
 }

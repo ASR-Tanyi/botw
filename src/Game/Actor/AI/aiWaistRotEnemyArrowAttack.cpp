@@ -15,6 +15,10 @@ void WaistRotEnemyArrowAttack::enter_(ksys::act::ai::InlineParamPack* params) {
     EnemyBaseArrowAttack::enter_(params);
 }
 
+void WaistRotEnemyArrowAttack::calc_() {
+    EnemyBaseArrowAttack::calc_();
+}
+
 void WaistRotEnemyArrowAttack::leave_() {
     EnemyBaseArrowAttack::leave_();
 }

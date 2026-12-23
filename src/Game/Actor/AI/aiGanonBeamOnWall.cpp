@@ -14,6 +14,10 @@ void GanonBeamOnWall::enter_(ksys::act::ai::InlineParamPack* params) {
     LastBossShootNormalArrowRoot::enter_(params);
 }
 
+void GanonBeamOnWall::calc_() {
+    LastBossShootNormalArrowRoot::calc_();
+}
+
 void GanonBeamOnWall::leave_() {
     LastBossShootNormalArrowRoot::leave_();
 }

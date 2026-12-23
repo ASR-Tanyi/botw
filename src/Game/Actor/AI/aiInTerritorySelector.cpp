@@ -10,6 +10,8 @@ void InTerritorySelector::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void InTerritorySelector::calc_() {}
+
 void InTerritorySelector::leave_() {
     ksys::act::ai::Ai::leave_();
 }

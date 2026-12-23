@@ -8,6 +8,10 @@ void SeqTwoAction::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void SeqTwoAction::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void SeqTwoAction::loadParams_() {
     getStaticParam(&mIsFinishedByFailAction_s, "IsFinishedByFailAction");
     getStaticParam(&mIsEndChangeable_s, "IsEndChangeable");

@@ -14,6 +14,10 @@ void DungeonRotateTag4WindApp::enter_(ksys::act::ai::InlineParamPack* params) {
     DungeonRotateTagApp::enter_(params);
 }
 
+void DungeonRotateTag4WindApp::calc_() {
+    DungeonRotateTagApp::calc_();
+}
+
 void DungeonRotateTag4WindApp::leave_() {
     DungeonRotateTagApp::leave_();
 }

@@ -18,6 +18,10 @@ void EnemyRecognizeTargetBase::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void EnemyRecognizeTargetBase::calc_() {
+    ksys::act::ai::Ai::calc_();
+}
+
 void EnemyRecognizeTargetBase::leave_() {
     ksys::act::ai::Ai::leave_();
 }

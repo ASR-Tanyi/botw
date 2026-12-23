@@ -14,6 +14,10 @@ void TargetHomePos::enter_(ksys::act::ai::InlineParamPack* params) {
     TargetActorPos::enter_(params);
 }
 
+void TargetHomePos::calc_() {
+    TargetActorPos::calc_();
+}
+
 void TargetHomePos::leave_() {
     TargetActorPos::leave_();
 }

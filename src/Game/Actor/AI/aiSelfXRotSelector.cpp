@@ -14,6 +14,8 @@ void SelfXRotSelector::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void SelfXRotSelector::calc_() {}
+
 void SelfXRotSelector::leave_() {
     ksys::act::ai::Ai::leave_();
 }
