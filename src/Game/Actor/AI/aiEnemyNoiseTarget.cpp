@@ -4,8 +4,6 @@ namespace uking::ai {
 
 EnemyNoiseTarget::EnemyNoiseTarget(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-EnemyNoiseTarget::~EnemyNoiseTarget() = default;
-
 bool EnemyNoiseTarget::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

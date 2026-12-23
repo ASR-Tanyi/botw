@@ -8,7 +8,6 @@ class WarpActivateTerminal : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(WarpActivateTerminal, ksys::act::ai::Ai)
 public:
     explicit WarpActivateTerminal(const InitArg& arg);
-    ~WarpActivateTerminal() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

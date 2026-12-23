@@ -4,8 +4,6 @@ namespace uking::action {
 
 BindPlayerNodeBase::BindPlayerNodeBase(const InitArg& arg) : ActionEx(arg) {}
 
-BindPlayerNodeBase::~BindPlayerNodeBase() = default;
-
 void BindPlayerNodeBase::enter_(ksys::act::ai::InlineParamPack* params) {
     ActionEx::enter_(params);
 }

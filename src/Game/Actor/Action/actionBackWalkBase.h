@@ -9,7 +9,6 @@ class BackWalkBase : public ActionEx {
     SEAD_RTTI_OVERRIDE(BackWalkBase, ActionEx)
 public:
     explicit BackWalkBase(const InitArg& arg);
-    ~BackWalkBase() override;
 
     bool isChangeable() const override { return true; }
     void enter_(ksys::act::ai::InlineParamPack* params) override;

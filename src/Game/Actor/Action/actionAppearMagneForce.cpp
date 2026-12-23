@@ -4,8 +4,6 @@ namespace uking::action {
 
 AppearMagneForce::AppearMagneForce(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-AppearMagneForce::~AppearMagneForce() = default;
-
 bool AppearMagneForce::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

@@ -9,7 +9,6 @@ class UnarmedEnemyNoiseTarget : public NavMove {
     SEAD_RTTI_OVERRIDE(UnarmedEnemyNoiseTarget, NavMove)
 public:
     explicit UnarmedEnemyNoiseTarget(const InitArg& arg);
-    ~UnarmedEnemyNoiseTarget() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

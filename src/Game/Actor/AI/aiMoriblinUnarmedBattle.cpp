@@ -4,8 +4,6 @@ namespace uking::ai {
 
 MoriblinUnarmedBattle::MoriblinUnarmedBattle(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-MoriblinUnarmedBattle::~MoriblinUnarmedBattle() = default;
-
 void MoriblinUnarmedBattle::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }

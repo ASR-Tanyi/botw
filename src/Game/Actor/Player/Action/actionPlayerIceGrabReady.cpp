@@ -4,8 +4,6 @@ namespace uking::action {
 
 PlayerIceGrabReady::PlayerIceGrabReady(const InitArg& arg) : PlayerAction(arg) {}
 
-PlayerIceGrabReady::~PlayerIceGrabReady() = default;
-
 void PlayerIceGrabReady::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerAction::enter_(params);
 }

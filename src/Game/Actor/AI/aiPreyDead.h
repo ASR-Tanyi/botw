@@ -8,7 +8,6 @@ class PreyDead : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(PreyDead, ksys::act::ai::Ai)
 public:
     explicit PreyDead(const InitArg& arg);
-    ~PreyDead() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

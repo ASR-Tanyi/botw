@@ -8,7 +8,6 @@ class Tumble : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(Tumble, ksys::act::ai::Action)
 public:
     explicit Tumble(const InitArg& arg);
-    ~Tumble() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

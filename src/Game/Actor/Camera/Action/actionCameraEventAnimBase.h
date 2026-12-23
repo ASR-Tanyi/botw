@@ -9,7 +9,6 @@ class CameraEventAnimBase : public CameraEvent {
     SEAD_RTTI_OVERRIDE(CameraEventAnimBase, CameraEvent)
 public:
     explicit CameraEventAnimBase(const InitArg& arg);
-    ~CameraEventAnimBase() override;
 
 protected:
 };

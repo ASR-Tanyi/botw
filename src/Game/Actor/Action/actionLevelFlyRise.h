@@ -8,7 +8,6 @@ class LevelFlyRise : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(LevelFlyRise, ksys::act::ai::Action)
 public:
     explicit LevelFlyRise(const InitArg& arg);
-    ~LevelFlyRise() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

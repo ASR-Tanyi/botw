@@ -9,7 +9,6 @@ class CameraWaterRemainsHowling : public CameraAction {
     SEAD_RTTI_OVERRIDE(CameraWaterRemainsHowling, CameraAction)
 public:
     explicit CameraWaterRemainsHowling(const InitArg& arg);
-    ~CameraWaterRemainsHowling() override;
 
 protected:
 };

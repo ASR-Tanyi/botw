@@ -8,7 +8,6 @@ class PlayerZoraRide : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(PlayerZoraRide, ksys::act::ai::Ai)
 public:
     explicit PlayerZoraRide(const InitArg& arg);
-    ~PlayerZoraRide() override;
 
     bool isChangeable() const override;
     bool init_(sead::Heap* heap) override;

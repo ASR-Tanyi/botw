@@ -9,7 +9,6 @@ class TurnIgnite : public StopASIgnite {
     SEAD_RTTI_OVERRIDE(TurnIgnite, StopASIgnite)
 public:
     explicit TurnIgnite(const InitArg& arg);
-    ~TurnIgnite() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

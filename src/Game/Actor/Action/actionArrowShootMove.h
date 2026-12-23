@@ -8,7 +8,6 @@ class ArrowShootMove : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(ArrowShootMove, ksys::act::ai::Action)
 public:
     explicit ArrowShootMove(const InitArg& arg);
-    ~ArrowShootMove() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

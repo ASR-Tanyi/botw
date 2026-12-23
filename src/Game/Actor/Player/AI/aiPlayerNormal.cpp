@@ -4,8 +4,6 @@ namespace uking::ai {
 
 PlayerNormal::PlayerNormal(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-PlayerNormal::~PlayerNormal() = default;
-
 bool PlayerNormal::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

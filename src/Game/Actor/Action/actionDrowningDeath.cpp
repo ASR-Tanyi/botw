@@ -4,8 +4,6 @@ namespace uking::action {
 
 DrowningDeath::DrowningDeath(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-DrowningDeath::~DrowningDeath() = default;
-
 bool DrowningDeath::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

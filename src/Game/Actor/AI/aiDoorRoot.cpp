@@ -4,8 +4,6 @@ namespace uking::ai {
 
 DoorRoot::DoorRoot(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-DoorRoot::~DoorRoot() = default;
-
 bool DoorRoot::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

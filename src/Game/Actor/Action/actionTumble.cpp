@@ -4,8 +4,6 @@ namespace uking::action {
 
 Tumble::Tumble(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-Tumble::~Tumble() = default;
-
 void Tumble::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }

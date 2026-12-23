@@ -5,8 +5,6 @@ namespace uking::action {
 PlayerDestinationTurnRefActor::PlayerDestinationTurnRefActor(const InitArg& arg)
     : PlayerAction(arg) {}
 
-PlayerDestinationTurnRefActor::~PlayerDestinationTurnRefActor() = default;
-
 void PlayerDestinationTurnRefActor::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerAction::enter_(params);
 }

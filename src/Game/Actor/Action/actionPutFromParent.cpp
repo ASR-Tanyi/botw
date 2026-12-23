@@ -4,8 +4,6 @@ namespace uking::action {
 
 PutFromParent::PutFromParent(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-PutFromParent::~PutFromParent() = default;
-
 void PutFromParent::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }

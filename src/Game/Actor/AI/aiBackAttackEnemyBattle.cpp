@@ -4,8 +4,6 @@ namespace uking::ai {
 
 BackAttackEnemyBattle::BackAttackEnemyBattle(const InitArg& arg) : EnemyBattle(arg) {}
 
-BackAttackEnemyBattle::~BackAttackEnemyBattle() = default;
-
 bool BackAttackEnemyBattle::init_(sead::Heap* heap) {
     return EnemyBattle::init_(heap);
 }

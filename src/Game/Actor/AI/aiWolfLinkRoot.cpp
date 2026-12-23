@@ -4,8 +4,6 @@ namespace uking::ai {
 
 WolfLinkRoot::WolfLinkRoot(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-WolfLinkRoot::~WolfLinkRoot() = default;
-
 bool WolfLinkRoot::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

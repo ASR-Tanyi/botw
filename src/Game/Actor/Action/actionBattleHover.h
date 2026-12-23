@@ -9,7 +9,6 @@ class BattleHover : public Hover {
     SEAD_RTTI_OVERRIDE(BattleHover, Hover)
 public:
     explicit BattleHover(const InitArg& arg);
-    ~BattleHover() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

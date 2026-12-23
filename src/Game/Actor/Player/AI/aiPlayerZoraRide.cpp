@@ -4,8 +4,6 @@ namespace uking::ai {
 
 PlayerZoraRide::PlayerZoraRide(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-PlayerZoraRide::~PlayerZoraRide() = default;
-
 bool PlayerZoraRide::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

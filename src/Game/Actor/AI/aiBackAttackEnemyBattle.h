@@ -9,7 +9,6 @@ class BackAttackEnemyBattle : public EnemyBattle {
     SEAD_RTTI_OVERRIDE(BackAttackEnemyBattle, EnemyBattle)
 public:
     explicit BackAttackEnemyBattle(const InitArg& arg);
-    ~BackAttackEnemyBattle() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

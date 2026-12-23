@@ -4,8 +4,6 @@ namespace uking::ai {
 
 BokoblinRestraint::BokoblinRestraint(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-BokoblinRestraint::~BokoblinRestraint() = default;
-
 void BokoblinRestraint::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }

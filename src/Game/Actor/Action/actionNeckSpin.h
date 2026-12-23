@@ -9,7 +9,6 @@ class NeckSpin : public StopASPlay {
     SEAD_RTTI_OVERRIDE(NeckSpin, StopASPlay)
 public:
     explicit NeckSpin(const InitArg& arg);
-    ~NeckSpin() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

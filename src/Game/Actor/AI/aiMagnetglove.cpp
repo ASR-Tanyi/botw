@@ -4,8 +4,6 @@ namespace uking::ai {
 
 Magnetglove::Magnetglove(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-Magnetglove::~Magnetglove() = default;
-
 bool Magnetglove::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

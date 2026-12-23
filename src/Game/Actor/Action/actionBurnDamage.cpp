@@ -4,8 +4,6 @@ namespace uking::action {
 
 BurnDamage::BurnDamage(const InitArg& arg) : TimeredASPlay(arg) {}
 
-BurnDamage::~BurnDamage() = default;
-
 bool BurnDamage::init_(sead::Heap* heap) {
     return TimeredASPlay::init_(heap);
 }

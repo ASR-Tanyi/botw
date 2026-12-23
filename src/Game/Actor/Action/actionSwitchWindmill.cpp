@@ -4,8 +4,6 @@ namespace uking::action {
 
 SwitchWindmill::SwitchWindmill(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-SwitchWindmill::~SwitchWindmill() = default;
-
 bool SwitchWindmill::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

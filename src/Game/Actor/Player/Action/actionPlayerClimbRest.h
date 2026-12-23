@@ -9,7 +9,6 @@ class PlayerClimbRest : public PlayerAction {
     SEAD_RTTI_OVERRIDE(PlayerClimbRest, PlayerAction)
 public:
     explicit PlayerClimbRest(const InitArg& arg);
-    ~PlayerClimbRest() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

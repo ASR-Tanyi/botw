@@ -4,8 +4,6 @@ namespace uking::action {
 
 PlayerCaught::PlayerCaught(const InitArg& arg) : PlayerAction(arg) {}
 
-PlayerCaught::~PlayerCaught() = default;
-
 void PlayerCaught::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerAction::enter_(params);
 }

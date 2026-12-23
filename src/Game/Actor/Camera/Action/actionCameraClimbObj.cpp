@@ -4,6 +4,4 @@ namespace uking::action {
 
 CameraClimbObj::CameraClimbObj(const InitArg& arg) : CameraAction(arg) {}
 
-CameraClimbObj::~CameraClimbObj() = default;
-
 }  // namespace uking::action

@@ -8,7 +8,6 @@ class RandomMoveAction : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(RandomMoveAction, ksys::act::ai::Action)
 public:
     explicit RandomMoveAction(const InitArg& arg);
-    ~RandomMoveAction() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

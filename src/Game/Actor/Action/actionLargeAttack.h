@@ -9,7 +9,6 @@ class LargeAttack : public ActionEx {
     SEAD_RTTI_OVERRIDE(LargeAttack, ActionEx)
 public:
     explicit LargeAttack(const InitArg& arg);
-    ~LargeAttack() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

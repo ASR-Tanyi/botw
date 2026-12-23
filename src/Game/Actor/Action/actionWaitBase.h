@@ -10,7 +10,6 @@ class WaitBase : public StopBase {
     SEAD_RTTI_OVERRIDE(WaitBase, StopBase)
 public:
     explicit WaitBase(const InitArg& arg);
-    ~WaitBase() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;

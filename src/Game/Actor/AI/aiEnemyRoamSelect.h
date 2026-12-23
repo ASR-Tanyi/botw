@@ -8,7 +8,6 @@ class EnemyRoamSelect : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(EnemyRoamSelect, ksys::act::ai::Ai)
 public:
     explicit EnemyRoamSelect(const InitArg& arg);
-    ~EnemyRoamSelect() override;
 
     bool isFailed() const override { return getCurrentChild()->isFailed(); }
     bool isFinished() const override { return getCurrentChild()->isFinished(); }

@@ -9,7 +9,6 @@ class CameraAiming : public CameraAction {
     SEAD_RTTI_OVERRIDE(CameraAiming, CameraAction)
 public:
     explicit CameraAiming(const InitArg& arg);
-    ~CameraAiming() override;
 
 protected:
 };

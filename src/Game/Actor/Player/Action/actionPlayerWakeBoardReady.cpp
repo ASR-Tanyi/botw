@@ -4,8 +4,6 @@ namespace uking::action {
 
 PlayerWakeBoardReady::PlayerWakeBoardReady(const InitArg& arg) : PlayerAction(arg) {}
 
-PlayerWakeBoardReady::~PlayerWakeBoardReady() = default;
-
 void PlayerWakeBoardReady::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerAction::enter_(params);
 }

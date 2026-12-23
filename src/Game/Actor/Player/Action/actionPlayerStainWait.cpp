@@ -4,8 +4,6 @@ namespace uking::action {
 
 PlayerStainWait::PlayerStainWait(const InitArg& arg) : PlayerAction(arg) {}
 
-PlayerStainWait::~PlayerStainWait() = default;
-
 bool PlayerStainWait::init_(sead::Heap* heap) {
     return PlayerAction::init_(heap);
 }

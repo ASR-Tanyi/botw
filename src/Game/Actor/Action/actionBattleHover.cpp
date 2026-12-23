@@ -4,8 +4,6 @@ namespace uking::action {
 
 BattleHover::BattleHover(const InitArg& arg) : Hover(arg) {}
 
-BattleHover::~BattleHover() = default;
-
 bool BattleHover::init_(sead::Heap* heap) {
     return Hover::init_(heap);
 }

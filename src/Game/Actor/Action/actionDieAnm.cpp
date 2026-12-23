@@ -4,8 +4,6 @@ namespace uking::action {
 
 DieAnm::DieAnm(const InitArg& arg) : StopBase(arg) {}
 
-DieAnm::~DieAnm() = default;
-
 bool DieAnm::init_(sead::Heap* heap) {
     return StopBase::init_(heap);
 }

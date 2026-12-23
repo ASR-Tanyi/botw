@@ -4,8 +4,6 @@ namespace uking::action {
 
 PlayerIceBlockRemove::PlayerIceBlockRemove(const InitArg& arg) : PlayerAction(arg) {}
 
-PlayerIceBlockRemove::~PlayerIceBlockRemove() = default;
-
 void PlayerIceBlockRemove::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerAction::enter_(params);
 }

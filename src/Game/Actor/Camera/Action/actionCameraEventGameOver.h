@@ -9,7 +9,6 @@ class CameraEventGameOver : public CameraEvent {
     SEAD_RTTI_OVERRIDE(CameraEventGameOver, CameraEvent)
 public:
     explicit CameraEventGameOver(const InitArg& arg);
-    ~CameraEventGameOver() override;
 
 protected:
 };

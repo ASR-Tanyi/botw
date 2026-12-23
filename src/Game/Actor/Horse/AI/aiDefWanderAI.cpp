@@ -4,8 +4,6 @@ namespace uking::ai {
 
 DefWanderAI::DefWanderAI(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-DefWanderAI::~DefWanderAI() = default;
-
 void DefWanderAI::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }

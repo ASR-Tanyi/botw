@@ -9,7 +9,6 @@ class SwimMove : public SwimMoveBase {
     SEAD_RTTI_OVERRIDE(SwimMove, SwimMoveBase)
 public:
     explicit SwimMove(const InitArg& arg);
-    ~SwimMove() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

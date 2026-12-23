@@ -4,8 +4,6 @@ namespace uking::ai {
 
 PreyDead::PreyDead(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-PreyDead::~PreyDead() = default;
-
 bool PreyDead::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

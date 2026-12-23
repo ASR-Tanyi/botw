@@ -4,8 +4,6 @@ namespace uking::action {
 
 JumpAttack::JumpAttack(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-JumpAttack::~JumpAttack() = default;
-
 bool JumpAttack::isChangeable() const {
     return false;
 }

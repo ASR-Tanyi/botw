@@ -8,7 +8,6 @@ class PlayerNormal : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(PlayerNormal, ksys::act::ai::Ai)
 public:
     explicit PlayerNormal(const InitArg& arg);
-    ~PlayerNormal() override;
 
     bool isChangeable() const override;
     bool init_(sead::Heap* heap) override;

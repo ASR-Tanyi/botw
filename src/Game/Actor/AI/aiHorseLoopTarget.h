@@ -8,7 +8,6 @@ class HorseLoopTarget : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(HorseLoopTarget, ksys::act::ai::Ai)
 public:
     explicit HorseLoopTarget(const InitArg& arg);
-    ~HorseLoopTarget() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;

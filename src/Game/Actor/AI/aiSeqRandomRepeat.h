@@ -8,7 +8,6 @@ class SeqRandomRepeat : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(SeqRandomRepeat, ksys::act::ai::Ai)
 public:
     explicit SeqRandomRepeat(const InitArg& arg);
-    ~SeqRandomRepeat() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

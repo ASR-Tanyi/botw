@@ -9,7 +9,6 @@ class DownSwingAttack : public ActionEx {
     SEAD_RTTI_OVERRIDE(DownSwingAttack, ActionEx)
 public:
     explicit DownSwingAttack(const InitArg& arg);
-    ~DownSwingAttack() override;
 
     bool isChangeable() const override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

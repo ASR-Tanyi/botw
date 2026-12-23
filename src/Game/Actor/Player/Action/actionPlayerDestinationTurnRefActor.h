@@ -9,7 +9,6 @@ class PlayerDestinationTurnRefActor : public PlayerAction {
     SEAD_RTTI_OVERRIDE(PlayerDestinationTurnRefActor, PlayerAction)
 public:
     explicit PlayerDestinationTurnRefActor(const InitArg& arg);
-    ~PlayerDestinationTurnRefActor() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

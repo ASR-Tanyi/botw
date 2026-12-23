@@ -4,8 +4,6 @@ namespace uking::ai {
 
 EnemyNoticeSound::EnemyNoticeSound(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-EnemyNoticeSound::~EnemyNoticeSound() = default;
-
 void EnemyNoticeSound::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }

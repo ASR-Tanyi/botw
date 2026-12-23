@@ -8,7 +8,6 @@ class AppearMagneForce : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(AppearMagneForce, ksys::act::ai::Action)
 public:
     explicit AppearMagneForce(const InitArg& arg);
-    ~AppearMagneForce() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

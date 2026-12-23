@@ -9,7 +9,6 @@ class BurnDamage : public TimeredASPlay {
     SEAD_RTTI_OVERRIDE(BurnDamage, TimeredASPlay)
 public:
     explicit BurnDamage(const InitArg& arg);
-    ~BurnDamage() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

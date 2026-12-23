@@ -8,7 +8,6 @@ class StalEnemyBlownOff : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(StalEnemyBlownOff, ksys::act::ai::Action)
 public:
     explicit StalEnemyBlownOff(const InitArg& arg);
-    ~StalEnemyBlownOff() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

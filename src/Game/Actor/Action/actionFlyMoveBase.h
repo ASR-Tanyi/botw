@@ -8,7 +8,6 @@ class FlyMoveBase : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(FlyMoveBase, ksys::act::ai::Action)
 public:
     explicit FlyMoveBase(const InitArg& arg);
-    ~FlyMoveBase() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

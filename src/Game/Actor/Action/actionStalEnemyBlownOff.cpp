@@ -4,8 +4,6 @@ namespace uking::action {
 
 StalEnemyBlownOff::StalEnemyBlownOff(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-StalEnemyBlownOff::~StalEnemyBlownOff() = default;
-
 void StalEnemyBlownOff::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }

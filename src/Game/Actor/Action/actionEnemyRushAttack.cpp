@@ -4,8 +4,6 @@ namespace uking::action {
 
 EnemyRushAttack::EnemyRushAttack(const InitArg& arg) : RandomMoveAction(arg) {}
 
-EnemyRushAttack::~EnemyRushAttack() = default;
-
 bool EnemyRushAttack::init_(sead::Heap* heap) {
     return RandomMoveAction::init_(heap);
 }

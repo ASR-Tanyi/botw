@@ -12,7 +12,6 @@ class NavMeshMoveBase : public ActionEx {
     SEAD_RTTI_OVERRIDE(NavMeshMoveBase, ActionEx)
 public:
     explicit NavMeshMoveBase(const InitArg& arg);
-    ~NavMeshMoveBase() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

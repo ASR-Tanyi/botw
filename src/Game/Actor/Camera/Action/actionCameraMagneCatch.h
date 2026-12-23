@@ -9,7 +9,6 @@ class CameraMagneCatch : public CameraTrackBase {
     SEAD_RTTI_OVERRIDE(CameraMagneCatch, CameraTrackBase)
 public:
     explicit CameraMagneCatch(const InitArg& arg);
-    ~CameraMagneCatch() override;
 
 protected:
 };

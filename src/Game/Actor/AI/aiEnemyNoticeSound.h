@@ -8,7 +8,6 @@ class EnemyNoticeSound : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(EnemyNoticeSound, ksys::act::ai::Ai)
 public:
     explicit EnemyNoticeSound(const InitArg& arg);
-    ~EnemyNoticeSound() override;
 
     bool isFinished() const override {
         return mFlags.isOn(Flag::Finished) ||

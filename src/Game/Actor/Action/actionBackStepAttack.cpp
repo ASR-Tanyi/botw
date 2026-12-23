@@ -4,8 +4,6 @@ namespace uking::action {
 
 BackStepAttack::BackStepAttack(const InitArg& arg) : BackStepBase(arg) {}
 
-BackStepAttack::~BackStepAttack() = default;
-
 void BackStepAttack::enter_(ksys::act::ai::InlineParamPack* params) {
     BackStepBase::enter_(params);
 }

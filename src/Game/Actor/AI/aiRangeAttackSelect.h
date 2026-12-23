@@ -8,7 +8,6 @@ class RangeAttackSelect : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(RangeAttackSelect, ksys::act::ai::Ai)
 public:
     explicit RangeAttackSelect(const InitArg& arg);
-    ~RangeAttackSelect() override;
 
     bool isFailed() const override {
         return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();

@@ -9,7 +9,6 @@ class EnemyRushAttack : public RandomMoveAction {
     SEAD_RTTI_OVERRIDE(EnemyRushAttack, RandomMoveAction)
 public:
     explicit EnemyRushAttack(const InitArg& arg);
-    ~EnemyRushAttack() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

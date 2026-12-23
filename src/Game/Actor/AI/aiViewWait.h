@@ -8,7 +8,6 @@ class ViewWait : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(ViewWait, ksys::act::ai::Ai)
 public:
     explicit ViewWait(const InitArg& arg);
-    ~ViewWait() override;
 
     bool isFinished() const override {
         return mFlags.isOn(Flag::Finished) ||

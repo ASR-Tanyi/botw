@@ -4,8 +4,6 @@ namespace uking::action {
 
 Chemicalward::Chemicalward(const InitArg& arg) : StopBase(arg) {}
 
-Chemicalward::~Chemicalward() = default;
-
 bool Chemicalward::isChangeable() const {
     return false;
 }

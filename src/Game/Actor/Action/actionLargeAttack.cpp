@@ -4,8 +4,6 @@ namespace uking::action {
 
 LargeAttack::LargeAttack(const InitArg& arg) : ActionEx(arg) {}
 
-LargeAttack::~LargeAttack() = default;
-
 void LargeAttack::enter_(ksys::act::ai::InlineParamPack* params) {
     ActionEx::enter_(params);
 }

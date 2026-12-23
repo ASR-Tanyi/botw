@@ -4,8 +4,6 @@ namespace uking::ai {
 
 SeqRandomRepeat::SeqRandomRepeat(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-SeqRandomRepeat::~SeqRandomRepeat() = default;
-
 bool SeqRandomRepeat::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

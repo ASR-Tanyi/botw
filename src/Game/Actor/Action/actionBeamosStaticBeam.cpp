@@ -4,8 +4,6 @@ namespace uking::action {
 
 BeamosStaticBeam::BeamosStaticBeam(const InitArg& arg) : StopASPlay(arg) {}
 
-BeamosStaticBeam::~BeamosStaticBeam() = default;
-
 bool BeamosStaticBeam::init_(sead::Heap* heap) {
     return StopASPlay::init_(heap);
 }

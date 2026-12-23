@@ -4,8 +4,6 @@ namespace uking::action {
 
 SwimMove::SwimMove(const InitArg& arg) : SwimMoveBase(arg) {}
 
-SwimMove::~SwimMove() = default;
-
 bool SwimMove::init_(sead::Heap* heap) {
     return SwimMoveBase::init_(heap);
 }

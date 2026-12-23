@@ -9,7 +9,6 @@ class BindPlayerNodeBase : public ActionEx {
     SEAD_RTTI_OVERRIDE(BindPlayerNodeBase, ActionEx)
 public:
     explicit BindPlayerNodeBase(const InitArg& arg);
-    ~BindPlayerNodeBase() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

@@ -4,8 +4,6 @@ namespace uking::action {
 
 KnockBackHitImpactForce::KnockBackHitImpactForce(const InitArg& arg) : ActionEx(arg) {}
 
-KnockBackHitImpactForce::~KnockBackHitImpactForce() = default;
-
 bool KnockBackHitImpactForce::isChangeable() const {
     return true;
 }

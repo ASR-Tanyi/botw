@@ -8,7 +8,6 @@ class RopeRoot : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(RopeRoot, ksys::act::ai::Ai)
 public:
     explicit RopeRoot(const InitArg& arg);
-    ~RopeRoot() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

@@ -9,7 +9,6 @@ class Chemicalward : public StopBase {
     SEAD_RTTI_OVERRIDE(Chemicalward, StopBase)
 public:
     explicit Chemicalward(const InitArg& arg);
-    ~Chemicalward() override;
 
     bool isChangeable() const override;
     bool init_(sead::Heap* heap) override;

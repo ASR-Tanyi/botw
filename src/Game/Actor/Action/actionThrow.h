@@ -9,7 +9,6 @@ class Throw : public StopBase {
     SEAD_RTTI_OVERRIDE(Throw, StopBase)
 public:
     explicit Throw(const InitArg& arg);
-    ~Throw() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

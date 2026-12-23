@@ -4,8 +4,6 @@ namespace uking::action {
 
 PlayerClimbRest::PlayerClimbRest(const InitArg& arg) : PlayerAction(arg) {}
 
-PlayerClimbRest::~PlayerClimbRest() = default;
-
 void PlayerClimbRest::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerAction::enter_(params);
 }

@@ -4,8 +4,6 @@ namespace uking::ai {
 
 FriendCallAction::FriendCallAction(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-FriendCallAction::~FriendCallAction() = default;
-
 bool FriendCallAction::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

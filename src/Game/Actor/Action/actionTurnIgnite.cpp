@@ -4,8 +4,6 @@ namespace uking::action {
 
 TurnIgnite::TurnIgnite(const InitArg& arg) : StopASIgnite(arg) {}
 
-TurnIgnite::~TurnIgnite() = default;
-
 bool TurnIgnite::init_(sead::Heap* heap) {
     return StopASIgnite::init_(heap);
 }

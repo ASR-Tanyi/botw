@@ -4,8 +4,6 @@ namespace uking::ai {
 
 CameraAI::CameraAI(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-CameraAI::~CameraAI() = default;
-
 bool CameraAI::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }

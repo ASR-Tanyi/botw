@@ -4,8 +4,6 @@ namespace uking::action {
 
 LevelFlyRise::LevelFlyRise(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-LevelFlyRise::~LevelFlyRise() = default;
-
 bool LevelFlyRise::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

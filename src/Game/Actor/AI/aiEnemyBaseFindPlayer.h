@@ -8,7 +8,6 @@ class EnemyBaseFindPlayer : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(EnemyBaseFindPlayer, ksys::act::ai::Ai)
 public:
     explicit EnemyBaseFindPlayer(const InitArg& arg);
-    ~EnemyBaseFindPlayer() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

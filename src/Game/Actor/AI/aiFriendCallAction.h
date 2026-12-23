@@ -8,7 +8,6 @@ class FriendCallAction : public ksys::act::ai::Ai {
     SEAD_RTTI_OVERRIDE(FriendCallAction, ksys::act::ai::Ai)
 public:
     explicit FriendCallAction(const InitArg& arg);
-    ~FriendCallAction() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

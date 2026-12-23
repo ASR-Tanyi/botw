@@ -4,8 +4,6 @@ namespace uking::action {
 
 BeamNeckSpin::BeamNeckSpin(const InitArg& arg) : NeckSpin(arg) {}
 
-BeamNeckSpin::~BeamNeckSpin() = default;
-
 bool BeamNeckSpin::init_(sead::Heap* heap) {
     return NeckSpin::init_(heap);
 }

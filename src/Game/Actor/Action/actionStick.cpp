@@ -4,8 +4,6 @@ namespace uking::action {
 
 Stick::Stick(const InitArg& arg) : ActionEx(arg) {}
 
-Stick::~Stick() = default;
-
 void Stick::enter_(ksys::act::ai::InlineParamPack* params) {
     ActionEx::enter_(params);
 }

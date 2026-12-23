@@ -9,7 +9,6 @@ class BeamNeckSpin : public NeckSpin {
     SEAD_RTTI_OVERRIDE(BeamNeckSpin, NeckSpin)
 public:
     explicit BeamNeckSpin(const InitArg& arg);
-    ~BeamNeckSpin() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

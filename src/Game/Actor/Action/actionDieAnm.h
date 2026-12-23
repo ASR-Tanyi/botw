@@ -9,7 +9,6 @@ class DieAnm : public StopBase {
     SEAD_RTTI_OVERRIDE(DieAnm, StopBase)
 public:
     explicit DieAnm(const InitArg& arg);
-    ~DieAnm() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

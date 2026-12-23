@@ -4,8 +4,6 @@ namespace uking::action {
 
 WaterEmitter::WaterEmitter(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-WaterEmitter::~WaterEmitter() = default;
-
 bool WaterEmitter::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }

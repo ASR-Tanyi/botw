@@ -4,8 +4,6 @@ namespace uking::ai {
 
 UnarmedEnemyNoiseTarget::UnarmedEnemyNoiseTarget(const InitArg& arg) : NavMove(arg) {}
 
-UnarmedEnemyNoiseTarget::~UnarmedEnemyNoiseTarget() = default;
-
 void UnarmedEnemyNoiseTarget::enter_(ksys::act::ai::InlineParamPack* params) {
     NavMove::enter_(params);
 }

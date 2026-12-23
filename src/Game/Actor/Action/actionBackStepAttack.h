@@ -9,7 +9,6 @@ class BackStepAttack : public BackStepBase {
     SEAD_RTTI_OVERRIDE(BackStepAttack, BackStepBase)
 public:
     explicit BackStepAttack(const InitArg& arg);
-    ~BackStepAttack() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

@@ -4,8 +4,6 @@ namespace uking::action {
 
 DownSwingAttack::DownSwingAttack(const InitArg& arg) : ActionEx(arg) {}
 
-DownSwingAttack::~DownSwingAttack() = default;
-
 bool DownSwingAttack::isChangeable() const {
     return false;
 }

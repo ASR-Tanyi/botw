@@ -9,7 +9,6 @@ class CameraTrackBase : public CameraAction {
     SEAD_RTTI_OVERRIDE(CameraTrackBase, CameraAction)
 public:
     explicit CameraTrackBase(const InitArg& arg);
-    ~CameraTrackBase() override;
 
 protected:
 };

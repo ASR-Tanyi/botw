@@ -9,7 +9,6 @@ class BeamosStaticBeam : public StopASPlay {
     SEAD_RTTI_OVERRIDE(BeamosStaticBeam, StopASPlay)
 public:
     explicit BeamosStaticBeam(const InitArg& arg);
-    ~BeamosStaticBeam() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
