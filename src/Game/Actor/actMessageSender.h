@@ -1,6 +1,7 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include "Game/Actor/actMessagePayload.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/Utils/Thread/Message.h"
@@ -65,21 +66,93 @@ public:
 
 class MessageSenderEnemyNotice : public MessageSender {
 public:
-    struct Notice {
-        ksys::act::BaseProcLink target;
-        ksys::act::BaseProcLink sender;
-        s32 _20 = 0x7fffffff;
-        s32 _24 = 0;
-        sead::Vector3f target_pos = sead::Vector3f::zero;
-        bool _34 = false;
-    };
-
     explicit MessageSenderEnemyNotice(ksys::act::Actor* actor)
         : MessageSender(actor, ksys::MessageType(0x8000006)) {}
-    void* getUserData() override { return &mNotice; }
+    void* getUserData() override { return &mPayload; }
 
-    Notice mNotice;
+    MessagePayload<MessageEnemyNoticeData> mPayload;
 };
-KSYS_CHECK_SIZE_NX150(MessageSenderEnemyNotice, 0x50);
+KSYS_CHECK_SIZE_NX150(MessageSenderEnemyNotice, 0x58);
+
+class MessageSenderBroadCast : public MessageSender {
+public:
+    explicit MessageSenderBroadCast(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x8000040)) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessagePayload<ksys::act::BaseProcLink> mPayload;
+};
+
+class MessageSenderTargetNotice : public MessageSender {
+public:
+    explicit MessageSenderTargetNotice(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x8000007)) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessagePayload<ksys::act::BaseProcLink> mPayload;
+};
+
+class MessageSenderCallCancelMaybe : public MessageSender {
+public:
+    explicit MessageSenderCallCancelMaybe(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x8000008)) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessagePayload<ksys::act::BaseProcLink> mPayload;
+};
+
+class MessageSenderRepairParts : public MessageSender {
+public:
+    explicit MessageSenderRepairParts(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x800001f)) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessagePayload<ksys::act::BaseProcLink> mPayload;
+};
+
+class MessageSenderDemoCall : public MessageSender {
+public:
+    explicit MessageSenderDemoCall(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x8000044)) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessagePayload<ksys::act::BaseProcLink> mPayload;
+};
+
+class MessageSenderOpenDoor : public MessageSender {
+public:
+    explicit MessageSenderOpenDoor(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x8000009)) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessagePayload<ksys::act::BaseProcLink> mPayload;
+};
+
+class MessageSenderPreyDead : public MessageSender {
+public:
+    explicit MessageSenderPreyDead(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x80000a4)) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessagePayload<MessagePreyDeadData> mPayload;
+};
+
+class MessageSenderAttackerNotice : public MessageSender {
+public:
+    explicit MessageSenderAttackerNotice(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x8000017)) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessagePayload<MessageAttackerNoticeData> mPayload;
+};
+
+class MessageSenderBossBattleRoomRotate : public MessageSender {
+public:
+    explicit MessageSenderBossBattleRoomRotate(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x80000d7)) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessagePayload<MessageBossBattleRoomRotateData> mPayload;
+};
 
 }  // namespace uking::act

@@ -1,6 +1,5 @@
 #pragma once
 
-#include <thread/seadAtomic.h>
 #include "Game/Actor/actMessageSender.h"
 #include "KingSystem/ActorSystem/actAiBehavior.h"
 
@@ -21,7 +20,6 @@ public:
 protected:
     sead::SafeString mTagName_s{};
     uking::act::MessageSenderEnemyNotice mMessageSender{mActor};
-    sead::Atomic<s32> mLock = 0;
 };
 KSYS_CHECK_SIZE_NX150(TargetFindSpreadToTag, 0x90);
 
