@@ -28,9 +28,7 @@ void MoveBase::enter_(ksys::act::ai::InlineParamPack* params) {
     controller->sub_7100F60AE0();
     act::setCharacterControllerMoveSpeedPerFrame(controller, mSpeed);
 
-    _9c = 0;
-    _a0 = 0;
-    _a4 = 1.0f;
+    mWallHitTimerMaybe.reset(0, 1.0f);
     mFlags.set(Flag::Changeable);
 }
 

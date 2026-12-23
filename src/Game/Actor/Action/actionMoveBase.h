@@ -4,6 +4,7 @@
 #include <math/seadVector.h>
 #include "Game/Actor/Action/actionActionEx.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace ksys::phys {
 class CharacterController;
@@ -59,9 +60,7 @@ protected:
     // dynamic_param at offset 0x90
     sead::Vector3f* mTargetPos_d{};
     f32 mSpeed = 0;
-    f32 _9c = 0;
-    f32 _a0 = 0;
-    f32 _a4 = 1.0f;
+    ksys::Timer mWallHitTimerMaybe{0, 0, 1.0f};
     sead::Matrix33f mRotMtx;
     sead::Vector3f mMoveDir;
     f32 mRotSpeed = 0;
