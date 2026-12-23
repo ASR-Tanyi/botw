@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 
 namespace uking::action {
 
@@ -26,6 +28,9 @@ protected:
     const bool* mIsControlRotation_s{};
     // static_param at offset 0x38
     const bool* mIsSetBackLastState_s{};
+    sead::Matrix33f _40;
+    bool _64{};
+    ksys::act::CCAccessor mCCAccessor;
 };
 
 }  // namespace uking::action

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -29,6 +30,8 @@ protected:
     sead::SafeString mASName_s{};
     // static_param at offset 0x48
     sead::SafeString mAtkBodyName_s{};
+    f32 _58 = -29.4f;
+    act::IgnoreSmallHitDamageCallback _60;
 };
 
 }  // namespace uking::action

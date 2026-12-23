@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionActionEx.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -35,6 +36,8 @@ protected:
     const float* mHitImpactForceSpearS_s{};
     // static_param at offset 0x60
     const float* mHitImpactForceSpearL_s{};
+    ksys::VFRVec3f _68;
+    s32 _8c{};
 };
 
 }  // namespace uking::action

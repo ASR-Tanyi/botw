@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionGetUpBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -21,6 +22,7 @@ protected:
 
     // static_param at offset 0x148
     const float* mRotRatio_s{};
+    ksys::VFRValue _150;
 };
 
 }  // namespace uking::action

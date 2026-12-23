@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionFreeMove.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -35,6 +37,14 @@ protected:
     const float* mHeightMin_s{};
     // static_param at offset 0xe0
     const float* mMoveAreaRadius_s{};
+    sead::Vector3f _e8;
+    f32 _f4;
+    f32 _f8;
+    f32 _fc;
+    f32 _100{};
+    f32 _104{};
+    f32 _108{};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

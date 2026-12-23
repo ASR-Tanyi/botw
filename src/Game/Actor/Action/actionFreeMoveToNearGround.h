@@ -2,6 +2,8 @@
 
 #include "Game/Actor/Action/actionFreeMoveToTarget.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -23,6 +25,9 @@ protected:
     const float* mReduceSpeedRateWithWind_s{};
     // static_param at offset 0xd8
     const float* mWindVelocityLimit4Reduce_s{};
+    ksys::Timer mTimer;
+    ksys::VFRValue _ec;
+    f32 _f8{};
 };
 
 }  // namespace uking::action

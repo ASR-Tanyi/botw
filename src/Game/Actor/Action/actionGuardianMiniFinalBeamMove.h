@@ -19,6 +19,8 @@ public:
 protected:
     void calc_() override;
     void notifyAttackerOnPlayerContact();
+
+    bool _80{};
 };
 
 }  // namespace uking::action

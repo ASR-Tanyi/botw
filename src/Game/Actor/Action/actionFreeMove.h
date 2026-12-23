@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -19,8 +21,18 @@ public:
 protected:
     void calc_() override;
 
-    // FIXME: remove this
-    u8 pad_0x20[0x40];
+    f32 _1c;
+    f32 _20;
+    f32 _24;
+    sead::Vector3f _28;
+    ksys::VFRValue _34;
+    s32 _40{};
+    s32 _44{};
+    s32 _48{};
+    s32 _4c{};
+    s32 _50{};
+    s32 _54{};
+    s32 _58{};
     // static_param at offset 0x60
     const float* mSpeed_s{};
     // static_param at offset 0x68
@@ -35,6 +47,7 @@ protected:
     const bool* mAllowPitchRotation_s{};
     // static_param at offset 0x90
     sead::SafeString mASKeyName_s{};
+    s32 _a0{};
 };
 
 }  // namespace uking::action

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <prim/seadSafeString.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -32,6 +33,9 @@ protected:
     const float* mDelayFrames_s{};
     // dynamic_param at offset 0x50
     ksys::act::BaseProcLink* mTargetActor_d{};
+    bool _58{};
+    s32 _5c{};
+    sead::SafeString _60{};
 };
 
 }  // namespace uking::action

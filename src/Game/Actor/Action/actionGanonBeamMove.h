@@ -25,6 +25,9 @@ protected:
     const int* mAttackPowerForPlayer_m{};
     // map_unit_param at offset 0x80
     const sead::Vector3f* mPosOffset_m{};
+    f32 _88;
+    f32 _8c;
+    f32 _90;
 };
 
 }  // namespace uking::action

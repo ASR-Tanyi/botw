@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -36,6 +38,11 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x70
     sead::Vector3f* mTargetFrontDir_d{};
+    s32 _78;
+    s32 _7c;
+    sead::Matrix33f _80;
+    s32 _a4;
+    ksys::VFRValue _a8;
 };
 
 }  // namespace uking::action

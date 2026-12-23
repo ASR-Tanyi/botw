@@ -1,6 +1,8 @@
 #pragma once
 
+#include <prim/seadSafeString.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -30,6 +32,14 @@ protected:
     const float* mPosReduceRatio_s{};
     // static_param at offset 0x48
     const float* mRotReduceRatio_s{};
+    sead::SafeString _50{};
+    sead::SafeString _60{};
+    sead::SafeString _70{};
+    sead::SafeString _80{};
+    sead::SafeString _90{};
+    sead::SafeString _a0{};
+    sead::SafeString _b0{};
+    sead::SafeString _c0{};
     // static_param at offset 0xd0
     sead::SafeString mPosBaseRagdollRbName_s{};
     // static_param at offset 0xe0
@@ -38,6 +48,9 @@ protected:
     sead::SafeString mXLinkKey_s{};
     // static_param at offset 0x100
     sead::SafeString mImpulseXLinkKey_s{};
+    ksys::Timer mTimer;
+    s32 _11c = -1;
+    s32 _120 = -1;
 };
 
 }  // namespace uking::action

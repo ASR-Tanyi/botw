@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -32,6 +35,11 @@ protected:
     const float* mInWaterDepth_s{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mTargetPos_d{};
+    ksys::VFRValue _58{0.0f};
+    sead::Matrix33f _64;
+    sead::Vector3f _88{0, 0, 0};
+    f32 _94{};
+    s32 _98 = -1;
 };
 
 }  // namespace uking::action

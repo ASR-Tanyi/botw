@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -33,6 +34,8 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x60
     ksys::act::BaseProcLink* mTargetActor_d{};
+    s32 _68{};
+    sead::Matrix33f _6c;
 };
 
 }  // namespace uking::action

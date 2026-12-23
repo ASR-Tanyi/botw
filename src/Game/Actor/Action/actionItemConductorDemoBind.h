@@ -35,6 +35,7 @@ protected:
     sead::SafeString mUniqueName_d{};
     // dynamic_param at offset 0x70
     sead::SafeString mNodeName_d{};
+    s8 _80 = -1;
 };
 
 }  // namespace uking::action

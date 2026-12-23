@@ -18,6 +18,10 @@ public:
 
 protected:
     void calc_() override;
+
+    void* _38{};
+    bool _40{};
+    bool _41;
 };
 
 }  // namespace uking::action

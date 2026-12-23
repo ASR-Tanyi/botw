@@ -1,6 +1,8 @@
 #pragma once
 
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -29,6 +31,10 @@ protected:
     const bool* mIsFinishedAtPreLandFrame_s{};
     // dynamic_param at offset 0x48
     sead::Vector3f* mTargetPos_d{};
+    act::IgnoreSmallHitDamageCallback _50;
+    ksys::VFRValue _78;
+    bool _90{};
+    bool _91{};
 };
 
 }  // namespace uking::action

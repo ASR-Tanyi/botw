@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionFreeMove.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -25,6 +26,8 @@ protected:
     const float* mFinishRadius_s{};
     // dynamic_param at offset 0xb8
     sead::Vector3f* mTargetPos_d{};
+    ksys::Timer mTimer;
+    f32 _cc;
 };
 
 }  // namespace uking::action

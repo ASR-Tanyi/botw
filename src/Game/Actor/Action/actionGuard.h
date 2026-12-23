@@ -19,6 +19,9 @@ protected:
 
     // static_param at offset 0x90
     const float* mRotSubsAngRate_s{};
+    s32 _98;
+    s32 _9c;
+    s32 _a0;
 };
 
 }  // namespace uking::action

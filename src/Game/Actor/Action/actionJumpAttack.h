@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -33,6 +36,11 @@ protected:
     const float* mJustAvoidAngle_s{};
     // static_param at offset 0x58
     const bool* mIsForceGuardBreak_s{};
+    act::IgnoreSmallHitDamageCallback _60;
+    ksys::VFRValue _88;
+    f32 _94{};
+    sead::Vector3f _98 = sead::Vector3f::zero;
+    bool _a4{};
 };
 
 }  // namespace uking::action

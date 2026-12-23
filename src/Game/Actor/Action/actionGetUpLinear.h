@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionGetUpBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -21,6 +22,8 @@ protected:
 
     // static_param at offset 0x148
     const sead::Vector3f* mRotCenterPos_s{};
+    f32 _150{};
+    sead::Vector3f _154;
 };
 
 }  // namespace uking::action

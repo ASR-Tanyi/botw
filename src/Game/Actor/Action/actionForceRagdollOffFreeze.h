@@ -21,6 +21,7 @@ protected:
 
     // aitree_variable at offset 0x78
     void* mCRBOffsetUnit_a{};
+    void* mCRBOffsetUnit{};
 };
 
 }  // namespace uking::action

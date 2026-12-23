@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionActionEx.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -23,6 +25,9 @@ protected:
     const float* mInWaterDepth_s{};
     // static_param at offset 0x28
     sead::SafeString mASName_s{};
+    ksys::VFRValue _38;
+    ksys::VFRVec3f _44;
+    sead::Vector3f _68;
 };
 
 }  // namespace uking::action

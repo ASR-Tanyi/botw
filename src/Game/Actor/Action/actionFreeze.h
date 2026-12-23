@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionStopBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 
 namespace uking::action {
 
@@ -19,6 +20,8 @@ public:
 protected:
     void calc_() override;
 
+    bool _30{};
+    ksys::act::CCAccessor mCCAccessor;
     // static_param at offset 0x40
     sead::SafeString mTransBoneKey_s{};
     // static_param at offset 0x50
@@ -27,6 +30,8 @@ protected:
     bool* mIsKeepFreeze_a{};
     // aitree_variable at offset 0x60
     void* mCRBOffsetUnit_a{};
+    void* mCRBOffsetUnit{};
+    bool _70{};
 };
 
 }  // namespace uking::action

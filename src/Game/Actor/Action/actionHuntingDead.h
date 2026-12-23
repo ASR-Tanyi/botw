@@ -25,6 +25,9 @@ protected:
     sead::SafeString mOffsetBoneName_s{};
     // static_param at offset 0x40
     const sead::Vector3f* mExtraOffset_s{};
+    s32 _48;
+    s32 _4c;
+    s32 _50;
 };
 
 }  // namespace uking::action

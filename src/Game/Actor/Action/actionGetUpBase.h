@@ -1,6 +1,10 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBoneHandle.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -20,12 +24,26 @@ public:
 protected:
     void calc_() override;
 
-    // FIXME: remove this
-    u8 pad_0x20[0x8];
+    s32 _1c{};
+    s32 _20 = -1;
     // static_param at offset 0x28
     sead::SafeString mASName_s{};
     // static_param at offset 0x38
     const sead::Vector3f* mRootOffset_s{};
+    f32 _40{};
+    sead::Vector3f _44;
+    f32 _50;
+    f32 _54;
+    f32 _58;
+    f32 _5c;
+    f32 _60;
+    f32 _64;
+    ksys::Timer mTimer;
+    ksys::VFRValue _74;
+    bool _80{};
+    sead::Vector3f _84 = sead::Vector3f::zero;
+    ksys::act::BoneHandle _90;
+    void* mCRBOffsetUnit{};
     // aitree_variable at offset 0x140
     void* mCRBOffsetUnit_a{};
 };
