@@ -38,6 +38,7 @@ protected:
     const float* mOffsetRangeMaxOutOfScreen_s{};
     // dynamic_param at offset 0x68
     sead::Vector3f* mTargetPos_d{};
+    bool mIsShot{};
 };
 
 }  // namespace uking::action

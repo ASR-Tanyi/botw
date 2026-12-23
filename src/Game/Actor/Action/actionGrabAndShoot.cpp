@@ -14,6 +14,10 @@ void GrabAndShoot::leave_() {
     ksys::act::ai::Action::leave_();
 }
 
+bool GrabAndShoot::isChangeable() const {
+    return false;
+}
+
 void GrabAndShoot::loadParams_() {
     getStaticParam(&mGrabIdx_s, "GrabIdx");
     getStaticParam(&mShootSpeed_s, "ShootSpeed");

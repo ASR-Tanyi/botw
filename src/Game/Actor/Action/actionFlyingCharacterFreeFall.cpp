@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionFlyingCharacterFreeFall.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -21,6 +22,10 @@ void FlyingCharacterFreeFall::leave_() {
 
 void FlyingCharacterFreeFall::loadParams_() {
     FlyingCharacterFreeFallBase::loadParams_();
+}
+
+bool FlyingCharacterFreeFall::isFinished() const {
+    return FlyingCharacterFreeFallBase::isFinished() || act::isBgGroundHit(mActor, false);
 }
 
 void FlyingCharacterFreeFall::calc_() {

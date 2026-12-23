@@ -6,6 +6,10 @@ KnockBackHitImpactForce::KnockBackHitImpactForce(const InitArg& arg) : ActionEx(
 
 KnockBackHitImpactForce::~KnockBackHitImpactForce() = default;
 
+bool KnockBackHitImpactForce::isChangeable() const {
+    return true;
+}
+
 void KnockBackHitImpactForce::enter_(ksys::act::ai::InlineParamPack* params) {
     ActionEx::enter_(params);
 }

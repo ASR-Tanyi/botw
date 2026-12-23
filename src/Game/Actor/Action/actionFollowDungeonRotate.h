@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual void applyHomeTransformToBody();
 
     // static_param at offset 0x20
     const bool* mIsChangeableOnEnter_s{};

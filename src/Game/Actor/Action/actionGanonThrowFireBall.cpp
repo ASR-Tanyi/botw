@@ -28,6 +28,10 @@ void GanonThrowFireBall::loadParams_() {
     getDynamicParam(&mTargetActor_d, "TargetActor");
 }
 
+bool GanonThrowFireBall::isFinished() const {
+    return isFinishedAS(0, 0);
+}
+
 void GanonThrowFireBall::calc_() {
     ksys::act::ai::Action::calc_();
 }

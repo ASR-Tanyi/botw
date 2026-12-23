@@ -25,6 +25,10 @@ void ForkCapsuleWindFollow::loadParams_() {
     getStaticParam(&mDir_s, "Dir");
 }
 
+bool ForkCapsuleWindFollow::hasUpdateForPreDeleteCb() {
+    return true;
+}
+
 void ForkCapsuleWindFollow::calc_() {
     ksys::act::ai::Action::calc_();
 }

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionHorseRideViewWait.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -16,6 +17,7 @@ void HorseRideViewWait::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void HorseRideViewWait::leave_() {
     HorseRideBase::leave_();
+    ai::clearBoneControlLookAt(mActor);
 }
 
 void HorseRideViewWait::loadParams_() {
@@ -27,6 +29,7 @@ void HorseRideViewWait::loadParams_() {
 
 void HorseRideViewWait::calc_() {
     HorseRideBase::calc_();
+    ai::setBoneControlLookAtPosWithOffset(mActor, *mTargetPos_d);
 }
 
 }  // namespace uking::action

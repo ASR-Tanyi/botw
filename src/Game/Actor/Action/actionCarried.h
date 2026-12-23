@@ -10,6 +10,7 @@ public:
     explicit Carried(const InitArg& arg);
     ~Carried() override;
 
+    bool hasUpdateForPreDeleteCb() override;
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

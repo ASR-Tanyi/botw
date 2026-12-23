@@ -10,6 +10,7 @@ public:
     explicit InCarryBox(const InitArg& arg);
     ~InCarryBox() override;
 
+    bool hasUpdateForPreDeleteCb() override { return true; }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

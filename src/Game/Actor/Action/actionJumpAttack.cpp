@@ -6,6 +6,10 @@ JumpAttack::JumpAttack(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
 JumpAttack::~JumpAttack() = default;
 
+bool JumpAttack::isChangeable() const {
+    return false;
+}
+
 void JumpAttack::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }

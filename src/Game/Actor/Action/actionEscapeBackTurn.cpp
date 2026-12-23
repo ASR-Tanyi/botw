@@ -6,6 +6,10 @@ EscapeBackTurn::EscapeBackTurn(const InitArg& arg) : ActionEx(arg) {}
 
 EscapeBackTurn::~EscapeBackTurn() = default;
 
+bool EscapeBackTurn::isChangeable() const {
+    return false;
+}
+
 void EscapeBackTurn::enter_(ksys::act::ai::InlineParamPack* params) {
     ActionEx::enter_(params);
 }

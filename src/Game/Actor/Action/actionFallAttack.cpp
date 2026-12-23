@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionFallAttack.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -24,6 +25,10 @@ void FallAttack::loadParams_() {
     getStaticParam(&mASName_s, "ASName");
     getStaticParam(&mAtkBodyName_s, "AtkBodyName");
     getStaticParam(&mJustAvoidDist_s, "JustAvoidDist");
+}
+
+bool FallAttack::isFinished() const {
+    return act::isBgGroundHit(mActor, false);
 }
 
 void FallAttack::calc_() {

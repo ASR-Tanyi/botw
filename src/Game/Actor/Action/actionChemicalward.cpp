@@ -6,6 +6,10 @@ Chemicalward::Chemicalward(const InitArg& arg) : StopBase(arg) {}
 
 Chemicalward::~Chemicalward() = default;
 
+bool Chemicalward::isChangeable() const {
+    return false;
+}
+
 bool Chemicalward::init_(sead::Heap* heap) {
     return StopBase::init_(heap);
 }

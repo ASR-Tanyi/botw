@@ -23,7 +23,7 @@ void EventPlayUiBossHpDamage::loadParams_() {
 }
 
 void EventPlayUiBossHpDamage::calc_() {
-    ksys::act::ai::Action::calc_();
+    setFinished();
 }
 
 }  // namespace uking::action

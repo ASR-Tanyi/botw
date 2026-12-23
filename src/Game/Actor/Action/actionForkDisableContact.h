@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    void disableActorContactLayers();
 
     // static_param at offset 0x70
     const int* mRecoverDelayTimeMin_s{};

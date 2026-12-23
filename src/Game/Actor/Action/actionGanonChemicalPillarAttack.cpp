@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionGanonChemicalPillarAttack.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -16,7 +17,7 @@ void GanonChemicalPillarAttack::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void GanonChemicalPillarAttack::leave_() {
-    ksys::act::ai::Action::leave_();
+    ai::clearBoneControlLookAtPosFlag10Maybe(mActor);
 }
 
 void GanonChemicalPillarAttack::loadParams_() {

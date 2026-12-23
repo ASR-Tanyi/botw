@@ -4,6 +4,14 @@ namespace uking::action {
 
 GetUpBase::GetUpBase(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
+bool GetUpBase::isFinished() const {
+    return isFinishedAS(0, 0);
+}
+
+bool GetUpBase::isChangeable() const {
+    return false;
+}
+
 GetUpBase::~GetUpBase() = default;
 
 bool GetUpBase::init_(sead::Heap* heap) {

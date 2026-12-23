@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkAlwaysColTgOff.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -15,7 +16,7 @@ void ForkAlwaysColTgOff::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ForkAlwaysColTgOff::leave_() {
-    ksys::act::ai::Action::leave_();
+    act::restoreTgtBodyContactLayer(mActor);
 }
 
 void ForkAlwaysColTgOff::loadParams_() {}

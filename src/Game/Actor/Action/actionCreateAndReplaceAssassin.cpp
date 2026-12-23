@@ -23,6 +23,10 @@ void CreateAndReplaceAssassin::loadParams_() {
     getDynamicParam(&mOffset_d, "Offset");
 }
 
+bool CreateAndReplaceAssassin::hasPreDeleteCb() {
+    return true;
+}
+
 void CreateAndReplaceAssassin::calc_() {
     ksys::act::ai::Action::calc_();
 }

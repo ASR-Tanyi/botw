@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    void setBodyPlayerContactEnabled(bool enabled);
 
     // static_param at offset 0x20
     const int* mSeqBank_s{};

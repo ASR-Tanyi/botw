@@ -19,6 +19,10 @@ void EnemyFortressChatLookBase::leave_() {
     ksys::act::ai::Action::leave_();
 }
 
+bool EnemyFortressChatLookBase::handleMessage_(const ksys::Message& message) {
+    return false;
+}
+
 void EnemyFortressChatLookBase::loadParams_() {
     getStaticParam(&mTryNum_s, "TryNum");
     getDynamicParam(&mTargetActor_d, "TargetActor");

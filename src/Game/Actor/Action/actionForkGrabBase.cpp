@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkGrabBase.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -11,11 +12,12 @@ bool ForkGrabBase::init_(sead::Heap* heap) {
 }
 
 void ForkGrabBase::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mIsGrabTimingReached = false;
 }
 
 void ForkGrabBase::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (!mIsGrabTimingReached)
+        mActor->resetConnectedCalcChild(true);
 }
 
 void ForkGrabBase::loadParams_() {
@@ -25,6 +27,10 @@ void ForkGrabBase::loadParams_() {
 
 void ForkGrabBase::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+bool ForkGrabBase::canGrabTarget() {
+    return false;
 }
 
 }  // namespace uking::action

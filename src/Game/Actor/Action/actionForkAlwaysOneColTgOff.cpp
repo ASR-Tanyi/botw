@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkAlwaysOneColTgOff.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -15,7 +16,7 @@ void ForkAlwaysOneColTgOff::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ForkAlwaysOneColTgOff::leave_() {
-    ksys::act::ai::Action::leave_();
+    act::resetTgtBodyFromParamByName(mActor, mRigidBodyName_s);
 }
 
 void ForkAlwaysOneColTgOff::loadParams_() {

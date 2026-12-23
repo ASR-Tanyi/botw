@@ -20,6 +20,10 @@ void Angry::loadParams_() {
     StopBase::loadParams_();
 }
 
+bool Angry::isChangeable() const {
+    return false;
+}
+
 void Angry::calc_() {
     ActionWithAS::calc_();
 }

@@ -10,6 +10,7 @@ public:
     explicit ForkFourFootActorLustGrass(const InitArg& arg);
     ~ForkFourFootActorLustGrass() override;
 
+    bool hasUpdateForPreDeleteCb() override;
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

@@ -26,6 +26,7 @@ protected:
     const int* mSeqBank_s{};
     // static_param at offset 0x38
     const int* mTargetBone_s{};
+    s32 mState{};
 };
 
 }  // namespace uking::action

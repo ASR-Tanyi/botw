@@ -11,6 +11,7 @@ public:
     explicit KnockBackHitImpactForce(const InitArg& arg);
     ~KnockBackHitImpactForce() override;
 
+    bool isChangeable() const override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;
 

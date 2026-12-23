@@ -22,6 +22,10 @@ void Die::loadParams_() {
     BlownOff::loadParams_();
 }
 
+bool Die::isChangeable() const {
+    return false;
+}
+
 void Die::calc_() {
     BlownOff::calc_();
 }

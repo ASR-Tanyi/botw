@@ -4,6 +4,10 @@ namespace uking::action {
 
 BackStepToTarget::BackStepToTarget(const InitArg& arg) : ActionEx(arg) {}
 
+bool BackStepToTarget::isChangeable() const {
+    return false;
+}
+
 BackStepToTarget::~BackStepToTarget() = default;
 
 void BackStepToTarget::enter_(ksys::act::ai::InlineParamPack* params) {

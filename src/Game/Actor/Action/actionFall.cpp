@@ -14,6 +14,10 @@ void Fall::leave_() {
     ActionEx::leave_();
 }
 
+bool Fall::isChangeable() const {
+    return false;
+}
+
 void Fall::loadParams_() {
     getStaticParam(&mInWaterDepth_s, "InWaterDepth");
     getStaticParam(&mASName_s, "ASName");

@@ -166,6 +166,14 @@ bool isPlayerInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, f32 min_he
                                              f32 max_height, f32 max_distance, f32 angle,
                                              f32 y_offset);
 
+void disableAttClientsAndTgtBodyContact(ksys::act::Actor* actor);
+void restoreTgtBodyContactLayer(ksys::act::Actor* actor);
+void resetTgtBodyFromParamByName(ksys::act::Actor* actor, const sead::SafeString& name);
+void removeAtkBodyFromWorldByName(ksys::act::Actor* actor, const sead::SafeString& name);
+void removeAtkRigidBodiesFromWorld(ksys::act::Actor* actor);
+void reduceAngularVelocityByRatio(ksys::act::Actor* actor, f32 ratio);
+bool isBgGroundHit(ksys::act::Actor* actor, bool x);
+
 const s32& getItemBuyingPrice(const ksys::act::ActorLinkConstDataAccess& accessor);
 bool setIsPlayerPut(ksys::act::Actor* actor, bool is_player_put);
 
@@ -257,3 +265,19 @@ void restoreEntityGroupHandler(ksys::act::Actor* actor);
 void restoreSensorGroupHandler(ksys::act::Actor* actor);
 
 }  // namespace uking::act
+
+namespace uking::ai {
+
+void setBoneControlLookAtPos(ksys::act::Actor* actor, const sead::Vector3f& pos);
+void setBoneControlLookAtPosWithOffset(ksys::act::Actor* actor, const sead::Vector3f& pos);
+void setBoneControlNeckOnlyLookAtPosWithOffsetMaybe(ksys::act::Actor* actor,
+                                                    const sead::Vector3f& pos);
+void clearBoneControlLookAt(ksys::act::Actor* actor);
+void clearBoneControlLookAtPosFlag10Maybe(ksys::act::Actor* actor);
+void clearBoneControlNeckOnlyLookAtMaybe(ksys::act::Actor* actor);
+void resumeActorBoneControl(ksys::act::Actor* actor);
+
+void drawWeapon(ksys::act::Actor* actor, s32 weapon_idx);
+void deleteActorAndDropForGetMaybe(ksys::act::Actor* actor);
+
+}  // namespace uking::ai

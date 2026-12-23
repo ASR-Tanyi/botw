@@ -6,6 +6,10 @@ DownSwingAttack::DownSwingAttack(const InitArg& arg) : ActionEx(arg) {}
 
 DownSwingAttack::~DownSwingAttack() = default;
 
+bool DownSwingAttack::isChangeable() const {
+    return false;
+}
+
 void DownSwingAttack::enter_(ksys::act::ai::InlineParamPack* params) {
     ActionEx::enter_(params);
 }

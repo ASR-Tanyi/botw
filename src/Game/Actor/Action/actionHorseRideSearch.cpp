@@ -22,6 +22,10 @@ void HorseRideSearch::loadParams_() {
     HorseRideBase::loadParams_();
 }
 
+bool HorseRideSearch::isFinished() const {
+    return isFinishedParamAS();
+}
+
 void HorseRideSearch::calc_() {
     HorseRideBase::calc_();
 }

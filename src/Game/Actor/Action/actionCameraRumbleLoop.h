@@ -9,6 +9,7 @@ class CameraRumbleLoop : public ksys::act::ai::Action {
 public:
     explicit CameraRumbleLoop(const InitArg& arg);
 
+    bool hasPreDeleteCb() override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;
 

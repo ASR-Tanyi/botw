@@ -10,6 +10,7 @@ public:
     explicit FreeMove(const InitArg& arg);
     ~FreeMove() override;
 
+    bool isChangeable() const override { return *mIsChangeable_s; }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

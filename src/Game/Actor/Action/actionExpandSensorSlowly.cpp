@@ -15,7 +15,7 @@ void ExpandSensorSlowly::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ExpandSensorSlowly::leave_() {
-    ksys::act::ai::Action::leave_();
+    sensorOff();
 }
 
 void ExpandSensorSlowly::loadParams_() {

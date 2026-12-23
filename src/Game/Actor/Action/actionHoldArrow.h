@@ -10,6 +10,7 @@ class HoldArrow : public StopBase {
 public:
     explicit HoldArrow(const InitArg& arg);
 
+    bool isChangeable() const override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

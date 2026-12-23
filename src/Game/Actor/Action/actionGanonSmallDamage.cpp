@@ -24,6 +24,10 @@ void GanonSmallDamage::loadParams_() {
     getStaticParam(&mAS_s, "AS");
 }
 
+bool GanonSmallDamage::isFinished() const {
+    return isFinishedAS(0, 0);
+}
+
 void GanonSmallDamage::calc_() {
     SmallDamageBase::calc_();
 }

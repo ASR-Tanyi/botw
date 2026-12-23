@@ -10,6 +10,7 @@ public:
     explicit EventPrizeSuccess(const InitArg& arg);
     ~EventPrizeSuccess() override;
 
+    bool oneShot_() override;
     void loadParams_() override;
 
 protected:

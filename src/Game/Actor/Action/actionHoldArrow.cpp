@@ -12,6 +12,10 @@ void HoldArrow::leave_() {
     StopBase::leave_();
 }
 
+bool HoldArrow::isChangeable() const {
+    return true;
+}
+
 void HoldArrow::loadParams_() {
     StopBase::loadParams_();
     getStaticParam(&mWeaponIdx_s, "WeaponIdx");

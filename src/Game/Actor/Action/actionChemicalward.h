@@ -11,6 +11,7 @@ public:
     explicit Chemicalward(const InitArg& arg);
     ~Chemicalward() override;
 
+    bool isChangeable() const override;
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

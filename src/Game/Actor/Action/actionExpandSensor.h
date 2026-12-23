@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    void sensorOff();
 
     // static_param at offset 0x20
     const int* mAtkAttrType_s{};

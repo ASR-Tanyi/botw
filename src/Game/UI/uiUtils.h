@@ -52,6 +52,7 @@ void checkHorseCustomizeEdit();
 
 bool openReadyGoScreen(s32 text_type);
 bool isReadyGoScreenAnimFinished();
+void minigameScreenMove();
 bool openMinigameFinishScreen();
 void minigameScreenHideGolfCount();
 void closeMiniGameNumTargetsPart();

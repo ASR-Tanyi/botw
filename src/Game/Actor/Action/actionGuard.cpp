@@ -13,6 +13,10 @@ void Guard::loadParams_() {
     getStaticParam(&mRotSubsAngRate_s, "RotSubsAngRate");
 }
 
+bool Guard::isChangeable() const {
+    return true;
+}
+
 void Guard::calc_() {
     KnockBackHitImpactForce::calc_();
 }

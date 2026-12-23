@@ -24,7 +24,7 @@ void FollowDungeonRotate::loadParams_() {
 }
 
 void FollowDungeonRotate::calc_() {
-    ksys::act::ai::Action::calc_();
+    applyHomeTransformToBody();
 }
 
 }  // namespace uking::action

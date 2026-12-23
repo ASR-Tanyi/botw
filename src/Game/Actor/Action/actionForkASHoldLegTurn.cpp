@@ -29,7 +29,7 @@ void ForkASHoldLegTurn::loadParams_() {
 }
 
 void ForkASHoldLegTurn::calc_() {
-    ksys::act::ai::Action::calc_();
+    updateHoldTurn();
 }
 
 }  // namespace uking::action

@@ -22,6 +22,14 @@ void ChuchuDissappearEscape::loadParams_() {
     DisappearAndEscapeBase::loadParams_();
 }
 
+bool ChuchuDissappearEscape::isFailed() const {
+    return false;
+}
+
+bool ChuchuDissappearEscape::isFinished() const {
+    return false;
+}
+
 void ChuchuDissappearEscape::calc_() {
     DisappearAndEscapeBase::calc_();
 }

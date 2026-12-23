@@ -29,6 +29,10 @@ void Carried::loadParams_() {
     getStaticParam(&mHoldOnXLinkKey_s, "HoldOnXLinkKey");
 }
 
+bool Carried::hasUpdateForPreDeleteCb() {
+    return true;
+}
+
 void Carried::calc_() {
     ksys::act::ai::Action::calc_();
 }

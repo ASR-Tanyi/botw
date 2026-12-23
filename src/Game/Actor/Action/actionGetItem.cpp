@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionGetItem.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -19,7 +20,11 @@ void GetItem::leave_() {
 void GetItem::loadParams_() {}
 
 void GetItem::calc_() {
-    ksys::act::ai::Action::calc_();
+    deleteOnGet();
+}
+
+void GetItem::deleteOnGet() {
+    ai::deleteActorAndDropForGetMaybe(mActor);
 }
 
 }  // namespace uking::action

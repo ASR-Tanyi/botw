@@ -24,6 +24,10 @@ void ForkGanonAscendingCreateManage::loadParams_() {
     getStaticParam(&mCreateGrudgeName_s, "CreateGrudgeName");
 }
 
+bool ForkGanonAscendingCreateManage::hasUpdateForPreDeleteCb() {
+    return true;
+}
+
 void ForkGanonAscendingCreateManage::calc_() {
     ksys::act::ai::Action::calc_();
 }

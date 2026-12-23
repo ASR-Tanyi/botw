@@ -16,6 +16,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual void deleteOnGet();
 };
 
 }  // namespace uking::action

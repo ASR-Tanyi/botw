@@ -11,6 +11,7 @@ public:
     explicit BackWalkBase(const InitArg& arg);
     ~BackWalkBase() override;
 
+    bool isChangeable() const override { return true; }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

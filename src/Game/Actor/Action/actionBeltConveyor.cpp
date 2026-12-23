@@ -26,7 +26,7 @@ void BeltConveyor::loadParams_() {
 }
 
 void BeltConveyor::calc_() {
-    ksys::act::ai::Action::calc_();
+    calcConveyorVelocity();
 }
 
 }  // namespace uking::action

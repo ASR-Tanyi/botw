@@ -17,6 +17,9 @@ public:
 
 protected:
     void calc_() override;
+    bool isFinishedParamAS() const;
+    void setBoneControlLookAtPosFlag(const sead::Vector3f& pos);
+    void clearBoneControlLookAtAndPosFlag();
 
     // static_param at offset 0x20
     const int* mUpperBodyASSlot_s{};

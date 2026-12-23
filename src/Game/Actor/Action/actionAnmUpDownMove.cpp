@@ -25,6 +25,10 @@ void AnmUpDownMove::loadParams_() {
     getStaticParam(&mASName_s, "ASName");
 }
 
+bool AnmUpDownMove::isFinished() const {
+    return isFinishedAS(0, 0);
+}
+
 void AnmUpDownMove::calc_() {
     ksys::act::ai::Action::calc_();
 }

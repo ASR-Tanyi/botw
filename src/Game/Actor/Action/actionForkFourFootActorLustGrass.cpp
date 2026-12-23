@@ -31,6 +31,10 @@ void ForkFourFootActorLustGrass::loadParams_() {
     getAITreeVariable(&mGanonBeastGrudgeMarkMgr_a, "GanonBeastGrudgeMarkMgr");
 }
 
+bool ForkFourFootActorLustGrass::hasUpdateForPreDeleteCb() {
+    return true;
+}
+
 void ForkFourFootActorLustGrass::calc_() {
     ksys::act::ai::Action::calc_();
 }

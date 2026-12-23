@@ -22,6 +22,10 @@ void GanonChangeState::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
+bool GanonChangeState::isChangeable() const {
+    return false;
+}
+
 void GanonChangeState::calc_() {
     ksys::act::ai::Action::calc_();
 }

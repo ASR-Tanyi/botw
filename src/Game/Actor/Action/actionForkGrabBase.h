@@ -17,11 +17,13 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool canGrabTarget();
 
     // static_param at offset 0x20
     const int* mGrabIdx_s{};
     // static_param at offset 0x28
     const bool* mIsNoGrabSuccess_s{};
+    bool mIsGrabTimingReached{};
 };
 
 }  // namespace uking::action

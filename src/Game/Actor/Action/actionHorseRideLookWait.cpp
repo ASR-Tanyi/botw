@@ -15,6 +15,7 @@ void HorseRideLookWait::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void HorseRideLookWait::leave_() {
+    clearBoneControlLookAtAndPosFlag();
     HorseRideBase::leave_();
 }
 
@@ -27,6 +28,7 @@ void HorseRideLookWait::loadParams_() {
 
 void HorseRideLookWait::calc_() {
     HorseRideBase::calc_();
+    setBoneControlLookAtPosFlag(*mTargetPos_d);
 }
 
 }  // namespace uking::action

@@ -22,6 +22,10 @@ void GanonBarrierOn::loadParams_() {
     getStaticParam(&mASName_s, "ASName");
 }
 
+bool GanonBarrierOn::isFinished() const {
+    return isFinishedAS(0, 0);
+}
+
 void GanonBarrierOn::calc_() {
     ksys::act::ai::Action::calc_();
 }
