@@ -119,6 +119,23 @@ public:
     bool isPlayerTheConnectedParent() const;
 
     const sead::Vector3f& getPreviousPos() const;
+    const sead::Vector3f& getPreviousPos2() const;
+    const sead::Vector3f& get448() const;
+    const sead::Vector3f& get484() const;
+    f32 get490() const;
+    const sead::Vector3f& get454() const;
+    const sead::Vector3f& get460() const;
+    const sead::Vector3f& get478() const;
+    const sead::Vector3f& getVelocity() const;
+
+    /// Returns null if the actor cannot be ridden.
+    uking::act::Rideable* getRideable() const;
+    BaseProcLink* getRiderLink() const;
+    Schedule* getSchedule() const;
+    bool isInWaterMaybe() const;
+    /// Returns 0 if the actor is not in water.
+    f32 getWaterDepthMaybe() const;
+    bool isRidingMaybe() const;
 
     void setThisActorAsParent(BaseProc* child, bool delete_parent_on_delete);
     void setThisActorAsChild(BaseProc* parent, bool delete_child_on_delete);

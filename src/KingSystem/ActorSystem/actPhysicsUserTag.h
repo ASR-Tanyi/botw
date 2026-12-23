@@ -1,5 +1,6 @@
 #pragma once
 
+#include <prim/seadBitFlag.h>
 #include "KingSystem/Physics/System/physUserTag.h"
 #include "KingSystem/Utils/Types.h"
 
@@ -20,6 +21,25 @@ public:
 
     Actor* getActor() const { return mActor; }
 
+    void setThrownMaybe(s32 a1, u8 a2, bool a3, bool a4, bool a5, bool a6) {
+        _10 = a1;
+        _14 = a2;
+        if (a3)
+            _15.set(1);
+        if (a4)
+            _15.set(4);
+        if (a5)
+            _15.set(8);
+        if (a6)
+            _15.set(0x10);
+    }
+
+    void resetThrownMaybe() {
+        _10 = -1;
+        _14 = 0;
+        _15.reset(1 | 4 | 8 | 0x10);
+    }
+
     void onMaxPositionExceeded(phys::RigidBody* body) override;
     void onImpulse(phys::RigidBody* body_a, phys::RigidBody* body_b, float impulse_a) override;
     void onBodyShapeChanged(phys::RigidBody* body) override;
@@ -31,7 +51,8 @@ public:
 private:
     Actor* mActor = nullptr;
     int _10 = -1;
-    u16 _14 = 0;
+    u8 _14 = 0;
+    sead::BitFlag8 _15 = 0;
 };
 KSYS_CHECK_SIZE_NX150(PhysicsUserTag, 0x18);
 

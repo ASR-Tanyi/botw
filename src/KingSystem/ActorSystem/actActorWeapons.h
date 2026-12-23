@@ -10,14 +10,14 @@ namespace ksys::act {
 
 class Actor;
 class WeaponBase;
+struct WeaponDropOption;
 
 /// Weapons (including shields) that are equipped by an actor.
 class ActorWeapons {
 public:
     struct Slot {
         BaseProcLink link;
-        /// Whether the weapon is held in a hand.
-        bool is_held = false;
+        bool is_holstered = false;
     };
     KSYS_CHECK_SIZE_NX150(Slot, 0x18);
 
@@ -32,8 +32,10 @@ public:
 
     /// Returns null if the weapon is not in the calc state.
     WeaponBase* getEquippedWeapon(s32 idx);
-    bool dropWeapon(s32 idx, const sead::Vector3f* pos, bool a3, bool a4, void* a5, bool a6);
+    bool dropWeapon(s32 idx, const sead::Vector3f& velocity, bool a3, bool a4,
+                    WeaponDropOption* option, bool a6);
 
+    s32 getNumSlots() const { return mSlots.size(); }
     Slot& getSlot(s32 idx) { return mSlots[idx]; }
 
 private:

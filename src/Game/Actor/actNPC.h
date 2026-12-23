@@ -31,6 +31,13 @@ public:
     explicit NPC(const CreateArg& arg);
     ~NPC() override;
 
+    bool dropWeapon(s32 idx, const sead::Vector3f& velocity, bool a3, bool a4,
+                    ksys::act::WeaponDropOption* option, bool a6);
+    bool dropAllWeapons(const sead::Vector3f& velocity, bool a2, bool a3,
+                        ksys::act::WeaponDropOption* option, bool a5);
+    void requestEquippedWeaponAction(s32 idx, const WeaponActionRequest& request);
+    void setEquippedWeaponAttackRequest(s32 idx, const WeaponAttackRequest& request);
+
     ksys::act::ActorWeapons* getWeapons() override { return &mWeapons; }
 
     virtual bool equipWeapon(s32 idx, ksys::act::WeaponBase* weapon, bool a3, bool a4);

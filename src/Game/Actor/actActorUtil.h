@@ -244,6 +244,8 @@ bool isOneHitObliterator(const ksys::act::ActorLinkConstDataAccess& accessor, bo
 bool isOneHitObliteratorActorName(const sead::SafeString& name);
 bool isOneHitObliteratorActive(const ksys::act::ActorLinkConstDataAccess& accessor);
 
+bool hasAttackInfo(ksys::act::Actor* actor);
+
 /// Checks whether both actors are wolves or both are bears.
 bool isSameAnimalTypeWolfOrBear(ksys::act::Actor* actor, ksys::act::BaseProcLink* other);
 bool isKokko(ksys::act::BaseProcLink* link);

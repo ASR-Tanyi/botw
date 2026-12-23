@@ -26,6 +26,8 @@ public:
     static bool isDamageOrDeathActionActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isSlowTimeActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool setPlayerStateToUnequipAndWait(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool setLinkedEnemyMaybe(const ksys::act::ActorLinkConstDataAccess& accessor,
+                                    ksys::act::BaseProc* enemy);
     static bool reserveParashawlStart(const ksys::act::ActorLinkConstDataAccess& accessor);
 };
 

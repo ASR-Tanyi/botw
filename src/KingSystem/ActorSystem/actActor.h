@@ -172,6 +172,14 @@ public:
     const sead::Vector3f& getAngVelocity() const { return mAngVelocity; }
     const sead::Vector3f& getScale() const { return mScale; }
     const sead::Vector3f& getPreviousPos() const;
+    const sead::Vector3f& getPreviousPos2() const { return mPreviousPos2; }
+    const sead::Vector3f& get448() const { return _448; }
+    const sead::Vector3f& get454() const { return _454; }
+    const sead::Vector3f& get460() const { return _460; }
+    const sead::Vector3f& get478() const { return _478; }
+    const sead::Vector3f& getPreviousPos3() const { return mPreviousPos3; }
+    f32 get490() const { return _490; }
+    Schedule* getSchedule() const { return mSchedule; }
     gsys::Model* getModel() const { return mModel; }
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }

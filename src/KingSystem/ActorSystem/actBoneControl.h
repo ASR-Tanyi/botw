@@ -17,7 +17,7 @@ public:
     explicit BoneControl(Actor* actor);
 
     void finalize();
-    void initBones();
+    void reset();
     void calc();
 
     void setLookAtPos(const sead::Vector3f& pos);
@@ -33,6 +33,7 @@ public:
     }
 
     BoneControlSpine& getSpine() { return mSpine; }
+    BoneControlEyeball& getEyeball() { return mEyeball; }
 
 private:
     Actor* mActor;

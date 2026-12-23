@@ -200,6 +200,9 @@ const sead::SafeString& getStr_Lod();
 const sead::SafeString& getStr_CameraCheck();
 const sead::SafeString& getStr_GeneralSensor();
 
+/// Returns the name of the bone that holds a weapon.
+const sead::SafeString& getWeaponBoneNameMaybe(Actor* actor, s32 weapon_idx);
+
 void addBodyGroupToWorld(Actor* actor, const sead::SafeString& group_name);
 void addMainBodyToWorld(Actor* actor);
 void removeMainBodyFromWorld(Actor* actor);

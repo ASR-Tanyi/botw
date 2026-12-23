@@ -23,6 +23,8 @@ public:
                     bool is_box);
     void removeCreator(ksys::act::Actor* actor);
 
+    bool isNonAutoPlacement(const sead::Vector3f& pos, bool x);
+
     /// Increments or decrements a stop counter.
     void changeStopCount(s32 idx, bool stop);
 

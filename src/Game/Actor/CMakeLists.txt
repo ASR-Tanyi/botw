@@ -46,6 +46,7 @@ target_sources(uking PRIVATE
   actPlayerCreateUtils.h
   actRefPosVibrateCheck.cpp
   actRefPosVibrateCheck.h
+  actRideInfo.h
   actSwarm.h
   actSwarmDeadActor.h
   actWaterExitReactionState.h

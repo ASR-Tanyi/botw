@@ -1,6 +1,7 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
 #include <prim/seadTypedBitFlag.h>
 #include "KingSystem/ActorSystem/Profiles/actWeaponBase.h"
@@ -148,6 +149,46 @@ enum class WeaponType {
     Shield = 4,
 };
 
+enum class AttackDirType {
+    Invalid = -1,
+};
+
+/// @return AttackDirType::Invalid if the name is unknown.
+AttackDirType parseAttackDirType(const sead::SafeString& name);
+
+/// Starts or ends an attack.
+struct WeaponAttackRequest {
+    s32 type;
+    /// See ksys::phys::AttackSensorInfo.
+    s32 attack_flags = 0;
+    f32 _8 = 1.0;
+    f32 _c = 1.0;
+    AttackDirType dir = AttackDirType::Invalid;
+    bool _14 = false;
+    s32 _18 = 1;
+    s32 _1c = 1;
+    s32 _20 = 0;
+    s32 _24 = 1;
+    bool _28 = false;
+};
+KSYS_CHECK_SIZE_NX150(WeaponAttackRequest, 0x2c);
+
+/// Requests an action such as shooting an arrow.
+struct WeaponActionRequest {
+    s32 type = -1;
+    s32 _4 = 0;
+    sead::Vector3f _8{0, 0, 0};
+    sead::Vector3f _14{0, 0, 0};
+    ksys::act::BaseProcLink _20;
+    f32 _30;
+    f32 _34 = 1.0;
+    s32 _38 = -1;
+    /// Whether _8 is valid.
+    bool _3c = false;
+    void* _40 = nullptr;
+};
+KSYS_CHECK_SIZE_NX150(WeaponActionRequest, 0x48);
+
 // TODO: incomplete
 class Weapon : public ksys::act::WeaponBase {
     SEAD_RTTI_OVERRIDE(Weapon, ksys::act::WeaponBase)
@@ -156,11 +197,27 @@ public:
     static bool hasChemicalEnergyForUseMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
 
     WeaponType getType() const { return mType; }
+    s32 getArrowStateMaybe() const { return mArrowStateMaybe; }
+
+    void setActionRequest(const WeaponActionRequest& request);
+    void setAttackRequest(const WeaponAttackRequest& request);
+    void setStateRequestMaybe(const s32& state);
+
+    bool checkFlag40Maybe() const { return mFlags.isOn(0x40); }
+    bool isArrowLoadingOrNocked();
+    bool isIgnitable();
+    bool isElectrifiable();
+    bool isBurning();
+    bool isMagicFireObj();
 
 private:
     /* 0xab8 */ u8 _ab8[0xcf0 - 0xab8];
     /* 0xcf0 */ WeaponType mType;
-    /* 0xcf4 */ u8 _cf4[0x1038 - 0xcf4];
+    /* 0xcf4 */ u8 _cf4[0xd54 - 0xcf4];
+    /* 0xd54 */ s32 mArrowStateMaybe;
+    /* 0xd58 */ u8 _d58[0xe50 - 0xd58];
+    /* 0xe50 */ sead::BitFlag8 mFlags;
+    /* 0xe51 */ u8 _e51[0x1038 - 0xe51];
 };
 KSYS_CHECK_SIZE_NX150(Weapon, 0x1038);
 

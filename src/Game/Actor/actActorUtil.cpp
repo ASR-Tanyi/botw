@@ -1,6 +1,6 @@
 #include "Game/Actor/actActorUtil.h"
 #include "Game/AOC/aocHardModeManager.h"
-#include "Game/Actor/Damage/actDamageManagerBase.h"
+#include "Game/Actor/Damage/actDamageMgr.h"
 #include "Game/Actor/Player/actPlayerBase.h"
 #include "Game/Actor/Player/actPlayerInfo.h"
 #include "Game/Actor/Query/queryCheckDeadlyQuestEscapeTiming.h"
@@ -134,7 +134,7 @@ bool isActorDeadOrDying(ksys::act::Actor* actor) {
 }
 
 DamageManagerBase* getDamageManager(ksys::act::Actor* actor) {
-    return sead::DynamicCast<DamageManagerBase>(actor->getDamageMgr());
+    return sead::DynamicCast<DamageMgr>(actor->getDamageMgr());
 }
 
 ksys::act::Actor* getPlayerActorOrNull() {

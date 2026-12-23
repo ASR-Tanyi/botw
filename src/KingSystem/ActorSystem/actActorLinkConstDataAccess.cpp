@@ -1,5 +1,6 @@
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include <prim/seadRuntimeTypeInfo.h>
+#include "Game/Actor/actRideInfo.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
@@ -19,6 +20,10 @@ static BaseProc* getProcIfActor(BaseProc* proc) {
     if (proc && sead::IsDerivedFrom<Actor>(proc))
         return proc;
     return nullptr;
+}
+
+static Actor* getActorFromProc(BaseProc* proc) {
+    return proc ? sead::DynamicCast<Actor>(proc) : nullptr;
 }
 
 inline Actor* ActorLinkConstDataAccess::getActor() const {
@@ -421,6 +426,89 @@ const sead::Matrix34f& ActorLinkConstDataAccess::getActorMtx() {
     if (actor)
         return actor->getMtx();
     return sead::Matrix34f::ident;
+}
+
+// NON_MATCHING: tail call
+uking::act::Rideable* ActorLinkConstDataAccess::getRideable() const {
+    auto* actor = getActor();
+    return actor ? actor->getRideable() : nullptr;
+}
+
+// NON_MATCHING: tail call
+BaseProcLink* ActorLinkConstDataAccess::getRiderLink() const {
+    auto* actor = getActor();
+    return actor ? actor->getRiderLink() : nullptr;
+}
+
+Schedule* ActorLinkConstDataAccess::getSchedule() const {
+    auto* actor = getActor();
+    return actor ? actor->getSchedule() : nullptr;
+}
+
+bool ActorLinkConstDataAccess::isInWaterMaybe() const {
+    auto* actor = getActor();
+    return actor && actor->get68f();
+}
+
+const sead::Vector3f& ActorLinkConstDataAccess::getPreviousPos() const {
+    auto* actor = getActor();
+    return actor ? actor->getPreviousPos() : sead::Vector3f::zero;
+}
+
+const sead::Vector3f& ActorLinkConstDataAccess::getPreviousPos2() const {
+    auto* actor = getActorFromProc(mProc);
+    return actor ? actor->getPreviousPos2() : sead::Vector3f::zero;
+}
+
+const sead::Vector3f& ActorLinkConstDataAccess::get448() const {
+    auto* actor = getActorFromProc(mProc);
+    return actor ? actor->get448() : sead::Vector3f::zero;
+}
+
+const sead::Vector3f& ActorLinkConstDataAccess::get484() const {
+    auto* actor = getActorFromProc(mProc);
+    return actor ? actor->getPreviousPos3() : sead::Vector3f::zero;
+}
+
+const sead::Vector3f& ActorLinkConstDataAccess::get454() const {
+    auto* actor = getActorFromProc(mProc);
+    return actor ? actor->get454() : sead::Vector3f::zero;
+}
+
+const sead::Vector3f& ActorLinkConstDataAccess::get460() const {
+    auto* actor = getActorFromProc(mProc);
+    return actor ? actor->get460() : sead::Vector3f::zero;
+}
+
+const sead::Vector3f& ActorLinkConstDataAccess::get478() const {
+    auto* actor = getActorFromProc(mProc);
+    return actor ? actor->get478() : sead::Vector3f::zero;
+}
+
+const sead::Vector3f& ActorLinkConstDataAccess::getVelocity() const {
+    auto* actor = getActorFromProc(mProc);
+    return actor ? actor->getVelocity() : sead::Vector3f::zero;
+}
+
+f32 ActorLinkConstDataAccess::get490() const {
+    auto* actor = getActor();
+    return actor ? actor->get490() : 0;
+}
+
+f32 ActorLinkConstDataAccess::getWaterDepthMaybe() const {
+    auto* actor = getActor();
+    if (!actor || !actor->get68f())
+        return 0;
+    const f32 y = actor->getMtx().getTranslation().y;
+    return actor->get6f0() - y;
+}
+
+bool ActorLinkConstDataAccess::isRidingMaybe() const {
+    auto* actor = getActor();
+    if (!actor)
+        return false;
+    auto* info = actor->getRideInfo();
+    return info && info->isRidingMaybe();
 }
 
 }  // namespace ksys::act

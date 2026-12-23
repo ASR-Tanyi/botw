@@ -10,6 +10,9 @@ class ActorLinkConstDataAccess;
 
 namespace uking::act {
 
+struct WeaponActionRequest;
+struct WeaponAttackRequest;
+
 /// An actor that can have weapons.
 // TODO: incomplete
 class CombatActor : public DynamicActor {
@@ -23,6 +26,17 @@ public:
     static bool isGuardJust(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool hasWeaponDreadedByActorMaybe(const ksys::act::ActorLinkConstDataAccess& accessor,
                                              ksys::act::Actor* actor);
+
+    bool dropWeapon(s32 idx, const sead::Vector3f& velocity, bool a3, bool a4,
+                    ksys::act::WeaponDropOption* option, bool a6);
+    bool dropAllWeapons(const sead::Vector3f& velocity, bool a2, bool a3,
+                        ksys::act::WeaponDropOption* option, bool a5);
+    // FIXME: figure out the difference
+    bool dropAllWeaponsAtPos(const sead::Vector3f& velocity, const sead::Vector3f& a2, bool a3,
+                             bool a4, ksys::act::WeaponDropOption* option, bool a6);
+    bool dropWatchmanEquipWeapons(const sead::Vector3f& velocity);
+    void requestEquippedWeaponAction(s32 idx, const WeaponActionRequest& request);
+    void setEquippedWeaponAttackRequest(s32 idx, const WeaponAttackRequest& request);
 
     ksys::act::ActorWeapons* getWeapons() override { return &mWeapons; }
 

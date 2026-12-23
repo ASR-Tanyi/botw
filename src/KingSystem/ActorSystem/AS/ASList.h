@@ -1,14 +1,83 @@
 #pragma once
+
+#include <basis/seadTypes.h>
+#include <container/seadBuffer.h>
+#include <prim/seadSafeString.h>
 #include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Utils/Types.h"
+
 namespace ksys::as {
+
+/// Information about an animation event.
+struct ASEventInfo {
+    sead::SafeString value;
+    /// In frames.
+    f32 duration;
+    f32 _14;
+};
+KSYS_CHECK_SIZE_NX150(ASEventInfo, 0x18);
+
+/// Plays the animations of a sequence bank.
+// TODO: incomplete
+class ASPlayer {
+public:
+    // These check whether an event is active or has just changed its state.
+    // If `check_speed` is true, they return false if the animation is not moving forwards.
+    bool checkTriggerEvent(ASEventInfo* info, s32 event_id, bool check_speed) const;
+    bool checkHoldEventStart(ASEventInfo* info, s32 event_id, bool check_speed) const;
+    bool checkHoldEventEnd(ASEventInfo* info, s32 event_id, bool check_speed) const;
+    bool checkHoldEvent(ASEventInfo* info, s32 event_id, bool check_speed) const;
+    bool sub_7101163940() const;
+
+    bool isFinishedMaybe() const { return mFlags & 1; }
+
+private:
+    void* _0;
+    void* _8;
+    f32 mSpeed;
+    void* _18;
+    u8 _20[0x40 - 0x20];
+    u16 mFlags;
+    u8 _48[0x98 - 0x48];
+};
+KSYS_CHECK_SIZE_NX150(ASPlayer, 0x98);
+
+/// Holds a player for every sequence bank of a target bone.
+// TODO: incomplete
+struct ASSlot {
+    u8 _0[0x20];
+    sead::Buffer<ASPlayer> players;
+    u8 _30[0x20];
+};
+KSYS_CHECK_SIZE_NX150(ASSlot, 0x50);
+
+// TODO: incomplete
 class ASList {
 public:
+    using CheckEventFn = bool (ASPlayer::*)(ASEventInfo* info, s32 event_id,
+                                            bool check_speed) const;
+
     void startAnimationMaybe(f32 a2, f32 a3, const sead::SafeString& animation, int a5, int a6,
                              bool a7);
     bool goLimpFromHeadShotMaybe(u32 a1, const sead::SafeString& a2, u32 a3);  // x_8
     void x_6(f32 value, s32 type, u32 slot);
     s64 x_2(u32 a1, int a2, bool m, u32 a4);
     u8 sub_710115D3B8();
+
+    /// @return true if there is no such slot or bank.
+    bool isFinishedMaybe(s32 slot, s32 seq_bank) const;
+
+    void callPlayer(s32 slot, s32 seq_bank, void (ASPlayer::*fn)());
+    f32 callPlayer(s32 slot, s32 seq_bank, f32 (ASPlayer::*fn)() const) const;
+    bool callPlayer(s32 slot, s32 seq_bank, bool (ASPlayer::*fn)() const) const;
+    /// @param info [out] Optional
+    bool checkEvent(s32 event_id, ASEventInfo* info, s32 slot, s32 seq_bank, CheckEventFn fn,
+                    bool check_speed) const;
+
+private:
+    void* _0;
+    u8 _8[0xb8 - 0x8];
+    sead::Buffer<ASSlot> mSlots;
 };
 
 }  // namespace ksys::as

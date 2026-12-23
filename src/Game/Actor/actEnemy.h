@@ -4,6 +4,7 @@
 #include <container/seadBuffer.h>
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include <prim/seadBitFlag.h>
 #include "Game/Actor/actCombatActor.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 
@@ -38,7 +39,7 @@ struct EnemyTargetInfo {
     /* 0x70 */ sead::Vector3f notice_pos;
     /* 0x7c */ s32 state = 0;
     /* 0x80 */ u8 _80[0x120 - 0x80];
-    /* 0x120 */ u8 flags;
+    /* 0x120 */ sead::BitFlag8 flags;
 };
 KSYS_CHECK_SIZE_NX150(EnemyTargetInfo, 0x128);
 
@@ -71,7 +72,7 @@ public:
     EnemyTargetInfo& getTargetInfo() { return mTargetInfo; }
     NoticedActorLinks& getNoticedActorLinks() { return mNoticedActorLinks; }
     ksys::act::BaseProcLink& getPlayerLinkMaybe() { return mPlayerLinkMaybe; }
-    s32 getFlags() const { return mFlags; }
+    const sead::BitFlag32& getFlags() const { return mFlags; }
 
     // FIXME: figure out the return types and parameters
     virtual void equipCreatedWeaponMaybe();
@@ -85,7 +86,7 @@ protected:
     /* 0x0d70 */ NoticedActorLinks mNoticedActorLinks;
     /* 0x0e08 */ ksys::act::BaseProcLink mPlayerLinkMaybe;
     /* 0x0e18 */ u8 _e18[0xe84 - 0xe18];
-    /* 0x0e84 */ s32 mFlags = 0;
+    /* 0x0e84 */ sead::BitFlag32 mFlags;
     /* 0x0e88 */ u8 _e88[0x14c8 - 0xe88];
 };
 KSYS_CHECK_SIZE_NX150(Enemy, 0x14c8);

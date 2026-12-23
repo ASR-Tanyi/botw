@@ -12,7 +12,7 @@ public:
     ActorBoneControl();
 
     void finalize();
-    void initBones();
+    void reset();
     void calc();
     void pause();
     void resume();

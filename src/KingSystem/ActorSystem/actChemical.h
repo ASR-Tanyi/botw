@@ -19,6 +19,12 @@ public:
     // uking::act::isActorDeadOrDying.
     bool isBurntOutMaybe();
 
+    bool isOnFire() const { return _b8 & 4; }
+    f32 getVoltage() const { return mVoltage; }
+
+    void setPowerEnabledMaybe(bool enabled);
+    void setVoltage(f32 voltage);
+
 private:
     // TODO: chm::Object
     struct Object {
@@ -32,6 +38,10 @@ private:
     u8 _68[0x8];
     sead::Buffer<Object> mExtraObjects;
     s32 mNumExtraObjects;
+    /* 0x084 */ u8 _84[0xb8 - 0x84];
+    /* 0x0b8 */ u32 _b8;
+    /* 0x0bc */ u8 _bc[0x1b8 - 0xbc];
+    /* 0x1b8 */ f32 mVoltage;
 };
 
 }  // namespace ksys::act

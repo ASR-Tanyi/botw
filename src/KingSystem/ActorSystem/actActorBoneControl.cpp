@@ -13,9 +13,9 @@ void ActorBoneControl::finalize() {
     mControl = nullptr;
 }
 
-void ActorBoneControl::initBones() {
+void ActorBoneControl::reset() {
     if (mControl)
-        mControl->initBones();
+        mControl->reset();
 }
 
 void ActorBoneControl::calc() {

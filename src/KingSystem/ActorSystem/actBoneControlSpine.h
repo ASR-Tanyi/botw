@@ -19,6 +19,7 @@ public:
         Flag_BasisSelfPosNeckUD = 1 << 1,
         /// Use the battle limits.
         Flag_Battle = 1 << 4,
+        Flag_20 = 1 << 5,
         Flag_OffsetChanged = 1 << 9,
     };
 
@@ -26,6 +27,12 @@ public:
         StateFlag_Valid = 1 << 0,
         StateFlag_LookAt = 1 << 1,
         StateFlag_Paused = 1 << 4,
+        StateFlag_40 = 1 << 6,
+        StateFlag_80 = 1 << 7,
+        StateFlag_400 = 1 << 10,
+        StateFlag_800 = 1 << 11,
+        StateFlag_1000 = 1 << 12,
+        StateFlag_2000 = 1 << 13,
     };
 
     // TODO: incomplete
@@ -73,6 +80,33 @@ public:
     bool isBattleMode() const { return mFlags & Flag_Battle; }
     void setBattleMode() { mFlags |= Flag_Battle; }
     void resetBattleMode() { mFlags &= ~Flag_Battle; }
+
+    void setFlag20() { mFlags |= Flag_20; }
+    void resetFlag20() { mFlags &= ~Flag_20; }
+
+    void startLookAt() { mStateFlags |= StateFlag_LookAt; }
+    void startLookAtMaybe(bool a1, bool a2) {
+        mStateFlags |= StateFlag_LookAt;
+        if (a1)
+            mStateFlags &= ~StateFlag_80;
+        else
+            mStateFlags |= StateFlag_80;
+        if (a2) {
+            mStateFlags &= ~StateFlag_40;
+        } else {
+            mStateFlags &= ~(StateFlag_400 | StateFlag_800);
+            mStateFlags |= StateFlag_40;
+        }
+    }
+    void stopLookAt() { mStateFlags &= ~(StateFlag_LookAt | StateFlag_400 | StateFlag_800); }
+    void resetStateFlags40And80() { mStateFlags &= ~(StateFlag_40 | StateFlag_80); }
+    void clearTotalAnglesMaybe() { mStateFlags &= ~(StateFlag_1000 | StateFlag_2000); }
+
+    void setNeckPosOffset(const sead::Vector3f& offset) {
+        mNeckPosOffset.x = offset.x;
+        mNeckPosOffset.y = offset.y;
+        mNeckPosOffset.z = offset.z;
+    }
 
     /// Gets the position of the base bone of the neck (with an offset).
     void getNeckBasePos(sead::Vector3f* pos) const;

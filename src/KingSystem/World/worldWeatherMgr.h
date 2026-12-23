@@ -25,6 +25,7 @@ public:
     void rerollClimateWindPowers();
 
     static bool isExposureZero();
+    bool isRaining();
     void loadInfo();
     WeatherType rollNewWeather(Climate climate);
     bool x_0();
