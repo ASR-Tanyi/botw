@@ -17,6 +17,7 @@ public:
     void loadParams_() override;
 
 protected:
+    bool mIsMessageReceived = false;
 };
 
 }  // namespace uking::ai

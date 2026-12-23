@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -24,6 +26,9 @@ protected:
     const bool* mCheckSafeGround_s{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mTargetPos_d{};
+    void* _58 = nullptr;
+    ksys::Timer mAllowUpdateTimer;
+    sead::Vector3f mAttackPos;
 };
 
 }  // namespace uking::ai

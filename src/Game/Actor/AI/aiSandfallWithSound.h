@@ -1,6 +1,12 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+
+namespace aal {
+class Shape;
+}  // namespace aal
 
 namespace uking::ai {
 
@@ -16,6 +22,10 @@ public:
     void loadParams_() override;
 
 protected:
+    aal::Shape* mSoundShape = nullptr;
+    xlink2::Handle _40;
+    xlink2::Handle _50;
+    sead::Vector3f mSoundPos = sead::Vector3f::zero;
 };
 
 }  // namespace uking::ai

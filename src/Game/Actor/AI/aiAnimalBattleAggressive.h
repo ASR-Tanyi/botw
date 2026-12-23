@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiEnemyBattle.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -27,6 +28,8 @@ protected:
     const float* mCounterAttackRange_s{};
     // aitree_variable at offset 0xb0
     bool* mAnimalEnableCounterFlag_a{};
+    ksys::Timer mForceAttackTimer;
+    ksys::Timer mCounterAttackTimer;
 };
 
 }  // namespace uking::ai

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -16,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    ksys::act::BaseProcHandle mActorHandles[4];
+    ksys::act::BaseProcLink mActorLinks[4];
 };
 
 }  // namespace uking::ai

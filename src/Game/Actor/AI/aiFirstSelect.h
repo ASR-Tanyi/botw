@@ -21,6 +21,7 @@ public:
 protected:
     // static_param at offset 0x38
     const bool* mResetFromDemo_s{};
+    bool mIsFirst = true;
 };
 
 }  // namespace uking::ai

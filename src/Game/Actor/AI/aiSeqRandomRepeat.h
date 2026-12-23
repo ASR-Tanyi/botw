@@ -21,6 +21,7 @@ protected:
     const int* mMaxActionNum_s{};
     // static_param at offset 0x48
     const bool* mIsEndChangeable_s{};
+    s32 mRemainingActionNum = 0;
 };
 
 }  // namespace uking::ai

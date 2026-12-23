@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiCircleMoveTarget.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -25,6 +26,8 @@ protected:
     const float* mEndTimer_s{};
     // static_param at offset 0x80
     const bool* mIsAttCentral_s{};
+    bool _88 = false;
+    ksys::Timer mRadiusTimer;
 };
 
 }  // namespace uking::ai

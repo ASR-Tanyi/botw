@@ -31,6 +31,9 @@ protected:
     const float* mLostRange_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
+    f32 mLostTimer = 0.0f;
+    s32 mLostTimerMin = 0;
+    s32 mLostTimerMax = 0;
 };
 
 }  // namespace uking::ai

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -38,6 +39,9 @@ protected:
     const bool* mIsEnableOnLand_s{};
     // dynamic_param at offset 0x88
     sead::Vector3f* mTargetPos_d{};
+    ksys::Timer _90;
+    f32 mTerritoryRadius = 0.0f;
+    bool _a0 = false;
 };
 
 }  // namespace uking::ai

@@ -1,6 +1,11 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+
+namespace aal {
+class Shape;
+}  // namespace aal
 
 namespace uking::ai {
 
@@ -16,6 +21,8 @@ public:
     void loadParams_() override;
 
 protected:
+    aal::Shape* mSoundShape = nullptr;
+    xlink2::Handle _40;
 };
 
 }  // namespace uking::ai

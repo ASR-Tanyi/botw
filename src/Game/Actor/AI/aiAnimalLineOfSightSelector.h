@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -26,6 +27,9 @@ protected:
     const float* mGearUpRestrictionFrames_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
+    ksys::Timer mGearUpRestrictionTimer;
+    bool _6c = true;
+    s32 mGear = 0;
 };
 
 }  // namespace uking::ai

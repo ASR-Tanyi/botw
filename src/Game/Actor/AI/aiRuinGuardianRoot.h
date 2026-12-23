@@ -20,6 +20,7 @@ protected:
     const int* mSweepFrame_s{};
     // static_param at offset 0x40
     const float* mDropThreshold_s{};
+    s8 mSweepCount = 0;
 };
 
 }  // namespace uking::ai

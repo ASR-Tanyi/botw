@@ -22,6 +22,7 @@ public:
 protected:
     // static_param at offset 0x38
     const float* mScale_s{};
+    f32 mPrevScales[4];
 };
 
 }  // namespace uking::ai

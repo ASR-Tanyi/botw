@@ -20,6 +20,7 @@ protected:
     const float* mDistanceUntilUpdateTarget_s{};
     // dynamic_param at offset 0x40
     bool* mUpdateTarget_d{};
+    f32 mDistanceUntilUpdateTargetSq = -1.0f;
 };
 
 }  // namespace uking::ai

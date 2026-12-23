@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -24,6 +25,9 @@ protected:
     sead::Vector3f* mRailPos_d{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mRailDir_d{};
+    xlink2::Handle _58;
+    f32 mRailDist = 0.0f;
+    s32 _6c = 0;
 };
 
 }  // namespace uking::ai

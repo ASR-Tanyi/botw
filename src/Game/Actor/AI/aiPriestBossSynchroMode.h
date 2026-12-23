@@ -21,6 +21,7 @@ protected:
     int* mEquipWeaponBufIndex_a{};
     // aitree_variable at offset 0x48
     bool* mReturnFromBananaMode_a{};
+    s32 _50 = 0;
 };
 
 }  // namespace uking::ai

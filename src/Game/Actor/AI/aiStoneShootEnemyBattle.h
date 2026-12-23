@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiEnemyBattle.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,7 @@ public:
 protected:
     // static_param at offset 0x90
     sead::SafeString mShootItemName_s{};
+    ksys::act::BaseProcHandle mStoneHandle;
 };
 
 }  // namespace uking::ai

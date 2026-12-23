@@ -25,6 +25,7 @@ protected:
     float* mFramesStuckOnTerrain_a{};
     // aitree_variable at offset 0x98
     bool* mIsStuckOnTerrain_a{};
+    s32 mNumTimesStuck = 0;
 };
 
 }  // namespace uking::ai

@@ -15,6 +15,7 @@ public:
     void loadParams_() override;
 
 protected:
+    sead::Vector3f* mTargetPos_d = nullptr;
 };
 
 }  // namespace uking::ai

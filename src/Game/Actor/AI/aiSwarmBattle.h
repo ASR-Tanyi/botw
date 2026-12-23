@@ -23,6 +23,7 @@ protected:
     const float* mRiseFailedMoveDist_s{};
     // static_param at offset 0x48
     const float* mAttackIntervalIntensity_s{};
+    s32 mCounter = 0;
 };
 
 }  // namespace uking::ai

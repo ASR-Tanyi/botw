@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -53,6 +54,20 @@ protected:
     const bool* mIsCheckReachable_s{};
     // static_param at offset 0xc0
     const float* mNoMoveDist_s{};
+    f32 mBackTimer = 0.0f;
+    s32 mBackTimerMin = 0;
+    s32 mBackTimerMax = 0;
+    f32 mLeaveTimer = 0.0f;
+    s32 mLeaveTimerMin = 0;
+    s32 mLeaveTimerMax = 0;
+    f32 mStandbyTimer = 0.0f;
+    s32 mStandbyTimerMin = 0;
+    s32 mStandbyTimerMax = 0;
+    void* mRefPosVibrateChecker = nullptr;
+    void* mRefVelRotVibrateChecker = nullptr;
+    sead::Vector3f mTargetPos = sead::Vector3f::zero;
+    bool _10c = false;
+    bool _10d = false;
 };
 
 }  // namespace uking::ai

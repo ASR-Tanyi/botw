@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiAnimalRndMove.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -42,6 +44,17 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // aitree_variable at offset 0x100
     bool* mIsUseTerritory_a{};
+    sead::Vector3f mStartPos;
+    sead::Vector3f _114{0, 0, 0};
+    f32 _120;
+    f32 _124;
+    f32 _128;
+    f32 _12c = 1.0f;
+    ksys::Timer _130{150.0f, 150.0f};
+    ksys::Timer _13c;
+    f32 mShouldEscapeDistance = 0.0f;
+    s32 mNumTimesStuck = 0;
+    bool _150 = false;
 };
 
 }  // namespace uking::ai

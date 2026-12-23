@@ -19,6 +19,7 @@ public:
 protected:
     // static_param at offset 0x60
     const float* mDiveSandOffset_s{};
+    bool _68 = false;
 };
 
 }  // namespace uking::ai

@@ -24,6 +24,10 @@ protected:
     const bool* mUseChainAttack_s{};
     // dynamic_param at offset 0x50
     float* mKeepTargetRange_d{};
+    f32 mAttackInitiationRangeSq = -1.0f;
+    f32 mBarkChance = 0.0f;
+    void* _60 = nullptr;
+    u16 _68 = 0;
 };
 
 }  // namespace uking::ai

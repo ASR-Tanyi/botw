@@ -21,6 +21,8 @@ protected:
     const float* mCatchHeightH_s{};
     // static_param at offset 0x48
     const float* mEnableHeight_s{};
+    bool _50 = false;
+    bool _51 = false;
 };
 
 }  // namespace uking::ai

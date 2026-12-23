@@ -18,6 +18,7 @@ public:
 protected:
     // static_param at offset 0x38
     const bool* mIsCheckDelete_s{};
+    u8 _40 = 0;
 };
 
 }  // namespace uking::ai

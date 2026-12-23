@@ -23,6 +23,8 @@ protected:
     sead::Vector3f* mDestinationPos_a{};
     // aitree_variable at offset 0xc8
     sead::Vector3f* mFacePos_a{};
+    bool _d0 = false;
+    bool _d1 = false;
 };
 
 }  // namespace uking::ai

@@ -22,6 +22,8 @@ protected:
     const bool* mIsTrgOnly_s{};
     // static_param at offset 0x48
     const bool* mIsEnter_s{};
+    s32 mPrevLife = 0;
+    bool _54 = false;
 };
 
 }  // namespace uking::ai

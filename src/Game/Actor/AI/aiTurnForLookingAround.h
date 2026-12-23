@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -18,6 +19,8 @@ public:
 protected:
     // static_param at offset 0x38
     const float* mAngle_s{};
+    s32 mTurnCount = 0;
+    sead::Vector3f mStartDir;
 };
 
 }  // namespace uking::ai

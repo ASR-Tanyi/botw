@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiEnemyBattle.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
@@ -26,6 +27,9 @@ protected:
     const float* mOutScrnAtkOffset_s{};
     // static_param at offset 0xa8
     const float* mOutScrnAtkOffsetY_s{};
+    s32 mOutScreenAttackCount = 0;
+    bool _b4 = false;
+    sead::Vector3f mOutScreenAttackOffset;
 };
 
 }  // namespace uking::ai

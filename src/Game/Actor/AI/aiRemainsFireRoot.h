@@ -19,6 +19,10 @@ public:
 protected:
     // static_param at offset 0x50
     sead::SafeString mTargetBoneName_s{};
+    f32 _60;
+    s32 _64;
+    f32 _68;
+    s32 mCounter = 0;
 };
 
 }  // namespace uking::ai

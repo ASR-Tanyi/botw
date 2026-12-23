@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -31,6 +32,10 @@ protected:
     const float* mLeaveEndDist_s{};
     // static_param at offset 0x68
     const float* mBattleEndDist_s{};
+    f32 mBattleEndTimer = 0.0f;
+    s32 mBattleEndTimerMin = 0;
+    s32 mBattleEndTimerMax = 0;
+    sead::Vector3f mStartTargetPos;
 };
 
 }  // namespace uking::ai
