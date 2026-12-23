@@ -1,14 +1,132 @@
 target_sources(uking PRIVATE
   behaviorAcceptLSwordDamageDCCallback.cpp
   behaviorAcceptLSwordDamageDCCallback.h
+  behaviorActorFlagSetterAttensionNotice.cpp
+  behaviorActorFlagSetterAttensionNotice.h
+  behaviorAddRigidBodyToWorld.cpp
+  behaviorAddRigidBodyToWorld.h
+  behaviorAirWallCollisionSpecify.cpp
+  behaviorAirWallCollisionSpecify.h
+  behaviorAirWallMaterialSpecify.cpp
+  behaviorAirWallMaterialSpecify.h
+  behaviorAnimalAttack.cpp
+  behaviorAnimalAttack.h
+  behaviorAnimalCounterFlagOn.cpp
+  behaviorAnimalCounterFlagOn.h
+  behaviorAnimalNeckRotate.cpp
+  behaviorAnimalNeckRotate.h
+  behaviorAnimalUnitIgnoreStickXLimit.cpp
+  behaviorAnimalUnitIgnoreStickXLimit.h
+  behaviorAssassinBossBgmControl.cpp
+  behaviorAssassinBossBgmControl.h
+  behaviorAssassinBossBgmOnDelete.cpp
+  behaviorAssassinBossBgmOnDelete.h
+  behaviorAssassinBossBgmRegist.cpp
+  behaviorAssassinBossBgmRegist.h
+  behaviorAssassinBossBgmStop.cpp
+  behaviorAssassinBossBgmStop.h
+  behaviorAwarenessDarkAreaIgnore.cpp
+  behaviorAwarenessDarkAreaIgnore.h
+  behaviorAwarenessScale.cpp
+  behaviorAwarenessScale.h
+  behaviorAwarenessScaleByASEvent.cpp
+  behaviorAwarenessScaleByASEvent.h
+  behaviorBalloonBehavior.cpp
+  behaviorBalloonBehavior.h
+  behaviorBattleTensionUp.cpp
+  behaviorBattleTensionUp.h
+  behaviorBeastGanonBgmCtrl.cpp
+  behaviorBeastGanonBgmCtrl.h
+  behaviorBeastGanonBgmStop.cpp
+  behaviorBeastGanonBgmStop.h
+  behaviorBeastGanonLastBlowOffMes.cpp
+  behaviorBeastGanonLastBlowOffMes.h
+  behaviorBeastGanonWPPrincessShout.cpp
+  behaviorBeastGanonWPPrincessShout.h
+  behaviorBossBgm.cpp
+  behaviorBossBgm.h
+  behaviorBossBgmDamaged.cpp
+  behaviorBossBgmDamaged.h
+  behaviorBreakIceBlockAtAttackHit.cpp
+  behaviorBreakIceBlockAtAttackHit.h
+  behaviorCameraIndoorFlag.cpp
+  behaviorCameraIndoorFlag.h
+  behaviorCameraNotify2Sound.cpp
+  behaviorCameraNotify2Sound.h
+  behaviorCameraTalkFlag.cpp
+  behaviorCameraTalkFlag.h
+  behaviorCanRideAnimalTerror.cpp
+  behaviorCanRideAnimalTerror.h
+  behaviorCancelMessageSendToParts.cpp
+  behaviorCancelMessageSendToParts.h
   behaviorCancelMessageSendToPartsBase.cpp
   behaviorCancelMessageSendToPartsBase.h
+  behaviorCastleBarrierCollisionSpecify.cpp
+  behaviorCastleBarrierCollisionSpecify.h
+  behaviorChangeCharacterStandingOnFlag.cpp
+  behaviorChangeCharacterStandingOnFlag.h
+  behaviorChangeEnableNearTrigger.cpp
+  behaviorChangeEnableNearTrigger.h
+  behaviorChangeEnemyNoticeUIState.cpp
+  behaviorChangeEnemyNoticeUIState.h
+  behaviorCharacterControllerFormChange.cpp
+  behaviorCharacterControllerFormChange.h
+  behaviorClearFadeInCreate.cpp
+  behaviorClearFadeInCreate.h
+  behaviorCloseEye.cpp
+  behaviorCloseEye.h
+  behaviorConditionReset.cpp
+  behaviorConditionReset.h
+  behaviorCreateBgm.cpp
+  behaviorCreateBgm.h
+  behaviorCreateEasel.cpp
+  behaviorCreateEasel.h
   behaviorCreateEaselBase.cpp
   behaviorCreateEaselBase.h
   behaviorCreateEaselFromMapUnit.cpp
   behaviorCreateEaselFromMapUnit.h
+  behaviorCurseGanonBGMApplyLPF.cpp
+  behaviorCurseGanonBGMApplyLPF.h
+  behaviorCutGrass.cpp
+  behaviorCutGrass.h
+  behaviorDeleteConnectedCalcChild.cpp
+  behaviorDeleteConnectedCalcChild.h
+  behaviorDieEye.cpp
+  behaviorDieEye.h
+  behaviorDisableBoneController.cpp
+  behaviorDisableBoneController.h
+  behaviorDisableCloth.cpp
+  behaviorDisableCloth.h
+  behaviorDisableForbidJob.cpp
+  behaviorDisableForbidJob.h
+  behaviorDisableGiantArmorWeakPoint.cpp
+  behaviorDisableGiantArmorWeakPoint.h
+  behaviorDisableSkipCalcCloth.cpp
+  behaviorDisableSkipCalcCloth.h
+  behaviorDisableWeakPointActor.cpp
+  behaviorDisableWeakPointActor.h
+  behaviorElevatorBaseEmitPassingSe.cpp
+  behaviorElevatorBaseEmitPassingSe.h
+  behaviorEmitCreateDeleteEffect.cpp
+  behaviorEmitCreateDeleteEffect.h
+  behaviorEmitGanonHalfLifeDamageSe.cpp
+  behaviorEmitGanonHalfLifeDamageSe.h
+  behaviorEmitHalfLifeDamageSe.cpp
+  behaviorEmitHalfLifeDamageSe.h
+  behaviorEmitInterest.cpp
+  behaviorEmitInterest.h
+  behaviorEnemyFrontNeckRotate.cpp
+  behaviorEnemyFrontNeckRotate.h
+  behaviorEnemyGanonBgmStop.cpp
+  behaviorEnemyGanonBgmStop.h
+  behaviorEnemyKeepAnimeDriven.cpp
+  behaviorEnemyKeepAnimeDriven.h
   behaviorEnemyNeckRotate.cpp
   behaviorEnemyNeckRotate.h
+  behaviorEnemyNeckRotateToOffsetAng.cpp
+  behaviorEnemyNeckRotateToOffsetAng.h
+  behaviorEnemyNoticeMasqueradeFlagSetter.cpp
+  behaviorEnemyNoticeMasqueradeFlagSetter.h
   behaviorEyeBlink.cpp
   behaviorEyeBlink.h
   behaviorGuardFrontBarrier.cpp

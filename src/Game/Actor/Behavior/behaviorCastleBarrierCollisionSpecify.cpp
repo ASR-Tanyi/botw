@@ -1,0 +1,24 @@
+#include "Game/Actor/Behavior/behaviorCastleBarrierCollisionSpecify.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
+
+namespace uking::behavior {
+
+CastleBarrierCollisionSpecify::CastleBarrierCollisionSpecify(const InitArg& arg)
+    : ksys::act::ai::Behavior(arg) {}
+
+void CastleBarrierCollisionSpecify::setUpColBody(ksys::phys::RigidBody* body) {
+    body->setGroundHitMask(body->getContactLayer(), 0);
+}
+
+// FIXME: implement
+bool CastleBarrierCollisionSpecify::init_(sead::Heap* heap) {
+    return true;
+}
+
+// FIXME: implement
+void CastleBarrierCollisionSpecify::enter() {}
+
+// FIXME: implement
+void CastleBarrierCollisionSpecify::leave() {}
+
+}  // namespace uking::behavior
