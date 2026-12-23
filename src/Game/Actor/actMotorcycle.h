@@ -1,0 +1,28 @@
+#pragma once
+
+#include "Game/Actor/actDynamicActor.h"
+
+namespace uking::act {
+
+// TODO: incomplete
+class Motorcycle : public DynamicActor {
+    SEAD_RTTI_OVERRIDE(Motorcycle, DynamicActor)
+public:
+    explicit Motorcycle(const CreateArg& arg);
+    ~Motorcycle() override;
+
+    void showMaybe();
+    void fadeOutEngineSound();
+    void resetSounds();
+    void setRigidBodiesFixed();
+    void setRigidBodiesDynamic();
+    bool isFellOverMaybe();
+
+    bool isFixed() const { return mFlags.isOn(0x100000); }
+
+private:
+    /* 0xb90 */ u8 _b90[0xf88 - 0xb90];
+    /* 0xf88 */ sead::BitFlag<u64> mFlags;
+};
+
+}  // namespace uking::act

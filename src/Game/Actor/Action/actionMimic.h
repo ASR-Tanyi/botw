@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void updateMimicMaterialBlend();
 
     // static_param at offset 0x30
     const int* mMimicTime_s{};

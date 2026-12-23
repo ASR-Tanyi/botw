@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionMoveToTargetBase.h"
+#include "KingSystem/System/VFR.h"
 
 namespace uking::action {
 
@@ -26,6 +27,20 @@ void MoveToTargetBase::loadParams_() {
 
 void MoveToTargetBase::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+bool MoveToTargetBase::advancePosTowardTarget(sead::Vector3f* pos,
+                                              const sead::Vector3f& target_pos) {
+    const f32 step = getMoveSpeed() * ksys::VFR::instance()->getDeltaFrame();
+    sead::Vector3f dir = target_pos - *pos;
+    const f32 distance = dir.length();
+    if (distance <= step) {
+        pos->e = target_pos.e;
+        return true;
+    }
+    dir *= 1.0f / distance;
+    *pos += dir * step;
+    return false;
 }
 
 }  // namespace uking::action

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionMotorcycleWaitForEvent.h"
+#include "Game/Actor/actMotorcycle.h"
 
 namespace uking::action {
 
@@ -11,11 +12,19 @@ bool MotorcycleWaitForEvent::init_(sead::Heap* heap) {
 }
 
 void MotorcycleWaitForEvent::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mIsFixed = false;
+    auto* motorcycle = sead::DynamicCast<act::Motorcycle>(mActor);
+    if (motorcycle && !motorcycle->isFixed()) {
+        motorcycle->setRigidBodiesFixed();
+        mIsFixed = true;
+    }
 }
 
 void MotorcycleWaitForEvent::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (!mIsFixed)
+        return;
+    if (auto* motorcycle = sead::DynamicCast<act::Motorcycle>(mActor))
+        motorcycle->setRigidBodiesDynamic();
 }
 
 void MotorcycleWaitForEvent::loadParams_() {}

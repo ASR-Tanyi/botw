@@ -52,4 +52,11 @@ void MoveMainRidigBody::calc_() {
     ksys::act::ai::Action::calc_();
 }
 
+bool MoveMainRidigBody::isFinished() const {
+    if (Action::isFinished())
+        return true;
+    const sead::Vector3f target_pos = *mTargetPos_d + *mTargetPosOffset_s;
+    return (mActor->getMtx().getTranslation() - target_pos).length() < *mFinLength_s;
+}
+
 }  // namespace uking::action

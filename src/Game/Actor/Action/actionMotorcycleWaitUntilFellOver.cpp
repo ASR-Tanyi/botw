@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionMotorcycleWaitUntilFellOver.h"
+#include "Game/Actor/actMotorcycle.h"
 
 namespace uking::action {
 
@@ -25,6 +26,9 @@ void MotorcycleWaitUntilFellOver::loadParams_() {
 
 void MotorcycleWaitUntilFellOver::calc_() {
     MotorcycleWait::calc_();
+    auto* motorcycle = sead::DynamicCast<act::Motorcycle>(mActor);
+    if (motorcycle && motorcycle->isFellOverMaybe())
+        setFinished();
 }
 
 }  // namespace uking::action

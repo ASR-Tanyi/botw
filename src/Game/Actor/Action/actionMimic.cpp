@@ -8,6 +8,10 @@ Mimic::~Mimic() = default;
 
 void Mimic::enter_(ksys::act::ai::InlineParamPack* params) {
     StopBase::enter_(params);
+    *mIsStartResetMimicry_a = false;
+    mState = 0;
+    playAS(mMimicStartASName_s.cstr(), false, 0, 0, -1.0f);
+    mFlags.reset(Flag::Changeable);
 }
 
 void Mimic::leave_() {
@@ -27,6 +31,7 @@ void Mimic::loadParams_() {
 
 void Mimic::calc_() {
     StopBase::calc_();
+    updateMimicMaterialBlend();
 }
 
 }  // namespace uking::action

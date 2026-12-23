@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionMotorcycleDisappear.h"
+#include "Game/Actor/actMotorcycle.h"
+#include "KingSystem/XLink/xlinkHandles.h"
 
 namespace uking::action {
 
@@ -11,11 +13,18 @@ bool MotorcycleDisappear::init_(sead::Heap* heap) {
 }
 
 void MotorcycleDisappear::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    ksys::xlink::xlinkSearchAndEmit(mActor, mDisappearEffectName_d.cstr(),
+                                    ksys::xlink::LinkType::Both, nullptr);
+    if (auto* motorcycle = sead::DynamicCast<act::Motorcycle>(mActor))
+        motorcycle->fadeOutEngineSound();
+    mFramesMaybe = 0;
 }
 
 void MotorcycleDisappear::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (auto* motorcycle = sead::DynamicCast<act::Motorcycle>(mActor)) {
+        motorcycle->getActorFlags2().set(ksys::act::Actor::ActorFlag2::_20);
+        motorcycle->setWarpEffectValueMaybe(1.0f);
+    }
 }
 
 void MotorcycleDisappear::loadParams_() {

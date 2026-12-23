@@ -13,7 +13,13 @@ bool MoveHomePosBase::init_(sead::Heap* heap) {
 }
 
 void MoveHomePosBase::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    if (*mIsReturn_s) {
+        mEndOffset.e = sead::Vector3f::zero.e;
+        mStartOffset.set(*mDynMoveDis_d * sead::Vector3f::ey + mEndOffset);
+    } else {
+        mStartOffset.e = sead::Vector3f::zero.e;
+        mEndOffset.set(*mDynMoveDis_d * sead::Vector3f::ey + mStartOffset);
+    }
 }
 
 void MoveHomePosBase::leave_() {

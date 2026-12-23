@@ -1,4 +1,7 @@
 #include "Game/Actor/Action/actionMagneGearGrabbed.h"
+#include <math/seadMathCalcCommon.h>
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -11,7 +14,14 @@ bool MagneGearGrabbed::init_(sead::Heap* heap) {
 }
 
 void MagneGearGrabbed::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    _34 = false;
+    mTimer.reset(60.0f);
+    if (mMagneGearAcceptorStateMaybe) {
+        if (auto* body = mActor->getMainBody())
+            body->changeMotionType(ksys::phys::MotionType::Dynamic);
+        mMagneGearAcceptorStateMaybe = 0;
+    }
+    mFlags.set(Flag::Changeable);
 }
 
 void MagneGearGrabbed::leave_() {
@@ -23,7 +33,12 @@ void MagneGearGrabbed::loadParams_() {
 }
 
 void MagneGearGrabbed::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (!(mTimer.value <= sead::Mathf::epsilon()))
+        mTimer.update();
+    if (mTimer.value <= sead::Mathf::epsilon()) {
+        findNearestMagneGearAcceptor();
+        updateGrabbedTransform();
+    }
 }
 
 }  // namespace uking::action

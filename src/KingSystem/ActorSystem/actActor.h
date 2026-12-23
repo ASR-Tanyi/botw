@@ -191,6 +191,12 @@ public:
     const sead::Vector3f& getPreviousPos3() const { return mPreviousPos3; }
     f32 get490() const { return _490; }
     Schedule* getSchedule() const { return mSchedule; }
+    /// Gets the home matrix in world space. (This matters for actors that belong to a field body
+    /// group.)
+    void getHomeMtx(sead::Matrix34f* mtx) const;
+    const sead::Matrix34f& getHomeMtxLocal() const { return mHomeMtx; }
+    void setModelDrawDisabled(bool disabled);
+    void setWarpEffectValueMaybe(f32 value);
     gsys::Model* getModel() const { return mModel; }
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }

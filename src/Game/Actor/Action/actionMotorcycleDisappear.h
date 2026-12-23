@@ -22,7 +22,7 @@ protected:
     const float* mModelWarpEffectFrames_s{};
     // dynamic_param at offset 0x28
     sead::SafeString mDisappearEffectName_d{};
-    f32 _38 = 0;
+    f32 mFramesMaybe = 0;
 };
 
 }  // namespace uking::action

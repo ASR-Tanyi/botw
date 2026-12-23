@@ -3,6 +3,7 @@
 #include <xlink2/xlink2HandleELink.h>
 #include <xlink2/xlink2HandleSLink.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/XLink/xlinkHandles.h"
 
 namespace uking::action {
 
@@ -21,8 +22,7 @@ protected:
     void calc_() override;
 
     bool _1c = false;
-    xlink2::HandleELink _20;
-    xlink2::HandleSLink _30;
+    ksys::xlink::Handles mXLinkHandles{};
 };
 
 }  // namespace uking::action

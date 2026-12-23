@@ -1,6 +1,11 @@
 #pragma once
 
+#include <xlink2/xlink2HandleSLink.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+
+namespace ksys::phys {
+class Constraint;
+}
 
 namespace uking::action {
 
@@ -18,12 +23,12 @@ public:
 protected:
     void calc_() override;
 
-    void* _20{};
-    void* _28{};
-    void* _30{};
-    void* _38{};
-    void* _40{};
-    void* _48{};
+    ksys::phys::Constraint* mHingeConstraint{};
+    ksys::phys::Constraint* mEmbedConstraint1{};
+    ksys::phys::Constraint* mEmbedConstraint2{};
+    ksys::phys::Constraint* mEmbedConstraint3{};
+    ksys::phys::Constraint* mEmbedConstraint4{};
+    xlink2::HandleSLink* mRollSoundHandle{};
 };
 
 }  // namespace uking::action

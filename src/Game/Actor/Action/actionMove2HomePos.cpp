@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionMove2HomePos.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::action {
 
@@ -29,6 +30,12 @@ void Move2HomePos::loadParams_() {
 
 void Move2HomePos::calc_() {
     MoveHomePosBase::calc_();
+}
+
+bool Move2HomePos::handleMessage_(const ksys::Message& message) {
+    if (message.getType() == ksys::MessageType(0x2000001))
+        mVibHandleMaybe = *static_cast<s32*>(message.getUserData());
+    return true;
 }
 
 }  // namespace uking::action

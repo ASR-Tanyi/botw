@@ -14,6 +14,15 @@ bool MoveToTargetDir::init_(sead::Heap* heap) {
 
 void MoveToTargetDir::enter_(ksys::act::ai::InlineParamPack* params) {
     MoveToTargetBase::enter_(params);
+    if (auto* body = mActor->getMainBody())
+        body->changeMotionType(ksys::phys::MotionType::Keyframed);
+    mTargetPos = *mDynTargetPos_d;
+}
+
+bool MoveToTargetDir::advancePosTowardTarget(sead::Vector3f* pos,
+                                             const sead::Vector3f& target_pos) {
+    MoveToTargetBase::advancePosTowardTarget(pos, target_pos);
+    return false;
 }
 
 void MoveToTargetDir::leave_() {

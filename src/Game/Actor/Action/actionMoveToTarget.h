@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    f32 getMoveSpeed() const override { return *mRailMoveSpeed_m; }
 
     // map_unit_param at offset 0x40
     const float* mRailMoveSpeed_m{};

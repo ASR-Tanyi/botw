@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionMoveToHomeMtx.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -25,7 +27,19 @@ void MoveToHomeMtx::loadParams_() {
 }
 
 void MoveToHomeMtx::calc_() {
-    ksys::act::ai::Action::calc_();
+    auto* actor = mActor;
+    if (auto* body = actor->getMainBody()) {
+        sead::Matrix34f mtx;
+        if (*mToHomeMtxLocal_s)
+            mtx = actor->getHomeMtxLocal();
+        else
+            actor->getHomeMtx(&mtx);
+        body->changePositionAndRotation(mtx, sead::Mathf::epsilon());
+    }
+    if (*mDisableModelDraw_s)
+        actor->setModelDrawDisabled(true);
+    if (*mSetEnd_s)
+        setFinished();
 }
 
 }  // namespace uking::action

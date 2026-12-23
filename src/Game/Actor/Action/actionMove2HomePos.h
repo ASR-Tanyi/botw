@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    bool handleMessage_(const ksys::Message& message) override;
 
     // static_param at offset 0x50
     const sead::Vector3f* mVibDirection_s{};
@@ -29,7 +30,7 @@ protected:
     const float* mVibRange_s{};
     // static_param at offset 0x70
     const bool* mIsVibration_s{};
-    s32 _78 = -1;
+    s32 mVibHandleMaybe = -1;
 };
 
 }  // namespace uking::action

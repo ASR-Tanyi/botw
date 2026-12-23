@@ -67,6 +67,7 @@ target_sources(uking PRIVATE
   actMessageReceiverBase.h
   actMessageSender.cpp
   actMessageSender.h
+  actMotorcycle.h
   actNPC.h
   actPlayerCreateMgr.cpp
   actPlayerCreateMgr.h

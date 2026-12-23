@@ -24,7 +24,7 @@ protected:
     const float* mModelWarpEffectFrames_s{};
     // static_param at offset 0x30
     const float* mEndFrames_s{};
-    f32 _38 = 0;
+    f32 mFramesMaybe = 0;
 };
 
 }  // namespace uking::action

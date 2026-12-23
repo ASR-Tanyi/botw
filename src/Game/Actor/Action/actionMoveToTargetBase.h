@@ -18,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool advancePosTowardTarget(sead::Vector3f* pos, const sead::Vector3f& target_pos);
+    virtual f32 getMoveSpeed() const = 0;
 
     // dynamic_param at offset 0x20
     sead::Vector3f* mDynTargetPos_d{};

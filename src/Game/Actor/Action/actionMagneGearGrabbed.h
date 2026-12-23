@@ -19,8 +19,10 @@ public:
 
 protected:
     void calc_() override;
+    void findNearestMagneGearAcceptor();
+    void updateGrabbedTransform();
 
-    s32 _1c = 0;
+    s32 mMagneGearAcceptorStateMaybe = 0;
     // static_param at offset 0x20
     const float* mConnectDistance_s{};
     ksys::Timer mTimer;
