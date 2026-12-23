@@ -46761,11 +46761,11 @@ Address,Quality,Size,Name
 0x000000710072c7a0,U,000604,uking::act::findNearestRailPointMaybe
 0x000000710072c9fc,U,000380,uking::act::canReturnAlongPlacementRail
 0x000000710072cb78,U,000092,uking::act::checkNavMeshLineOfSightToTarget
-0x000000710072cbd4,U,000436,uking::act::removeMtx34Scale
+0x000000710072cbd4,O,000436,_ZN5uking3act16removeMtx34ScaleEPN4sead8Matrix34IfEERKS3_
 0x000000710072cd88,U,000452,uking::act::calcJumpSpeedAndTimeForHeight
-0x000000710072cf4c,U,000284,uking::act::calcJumpFrameCountAndHorizontalSpeed
-0x000000710072d068,U,000112,uking::act::calcJumpSpeedForHeightMaybe
-0x000000710072d0d8,U,000160,uking::act::calcJumpDurationForHeight
+0x000000710072cf4c,O,000284,_ZN5uking3act36calcJumpFrameCountAndHorizontalSpeedEPfS1_RKN4sead7Vector3IfEES6_S6_f
+0x000000710072d068,O,000112,_ZN5uking3act22calcJumpSpeedForHeightERKN4sead7Vector3IfEEf
+0x000000710072d0d8,O,000160,_ZN5uking3act25calcJumpDurationForHeightERKN4sead7Vector3IfEEf
 0x000000710072d178,U,000460,uking::act::calcProjectileLaunchAngles
 0x000000710072d344,U,000504,uking::act::calcProjectileLaunchVelocity
 0x000000710072d53c,U,000204,uking::act::getGiantArmorSlotRigidBodyName
@@ -46780,7 +46780,7 @@ Address,Quality,Size,Name
 0x000000710072dc54,U,000004,
 0x000000710072dc58,U,000068,uking::act::getActorGravityFactor
 0x000000710072dc9c,U,000096,uking::act::setActorGravityFactor
-0x000000710072dcfc,U,000188,uking::act::isHorizontalDirWithinAngle
+0x000000710072dcfc,O,000188,_ZN5uking3act26isHorizontalDirWithinAngleERKN4sead7Vector3IfEES5_S5_f
 0x000000710072ddb8,U,000312,uking::act::isPosInMtxFrontConeHorizontal
 0x000000710072def0,U,000432,uking::act::isPosInConeAndUnobstructed
 0x000000710072e0a0,U,000180,uking::act::isPosInConeAndNavReachableMaybe

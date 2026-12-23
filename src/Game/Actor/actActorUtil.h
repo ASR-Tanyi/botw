@@ -37,4 +37,24 @@ bool getTerrainMaterialNearPos(s32* material, const sead::Vector3f& pos, f32 max
 /// @return 0 if there is no water at the specified position.
 s32 getWaterHeight(f32* height, const sead::Vector3f& pos);
 
+/// Copies a matrix with the scale removed from its rotation part.
+void removeMtx34Scale(sead::Matrix34f* out, const sead::Matrix34f& mtx);
+
+/// Simulates a jump frame by frame.
+/// @param speed [out] Horizontal speed that is required to reach the target
+/// @param frame_count [out] Number of frames until the target height is reached
+/// @param jump_speed Initial vertical speed
+/// @return false if the jump is not high enough to reach the target.
+bool calcJumpFrameCountAndHorizontalSpeed(f32* speed, f32* frame_count, const sead::Vector3f& pos,
+                                          const sead::Vector3f& target,
+                                          const sead::Vector3f& gravity, f32 jump_speed);
+/// Returns the initial speed that is required to jump to the specified height.
+f32 calcJumpSpeedForHeight(const sead::Vector3f& gravity, f32 height);
+/// Returns how long it takes to jump to the specified height and to fall back down.
+f32 calcJumpDurationForHeight(const sead::Vector3f& gravity, f32 height);
+
+/// Checks whether the horizontal direction from `from` to `to` is within `angle` of `dir`.
+bool isHorizontalDirWithinAngle(const sead::Vector3f& to, const sead::Vector3f& from,
+                                const sead::Vector3f& dir, f32 angle);
+
 }  // namespace uking::act

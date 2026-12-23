@@ -172,4 +172,64 @@ s32 getWaterHeight(f32* height, const sead::Vector3f& pos) {
     return ksys::tera::calcWaterHeight(height, {pos.x, pos.z}, scene);
 }
 
+void removeMtx34Scale(sead::Matrix34f* out, const sead::Matrix34f& mtx) {
+    for (s32 i = 0; i < 3; ++i) {
+        sead::Vector3f base;
+        mtx.getBase(base, i);
+        base.normalize();
+        out->setBase(i, base);
+    }
+    out->setTranslation(mtx.getTranslation());
+}
+
+bool calcJumpFrameCountAndHorizontalSpeed(f32* speed, f32* frame_count, const sead::Vector3f& pos,
+                                          const sead::Vector3f& target,
+                                          const sead::Vector3f& gravity, f32 jump_speed) {
+    const f32 gravity_accel = gravity.length();
+    const f32 distance = sead::Vector2f(target.x - pos.x, target.z - pos.z).length();
+
+    f32 y = pos.y;
+    *frame_count = 0.0f;
+
+    while (jump_speed > 0.0f) {
+        y += jump_speed;
+        jump_speed -= gravity_accel;
+        *frame_count += 1.0f;
+    }
+
+    if (target.y >= y) {
+        *speed = distance / *frame_count;
+        return false;
+    }
+
+    while (y > target.y) {
+        *frame_count += 1.0f;
+        y += jump_speed;
+        jump_speed -= gravity_accel;
+    }
+
+    *speed = distance / *frame_count;
+    return true;
+}
+
+f32 calcJumpSpeedForHeight(const sead::Vector3f& gravity, f32 height) {
+    return sead::Mathf::sqrt(2.0f * gravity.length() * height);
+}
+
+f32 calcJumpDurationForHeight(const sead::Vector3f& gravity, f32 height) {
+    const f32 gravity_accel = gravity.length();
+    if (sead::Mathf::equalsEpsilon(gravity_accel, 0.0f))
+        return sead::Mathf::infinity();
+    return sead::Mathf::sqrt(height * 8.0f / gravity_accel);
+}
+
+bool isHorizontalDirWithinAngle(const sead::Vector3f& to, const sead::Vector3f& from,
+                                const sead::Vector3f& dir, f32 angle) {
+    sead::Vector3f diff = to;
+    diff -= from;
+    diff.y = 0.0f;
+    diff.normalize();
+    return diff.dot(dir) >= sead::Mathf::cos(angle);
+}
+
 }  // namespace uking::act
