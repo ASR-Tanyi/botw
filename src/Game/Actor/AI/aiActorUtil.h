@@ -5,6 +5,7 @@
 
 namespace ksys::act {
 class Actor;
+class DamageCallback;
 }  // namespace ksys::act
 
 namespace uking::ai {
@@ -24,5 +25,10 @@ void resumeActorBoneControl(ksys::act::Actor* actor);
 
 void drawWeapon(ksys::act::Actor* actor, s32 weapon_idx);
 void deleteActorAndDropForGetMaybe(ksys::act::Actor* actor);
+
+void emitNoise(ksys::act::Actor* actor, f32 level, s32 type, bool is_shock);
+
+bool addDamageCallback(ksys::act::Actor* actor, s32 timing, ksys::act::DamageCallback* callback);
+bool removeDamageCallback(ksys::act::Actor* actor, ksys::act::DamageCallback* callback);
 
 }  // namespace uking::ai

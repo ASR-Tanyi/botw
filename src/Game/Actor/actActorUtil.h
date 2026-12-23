@@ -173,6 +173,7 @@ void removeAtkBodyFromWorldByName(ksys::act::Actor* actor, const sead::SafeStrin
 void removeAtkRigidBodiesFromWorld(ksys::act::Actor* actor);
 void reduceAngularVelocityByRatio(ksys::act::Actor* actor, f32 ratio);
 bool isBgGroundHit(ksys::act::Actor* actor, bool x);
+bool hasSteepContact(ksys::act::Actor* actor, bool x);
 
 void dampCharacterControllerAngularVelocity(ksys::phys::CharacterController* controller, f32 ratio);
 void dampRigidBodyAngularVelocity(ksys::phys::RigidBody* body, f32 ratio);
