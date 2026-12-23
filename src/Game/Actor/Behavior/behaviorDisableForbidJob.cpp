@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorDisableForbidJob.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -10,13 +11,15 @@ bool DisableForbidJob::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void DisableForbidJob::enter() {}
+void DisableForbidJob::enter() {
+    mActor->setFlag(ksys::act::Actor::ActorFlag::_2d, true);
+}
 
 void DisableForbidJob::calc() {}
 
-// FIXME: implement
-void DisableForbidJob::leave() {}
+void DisableForbidJob::leave() {
+    mActor->setFlag(ksys::act::Actor::ActorFlag::_2d, false);
+}
 
 void DisableForbidJob::loadParams() {}
 

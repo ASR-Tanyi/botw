@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorSwarmPatternBeeAttack.h"
+#include "Game/Actor/actSwarm.h"
 
 namespace uking::behavior {
 
@@ -27,9 +28,9 @@ void SwarmPatternBeeAttack::loadParams() {
     getStaticParam(&mWidth_s, "Width");
 }
 
-// FIXME: implement
 void SwarmPatternBeeAttack::setSwarmPattern(uking::act::Swarm* swarm, f32 speed) {
-    SwarmPatternBase::setSwarmPattern(swarm, speed);
+    swarm->getPattern().type = 7;
+    NoisySwarmPattern::setSwarmPattern(swarm, speed);
 }
 
 }  // namespace uking::behavior

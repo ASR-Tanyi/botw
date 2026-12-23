@@ -12,8 +12,8 @@ public:
 
     bool init_(sead::Heap* heap) override;
     void enter() override;
-    void setASForBurnState();
-    void calcNextState();
+    void setASForBurnState(s32 state);
+    s32 calcNextState();
     void calc() override;
     void leave() override;
     void loadParams() override;

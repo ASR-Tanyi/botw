@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorNoisySwarmPattern.h"
+#include "Game/Actor/actSwarm.h"
 
 namespace uking::behavior {
 
@@ -27,9 +28,11 @@ void NoisySwarmPattern::loadParams() {
     getStaticParam(&mNoiseMax_s, "NoiseMax");
 }
 
-// FIXME: implement
 void NoisySwarmPattern::setSwarmPattern(uking::act::Swarm* swarm, f32 speed) {
-    SwarmPatternBase::setSwarmPattern(swarm, speed);
+    auto& pattern = swarm->getPattern();
+    pattern._8 = 3;
+    pattern.speed = speed;
+    pattern.noise = *mNoiseMax_s;
 }
 
 }  // namespace uking::behavior

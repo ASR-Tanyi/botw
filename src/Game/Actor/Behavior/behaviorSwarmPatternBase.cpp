@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorSwarmPatternBase.h"
+#include "Game/Actor/actSwarm.h"
 
 namespace uking::behavior {
 
@@ -25,7 +26,11 @@ void SwarmPatternBase::loadParams() {
     getStaticParam(&mIsAutoMove_s, "IsAutoMove");
 }
 
-// FIXME: implement
-void SwarmPatternBase::setSwarmPattern(uking::act::Swarm* swarm, f32 speed) {}
+void SwarmPatternBase::setSwarmPattern(uking::act::Swarm* swarm, f32 speed) {
+    auto& pattern = swarm->getPattern();
+    pattern._8 = 2;
+    pattern.type = 3;
+    pattern.speed = speed;
+}
 
 }  // namespace uking::behavior

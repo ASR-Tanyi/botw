@@ -30,7 +30,7 @@ protected:
     sead::SafeString mAttackRigidName_s{};
     f32 _80 = 0.0f;
     f32 _84 = 0.0f;
-    s32 _88 = 0;
+    f32 _88 = 0.0f;
     s32 _8c = 0;
     bool _90 = false;
 };

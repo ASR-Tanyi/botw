@@ -9,13 +9,13 @@ class NoSensorNoiseBase : public ksys::act::ai::Behavior {
 public:
     explicit NoSensorNoiseBase(const InitArg& arg);
 
-    virtual f32 getNoiseLevel() const { return *mNoiseValue_s; }
     void loadParams() override;
     void calc() override;
     void leave() override;
     void stopNoise();
     void startNoise();
     void enter() override { mIsNoiseEnabled = false; }
+    virtual f32 getNoiseLevel() const { return *mNoiseValue_s; }
 
 protected:
     const f32* mNoiseValue_s{};

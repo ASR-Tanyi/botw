@@ -10,14 +10,16 @@ bool CurseGanonBGMApplyLPF::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void CurseGanonBGMApplyLPF::enter() {}
+void CurseGanonBGMApplyLPF::enter() {
+    _30 = nullptr;
+}
 
 // FIXME: implement
 void CurseGanonBGMApplyLPF::calc() {}
 
-// FIXME: implement
-void CurseGanonBGMApplyLPF::leave() {}
+void CurseGanonBGMApplyLPF::leave() {
+    _30 = nullptr;
+}
 
 void CurseGanonBGMApplyLPF::loadParams() {
     getStaticParam(&mLPF_s, "LPF");

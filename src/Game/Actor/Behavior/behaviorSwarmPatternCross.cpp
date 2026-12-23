@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorSwarmPatternCross.h"
+#include "Game/Actor/actSwarm.h"
 
 namespace uking::behavior {
 
@@ -26,9 +27,9 @@ void SwarmPatternCross::loadParams() {
     getStaticParam(&mWidth_s, "Width");
 }
 
-// FIXME: implement
 void SwarmPatternCross::setSwarmPattern(uking::act::Swarm* swarm, f32 speed) {
-    SwarmPatternBase::setSwarmPattern(swarm, speed);
+    swarm->getPattern().type = 5;
+    NoisySwarmPattern::setSwarmPattern(swarm, speed);
 }
 
 }  // namespace uking::behavior

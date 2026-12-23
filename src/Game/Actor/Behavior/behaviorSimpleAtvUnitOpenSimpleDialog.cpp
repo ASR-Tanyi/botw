@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorSimpleAtvUnitOpenSimpleDialog.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::behavior {
 
@@ -17,11 +18,20 @@ bool SimpleAtvUnitOpenSimpleDialog::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void SimpleAtvUnitOpenSimpleDialog::enter() {}
+void SimpleAtvUnitOpenSimpleDialog::enter() {
+    if (!_85)
+        startDialogTimer();
+}
 
-// FIXME: implement
-void SimpleAtvUnitOpenSimpleDialog::calc() {}
+void SimpleAtvUnitOpenSimpleDialog::calc() {
+    if (shouldSuppressDialog() || _85 || _84)
+        return;
+
+    if (mTimer > 0.0f)
+        ksys::Timer::update(&mTimer, -1.0f);
+    else
+        openDialog();
+}
 
 // FIXME: implement
 void SimpleAtvUnitOpenSimpleDialog::openDialog() {}
@@ -39,7 +49,14 @@ void SimpleAtvUnitOpenSimpleDialog::loadParams() {
     getAITreeVariable(&mSimpleDialogUnit_a, "SimpleDialogUnit");
 }
 
-// FIXME: implement
-void SimpleAtvUnitOpenSimpleDialog::startDialogTimer() {}
+void SimpleAtvUnitOpenSimpleDialog::startDialogTimer() {
+    _84 = false;
+    f32 timer = 0.0f;
+    if (*mDelayTimer_s > 0)
+        timer = *mDelayTimer_s;
+    else if (!shouldSuppressDialog())
+        openDialog();
+    mTimer = timer;
+}
 
 }  // namespace uking::behavior

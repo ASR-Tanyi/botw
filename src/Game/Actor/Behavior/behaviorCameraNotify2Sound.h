@@ -16,7 +16,7 @@ public:
 
 protected:
     const s32* mCameraStateNotify2Sound_s{};
-    bool _30{};
+    u8 _30 = 0;
 };
 KSYS_CHECK_SIZE_NX150(CameraNotify2Sound, 0x38);
 

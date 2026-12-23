@@ -11,8 +11,11 @@ bool PlayerSlipXLinkEventBehavior::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void PlayerSlipXLinkEventBehavior::enter() {}
+void PlayerSlipXLinkEventBehavior::enter() {
+    _48 = 0.0f;
+    _4c = 0;
+    _51 = false;
+}
 
 // FIXME: implement
 void PlayerSlipXLinkEventBehavior::calc() {}

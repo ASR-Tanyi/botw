@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorActorFlagSetterAttensionNotice.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -11,8 +12,22 @@ bool ActorFlagSetterAttensionNotice::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void ActorFlagSetterAttensionNotice::enter() {}
+void ActorFlagSetterAttensionNotice::enter() {
+    using Flag = ksys::act::Actor::ActorFlag2;
+    switch (*mMode_s) {
+    case 0:
+        mActor->getActorFlags2().change(Flag::_1000000, *mSetValue_s);
+        break;
+    case 2:
+        mActor->getActorFlags2().change(Flag::_1000000, *mSetValue_s);
+        [[fallthrough]];
+    case 1:
+        mActor->getActorFlags2().change(Flag::_2000000, *mSetValue_s);
+        break;
+    default:
+        break;
+    }
+}
 
 void ActorFlagSetterAttensionNotice::calc() {}
 

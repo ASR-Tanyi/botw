@@ -1,6 +1,7 @@
 #pragma once
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include <prim/seadBitFlag.h>
 #include "KingSystem/Physics/physDefines.h"
 
 namespace ksys::phys {
@@ -25,6 +26,7 @@ public:
     f32 getGravityFactor() const { return mGravityFactor; }
     // 0x0000007100f5eeb8
     void setGravityFactor(f32 factor);
+    sead::BitFlag32& getFlags118() { return _118; }
 
 private:
     // TODO: incomplete
@@ -33,6 +35,7 @@ private:
     u8 _7c[0x110 - 0x7c];
     f32 mGravityFactor;
     u16 mFlags;
+    sead::BitFlag32 _118;
 };
 
 }  // namespace ksys::phys

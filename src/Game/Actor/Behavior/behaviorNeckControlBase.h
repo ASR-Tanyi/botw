@@ -11,12 +11,12 @@ public:
     explicit NeckControlBase(const InitArg& arg);
     ~NeckControlBase() override;
 
-    virtual bool shouldStopLookAt() { return false; }
     bool init_(sead::Heap* heap) override;
     void enter() override;
     void calc() override;
     void leave() override;
     void loadParams() override;
+    virtual bool shouldStopLookAt() { return false; }
     virtual void calcLookAtPos(sead::Vector3f* pos) {}
 
 protected:

@@ -10,8 +10,8 @@ void CastleBarrierCollisionSpecify::setUpColBody(ksys::phys::RigidBody* body) {
     body->setGroundHitMask(body->getContactLayer(), 0);
 }
 
-// FIXME: implement
 bool CastleBarrierCollisionSpecify::init_(sead::Heap* heap) {
+    mColBodySetup.bind(this, &CastleBarrierCollisionSpecify::setUpColBody);
     return true;
 }
 

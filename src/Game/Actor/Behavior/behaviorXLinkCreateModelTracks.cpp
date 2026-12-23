@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorXLinkCreateModelTracks.h"
+#include <gsys/gsysModel.h>
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -10,8 +12,10 @@ bool XLinkCreateModelTracks::init_(sead::Heap* heap) {
     return XLinkCreateBase::init_(heap);
 }
 
-// FIXME: implement
-void XLinkCreateModelTracks::enter() {}
+void XLinkCreateModelTracks::enter() {
+    getXLinkEndPos(&_78);
+    XLinkCreateBase::enter();
+}
 
 void XLinkCreateModelTracks::calc() {
     XLinkCreateBase::calc();
@@ -25,10 +29,15 @@ void XLinkCreateModelTracks::loadParams() {
     XLinkCreateBase::loadParams();
 }
 
-// FIXME: implement
-void XLinkCreateModelTracks::getXLinkEndPos(sead::Vector3f* pos) {}
+void XLinkCreateModelTracks::getXLinkEndPos(sead::Vector3f* pos) {
+    if (auto* model = mActor->getModel())
+        model->getMatrix().getTranslation(*pos);
+    else
+        mActor->getMtx().getTranslation(*pos);
+}
 
-// FIXME: implement
-void XLinkCreateModelTracks::getXLinkStartPos(sead::Vector3f* pos) {}
+void XLinkCreateModelTracks::getXLinkStartPos(sead::Vector3f* pos) {
+    *pos = _78;
+}
 
 }  // namespace uking::behavior

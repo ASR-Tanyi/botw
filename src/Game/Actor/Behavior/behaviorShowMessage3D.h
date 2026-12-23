@@ -13,8 +13,8 @@ public:
 
     void enter() override;
     void calc() override;
-    virtual void buildMessageLabel(sead::BufferedSafeString* label);
     void loadParams() override;
+    virtual void buildMessageLabel(sead::BufferedSafeString* label);
 
 protected:
     const s32* mDelayFrame_s{};

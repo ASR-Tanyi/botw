@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorAnimalAttack.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::behavior {
 
@@ -21,8 +23,11 @@ void AnimalAttack::calc() {
 // FIXME: implement
 void AnimalAttack::updateAttackBodyByASEvent() {}
 
-// FIXME: implement
-void AnimalAttack::leave() {}
+void AnimalAttack::leave() {
+    if (mBody)
+        mBody->disableContactLayer(ksys::phys::ContactLayer::EntityPlayer);
+    uking::act::removeAtkBodyFromWorldByName(mActor, mAtkRigidName_s);
+}
 
 void AnimalAttack::loadParams() {
     getStaticParam(&mIsUseASEventAtCollision_s, "IsUseASEventAtCollision");

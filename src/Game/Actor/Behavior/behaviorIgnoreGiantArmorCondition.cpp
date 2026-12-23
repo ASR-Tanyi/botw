@@ -11,13 +11,15 @@ bool IgnoreGiantArmorCondition::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void IgnoreGiantArmorCondition::enter() {}
+void IgnoreGiantArmorCondition::enter() {
+    *mIgnoreGiantArmorCondition_a = true;
+}
 
 void IgnoreGiantArmorCondition::calc() {}
 
-// FIXME: implement
-void IgnoreGiantArmorCondition::leave() {}
+void IgnoreGiantArmorCondition::leave() {
+    *mIgnoreGiantArmorCondition_a = false;
+}
 
 void IgnoreGiantArmorCondition::loadParams() {
     getAITreeVariable(&mIgnoreGiantArmorCondition_a, "IgnoreGiantArmorCondition");

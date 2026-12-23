@@ -10,13 +10,15 @@ bool SealNoPlayerNotice::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void SealNoPlayerNotice::enter() {}
+void SealNoPlayerNotice::enter() {
+    ++*mSealNoPlayerAwnRequestCount_a;
+}
 
 void SealNoPlayerNotice::calc() {}
 
-// FIXME: implement
-void SealNoPlayerNotice::leave() {}
+void SealNoPlayerNotice::leave() {
+    --*mSealNoPlayerAwnRequestCount_a;
+}
 
 void SealNoPlayerNotice::loadParams() {
     getAITreeVariable(&mSealNoPlayerAwnRequestCount_a, "SealNoPlayerAwnRequestCount");

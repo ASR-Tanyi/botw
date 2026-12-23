@@ -6,8 +6,8 @@ BeastGanonBgmCtrl::BeastGanonBgmCtrl(const InitArg& arg) : ksys::act::ai::Behavi
 
 BeastGanonBgmCtrl::~BeastGanonBgmCtrl() = default;
 
-// FIXME: implement
 bool BeastGanonBgmCtrl::init_(sead::Heap* heap) {
+    _30 = false;
     return true;
 }
 

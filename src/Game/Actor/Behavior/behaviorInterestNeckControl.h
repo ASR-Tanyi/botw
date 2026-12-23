@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiBehavior.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::behavior {
 
@@ -18,16 +19,12 @@ public:
 
 protected:
     const bool* mIgnorePlayerByTimePass_s{};
-    s32 _30 = 0;
-    s32 _34 = 0;
+    f32 mIgnorePlayerTime = 0.0f;
+    f32 mCancelIgnorePlayerTime = 0.0f;
     f32 _38 = -1.0f;
     s32 _3c = 0;
-    s32 _40 = 0;
-    s32 _44 = 0;
-    f32 _48 = 0.0f;
-    f32 _4c = 0.0f;
-    f32 _50 = 0.0f;
-    s32 _54 = 0;
+    ksys::Timer mIgnorePlayerTimer;
+    ksys::Timer mCancelIgnorePlayerTimer;
 };
 KSYS_CHECK_SIZE_NX150(InterestNeckControl, 0x58);
 

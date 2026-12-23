@@ -38,6 +38,7 @@ target_sources(uking PRIVATE
   actPlayerCreateTrace.h
   actPlayerCreateUtils.cpp
   actPlayerCreateUtils.h
+  actSwarm.h
   actWaterExitReactionState.h
   actWeapon.cpp
   actWeapon.h

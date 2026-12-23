@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorGreatGoddesStatueLightEffect.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/GameData/gdtManager.h"
 
 namespace uking::behavior {
 
@@ -13,8 +15,12 @@ bool GreatGoddesStatueLightEffect::init_(sead::Heap* heap) {
 
 void GreatGoddesStatueLightEffect::enter() {}
 
-// FIXME: implement
-void GreatGoddesStatueLightEffect::calc() {}
+void GreatGoddesStatueLightEffect::calc() {
+    auto* gdm = ksys::gdt::Manager::instance();
+    bool value = false;
+    if (gdm && gdm->getParamBypassPerm().get().getBool(&value, mFlagName_s) && value)
+        mActor->xlinkEventOn(25, 1, false);
+}
 
 void GreatGoddesStatueLightEffect::leave() {}
 

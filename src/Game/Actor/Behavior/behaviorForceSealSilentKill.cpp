@@ -10,13 +10,15 @@ bool ForceSealSilentKill::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void ForceSealSilentKill::enter() {}
+void ForceSealSilentKill::enter() {
+    ++*mForceSealSilentKillCount_a;
+}
 
 void ForceSealSilentKill::calc() {}
 
-// FIXME: implement
-void ForceSealSilentKill::leave() {}
+void ForceSealSilentKill::leave() {
+    --*mForceSealSilentKillCount_a;
+}
 
 void ForceSealSilentKill::loadParams() {
     getAITreeVariable(&mForceSealSilentKillCount_a, "ForceSealSilentKillCount");

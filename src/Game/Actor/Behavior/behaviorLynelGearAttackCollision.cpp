@@ -11,8 +11,13 @@ bool LynelGearAttackCollision::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void LynelGearAttackCollision::enter() {}
+void LynelGearAttackCollision::enter() {
+    _80 = 0.0f;
+    _84 = 20.0f;
+    _88 = -1.0f;
+    _8c = 0;
+    _90 = false;
+}
 
 // FIXME: implement
 void LynelGearAttackCollision::calc() {}

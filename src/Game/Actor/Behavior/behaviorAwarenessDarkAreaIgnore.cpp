@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorAwarenessDarkAreaIgnore.h"
+#include "KingSystem/ActorSystem/Awareness/actAwarenessInstance.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -11,13 +13,17 @@ bool AwarenessDarkAreaIgnore::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void AwarenessDarkAreaIgnore::enter() {}
+void AwarenessDarkAreaIgnore::enter() {
+    if (auto* awareness = mActor->getAwareness())
+        awareness->setFlag(ksys::act::AwarenessInstance::Flag::_8);
+}
 
 void AwarenessDarkAreaIgnore::calc() {}
 
-// FIXME: implement
-void AwarenessDarkAreaIgnore::leave() {}
+void AwarenessDarkAreaIgnore::leave() {
+    if (auto* awareness = mActor->getAwareness())
+        awareness->resetFlag(ksys::act::AwarenessInstance::Flag::_8);
+}
 
 void AwarenessDarkAreaIgnore::loadParams() {}
 

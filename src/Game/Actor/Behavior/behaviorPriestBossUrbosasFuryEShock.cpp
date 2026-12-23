@@ -11,8 +11,9 @@ bool PriestBossUrbosasFuryEShock::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void PriestBossUrbosasFuryEShock::enter() {}
+void PriestBossUrbosasFuryEShock::enter() {
+    *mPriestBossUrbosasFuryEShock_a = *mElectricShock_s;
+}
 
 void PriestBossUrbosasFuryEShock::calc() {}
 

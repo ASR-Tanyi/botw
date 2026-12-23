@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorSetIsCalcSkipProhibited.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -11,13 +12,17 @@ bool SetIsCalcSkipProhibited::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void SetIsCalcSkipProhibited::enter() {}
+void SetIsCalcSkipProhibited::enter() {
+    if (auto* x = mActor->get598())
+        x->_10.set(0x40);
+}
 
 void SetIsCalcSkipProhibited::calc() {}
 
-// FIXME: implement
-void SetIsCalcSkipProhibited::leave() {}
+void SetIsCalcSkipProhibited::leave() {
+    if (auto* x = mActor->get598())
+        x->_10.reset(0x40);
+}
 
 void SetIsCalcSkipProhibited::loadParams() {}
 

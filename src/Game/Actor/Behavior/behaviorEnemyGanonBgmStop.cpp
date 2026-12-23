@@ -10,8 +10,9 @@ bool EnemyGanonBgmStop::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void EnemyGanonBgmStop::enter() {}
+void EnemyGanonBgmStop::enter() {
+    _28 = false;
+}
 
 // FIXME: implement
 void EnemyGanonBgmStop::calc() {}

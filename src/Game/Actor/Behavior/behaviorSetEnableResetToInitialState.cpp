@@ -11,8 +11,9 @@ bool SetEnableResetToInitialState::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void SetEnableResetToInitialState::enter() {}
+void SetEnableResetToInitialState::enter() {
+    _30.reset(30.0f);
+}
 
 // FIXME: implement
 void SetEnableResetToInitialState::calc() {}

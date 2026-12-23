@@ -10,8 +10,10 @@ bool GiantDownReaction::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void GiantDownReaction::enter() {}
+void GiantDownReaction::enter() {
+    _70 = false;
+    _74 = -1.0f;
+}
 
 // FIXME: implement
 void GiantDownReaction::calc() {}

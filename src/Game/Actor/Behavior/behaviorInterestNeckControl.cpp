@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorInterestNeckControl.h"
+#include "KingSystem/ActorSystem/actGlobalParameter.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectGlobal.h"
 
 namespace uking::behavior {
 
@@ -6,8 +8,12 @@ InterestNeckControl::InterestNeckControl(const InitArg& arg) : ksys::act::ai::Be
 
 InterestNeckControl::~InterestNeckControl() = default;
 
-// FIXME: implement
 bool InterestNeckControl::init_(sead::Heap* heap) {
+    auto* global = ksys::act::GlobalParameter::instance();
+    mIgnorePlayerTime = global->getGlobalParam()->mNPCIgnorePlayerTime.ref();
+    mCancelIgnorePlayerTime = global->getGlobalParam()->mNPCCancelIgnorePlayerTime.ref();
+    mIgnorePlayerTimer.reset(mIgnorePlayerTime);
+    mCancelIgnorePlayerTimer.reset(-1.0f, 0.0f);
     return true;
 }
 

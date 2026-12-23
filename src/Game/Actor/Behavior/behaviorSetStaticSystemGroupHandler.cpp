@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorSetStaticSystemGroupHandler.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
 
 namespace uking::behavior {
 
@@ -16,8 +18,15 @@ void SetStaticSystemGroupHandler::enter() {}
 
 void SetStaticSystemGroupHandler::calc() {}
 
-// FIXME: implement
-void SetStaticSystemGroupHandler::leave() {}
+void SetStaticSystemGroupHandler::leave() {
+    if (!*mOnLeaveReset_s)
+        return;
+
+    if (auto* physics = mActor->getPhysics()) {
+        physics->setGroupHandler(physics->getOwnGroupHandler(ksys::phys::ContactLayerType::Entity));
+        physics->setGroupHandler(physics->getOwnGroupHandler(ksys::phys::ContactLayerType::Sensor));
+    }
+}
 
 void SetStaticSystemGroupHandler::loadParams() {
     getStaticParam(&mType_s, "Type");

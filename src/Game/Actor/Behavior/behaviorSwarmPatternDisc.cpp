@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorSwarmPatternDisc.h"
+#include "Game/Actor/actSwarm.h"
 
 namespace uking::behavior {
 
@@ -26,9 +27,9 @@ void SwarmPatternDisc::loadParams() {
     getStaticParam(&mRadius_s, "Radius");
 }
 
-// FIXME: implement
 void SwarmPatternDisc::setSwarmPattern(uking::act::Swarm* swarm, f32 speed) {
-    SwarmPatternBase::setSwarmPattern(swarm, speed);
+    swarm->getPattern().type = 5;
+    NoisySwarmPattern::setSwarmPattern(swarm, speed);
 }
 
 }  // namespace uking::behavior

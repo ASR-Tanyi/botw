@@ -1,4 +1,7 @@
 #include "Game/Actor/Behavior/behaviorHorseSwitchAttRideBehavior.h"
+#include "KingSystem/ActorSystem/Attention/actActorAttention.h"
+#include "KingSystem/ActorSystem/Attention/actAttClient.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -11,8 +14,21 @@ bool HorseSwitchAttRideBehavior::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void HorseSwitchAttRideBehavior::enter() {}
+void HorseSwitchAttRideBehavior::enter() {
+    auto* attention = mActor->getAttention();
+    if (!attention)
+        return;
+
+    auto* ride = attention->getClientByName("Ride");
+    if (!ride)
+        return;
+    auto* ride2 = attention->getClientByName("Ride2");
+    if (!ride2)
+        return;
+
+    ride->disable();
+    ride2->enable();
+}
 
 void HorseSwitchAttRideBehavior::calc() {}
 

@@ -4,6 +4,8 @@ namespace uking::behavior {
 
 ShowMessage3D::ShowMessage3D(const InitArg& arg) : ksys::act::ai::Behavior(arg) {}
 
+ShowMessage3D::~ShowMessage3D() = default;
+
 void ShowMessage3D::enter() {
     mText.init(mActor, *mUseVoiceFolder_s);
     mText._c8 = *mIsCloseOtherMessage_s;
@@ -13,8 +15,9 @@ void ShowMessage3D::enter() {
     mText.set(label, *mDelayFrame_s);
 }
 
-// FIXME: implement
-void ShowMessage3D::calc() {}
+void ShowMessage3D::calc() {
+    mText.calc();
+}
 
 void ShowMessage3D::buildMessageLabel(sead::BufferedSafeString* label) {
     if (label)

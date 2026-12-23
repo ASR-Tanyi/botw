@@ -4,8 +4,9 @@ namespace uking::behavior {
 
 CameraNotify2Sound::CameraNotify2Sound(const InitArg& arg) : ksys::act::ai::Behavior(arg) {}
 
-// FIXME: implement
 bool CameraNotify2Sound::init_(sead::Heap* heap) {
+    const u32 state = *mCameraStateNotify2Sound_s;
+    _30 = state < 4 ? state : 0;
     return true;
 }
 

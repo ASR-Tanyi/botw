@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorNeckControlBase.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::behavior {
 
@@ -10,14 +11,18 @@ bool NeckControlBase::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void NeckControlBase::enter() {}
+void NeckControlBase::enter() {
+    sead::Vector3f pos;
+    calcLookAtPos(&pos);
+    uking::ai::setBoneControlLookAtPos(mActor, pos);
+}
 
 // FIXME: implement
 void NeckControlBase::calc() {}
 
-// FIXME: implement
-void NeckControlBase::leave() {}
+void NeckControlBase::leave() {
+    uking::ai::clearBoneControlLookAt(mActor);
+}
 
 void NeckControlBase::loadParams() {
     getStaticParam(&mIsUpdatePos_s, "IsUpdatePos");

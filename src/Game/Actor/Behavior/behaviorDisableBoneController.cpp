@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorDisableBoneController.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::behavior {
 
@@ -12,8 +13,9 @@ bool DisableBoneController::init_(sead::Heap* heap) {
 
 void DisableBoneController::enter() {}
 
-// FIXME: implement
-void DisableBoneController::calc() {}
+void DisableBoneController::calc() {
+    uking::ai::clearBoneControlLookAt(mActor);
+}
 
 void DisableBoneController::leave() {}
 

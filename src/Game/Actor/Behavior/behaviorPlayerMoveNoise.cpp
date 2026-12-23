@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorPlayerMoveNoise.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::behavior {
 
@@ -9,8 +10,9 @@ void PlayerMoveNoise::enter() {}
 // FIXME: implement
 void PlayerMoveNoise::calc() {}
 
-// FIXME: implement
-void PlayerMoveNoise::leave() {}
+void PlayerMoveNoise::leave() {
+    uking::ai::emitNoise(mActor, 0.0f, 1, false);
+}
 
 void PlayerMoveNoise::loadParams() {
     getStaticParam(&mNoiseValue_s, "NoiseValue");

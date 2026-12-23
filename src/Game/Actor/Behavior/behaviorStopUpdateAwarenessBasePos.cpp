@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorStopUpdateAwarenessBasePos.h"
+#include "KingSystem/ActorSystem/Awareness/actAwarenessInstance.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -11,13 +13,17 @@ bool StopUpdateAwarenessBasePos::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void StopUpdateAwarenessBasePos::enter() {}
+void StopUpdateAwarenessBasePos::enter() {
+    if (auto* awareness = mActor->getAwareness())
+        awareness->setFlag(ksys::act::AwarenessInstance::Flag::_10);
+}
 
 void StopUpdateAwarenessBasePos::calc() {}
 
-// FIXME: implement
-void StopUpdateAwarenessBasePos::leave() {}
+void StopUpdateAwarenessBasePos::leave() {
+    if (auto* awareness = mActor->getAwareness())
+        awareness->resetFlag(ksys::act::AwarenessInstance::Flag::_10);
+}
 
 void StopUpdateAwarenessBasePos::loadParams() {}
 

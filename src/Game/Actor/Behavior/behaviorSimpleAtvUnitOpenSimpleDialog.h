@@ -11,14 +11,14 @@ public:
     ~SimpleAtvUnitOpenSimpleDialog() override;
 
     bool updateForPreDelete() override;
-    virtual bool shouldSuppressDialog() { return false; }
-    virtual const sead::SafeString& getLabelName() { return mLabelName_s; }
     bool init_(sead::Heap* heap) override;
     void enter() override;
     void calc() override;
     void openDialog();
     void leave() override;
     void loadParams() override;
+    virtual const sead::SafeString& getLabelName() { return mLabelName_s; }
+    virtual bool shouldSuppressDialog() { return false; }
     virtual void startDialogTimer();
 
 protected:

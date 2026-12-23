@@ -17,6 +17,7 @@ public:
 
     void init(ksys::act::Actor* actor, bool use_voice_folder);
     void set(const sead::SafeString& label_, f32 delay);
+    void calc();
 
     void* _0 = nullptr;
     sead::FixedSafeString<80> message_file;

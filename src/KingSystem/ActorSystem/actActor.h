@@ -65,7 +65,7 @@ class Actor;
 class ActorCreator;
 class ActorParam;
 class ActorAttention;
-class Awareness;
+class AwarenessInstance;
 class AwarenessSourceHolder;
 class BaseProcLink;
 class BoneControl;
@@ -109,6 +109,7 @@ public:
         _25 = 0x25,
         _29 = 0x29,
         _2b = 0x2b,
+        _2d = 0x2d,
         _2e = 0x2e,
         _39 = 0x39,
         _3a = 0x3a,
@@ -119,6 +120,8 @@ public:
         _20 = 0x20,
         NoDistanceCheck = 0x80,
         _2000 = 0x2000,
+        _1000000 = 0x1000000,
+        _2000000 = 0x2000000,
         Alive = 0x4000000,
     };
 
@@ -126,6 +129,14 @@ public:
         _1 = 1,
         _2 = 2,
         _3 = 3,
+    };
+
+    // FIXME: rename and move this to a separate file
+    struct Unk3 {
+        void* _0;
+        void* _8;
+        sead::BitFlag32 _10;
+        sead::BitFlag32 _14;
     };
 
     explicit Actor(const CreateArg& arg);
@@ -155,6 +166,8 @@ public:
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }
     phys::InstanceSet* getPhysics() const { return mPhysics; }
+    AwarenessInstance* getAwareness() const { return mAwareness; }
+    Unk3* get598() const { return _598; }
     AwarenessSourceHolder* getAwarenessSourceHolder() const { return mAwarenessSourceHolder; }
 
     ActorMessageTransceiver& getMsgTransceiver() { return mMsgTransceiver; }
@@ -419,14 +432,14 @@ protected:
     /* 0x540 */ sead::Atomic<bool> _540 = false;
 
     /* 0x548 */ AwarenessSourceHolder* mAwarenessSourceHolder = nullptr;
-    /* 0x550 */ Awareness* mAwareness = nullptr;
+    /* 0x550 */ AwarenessInstance* mAwareness = nullptr;
     /* 0x558 */ ai::RootAi* mRootAi = nullptr;
     /* 0x560 */ as::ASList* mASList = nullptr;
     /* 0x568 */ xlink::XLink* mXLink = nullptr;
     /* 0x570 */ ActorParam* mActorParam = nullptr;
     /* 0x578 */ phys::InstanceSet* mPhysics = nullptr;
     /* 0x580 */ PhysicsConstraints mConstraints;
-    /* 0x598 */ void* _598 = nullptr;
+    /* 0x598 */ Unk3* _598 = nullptr;
     /* 0x5a0 */ BoneControl* mBoneControl = nullptr;
     /* 0x5a8 */ phys::StaticCompoundRigidBodyGroup* mFieldBodyGroup = nullptr;
     /* 0x5b0 */ void* _5b0 = nullptr;

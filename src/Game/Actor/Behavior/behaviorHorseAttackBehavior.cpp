@@ -10,8 +10,9 @@ bool HorseAttackBehavior::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void HorseAttackBehavior::enter() {}
+void HorseAttackBehavior::enter() {
+    _128 = 0;
+}
 
 // FIXME: implement
 void HorseAttackBehavior::calc() {}

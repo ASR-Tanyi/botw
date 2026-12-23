@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorOffOcculutionCulling.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -10,14 +11,20 @@ bool OffOcculutionCulling::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void OffOcculutionCulling::enter() {}
+void OffOcculutionCulling::enter() {
+    if (auto* x = mActor->get598())
+        x->_14.reset(0x2000000);
+}
 
-// FIXME: implement
-void OffOcculutionCulling::calc() {}
+void OffOcculutionCulling::calc() {
+    if (auto* x = mActor->get598())
+        x->_14.reset(0x2000000);
+}
 
-// FIXME: implement
-void OffOcculutionCulling::leave() {}
+void OffOcculutionCulling::leave() {
+    if (auto* x = mActor->get598())
+        x->_14.set(0x2000000);
+}
 
 void OffOcculutionCulling::loadParams() {}
 

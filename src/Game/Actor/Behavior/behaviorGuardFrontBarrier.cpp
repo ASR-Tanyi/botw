@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorGuardFrontBarrier.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -24,7 +25,8 @@ void GuardFrontBarrier::loadParams() {
     getStaticParam(&mTgtName_s, "TgtName");
 }
 
-// FIXME: implement
-void GuardFrontBarrier::calcBarrierMtx(sead::Matrix34f* mtx) {}
+void GuardFrontBarrier::calcBarrierMtx(sead::Matrix34f* mtx) {
+    *mtx = mActor->getMtx();
+}
 
 }  // namespace uking::behavior

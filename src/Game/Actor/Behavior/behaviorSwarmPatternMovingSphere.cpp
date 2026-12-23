@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorSwarmPatternMovingSphere.h"
+#include "Game/Actor/actSwarm.h"
 
 namespace uking::behavior {
 
@@ -26,9 +27,11 @@ void SwarmPatternMovingSphere::loadParams() {
     getStaticParam(&mCycleSpeed_s, "CycleSpeed");
 }
 
-// FIXME: implement
 void SwarmPatternMovingSphere::setSwarmPattern(uking::act::Swarm* swarm, f32 speed) {
-    SwarmPatternBase::setSwarmPattern(swarm, speed);
+    auto& pattern = swarm->getPattern();
+    pattern._8 = 2;
+    pattern.type = 2;
+    pattern.speed = speed;
 }
 
 }  // namespace uking::behavior

@@ -10,8 +10,9 @@ bool OnChangeXLinkCreate::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void OnChangeXLinkCreate::enter() {}
+void OnChangeXLinkCreate::enter() {
+    emitXLink();
+}
 
 void OnChangeXLinkCreate::calc() {}
 
@@ -22,8 +23,10 @@ void OnChangeXLinkCreate::loadParams() {
     getStaticParam(&mDoOnChangeAI_s, "DoOnChangeAI");
 }
 
-// FIXME: implement
-void OnChangeXLinkCreate::onChangeChild() {}
+void OnChangeXLinkCreate::onChangeChild() {
+    if (*mDoOnChangeAI_s)
+        emitXLink();
+}
 
 // FIXME: implement
 void OnChangeXLinkCreate::emitXLink() {}

@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorSwarmPatternDoubleRing.h"
+#include "Game/Actor/actSwarm.h"
 
 namespace uking::behavior {
 
@@ -27,9 +28,9 @@ void SwarmPatternDoubleRing::loadParams() {
     getStaticParam(&mCenterOffsetHalf_s, "CenterOffsetHalf");
 }
 
-// FIXME: implement
 void SwarmPatternDoubleRing::setSwarmPattern(uking::act::Swarm* swarm, f32 speed) {
-    SwarmPatternBase::setSwarmPattern(swarm, speed);
+    swarm->getPattern().type = 5;
+    NoisySwarmPattern::setSwarmPattern(swarm, speed);
 }
 
 }  // namespace uking::behavior

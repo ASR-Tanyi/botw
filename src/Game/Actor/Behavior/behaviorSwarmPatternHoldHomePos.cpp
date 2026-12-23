@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorSwarmPatternHoldHomePos.h"
+#include "Game/Actor/actSwarm.h"
 
 namespace uking::behavior {
 
@@ -27,9 +28,12 @@ void SwarmPatternHoldHomePos::loadParams() {
     getStaticParam(&mRotateType_s, "RotateType");
 }
 
-// FIXME: implement
 void SwarmPatternHoldHomePos::setSwarmPattern(uking::act::Swarm* swarm, f32 speed) {
     SwarmPatternBase::setSwarmPattern(swarm, speed);
+
+    swarm->getPattern()._8 = 1;
+    const s32 type = *mRotateType_s;
+    swarm->getPattern().type = type >= 1 && type <= 8 ? type : 1;
 }
 
 }  // namespace uking::behavior

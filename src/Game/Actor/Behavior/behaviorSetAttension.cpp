@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorSetAttension.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
 
 namespace uking::behavior {
 
@@ -10,13 +11,35 @@ bool SetAttension::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void SetAttension::enter() {}
+void SetAttension::enter() {
+    switch (*mSetState_s) {
+    case 0:
+    case 2:
+        ksys::act::disableAttClient(mActor, mAttKey_s);
+        break;
+    case 1:
+    case 3:
+        ksys::act::enableAttClient(mActor, mAttKey_s);
+        break;
+    default:
+        break;
+    }
+}
 
 void SetAttension::calc() {}
 
-// FIXME: implement
-void SetAttension::leave() {}
+void SetAttension::leave() {
+    switch (*mSetState_s) {
+    case 0:
+        ksys::act::enableAttClient(mActor, mAttKey_s);
+        break;
+    case 1:
+        ksys::act::disableAttClient(mActor, mAttKey_s);
+        break;
+    default:
+        break;
+    }
+}
 
 void SetAttension::loadParams() {
     getStaticParam(&mSetState_s, "SetState");

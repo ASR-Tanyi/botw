@@ -10,16 +10,18 @@ bool SubAS::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void SubAS::enter() {}
+void SubAS::enter() {
+    setASIfDifferent(mEnterASName_s);
+}
 
 // FIXME: implement
 void SubAS::setASIfDifferent(const sead::SafeString& name) {}
 
 void SubAS::calc() {}
 
-// FIXME: implement
-void SubAS::leave() {}
+void SubAS::leave() {
+    setASIfDifferent(mLeaveASName_s);
+}
 
 void SubAS::loadParams() {
     getStaticParam(&mSeqBankIdx_s, "SeqBankIdx");

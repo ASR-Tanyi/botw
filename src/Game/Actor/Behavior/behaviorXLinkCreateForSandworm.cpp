@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorXLinkCreateForSandworm.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -10,17 +11,25 @@ bool XLinkCreateForSandworm::init_(sead::Heap* heap) {
     return OnStateXLinkCreate::init_(heap);
 }
 
-// FIXME: implement
-void XLinkCreateForSandworm::enter() {}
+void XLinkCreateForSandworm::enter() {
+    if (mActor->getModel() && !mBoneKey_s.isEmpty())
+        mBoneAccessKey.search(mActor->getModel(), mBoneKey_s);
+    OnStateXLinkCreate::enter();
+    updateEmitterPosition();
+}
 
 // FIXME: implement
 void XLinkCreateForSandworm::updateEmitterPosition() {}
 
-// FIXME: implement
-void XLinkCreateForSandworm::calc() {}
+void XLinkCreateForSandworm::calc() {
+    OnStateXLinkCreate::calc();
+    updateEmitterPosition();
+}
 
-// FIXME: implement
-void XLinkCreateForSandworm::leave() {}
+void XLinkCreateForSandworm::leave() {
+    OnStateXLinkCreate::leave();
+    mBoneAccessKey.getKey().reset();
+}
 
 void XLinkCreateForSandworm::loadParams() {
     OnStateXLinkCreate::loadParams();

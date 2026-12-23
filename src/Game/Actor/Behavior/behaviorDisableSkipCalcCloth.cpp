@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorDisableSkipCalcCloth.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -10,13 +11,17 @@ bool DisableSkipCalcCloth::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void DisableSkipCalcCloth::enter() {}
+void DisableSkipCalcCloth::enter() {
+    if (auto* x = mActor->get598())
+        x->_10.set(2);
+}
 
 void DisableSkipCalcCloth::calc() {}
 
-// FIXME: implement
-void DisableSkipCalcCloth::leave() {}
+void DisableSkipCalcCloth::leave() {
+    if (auto* x = mActor->get598())
+        x->_10.reset(2);
+}
 
 void DisableSkipCalcCloth::loadParams() {}
 

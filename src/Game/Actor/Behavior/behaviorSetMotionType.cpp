@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorSetMotionType.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::behavior {
 
@@ -10,8 +12,10 @@ bool SetMotionType::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void SetMotionType::enter() {}
+void SetMotionType::enter() {
+    if (auto* body = mActor->getMainBody())
+        body->changeMotionType(ksys::phys::MotionType::Fixed);
+}
 
 void SetMotionType::calc() {}
 

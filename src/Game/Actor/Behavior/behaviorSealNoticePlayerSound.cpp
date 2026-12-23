@@ -10,13 +10,15 @@ bool SealNoticePlayerSound::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void SealNoticePlayerSound::enter() {}
+void SealNoticePlayerSound::enter() {
+    ++*mPlayerSoundSealRefCount_a;
+}
 
 void SealNoticePlayerSound::calc() {}
 
-// FIXME: implement
-void SealNoticePlayerSound::leave() {}
+void SealNoticePlayerSound::leave() {
+    --*mPlayerSoundSealRefCount_a;
+}
 
 void SealNoticePlayerSound::loadParams() {
     getAITreeVariable(&mPlayerSoundSealRefCount_a, "PlayerSoundSealRefCount");

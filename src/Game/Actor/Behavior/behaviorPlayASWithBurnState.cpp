@@ -10,17 +10,21 @@ bool PlayASWithBurnState::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void PlayASWithBurnState::enter() {}
+void PlayASWithBurnState::enter() {
+    setASForBurnState(calcNextState());
+}
 
 // FIXME: implement
-void PlayASWithBurnState::setASForBurnState() {}
+void PlayASWithBurnState::setASForBurnState(s32 state) {}
 
 // FIXME: implement
-void PlayASWithBurnState::calcNextState() {}
+s32 PlayASWithBurnState::calcNextState() {
+    return 0;
+}
 
-// FIXME: implement
-void PlayASWithBurnState::calc() {}
+void PlayASWithBurnState::calc() {
+    setASForBurnState(calcNextState());
+}
 
 void PlayASWithBurnState::leave() {}
 

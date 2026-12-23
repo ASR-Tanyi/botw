@@ -7,8 +7,11 @@ OnChangeXLinkCreateAtTarget::OnChangeXLinkCreateAtTarget(const InitArg& arg)
 
 OnChangeXLinkCreateAtTarget::~OnChangeXLinkCreateAtTarget() = default;
 
-// FIXME: implement
 bool OnChangeXLinkCreateAtTarget::init_(sead::Heap* heap) {
+    if (!OnChangeXLinkCreate::init_(heap))
+        return false;
+
+    getVolcanoEruptionTargetPosFromMainFieldMubin();
     return true;
 }
 

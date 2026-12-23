@@ -10,14 +10,18 @@ bool XLinkCreateBase::init_(sead::Heap* heap) {
     return OnStateXLinkCreate::init_(heap);
 }
 
-// FIXME: implement
-void XLinkCreateBase::enter() {}
+void XLinkCreateBase::enter() {
+    OnStateXLinkCreate::enter();
+    updateEmitterTransformBetweenPoints();
+}
 
 // FIXME: implement
 void XLinkCreateBase::updateEmitterTransformBetweenPoints() {}
 
-// FIXME: implement
-void XLinkCreateBase::calc() {}
+void XLinkCreateBase::calc() {
+    OnStateXLinkCreate::calc();
+    updateEmitterTransformBetweenPoints();
+}
 
 void XLinkCreateBase::leave() {
     OnStateXLinkCreate::leave();

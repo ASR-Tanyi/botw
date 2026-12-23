@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorOctarockConstraint.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::behavior {
 
@@ -10,13 +12,17 @@ bool OctarockConstraint::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void OctarockConstraint::enter() {}
+void OctarockConstraint::enter() {
+    if (auto* controller = mActor->getCharacterController())
+        controller->getFlags118().set(0xc00);
+}
 
 void OctarockConstraint::calc() {}
 
-// FIXME: implement
-void OctarockConstraint::leave() {}
+void OctarockConstraint::leave() {
+    if (auto* controller = mActor->getCharacterController())
+        controller->getFlags118().reset(0xc00);
+}
 
 void OctarockConstraint::loadParams() {}
 

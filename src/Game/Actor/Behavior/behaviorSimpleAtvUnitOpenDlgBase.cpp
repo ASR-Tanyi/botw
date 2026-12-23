@@ -7,8 +7,11 @@ SimpleAtvUnitOpenDlgBase::SimpleAtvUnitOpenDlgBase(const InitArg& arg)
 
 SimpleAtvUnitOpenDlgBase::~SimpleAtvUnitOpenDlgBase() = default;
 
-// FIXME: implement
 bool SimpleAtvUnitOpenDlgBase::init_(sead::Heap* heap) {
+    if (!SimpleAtvUnitOpenSimpleDialog::init_(heap))
+        return false;
+
+    mShownMessages = 0;
     return true;
 }
 

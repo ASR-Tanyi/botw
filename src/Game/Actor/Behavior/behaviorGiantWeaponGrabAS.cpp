@@ -11,8 +11,10 @@ bool GiantWeaponGrabAS::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void GiantWeaponGrabAS::enter() {}
+void GiantWeaponGrabAS::enter() {
+    _d8 = false;
+    _d9 = false;
+}
 
 // FIXME: implement
 void GiantWeaponGrabAS::calc() {}

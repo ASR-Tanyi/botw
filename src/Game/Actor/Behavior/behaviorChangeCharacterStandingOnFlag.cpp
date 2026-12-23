@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorChangeCharacterStandingOnFlag.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::behavior {
 
@@ -13,8 +15,11 @@ bool ChangeCharacterStandingOnFlag::init_(sead::Heap* heap) {
 
 void ChangeCharacterStandingOnFlag::enter() {}
 
-// FIXME: implement
-void ChangeCharacterStandingOnFlag::calc() {}
+void ChangeCharacterStandingOnFlag::calc() {
+    auto* body = mActor->getMainBody();
+    if (body && mActor->getScale().x < *mChangeScaleLimit_s)
+        body->setNoCharStandingOn(!*mSetValue_s);
+}
 
 void ChangeCharacterStandingOnFlag::leave() {}
 

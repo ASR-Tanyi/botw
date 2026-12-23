@@ -1,5 +1,6 @@
 #pragma once
 
+#include <gsys/gsysModelAccessKey.h>
 #include "Game/Actor/Behavior/behaviorXLinkCreateBase.h"
 
 namespace uking::behavior {
