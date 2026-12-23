@@ -2,6 +2,7 @@
 
 #include <basis/seadTypes.h>
 #include <container/seadBuffer.h>
+#include <math/seadVector.h>
 #include <prim/seadRuntimeTypeInfo.h>
 #include <prim/seadSafeString.h>
 #include "KingSystem/Utils/Types.h"
@@ -44,6 +45,8 @@ public:
     Behavior* processPendingLeave();
     /// Calls enter() if an enter is pending. Returns the next behavior in the pending list.
     Behavior* processPendingEnter();
+    /// Calls onChangeChild() unless an enter or a leave is pending.
+    void processChangeChild();
 
     virtual bool hasPreDeleteCb() { return false; }
     virtual bool hasUpdateForPreDeleteCb() { return false; }
@@ -67,6 +70,16 @@ protected:
     res::AIProgram* getAIProg() const;
     void updatePendingState(Behavior** pending_list);
 
+    bool getStaticParam(sead::SafeString* value, const sead::SafeString& key) const;
+    bool getStaticParam(const s32** value, const sead::SafeString& key) const;
+    bool getStaticParam(const f32** value, const sead::SafeString& key) const;
+    bool getStaticParam(const sead::Vector3f** value, const sead::SafeString& key) const;
+    bool getStaticParam(const bool** value, const sead::SafeString& key) const;
+    bool getMapUnitParam(const s32** value, const sead::SafeString& key) const;
+    bool getAITreeVariable(s32** value, const sead::SafeString& key) const;
+    bool getAITreeVariable(bool** value, const sead::SafeString& key) const;
+    bool getAITreeVariable(void** value, const sead::SafeString& key) const;
+
     Actor* mActor{};
     s16 mDefIdx{};
     u8 mActiveCount{};
@@ -80,6 +93,11 @@ struct BehaviorFactory {
     using CreateFn = Behavior* (*)(const Behavior::InitArg& arg, sead::Heap* heap);
     u32 hash;
     CreateFn create_fn;
+
+    template <typename T>
+    static Behavior* make(const Behavior::InitArg& arg, sead::Heap* heap) {
+        return new (heap) T(arg);
+    }
 };
 
 class Behaviors {
