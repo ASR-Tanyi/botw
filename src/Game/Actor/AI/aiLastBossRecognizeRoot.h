@@ -26,6 +26,8 @@ protected:
     const float* mForceWarpRetryDist_s{};
     // dynamic_param at offset 0x58
     bool* mIsAttackPatternFixed_d{};
+    s32 mMaxAttackNum = 0;
+    s32 mAttackNum = 0;
 };
 
 }  // namespace uking::ai

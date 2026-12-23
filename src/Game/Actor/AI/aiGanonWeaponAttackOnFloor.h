@@ -22,6 +22,7 @@ protected:
     const float* mCloseDist_s{};
     // dynamic_param at offset 0x48
     sead::Vector3f* mTargetPos_d{};
+    f32 mApproachTimer = 0.0f;
 };
 
 }  // namespace uking::ai

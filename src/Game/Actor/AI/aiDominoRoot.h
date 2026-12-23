@@ -32,6 +32,9 @@ protected:
     const bool* mIsBreakable_m{};
     // map_unit_param at offset 0x70
     const bool* mEnableToEmitSpEffect_m{};
+    f32 _78 = 0.0f;
+    s32 _7c = 0;
+    bool _80 = false;
 };
 
 }  // namespace uking::ai

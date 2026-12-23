@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiPriestBossMeta.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -22,6 +23,9 @@ protected:
     const float* mPercentLifeTransition_s{};
     // static_param at offset 0x58
     const float* mPercentLifePrevious_s{};
+    u16 mFlags = 0;
+    ksys::Timer _64{30.0f, 30.0f};
+    ksys::Timer _70{5.0f, 5.0f};
 };
 
 }  // namespace uking::ai

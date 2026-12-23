@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -27,6 +28,8 @@ protected:
     const float* mChaseItemDist_s{};
     // static_param at offset 0x60
     const float* mChaseItemSpeed_s{};
+    sead::Vector3f _68;
+    bool _74 = false;
 };
 
 }  // namespace uking::ai

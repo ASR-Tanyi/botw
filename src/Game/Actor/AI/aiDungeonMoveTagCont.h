@@ -22,6 +22,8 @@ protected:
     const float* mReturnDisFromCurrentPos_m{};
     // map_unit_param at offset 0x48
     const float* mReturnSpeedFromCurrentPos_m{};
+    s8 mState = 0;
+    bool _51 = false;
 };
 
 }  // namespace uking::ai

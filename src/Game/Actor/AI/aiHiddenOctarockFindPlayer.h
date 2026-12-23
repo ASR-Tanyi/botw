@@ -28,6 +28,12 @@ protected:
     const float* mLostDistOffset_s{};
     // static_param at offset 0x60
     const float* mNoticeDelayTime_s{};
+    f32 mLostTimer = 0.0f;
+    s32 mLostTimerMin = 0;
+    s32 mLostTimerMax = 0;
+    f32 mNoticeDelayTimer = 0.0f;
+    s32 mNoticeDelayTimerMin = 0;
+    s32 mNoticeDelayTimerMax = 0;
 };
 
 }  // namespace uking::ai

@@ -20,6 +20,8 @@ protected:
     const int* mRemainsTypeID_s{};
     // static_param at offset 0x40
     const bool* mIsAllowRotAxisX_s{};
+    bool _48 = false;
+    bool _49 = false;
 };
 
 }  // namespace uking::ai

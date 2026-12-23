@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -36,6 +38,10 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x80
     sead::Vector3f* mMoveAwayFromPos_d{};
+    ksys::Timer mTargetAdjustCooldownTimer{0, 0};
+    ksys::Timer mRetryOriginalPosTimer{1.0f, 1.0f, 0};
+    sead::Vector3f mMovePos{0, 0, 0};
+    f32 _ac = 1.0f;
 };
 
 }  // namespace uking::ai

@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiInWaterSelect.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -24,6 +25,7 @@ protected:
     const int* mIceBreakTime_s{};
     // aitree_variable at offset 0x60
     bool* mIsKeepFreeze_a{};
+    ksys::Timer mIceBreakTimer{0, 0};
 };
 
 }  // namespace uking::ai

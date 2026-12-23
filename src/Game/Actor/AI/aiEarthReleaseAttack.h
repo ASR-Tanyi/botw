@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
 
 namespace uking::ai {
 
@@ -30,6 +31,7 @@ protected:
     sead::SafeString mEarthReleaseActorName_s{};
     // static_param at offset 0x70
     sead::SafeString mEarthReleasePartsName_s{};
+    ksys::act::BaseProcHandle mEarthReleaseActorHandle;
 };
 
 }  // namespace uking::ai

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiSleepNormal.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
@@ -21,6 +22,10 @@ protected:
     const float* mForceAwakeDist_s{};
     // static_param at offset 0x68
     sead::SafeString mAwakeRbName_s{};
+    void* _78 = nullptr;
+    sead::Vector3f mNoticePos;
+    sead::Vector3f mHomePosMaybe;
+    s32 _98 = 0;
 };
 
 }  // namespace uking::ai

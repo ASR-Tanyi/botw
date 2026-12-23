@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -42,6 +44,14 @@ protected:
     const float* mMinOffsetLength_s{};
     // dynamic_param at offset 0x98
     sead::Vector3f* mTargetPos_d{};
+    f32 mTurnDir = 0.0f;
+    sead::Vector3f mMovePos;
+    f32 mRange = 0.0f;
+    f32 _b4 = 0.0f;
+    f32 mChangeRangeRate = 0.0f;
+    ksys::Timer mUpdateTargetPosTimer;
+    ksys::Timer mForceTurnTimer;
+    ksys::Timer mForceTurnStopTimer;
 };
 
 }  // namespace uking::ai

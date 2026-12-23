@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -23,6 +24,8 @@ protected:
     const float* mReachTargetArea_s{};
     // static_param at offset 0x48
     const float* mTurnStartAng_s{};
+    void* _50 = nullptr;
+    sead::Vector3f mMovePos{0, 0, 0};
 };
 
 }  // namespace uking::ai

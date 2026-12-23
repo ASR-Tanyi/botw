@@ -43,6 +43,8 @@ protected:
     sead::Vector3f* mFacePos_a{};
     // aitree_variable at offset 0x118
     void* mPriestBossMetaAIUnit_a{};
+    bool _120 = false;
+    bool _121 = false;
 };
 
 }  // namespace uking::ai

@@ -18,6 +18,7 @@ public:
 protected:
     // dynamic2_param at offset 0x38
     bool* mHasToPlayRidingOnAS_d{};
+    s32 mCounter = 0;
 };
 
 }  // namespace uking::ai

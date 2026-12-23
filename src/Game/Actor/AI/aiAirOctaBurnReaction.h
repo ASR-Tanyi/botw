@@ -26,6 +26,10 @@ protected:
     const float* mChangeRandTime_s{};
     // aitree_variable at offset 0x58
     void* mAirOctaDataMgr_a{};
+    s32 _60 = 0;
+    f32 mBurnTimer = 0.0f;
+    f32 mChangeTime = 0.0f;
+    f32 mDisconnectTime = 0.0f;
 };
 
 }  // namespace uking::ai

@@ -24,6 +24,9 @@ protected:
     const float* mBackCliffCheckLength_s{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mTargetPos_d{};
+    f32 mForceEndTimer = 0.0f;
+    s32 mForceEndTimerMin = 0;
+    s32 mForceEndTimerMax = 0;
 };
 
 }  // namespace uking::ai

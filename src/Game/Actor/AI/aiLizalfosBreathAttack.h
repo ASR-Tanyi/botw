@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -21,6 +22,7 @@ protected:
     const int* mMinTiredTime_s{};
     // static_param at offset 0x48
     const float* mTiredTimeRate_s{};
+    ksys::Timer mAttackTimer{0, 0, 1.0f};
 };
 
 }  // namespace uking::ai

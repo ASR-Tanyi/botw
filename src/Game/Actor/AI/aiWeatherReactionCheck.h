@@ -36,6 +36,8 @@ protected:
     const bool* mIsReturnNormal_s{};
     // static_param at offset 0x58
     const bool* mIsForceChangeable_s{};
+    u8 mReactionFlags = 0;
+    f32 mTimer = 0.0f;
 };
 
 }  // namespace uking::ai

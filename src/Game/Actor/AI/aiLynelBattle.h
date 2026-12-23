@@ -49,6 +49,10 @@ protected:
     sead::SafeString mBreathPartsKey2_s{};
     // aitree_variable at offset 0xd0
     int* mLynelAIFlags_a{};
+    s32 mCloseBattleRepeatCount = 0;
+    s32 mThroughAttackRepeatCount = 0;
+    s32 _e0 = 0;
+    s32 _e4 = 0;
 };
 
 }  // namespace uking::ai

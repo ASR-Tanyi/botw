@@ -19,6 +19,9 @@ public:
 protected:
     // static_param at offset 0x38
     const float* mWaitTime_s{};
+    f32 mTimer = 0.0f;
+    bool mIsHit = false;
+    bool _45 = false;
 };
 
 }  // namespace uking::ai

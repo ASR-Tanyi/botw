@@ -1,6 +1,12 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
+
+namespace ksys::map {
+class Rail;
+}  // namespace ksys::map
 
 namespace uking::ai {
 
@@ -27,6 +33,9 @@ protected:
     const float* mSpeedScale_s{};
     // static_param at offset 0x58
     const float* mInitPosByRailRatio_s{};
+    ksys::map::Rail* mRail = nullptr;
+    sead::Vector3f mMoveDir;
+    ksys::Timer mReactivateTimer;
 };
 
 }  // namespace uking::ai

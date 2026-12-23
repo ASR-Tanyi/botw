@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -27,6 +29,15 @@ protected:
     const float* mNoWarnHeightMax_s{};
     // static_param at offset 0x58
     const float* mNoTerrorDist_s{};
+    ksys::act::BaseProcLink mSourceActor;
+    sead::Vector3f mSourcePos;
+    bool _7c = false;
+    ksys::act::BaseProcLink mPrevSourceActor;
+    sead::Vector3f mPrevSourcePos;
+    bool _9c = false;
+    f32 mWaitTimer = 0.0f;
+    s32 mWaitTimerMin = 0;
+    s32 mWaitTimerMax = 0;
 };
 
 }  // namespace uking::ai

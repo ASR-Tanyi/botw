@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -20,6 +21,9 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x40
     sead::Vector3f* mTargetVel_d{};
+    bool _48 = true;
+    sead::Vector3f mPredictedPos;
+    sead::Vector3f mPredictedVel;
 };
 
 }  // namespace uking::ai

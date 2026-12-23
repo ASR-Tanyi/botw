@@ -18,6 +18,7 @@ public:
 protected:
     // static_param at offset 0x38
     const int* mActionTime_s{};
+    f32 mTimer = 0.0f;
 };
 
 }  // namespace uking::ai

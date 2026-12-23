@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -65,6 +67,14 @@ protected:
     const int* mAtMinDamage_m{};
     // map_unit_param at offset 0x100
     const int* mAttackPower_m{};
+    ksys::Timer mStickTimer;
+    bool _114 = true;
+    bool _115 = false;
+    bool _116 = false;
+    sead::Vector3f _118;
+    sead::Vector3f _124;
+    sead::Vector3f mShootPos;
+    s32 mAtAttr = 1;
 };
 
 }  // namespace uking::ai

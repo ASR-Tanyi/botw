@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -22,6 +23,7 @@ public:
 protected:
     // static_param at offset 0x38
     const float* mBlownOffTimer_s{};
+    ksys::Timer mBlownOffTimer;
 };
 
 }  // namespace uking::ai

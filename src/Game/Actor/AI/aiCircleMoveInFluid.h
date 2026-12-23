@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -45,6 +47,15 @@ protected:
     const float* mReverseMoveRate_s{};
     // static_param at offset 0xa0
     const bool* mIsSetSystemDeleteDistance_s{};
+    sead::Vector3f mCenterPos;
+    f32 mRadiusX = 0.0f;
+    f32 mRadiusZ = 0.0f;
+    f32 mAngleX = 0.0f;
+    f32 mAngleZ = 0.0f;
+    f32 mTargetOffsetY = 0.0f;
+    f32 mOffsetY = 0.0f;
+    bool mIsReverse = false;
+    ksys::Timer mChangeTimer;
 };
 
 }  // namespace uking::ai

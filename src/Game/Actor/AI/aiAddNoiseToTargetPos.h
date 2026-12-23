@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -32,6 +33,7 @@ protected:
     const bool* mIsUpdateEveryFrame_s{};
     // dynamic_param at offset 0x70
     sead::Vector3f* mTargetPos_d{};
+    sead::Vector3f mNoiseOffset;
 };
 
 }  // namespace uking::ai

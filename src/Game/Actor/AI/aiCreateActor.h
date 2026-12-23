@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
 
 namespace uking::ai {
 
@@ -23,6 +24,7 @@ protected:
     const float* mScale_s{};
     // static_param at offset 0x48
     sead::SafeString mActorName_s{};
+    ksys::act::BaseProcHandle mActorHandle;
 };
 
 }  // namespace uking::ai

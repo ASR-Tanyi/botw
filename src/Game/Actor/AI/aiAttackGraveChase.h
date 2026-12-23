@@ -26,6 +26,8 @@ protected:
     const float* mEndNear_s{};
     // dynamic_param at offset 0x58
     ksys::act::BaseProcLink* mTargetActor_d{};
+    f32 mTimer = 0.0f;
+    bool _64 = false;
 };
 
 }  // namespace uking::ai

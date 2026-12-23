@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -15,6 +16,7 @@ public:
     void loadParams_() override;
 
 protected:
+    ksys::Timer mTimer{0, 0};
 };
 
 }  // namespace uking::ai

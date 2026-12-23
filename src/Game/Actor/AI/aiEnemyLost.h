@@ -31,6 +31,7 @@ protected:
     const float* mForceReturnNoCameraRad_s{};
     // static_param at offset 0x50
     const bool* mSealForceReturn_s{};
+    f32 mRailCheckTimer = 0.0f;
 };
 
 }  // namespace uking::ai

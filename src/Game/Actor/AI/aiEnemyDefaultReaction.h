@@ -25,6 +25,11 @@ protected:
     const int* mSmallDamageCancelTimes_s{};
     // static_param at offset 0x50
     const bool* mInComboSmallDamageNoCancel_s{};
+    s32 mJustGuardTimes = 0;
+    s32 mSmallDamageCancelTimes = 0;
+    bool _60 = false;
+    bool _61 = false;
+    bool _62 = true;
 };
 
 }  // namespace uking::ai

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -22,6 +23,9 @@ protected:
     const int* mSecondActionTime_s{};
     // static_param at offset 0x48
     const int* mAllActionTime_s{};
+    ksys::Timer _50;
+    ksys::Timer _5c;
+    bool _68 = true;
 };
 
 }  // namespace uking::ai

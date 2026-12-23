@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -14,6 +15,11 @@ public:
     void leave_() override;
 
 protected:
+    bool _38 = false;
+    bool mIsVisibleOffMaterialVisibleMaybe = false;
+    s32 _3c = -1;
+    xlink2::Handle _40;
+    xlink2::Handle mSpearAttackELinkHandle;
 };
 
 }  // namespace uking::ai

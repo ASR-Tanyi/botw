@@ -25,6 +25,7 @@ protected:
     const float* mFrontAngle_s{};
     // static_param at offset 0x50
     const bool* mUseCameraFrontByTargetPlayer_s{};
+    f32 mTimer = 0.0f;
 };
 
 }  // namespace uking::ai

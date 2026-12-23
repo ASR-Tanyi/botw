@@ -11,6 +11,7 @@ public:
     explicit CameraEventTalkAIRet(const InitArg& arg);
 
 protected:
+    s32 _80 = 0;
 };
 
 }  // namespace uking::ai

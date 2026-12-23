@@ -1,6 +1,8 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -28,6 +30,10 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // static_param at offset 0x68
     const float* mTargetDistOffset_s{};
+    ksys::Timer mMoveTimer{0, 0};
+    ksys::Timer mAttackTimer{0, 0};
+    ksys::act::BaseProcHandle mAttackActorHandle;
+    f32 mNeckAngle = 0.0f;
 };
 
 }  // namespace uking::ai

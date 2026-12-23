@@ -18,6 +18,7 @@ public:
 protected:
     // map_unit_param at offset 0x38
     const float* mWaitTime_m{};
+    f32 mTimer = 0.0f;
 };
 
 }  // namespace uking::ai

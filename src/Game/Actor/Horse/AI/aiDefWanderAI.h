@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -24,6 +26,9 @@ protected:
     const float* mMinWaitTime_s{};
     // static_param at offset 0x58
     const bool* mCheckWaitIsChangable_s{};
+    sead::Vector3f mCentralPos;
+    ksys::Timer _6c;
+    s32 _78 = 0;
 };
 
 }  // namespace uking::ai

@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiPriestBossPhase.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -21,6 +22,8 @@ protected:
     const float* mStartDemoDelayFrames_s{};
     // map_unit_param at offset 0x88
     const int* mPriestBossStartPhase_m{};
+    ksys::Timer mStartDemoDelayTimer{0, 0};
+    bool _9c = false;
 };
 
 }  // namespace uking::ai

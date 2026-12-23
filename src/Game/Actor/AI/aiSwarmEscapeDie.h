@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -24,6 +26,8 @@ protected:
     const float* mRiseDist_s{};
     // static_param at offset 0x50
     const float* mEndDist_s{};
+    ksys::Timer mTimer;
+    sead::Vector3f mMovePos;
 };
 
 }  // namespace uking::ai

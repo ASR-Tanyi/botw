@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -32,6 +33,12 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x70
     ksys::act::BaseProcLink* mLeaderActor_d{};
+    ksys::Timer mArriveTimer{0, 0};
+    f32 mSuccessRadiusSq = -1.0f;
+    f32 mWaitDistanceSq = -1.0f;
+    f32 mResumeLeadDistanceSq = -1.0f;
+    f32 mOkPathFailRangeSq = -1.0f;
+    bool mIsArrived = false;
 };
 
 }  // namespace uking::ai

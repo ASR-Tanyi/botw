@@ -18,6 +18,8 @@ public:
 protected:
     // aitree_variable at offset 0x38
     bool* mIsWeakPointAppearMode_a{};
+    bool mIsWeakPointAppearMode = false;
+    bool _41 = false;
 };
 
 }  // namespace uking::ai

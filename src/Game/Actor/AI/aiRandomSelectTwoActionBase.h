@@ -23,6 +23,7 @@ protected:
     const int* mCorrectRateToA_s{};
     // static_param at offset 0x40
     const int* mCorrectRateToB_s{};
+    s32 mRepeatCount = 0;
 };
 
 }  // namespace uking::ai

@@ -30,6 +30,9 @@ protected:
     const float* mTiredGrHeight_s{};
     // static_param at offset 0x68
     const float* mIntervalIntensity_s{};
+    f32 mTiredTimer = 0.0f;
+    s32 mTiredTimerMin = 0;
+    s32 mTiredTimerMax = 0;
 };
 
 }  // namespace uking::ai

@@ -31,6 +31,7 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x68
     sead::Vector3f* mOldTargetPos_d{};
+    s32 mAttackIdx = 0;
 };
 
 }  // namespace uking::ai

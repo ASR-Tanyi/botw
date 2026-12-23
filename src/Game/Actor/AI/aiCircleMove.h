@@ -25,6 +25,8 @@ protected:
     const float* mRadiusMargin_s{};
     // static_param at offset 0x50
     const float* mSpeed_s{};
+    f32 mAngle = 0.0f;
+    f32 mDirSign = 1.0f;
 };
 
 }  // namespace uking::ai

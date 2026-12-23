@@ -1,5 +1,6 @@
 #pragma once
 
+#include <prim/seadSafeString.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -19,6 +20,7 @@ public:
     void loadParams_() override;
 
 protected:
+    sead::SafeString mPartsNames[5];
 };
 
 }  // namespace uking::ai

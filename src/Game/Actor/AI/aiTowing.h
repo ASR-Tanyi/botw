@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -16,8 +18,16 @@ public:
     void loadParams_() override;
 
 protected:
-    // FIXME: remove this
-    u8 pad_0x38[0x40];
+    s32 mDashState = 0;
+    f32 mTargetSpeed = 0.0f;
+    f32 _40 = 0.0f;
+    f32 _44 = 0.0f;
+    sead::Vector2f _48 = sead::Vector2f::zero;
+    ksys::Timer mStopTowingTimer;
+    ksys::Timer mKeepMaxTimer;
+    ksys::Timer _68;
+    bool _74 = false;
+    bool _75 = false;
     // static_param at offset 0x78
     const int* mKeepMaxTime_s{};
     // static_param at offset 0x80

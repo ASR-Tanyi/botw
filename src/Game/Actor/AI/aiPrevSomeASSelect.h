@@ -1,5 +1,6 @@
 #pragma once
 
+#include <prim/seadSafeString.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -23,6 +24,7 @@ protected:
     const int* mSeqBank_s{};
     // static_param at offset 0x40
     const int* mTargetBone_s{};
+    sead::SafeString mASNames[6];
 };
 
 }  // namespace uking::ai

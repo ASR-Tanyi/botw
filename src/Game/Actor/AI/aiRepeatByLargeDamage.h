@@ -18,6 +18,7 @@ public:
     void loadParams_() override;
 
 protected:
+    bool mIsFirstCalc = false;
 };
 
 }  // namespace uking::ai

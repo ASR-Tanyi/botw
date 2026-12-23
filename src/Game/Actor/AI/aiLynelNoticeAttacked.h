@@ -1,6 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -28,6 +30,8 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // aitree_variable at offset 0x58
     int* mLynelNoticeAttackRepeatNum_a{};
+    sead::Vector3f _60{0, 0, 0};
+    ksys::Timer mRepeatResetTimer;
 };
 
 }  // namespace uking::ai

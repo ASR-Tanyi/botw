@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -34,6 +35,9 @@ protected:
     const float* mReachableRadius_s{};
     // static_param at offset 0x78
     const bool* mIsSuccessByLineReachable_s{};
+    f32 mReverseTimer = 0.0f;
+    s32 mReverseCount = 0;
+    sead::Vector3f mMovePos{0, 0, 0};
 };
 
 }  // namespace uking::ai

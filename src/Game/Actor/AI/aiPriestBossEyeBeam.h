@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include <prim/seadSafeString.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -36,6 +39,10 @@ protected:
     const sead::Vector3f* mReflectOffset_s{};
     // static_param at offset 0x80
     const sead::Vector3f* mShotOffset_s{};
+    ksys::act::BaseProcLink mBeamActor;
+    sead::SafeString mBeamPartsName;
+    bool mIsSkipCalc = true;
+    sead::Vector3f mBeamTargetPos = sead::Vector3f::zero;
 };
 
 }  // namespace uking::ai

@@ -25,6 +25,7 @@ protected:
     const float* mCorrectRatioB_s{};
     // static_param at offset 0x48
     const float* mCorrectRatioC_s{};
+    s32 mActionCounts[3];
 };
 
 }  // namespace uking::ai

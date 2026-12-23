@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/AI/aiFlyingEnemyDistanceKeepMove.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
@@ -20,6 +21,9 @@ public:
 protected:
     // static_param at offset 0x80
     const int* mSideDirType_s{};
+    sead::Vector3f mKeepDir;
+    void* _98 = nullptr;
+    f32 _a0 = 0.0f;
 };
 
 }  // namespace uking::ai

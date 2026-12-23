@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -26,6 +27,8 @@ protected:
     const float* mDivePercent_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
+    sead::Vector3f mEscapePos{0, 0, 0};
+    sead::Vector3f mStartPos{0, 0, 0};
 };
 
 }  // namespace uking::ai

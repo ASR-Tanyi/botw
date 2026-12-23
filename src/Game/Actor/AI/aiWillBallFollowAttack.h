@@ -33,6 +33,11 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x70
     sead::Vector3f* mCenterPos_d{};
+    f32 mCycleTimer = 0.0f;
+    f32 mDelayTimer = 0.0f;
+    s32 mDelayTimerMin = 0;
+    s32 mDelayTimerMax = 0;
+    bool _88 = false;
 };
 
 }  // namespace uking::ai

@@ -20,6 +20,7 @@ public:
 protected:
     // dynamic_param at offset 0x40
     ksys::act::BaseProcLink* mTargetActor_d{};
+    bool _48 = false;
 };
 
 }  // namespace uking::ai

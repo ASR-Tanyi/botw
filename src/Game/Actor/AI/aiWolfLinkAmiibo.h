@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -22,6 +23,10 @@ protected:
     const float* mAreaThreshold_s{};
     // static_param at offset 0x48
     const float* mAreaSearchRadius_s{};
+    sead::Vector3f mSpawnPos = sead::Vector3f::zero;
+    u8 mFlags = 0;
+    void* _60 = nullptr;
+    bool _68 = false;
 };
 
 }  // namespace uking::ai

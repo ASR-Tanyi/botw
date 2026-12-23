@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -31,6 +32,9 @@ protected:
     const float* mNoticeTerrorLevel_s{};
     // static_param at offset 0x60
     const float* mNoticeWorryRange_s{};
+    bool _68 = false;
+    bool _69 = false;
+    ksys::Timer mMinWaitTimer;
 };
 
 }  // namespace uking::ai

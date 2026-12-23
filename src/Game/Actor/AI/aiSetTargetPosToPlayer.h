@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -30,6 +31,8 @@ protected:
     const float* mRandRange_s{};
     // static_param at offset 0x60
     const float* mRandRate_s{};
+    ksys::Timer mUpdateTimer;
+    s32 mUpdateNum = 0;
 };
 
 }  // namespace uking::ai

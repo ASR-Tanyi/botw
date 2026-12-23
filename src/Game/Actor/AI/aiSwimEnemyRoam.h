@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -24,6 +27,11 @@ protected:
     const float* mRoamXRadius_s{};
     // static_param at offset 0x50
     const float* mRoamZRadius_s{};
+    sead::Vector3f mRoamPos{0, 0, 0};
+    sead::Vector3f mCentralPos{0, 0, 0};
+    f32 mRoamAngle = 0.0f;
+    sead::Matrix34f mRoamMtx;
+    ksys::Timer _a4{0, 0};
 };
 
 }  // namespace uking::ai
