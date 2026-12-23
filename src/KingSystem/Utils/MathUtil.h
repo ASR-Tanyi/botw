@@ -62,4 +62,13 @@ inline sead::Vector3f getCol(const sead::Matrix34f& mtx, int col) {
     return result;
 }
 
+/// Projects a vector onto the plane that is defined by a (normalized) normal vector.
+void projectOnPlane(sead::Vector3f* out, const sead::Vector3f& vec, const sead::Vector3f& normal);
+/// Projects a vector onto a (normalized) direction vector.
+void projectOnDir(sead::Vector3f* out, const sead::Vector3f& vec, const sead::Vector3f& dir);
+/// Returns the absolute value of the dot product.
+f32 absDot(const sead::Vector3f& a, const sead::Vector3f& b);
+/// Returns the length of a vector after projecting it onto a plane. See projectOnPlane.
+f32 calcLengthOnPlane(const sead::Vector3f& vec, const sead::Vector3f& normal);
+
 }  // namespace ksys::util
