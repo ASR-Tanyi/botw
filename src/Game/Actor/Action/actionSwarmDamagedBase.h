@@ -1,6 +1,9 @@
 #pragma once
 
+#include <container/seadSafeArray.h>
+#include "Game/Actor/actSwarmDeadActor.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -36,6 +39,8 @@ protected:
     const int* mSubUnitNum_m{};
     // map_unit_param at offset 0x60
     const int* mPatternID_m{};
+    ksys::Timer mTimer;
+    sead::SafeArray<act::SwarmDeadActor, 10> mDeadActors;
 };
 
 }  // namespace uking::action

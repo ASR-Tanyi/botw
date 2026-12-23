@@ -1,5 +1,7 @@
 #pragma once
 
+#include <prim/seadSafeString.h>
+#include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -32,6 +34,20 @@ protected:
     sead::SafeString mMessageId_d{};
     // dynamic_param at offset 0x58
     sead::SafeString mASName_d{};
+    bool _68 = false;
+    bool _69 = false;
+    bool _6a = false;
+    bool _6b = false;
+    bool _6c = false;
+    bool _6d = false;
+    bool _6e = false;
+    bool _6f = false;
+    s32 _70 = 0;
+    sead::SafeString _78;
+    sead::SafeString _88;
+    sead::FixedSafeString<32> _98;
+    xlink2::Handle _d0;
+    void* _e0{};
 };
 
 }  // namespace uking::action

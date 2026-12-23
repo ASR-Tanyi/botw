@@ -1,5 +1,7 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include "KingSystem/ActorSystem/actActorTimer.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -34,6 +36,10 @@ protected:
     const sead::Vector3f* mOffsetYParam_s{};
     // aitree_variable at offset 0x58
     void* mRemainsWaterBattleInfo_a{};
+    ksys::act::ActorTimer _60{mActor};
+    sead::Matrix34f _78;
+    s32 _a8 = 0;
+    bool _ac = true;
 };
 
 }  // namespace uking::action

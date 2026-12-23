@@ -1,5 +1,8 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include <xlink2/xlink2Handle.h>
+#include "KingSystem/ActorSystem/actActorTimer.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -40,6 +43,14 @@ protected:
     sead::SafeString mOnASName_s{};
     // static_param at offset 0x78
     sead::SafeString mOffASName_s{};
+    sead::Vector3f _88 = sead::Vector3f::zero;
+    sead::Vector3f _94 = sead::Vector3f::zero;
+    f32 _a0 = 0;
+    ksys::act::ActorTimer _a8{mActor};
+    xlink2::Handle _c0;
+    f32 _d0 = 0;
+    void* _d8{};
+    bool _e0 = false;
 };
 
 }  // namespace uking::action

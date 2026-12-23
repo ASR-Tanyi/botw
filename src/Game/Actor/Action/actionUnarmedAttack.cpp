@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionUnarmedAttack.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -12,7 +13,21 @@ void UnarmedAttack::leave_() {
     ActionEx::leave_();
 }
 
-void UnarmedAttack::loadParams_() {}
+void UnarmedAttack::loadParams_() {
+    if (!mActor->getParam())
+        return;
+
+    getStaticParam(&mASName_s, "ASName");
+    getStaticParam(&mAtRigidBodyName_s, "AtRigidBodyName");
+    getStaticParam(&mSpeed_s, "Speed");
+    getStaticParam(&mRotAngle_s, "RotAngle");
+    getStaticParam(&mSpeedStopRatio_s, "SpeedStopRatio");
+    getStaticParam(&mRotSpeedStopRatio_s, "RotSpeedStopRatio");
+    getStaticParam(&mJustAvoidCheckLength_s, "JustAvoidCheckLength");
+    getStaticParam(&mJustAvoidCheckAngle_s, "JustAvoidCheckAngle");
+    getDynamicParam(&mTargetPos_d, "TargetPos");
+    getStaticParam(&mIsIgnoreSmallHit_s, "IsIgnoreSmallHit");
+}
 
 void UnarmedAttack::calc_() {
     ActionEx::calc_();

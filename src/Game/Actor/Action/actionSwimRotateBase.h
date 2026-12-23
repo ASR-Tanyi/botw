@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionWaterFloatBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -25,6 +27,8 @@ protected:
     const float* mRotSpeed_s{};
     // static_param at offset 0x70
     const float* mRotRatio_s{};
+    sead::Matrix33f mRotMtx;
+    ksys::VFRValue _9c;
 };
 
 }  // namespace uking::action

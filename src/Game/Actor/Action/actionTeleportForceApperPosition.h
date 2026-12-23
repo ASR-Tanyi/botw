@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionTeleportBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -29,6 +30,8 @@ protected:
     sead::SafeString mHideEffectName_s{};
     // dynamic_param at offset 0xa0
     sead::Vector3f* mAppearPosition_d{};
+    ksys::Timer _a8{0, 0};
+    bool _b4 = false;
 };
 
 }  // namespace uking::action

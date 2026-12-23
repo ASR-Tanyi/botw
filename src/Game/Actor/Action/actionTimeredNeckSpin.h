@@ -2,6 +2,8 @@
 
 #include "Game/Actor/Action/actionNeckSpin.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -24,6 +26,8 @@ protected:
     const float* mSpinSpeedRatio_s{};
     // static_param at offset 0x78
     const float* mInitSpinSpeed_s{};
+    ksys::VFRValue _80;
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include <thread/seadCriticalSection.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -25,6 +27,10 @@ protected:
     bool* mIsStartSameAS_d{};
     // dynamic_param at offset 0x30
     sead::SafeString mASName_d{};
+    void* _40{};
+    bool _48 = false;
+    sead::CriticalSection mCS;
+    sead::Vector3f _90;
 };
 
 }  // namespace uking::action

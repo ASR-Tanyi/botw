@@ -20,6 +20,8 @@ protected:
 
     // dynamic_param at offset 0x20
     int* mValidInput_d{};
+    s32 _28 = 0;
+    s32 _2c = 0;
 };
 
 }  // namespace uking::action

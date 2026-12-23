@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionTurnAndLookToObjNotAnimDriven.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -29,6 +30,7 @@ protected:
     const float* mCastOffset_s{};
     // static_param at offset 0x148
     const float* mCheckAngOffsetX_s{};
+    sead::Vector3f _150;
 };
 
 }  // namespace uking::action

@@ -23,6 +23,10 @@ protected:
     sead::SafeString mRigidName_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
+    s32 _60 = 0;
+    s32 mState = 0;
+    f32 _68 = 0;
+    f32 _6c = 0;
 };
 
 }  // namespace uking::action

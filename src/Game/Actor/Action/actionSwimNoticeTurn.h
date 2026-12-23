@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionWaterFloatBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -24,6 +25,7 @@ protected:
     sead::SafeString mASName_s{};
     // dynamic_param at offset 0x78
     sead::Vector3f* mTargetPos_d{};
+    ksys::Timer mTimer{0, 0};
 };
 
 }  // namespace uking::action

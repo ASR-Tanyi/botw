@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include "Game/Actor/actActorUtil.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -30,6 +33,10 @@ protected:
     const float* mHeightOffset_s{};
     // static_param at offset 0x48
     const float* mTerritoryArea_s{};
+    act::ActorPhysicsStateMaybe mPhysicsState;
+    s32 mState = 0;
+    sead::Vector3f _60{0, 0, 0};
+    ksys::Timer mTimer;
 };
 
 }  // namespace uking::action

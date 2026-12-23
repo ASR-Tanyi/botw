@@ -1,6 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actModelBindInfo.h"
 
 namespace uking::action {
 
@@ -36,6 +39,17 @@ protected:
     const sead::Vector3f* mPreRideSklRootOffset_s{};
     // dynamic_param at offset 0x60
     ksys::act::BaseProcLink* mTargetActor_d{};
+    s32 mState = 0;
+    sead::Matrix33f mRotMtx;
+    ksys::act::ModelBindInfo mModelBindInfo;
+    sead::Matrix34f _130;
+    sead::Vector3f _160;
+    f32 _16c = 1.0f;
+    f32 _170 = 0;
+    f32 _174 = 0;
+    f32 _178 = 0;
+    f32 _17c = 0;
+    bool _180 = false;
 };
 
 }  // namespace uking::action

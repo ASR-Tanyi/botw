@@ -39,6 +39,7 @@ target_sources(uking PRIVATE
   actPlayerCreateUtils.cpp
   actPlayerCreateUtils.h
   actSwarm.h
+  actSwarmDeadActor.h
   actWaterExitReactionState.h
   actWeapon.cpp
   actWeapon.h

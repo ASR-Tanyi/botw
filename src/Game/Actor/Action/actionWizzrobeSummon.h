@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionTurnIgnite.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -27,6 +28,7 @@ protected:
     sead::SafeString mSummonBufferKey_s{};
     // aitree_variable at offset 0xf0
     int* mSummonCount_a{};
+    sead::Matrix34f _f8 = sead::Matrix34f::ident;
 };
 
 }  // namespace uking::action

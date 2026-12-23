@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionRemainsWaterBulletAction.h"
+#include "KingSystem/ActorSystem/actActorTimer.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -47,6 +48,11 @@ protected:
     const float* mRemainsWaterBulletAngle_m{};
     // map_unit_param at offset 0xe8
     const sead::Vector3f* mRemainsWaterBulletOffset_m{};
+    ksys::act::ActorTimer _f0{mActor};
+    f32 _108 = 0;
+    f32 _10c = 1.0f;
+    f32 _110 = 0;
+    bool _114 = false;
 };
 
 }  // namespace uking::action

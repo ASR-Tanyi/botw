@@ -1,6 +1,8 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -25,6 +27,10 @@ protected:
     const float* mHitImpactForceLargeSwordS_s{};
     // static_param at offset 0x38
     const float* mHitImpactForceSpearS_s{};
+    ksys::Timer mTimer;
+    ksys::VFRValue mSpeed;
+    ksys::VFRVec3f mAngularVelocity;
+    s32 mState = 0;
 };
 
 }  // namespace uking::action

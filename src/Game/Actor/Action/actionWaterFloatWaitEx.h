@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionWaterFloatWait.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -27,6 +28,8 @@ protected:
     const float* mAdditionalVelocityMax_s{};
     // static_param at offset 0xc8
     const float* mWaterEffectSpeedRate_s{};
+    sead::Vector3f _d0;
+    sead::Vector3f _dc;
 };
 
 }  // namespace uking::action

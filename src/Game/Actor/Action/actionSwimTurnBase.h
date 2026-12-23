@@ -1,7 +1,9 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionSwimRotateBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -23,6 +25,8 @@ protected:
     const float* mFinRotate_s{};
     // dynamic_param at offset 0xb0
     sead::Vector3f* mTargetPos_d{};
+    sead::Matrix33f _b8;
+    ksys::VFRValue _dc;
 };
 
 }  // namespace uking::action

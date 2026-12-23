@@ -1,6 +1,8 @@
 #pragma once
 
+#include <gsys/gsysModelAccessKey.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::action {
 
@@ -31,6 +33,8 @@ protected:
     const sead::Vector3f* mOffset_s{};
     // static_param at offset 0x58
     const sead::Vector3f* mVelocityDir_s{};
+    ksys::Timer mTimer;
+    gsys::BoneAccessKeyEx _70;
 };
 
 }  // namespace uking::action

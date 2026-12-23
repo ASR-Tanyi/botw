@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -24,6 +25,9 @@ protected:
     sead::SafeString mAnchorName_m{};
     // map_unit_param at offset 0x38
     sead::SafeString mAnchorUniqueName_m{};
+    sead::Vector3f _48 = sead::Vector3f::zero;
+    bool _54 = false;
+    f32 _58 = 0;
 };
 
 }  // namespace uking::action

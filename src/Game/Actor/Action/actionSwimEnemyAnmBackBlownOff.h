@@ -1,5 +1,7 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionSwimEnemyBlownOffBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -21,6 +23,8 @@ protected:
 
     // static_param at offset 0x70
     const float* mRotSpeed_s{};
+    sead::Matrix33f mRotMtx;
+    sead::Vector3f _9c;
 };
 
 }  // namespace uking::action

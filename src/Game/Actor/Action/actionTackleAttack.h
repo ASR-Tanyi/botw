@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionTackleMove.h"
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -21,6 +22,7 @@ protected:
 
     // static_param at offset 0x88
     sead::SafeString mAtkSensorName_s{};
+    act::IgnoreSmallHitDamageCallback mDamageCallback;
 };
 
 }  // namespace uking::action

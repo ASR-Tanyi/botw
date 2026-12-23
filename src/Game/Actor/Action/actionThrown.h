@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionActionEx.h"
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -35,6 +36,14 @@ protected:
     bool* mIsShootByPlayer_d{};
     // dynamic_param at offset 0x70
     sead::Vector3f* mTargetDir_d{};
+    act::DefenselessDamageCallback mDamageCallback;
+    s32 _a0 = -1;
+    bool _a4 = false;
+    bool _a5 = false;
+    bool _a6 = false;
+    bool _a7 = false;
+    f32 _a8 = 0;
+    f32 _ac = 0;
 };
 
 }  // namespace uking::action

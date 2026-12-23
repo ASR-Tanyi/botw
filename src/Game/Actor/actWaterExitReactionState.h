@@ -7,6 +7,7 @@ namespace uking::act {
 // TODO: incomplete
 struct WaterExitReactionState {
     WaterExitReactionState();
+    ~WaterExitReactionState();
 
     f32 _0;
     f32 _4;

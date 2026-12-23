@@ -1,5 +1,6 @@
 #pragma once
 
+#include <xlink2/xlink2HandleELink.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -54,6 +55,7 @@ protected:
     sead::SafeString mELinkKey_d{};
     // dynamic_param at offset 0xc0
     sead::SafeString mOption_d{};
+    xlink2::HandleELink mELinkHandle;
 };
 
 }  // namespace uking::action

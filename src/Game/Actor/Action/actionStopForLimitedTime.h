@@ -30,6 +30,7 @@ protected:
     float* mDynStopTime_d{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mDynStopPos_d{};
+    f32 _58 = 0;
 };
 
 }  // namespace uking::action

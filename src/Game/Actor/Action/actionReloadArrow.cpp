@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionReloadArrow.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -14,7 +15,15 @@ void ReloadArrow::leave_() {
     ActionEx::leave_();
 }
 
-void ReloadArrow::loadParams_() {}
+void ReloadArrow::loadParams_() {
+    if (!mActor->getParam())
+        return;
+
+    getStaticParam(&mRotSpeed_s, "RotSpeed");
+    getStaticParam(&mStopSpeedRatio_s, "StopSpeedRatio");
+    getStaticParam(&mWeaponIdx_s, "WeaponIdx");
+    getDynamicParam(&mTargetPos_d, "TargetPos");
+}
 
 void ReloadArrow::calc_() {
     ActionEx::calc_();

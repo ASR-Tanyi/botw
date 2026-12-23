@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "Game/Actor/Action/actionTeleportBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
@@ -23,6 +24,8 @@ protected:
     const float* mDistXZ_s{};
     // static_param at offset 0x80
     const float* mDistY_s{};
+    sead::Vector3f _88 = sead::Vector3f::zero;
+    sead::Vector3f _94 = sead::Vector3f::zero;
 };
 
 }  // namespace uking::action
