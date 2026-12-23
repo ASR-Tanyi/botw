@@ -19,6 +19,7 @@ target_sources(uking PRIVATE
   evtMetadata.h
   evtOrderParam.cpp
   evtOrderParam.h
+  evtResidentEvent.h
   evtResourceFlowchart.cpp
   evtResourceFlowchart.h
   evtResourceTimeline.cpp

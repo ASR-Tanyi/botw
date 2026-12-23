@@ -66,6 +66,7 @@ class ActorCreator;
 class ActorParam;
 class ActorAttention;
 class Awareness;
+class AwarenessSourceHolder;
 class BaseProcLink;
 class BoneControl;
 class Chemical;
@@ -154,7 +155,9 @@ public:
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }
     phys::InstanceSet* getPhysics() const { return mPhysics; }
+    AwarenessSourceHolder* getAwarenessSourceHolder() const { return mAwarenessSourceHolder; }
 
+    ActorMessageTransceiver& getMsgTransceiver() { return mMsgTransceiver; }
     const MesTransceiverId* getMesTransceiverId() const { return mMsgTransceiver.getId(); }
     void sendMessage(const MesTransceiverId& dest, const MessageType& type, void* user_data,
                      bool ack);
@@ -303,6 +306,7 @@ public:
     virtual void m147();
 
     sead::Atomic<bool>& get68f() { return _68f; }
+    bool get690() const { return _690; }
     float get6f0() const { return _6f0; }
 
     void emitBasicSigOn();
@@ -414,7 +418,7 @@ protected:
     /* 0x528 */ PhysicsUserTag mPhysicsUserTag{this};
     /* 0x540 */ sead::Atomic<bool> _540 = false;
 
-    /* 0x548 */ void* _548 = nullptr;
+    /* 0x548 */ AwarenessSourceHolder* mAwarenessSourceHolder = nullptr;
     /* 0x550 */ Awareness* mAwareness = nullptr;
     /* 0x558 */ ai::RootAi* mRootAi = nullptr;
     /* 0x560 */ as::ASList* mASList = nullptr;

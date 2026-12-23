@@ -23,6 +23,9 @@ target_sources(uking PRIVATE
   actDragon.cpp
   actDragon.h
   actEnemy.h
+  actMessage3DText.h
+  actMessageSender.cpp
+  actMessageSender.h
   actPlayerCreateMgr.cpp
   actPlayerCreateMgr.h
   actPlayerCreateTrace.cpp

@@ -9,6 +9,8 @@ target_sources(uking PRIVATE
     Attention/actAttention.cpp
     Attention/actAttention.h
 
+    Awareness/actAITerror.cpp
+    Awareness/actAITerror.h
     Awareness/actAwareness.cpp
     Awareness/actAwareness.h
     Awareness/actAwarenessDefs.cpp
@@ -17,6 +19,8 @@ target_sources(uking PRIVATE
     Awareness/actAwarenessInstance.h
     Awareness/actAwarenessMiscUtils.cpp
     Awareness/actAwarenessMiscUtils.h
+    Awareness/actAwarenessSource.cpp
+    Awareness/actAwarenessSource.h
 
 
     Profiles/actRopeBase.cpp
@@ -93,6 +97,7 @@ target_sources(uking PRIVATE
     actBaseProcMap.h
     actBaseProcMgr.cpp
     actBaseProcMgr.h
+    actBoneHandle.h
     actCCAccessor.h
     actClusteredRenderer.cpp
     actClusteredRenderer.h
