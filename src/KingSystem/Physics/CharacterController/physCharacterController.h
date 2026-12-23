@@ -6,6 +6,8 @@
 
 namespace ksys::phys {
 
+class UserTag;
+
 class CharacterController {
 public:
     bool sub_7100F5E954();
@@ -26,6 +28,10 @@ public:
     void sub_7100F60AE0();
     void enableContactLayer(ContactLayer);
     void disableContactLayer(ContactLayer);
+    // 0x0000007100f62d3c
+    void setEntityMotionFlag8(bool set);
+    // 0x0000007100f5eda8
+    UserTag* getUserTag() const;
 
     const sead::Vector3f& getGravity() const { return mGravity; }
     f32 getGravityFactor() const { return mGravityFactor; }

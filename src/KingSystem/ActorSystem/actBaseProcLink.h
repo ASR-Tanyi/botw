@@ -57,6 +57,9 @@ private:
 };
 KSYS_CHECK_SIZE_NX150(BaseProcLink, 0x10);
 
+/// A link that never refers to any BaseProc.
+extern BaseProcLink gDummyProcLink;
+
 class BaseProcLinkData {
 public:
     u32 id() const { return mId; }

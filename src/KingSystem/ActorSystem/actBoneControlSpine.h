@@ -85,13 +85,12 @@ public:
     void resetFlag20() { mFlags &= ~Flag_20; }
 
     void startLookAt() { mStateFlags |= StateFlag_LookAt; }
-    void startLookAtMaybe(bool a1, bool a2) {
-        mStateFlags |= StateFlag_LookAt;
-        if (a1)
+    void setStateFlags40And80Maybe(bool clear_40, bool clear_80) {
+        if (clear_80)
             mStateFlags &= ~StateFlag_80;
         else
             mStateFlags |= StateFlag_80;
-        if (a2) {
+        if (clear_40) {
             mStateFlags &= ~StateFlag_40;
         } else {
             mStateFlags &= ~(StateFlag_400 | StateFlag_800);

@@ -77,6 +77,7 @@ public:
     void sub_7100FBB00C(RigidBody* body, RigidBodyParam* param);
     void setMtxAndScale(const sead::Matrix34f& mtx, bool a2, bool a3, f32 scale);
     void sub_7100FBB4B4();
+    RagdollInstance* getRagdollInstance() const { return mRagdollInstance; }
     bool hasActiveBody() const;
     bool hasRagdollContactPointInfo() const;
     RigidBodySet* findRigidBodySet(const sead::SafeString& name);

@@ -14,11 +14,21 @@ class WeaponBase;
 struct WeaponDropOption;
 }  // namespace ksys::act
 
+namespace ksys::act::ai {
+struct InlineParamPack;
+}
+
+namespace ksys::phys {
+class CharacterController;
+class RigidBody;
+}  // namespace ksys::phys
+
 namespace ksys::as {
 struct ASEventInfo;
 }
 
 namespace uking::act {
+class MessageSender;
 struct NoticedActorLinks;
 class Weapon;
 struct WeaponActionRequest;
@@ -66,6 +76,7 @@ void setNpcThreatReactionEnabledMaybe(ksys::act::Actor* actor, bool enabled);
 bool isNpcThreatReactionEnabledMaybe(ksys::act::Actor* actor);
 void setNpcFlagBit400(ksys::act::Actor* actor, bool on);
 void setNpcFlagBit2000(ksys::act::Actor* actor, bool on);
+bool isLinkedNpcFlagBit2000Set(ksys::act::BaseProcLink* link);
 // FIXME: type
 void* getNpcTravelerRouteMover(ksys::act::Actor* actor);
 
@@ -144,6 +155,30 @@ bool addDamageCallback(ksys::act::Actor* actor, s32 event_id, ksys::act::DamageC
 bool removeDamageCallback(ksys::act::Actor* actor, ksys::act::DamageCallback* callback);
 
 bool isWeatherRaining();
+/// Checks whether a target of a bee is a player or an actor with a certain tag.
+bool isBeeTarget(ksys::act::BaseProcLink* link);
+bool isPlayerFartherThan100(ksys::act::Actor* actor);
+bool willHitGroundThisFrame(ksys::act::Actor* actor);
+bool isEnemyForceTiredLOD(ksys::act::Actor* actor);
+/// Adds the position of the player, or a null vector if the player does not exist.
+/// @return whether the player exists.
+bool addPlayerPosToParamPack(ksys::act::ai::InlineParamPack* params, const char* name);
+/// @param link [out] Optional
+bool sendMessageToRegistedBroadCastTag(ksys::act::Actor* actor, act::MessageSender* sender,
+                                       ksys::act::BaseProcLink* link);
+/// Calculates a horizontal vector that is perpendicular to `front`.
+void calcHorizontalSideDir(sead::Vector3f* dir, ksys::act::Actor* actor,
+                           const sead::Vector3f& front);
+void setRagdollConstraintsEnabled(ksys::act::Actor* actor, bool enabled);
+void switchToTreeTrunkModel(ksys::act::Actor* actor, s32 a2, s32 a3);
+void switchToTreeTrunkModelDefault(ksys::act::Actor* actor);
+
+bool calcFixedAngleLaunchVelocity(sead::Vector3f* velocity, const sead::Vector3f& target,
+                                  const sead::Vector3f& gravity, f32 a4, f32 a5);
+bool calcFixedAngleShootVelocity(sead::Vector3f* velocity, ksys::act::Actor* actor,
+                                 const sead::Vector3f& target, f32 a4, f32 a5);
+bool calcProjectileLaunchVelocityWithGravity(sead::Vector3f* velocity, ksys::act::Actor* actor,
+                                             const sead::Vector3f& target, f32 speed);
 /// Returns null if the actor is not riding anything.
 ksys::act::Actor* getRideHorseActor(ksys::act::Actor* actor);
 bool hasPlacementRails(ksys::act::Actor* actor);
@@ -165,6 +200,7 @@ void setBoneControlNeckOnlyLookAtPosWithOffsetMaybe(ksys::act::Actor* actor,
 void setBoneControlLookAtEnemyTarget(ksys::act::Actor* actor);
 void updateBoneControlLookAtPos(ksys::act::Actor* actor, const sead::Vector3f& pos);
 void clearBoneControlLookAt(ksys::act::Actor* actor);
+void clearBoneControlLookAtPosWithFlags(ksys::act::Actor* actor);
 void clearBoneControlLookAtPosFlag10Maybe(ksys::act::Actor* actor);
 void clearBoneControlNeckOnlyLookAtMaybe(ksys::act::Actor* actor);
 void setBoneControlLookAnglesMaybe(ksys::act::Actor* actor, f32 lr, f32 ud);
@@ -187,6 +223,11 @@ void setBoneControlNeckPosOffset(ksys::act::Actor* actor, const sead::Vector3f& 
 /// Marks an actor as thrown. This is used to damage other actors.
 void startThrownPhysics(ksys::act::Actor* actor, s32 a2, u8 a3, bool a4, bool a5, bool a6, bool a7);
 void stopThrownPhysics(ksys::act::Actor* actor);
+void setCharacterControllerThrownTagMaybe(ksys::phys::CharacterController* controller, s32 a2,
+                                          u8 a3, bool a4, bool a5, bool a6, bool a7);
+void setRigidBodyThrownTagMaybe(ksys::phys::RigidBody* body, s32 a2, u8 a3, bool a4, bool a5,
+                                bool a6, bool a7);
+void resetCharacterControllerThrownTagMaybe(ksys::phys::CharacterController* controller);
 void attachGrabbedActor(ksys::act::Actor* actor, ksys::act::Actor* grabbed_actor, s32 weapon_idx);
 void setCarriedStateThrownScaledVelocityMaybe(ksys::act::Actor* actor,
                                               const sead::Vector3f& velocity);

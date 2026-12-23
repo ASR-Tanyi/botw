@@ -26,6 +26,7 @@ namespace ksys::act {
 class Actor;
 class ActorLinkConstDataAccess;
 class AttClient;
+class BaseProcAccessor;
 class BaseProcLink;
 
 enum class ArrowType {
@@ -188,6 +189,9 @@ s32 getSelectedChoiceIdx(s32 max, const char* query_name);
 
 bool getRandomAreaItem(sead::SafeString* item, const eco::AreaItemType& type,
                        const sead::Vector3f& pos);
+/// Acquires an actor that is linked to `actor` on the map.
+void findLinkedActor(BaseProcAccessor* accessor, Actor* actor, const sead::SafeString& name);
+
 bool isInSatoriMountainArea(const sead::Vector3f& pos);
 
 const sead::SafeString& getStr_Atk();

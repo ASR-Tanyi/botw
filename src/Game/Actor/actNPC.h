@@ -38,6 +38,8 @@ public:
     void requestEquippedWeaponAction(s32 idx, const WeaponActionRequest& request);
     void setEquippedWeaponAttackRequest(s32 idx, const WeaponAttackRequest& request);
 
+    static bool isFlagBit2000Set(const ksys::act::ActorLinkConstDataAccess& accessor);
+
     ksys::act::ActorWeapons* getWeapons() override { return &mWeapons; }
 
     virtual bool equipWeapon(s32 idx, ksys::act::WeaponBase* weapon, bool a3, bool a4);
@@ -45,7 +47,10 @@ public:
     virtual void calcDamage();
 
     NoticedActorLinks& getNoticedActorLinks() { return mNoticedActorLinks; }
-    sead::BitFlag32& getFlags() { return mFlags; }
+    const sead::BitFlag32& getFlags() const { return mFlags; }
+    void setFlag(u32 flag, bool on) {
+        mFlags = on ? mFlags.getDirect() | flag : mFlags.getDirect() & ~flag;
+    }
 
 protected:
     /* 0x0c78 */ u8 _c78[0xd00 - 0xc78];

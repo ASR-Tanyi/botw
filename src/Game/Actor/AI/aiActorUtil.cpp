@@ -4,6 +4,7 @@
 #include "Game/Actor/actActorUtil.h"
 #include "Game/Actor/actCombatActor.h"
 #include "Game/Actor/actEnemy.h"
+#include "Game/Actor/actMessageSender.h"
 #include "Game/Actor/actNPC.h"
 #include "Game/Actor/actRideInfo.h"
 #include "Game/Actor/actWeapon.h"
@@ -16,10 +17,19 @@
 #include "KingSystem/ActorSystem/actActorBoneControl.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 #include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/ActorSystem/actGlobalParameter.h"
 #include "KingSystem/ActorSystem/actHeldState.h"
 #include "KingSystem/Map/mapObject.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/Ragdoll/physRagdollInstance.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
+#include "KingSystem/Physics/RigidBody/physRigidBodySet.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
 #include "KingSystem/Physics/System/physRayCastBodyQuery.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectGlobal.h"
+#include "KingSystem/System/VFR.h"
 #include "KingSystem/World/worldManager.h"
 
 namespace uking::ai {
@@ -64,12 +74,32 @@ bool doesEnemyTargetHaveDreadedWeaponMaybe(ksys::act::Actor* actor) {
     return act::CombatActor::hasWeaponDreadedByActorMaybe(accessor, actor);
 }
 
+void callDeleteAndCreateDropAndEmit(ksys::act::Actor* actor, s32 emit_type) {
+    if (!actor->isDeletedOrDeleting())
+        actor->killWithDropsAndEffects(emit_type);
+}
+
 bool isWeatherRaining() {
     auto* mgr = ksys::world::Manager::instance();
     if (!mgr)
         return false;
     auto* weather_mgr = mgr->getWeatherMgr();
     return weather_mgr && weather_mgr->isRaining();
+}
+
+bool addPlayerPosToParamPack(ksys::act::ai::InlineParamPack* params, const char* name) {
+    auto& player_link = act::getPlayerLink();
+    if (!player_link.hasProc()) {
+        params->addVec3(sead::Vector3f::zero, name, -1);
+        return false;
+    }
+
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(&player_link, &accessor);
+    sead::Vector3f pos;
+    accessor.getActorMtx().getTranslation(pos);
+    params->addVec3(pos, name, -1);
+    return true;
 }
 
 ksys::act::Actor* getRideHorseActor(ksys::act::Actor* actor) {
@@ -81,8 +111,9 @@ ksys::act::Actor* getRideHorseActor(ksys::act::Actor* actor) {
 
 void setBoneControlLookAtPosFlag10Maybe(ksys::act::Actor* actor, const sead::Vector3f& pos) {
     if (auto* spine = getActorBoneControlSpine(actor)) {
+        spine->startLookAt();
         spine->setBattleMode();
-        spine->startLookAtMaybe(true, true);
+        spine->resetStateFlags40And80();
         spine->setLookAtPos(pos);
     }
 }
@@ -90,9 +121,17 @@ void setBoneControlLookAtPosFlag10Maybe(ksys::act::Actor* actor, const sead::Vec
 void setBoneControlLookAtPosWithFlags(ksys::act::Actor* actor, const sead::Vector3f& pos, bool a3,
                                       bool a4) {
     if (auto* spine = getActorBoneControlSpine(actor)) {
+        spine->startLookAt();
         spine->setBattleMode();
-        spine->startLookAtMaybe(a3, a4);
+        spine->setStateFlags40And80Maybe(a4, a3);
         spine->setLookAtPos(pos);
+    }
+}
+
+void clearBoneControlLookAtPosWithFlags(ksys::act::Actor* actor) {
+    if (auto* spine = getActorBoneControlSpine(actor)) {
+        spine->resetBattleMode();
+        spine->resetStateFlags40And80();
     }
 }
 
@@ -105,7 +144,7 @@ void clearBoneControlLookAtPosFlag10Maybe(ksys::act::Actor* actor) {
 
 void setNpcThreatReactionEnabledMaybe(ksys::act::Actor* actor, bool enabled) {
     if (auto* npc = sead::DynamicCast<act::NPC>(actor))
-        npc->getFlags().change(0x80, enabled);
+        npc->setFlag(0x80, enabled);
 }
 
 bool isNpcThreatReactionEnabledMaybe(ksys::act::Actor* actor) {
@@ -115,12 +154,18 @@ bool isNpcThreatReactionEnabledMaybe(ksys::act::Actor* actor) {
 
 void setNpcFlagBit400(ksys::act::Actor* actor, bool on) {
     if (auto* npc = sead::DynamicCast<act::NPC>(actor))
-        npc->getFlags().change(0x400, on);
+        npc->setFlag(0x400, on);
 }
 
 void setNpcFlagBit2000(ksys::act::Actor* actor, bool on) {
     if (auto* npc = sead::DynamicCast<act::NPC>(actor))
-        npc->getFlags().change(0x2000, on);
+        npc->setFlag(0x2000, on);
+}
+
+bool isLinkedNpcFlagBit2000Set(ksys::act::BaseProcLink* link) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(link, &accessor);
+    return act::NPC::isFlagBit2000Set(accessor);
 }
 
 void* getNpcTravelerRouteMover(ksys::act::Actor* actor) {
@@ -300,8 +345,8 @@ act::Weapon* getEquippedWeaponByIdx(ksys::act::Actor* actor, s32 weapon_idx) {
 
 bool isEquippedWeaponArrowNocked(ksys::act::Actor* actor, s32 weapon_idx) {
     if (auto* weapons = actor->getWeapons()) {
-        if (auto* weapon = sead::DynamicCast<act::Weapon>(weapons->getEquippedWeapon(weapon_idx)))
-            return weapon->getArrowStateMaybe() == 1 || weapon->getArrowStateMaybe() == 2;
+        auto* weapon = sead::DynamicCast<act::Weapon>(weapons->getEquippedWeapon(weapon_idx));
+        return weapon && (weapon->getArrowStateMaybe() == 1 || weapon->getArrowStateMaybe() == 2);
     }
     return false;
 }
@@ -395,19 +440,17 @@ void resetEnemyTarget(ksys::act::Actor* actor) {
 
 bool hasEnemyTarget(ksys::act::Actor* actor) {
     auto* enemy = sead::DynamicCast<act::Enemy>(actor);
-    return enemy && enemy->getTargetInfo().link.hasProc();
+    return enemy && enemy->getTargetLink().hasProc();
 }
 
 bool isEnemyTargetPlayer(ksys::act::Actor* actor) {
     auto* enemy = sead::DynamicCast<act::Enemy>(actor);
-    return enemy && ksys::act::isPlayerProfile(&enemy->getTargetInfo().link);
+    return enemy && ksys::act::isPlayerProfile(&enemy->getTargetLink());
 }
 
 ksys::act::BaseProcLink* getEnemyTargetLink(ksys::act::Actor* actor) {
     auto* enemy = sead::DynamicCast<act::Enemy>(actor);
-    if (!enemy)
-        return nullptr;
-    return &enemy->getTargetInfo().link;
+    return enemy ? &enemy->getTargetLink() : nullptr;
 }
 
 bool isEnemyTargetRiding(ksys::act::Actor* actor) {
@@ -416,7 +459,7 @@ bool isEnemyTargetRiding(ksys::act::Actor* actor) {
         return false;
 
     ksys::act::ActorLinkConstDataAccess accessor;
-    ksys::act::acquireActor(&enemy->getTargetInfo().link, &accessor);
+    ksys::act::acquireActor(&enemy->getTargetLink(), &accessor);
     return accessor.isRidingMaybe();
 }
 
@@ -426,7 +469,7 @@ bool isEnemyTargetSwimming(ksys::act::Actor* actor, f32 depth) {
         return false;
 
     ksys::act::ActorLinkConstDataAccess accessor;
-    ksys::act::acquireActor(&enemy->getTargetInfo().link, &accessor);
+    ksys::act::acquireActor(&enemy->getTargetLink(), &accessor);
     const f32 current_depth = accessor.getWaterDepthMaybe();
     if (current_depth <= 0)
         return false;
@@ -440,7 +483,7 @@ bool isEnemyTargetSwimming(ksys::act::Actor* actor, f32 depth) {
     ksys::phys::RayCastBodyQuery query{nullptr, ksys::phys::GroundHit::HitAll};
     query.setStartAndEnd(start, end);
     query.enableLayer(ksys::phys::ContactLayer::EntityGround);
-    query.enableLayer(ksys::phys::ContactLayer::EntityObject);
+    query.enableLayer(ksys::phys::ContactLayer::EntityGroundObject);
     query.enableLayer(ksys::phys::ContactLayer::EntityGroundRough);
     query.enableLayer(ksys::phys::ContactLayer::EntityGroundSmooth);
     return !query.worldRayCast(ksys::phys::ContactLayerType::Entity);
@@ -448,9 +491,7 @@ bool isEnemyTargetSwimming(ksys::act::Actor* actor, f32 depth) {
 
 const sead::Vector3f& getEnemyTargetPos(ksys::act::Actor* actor) {
     auto* enemy = sead::DynamicCast<act::Enemy>(actor);
-    if (!enemy)
-        return sead::Vector3f::zero;
-    return enemy->getTargetInfo().pos;
+    return enemy ? enemy->getTargetPos() : sead::Vector3f::zero;
 }
 
 const sead::Vector3f& getEnemyTargetField454(ksys::act::Actor* actor) {
@@ -466,7 +507,7 @@ const sead::Vector3f& getEnemyTargetField454(ksys::act::Actor* actor) {
 ksys::act::BaseProcLink& getEnemyTargetLinkOrEmpty(ksys::act::Actor* actor) {
     auto* enemy = sead::DynamicCast<act::Enemy>(actor);
     if (!enemy)
-        return ksys::act::getDummyBaseProcLink();
+        return ksys::act::gDummyProcLink;
     return enemy->getTargetInfo().link;
 }
 
@@ -476,27 +517,23 @@ const sead::Vector3f& getEnemyTargetVelocity(ksys::act::Actor* actor) {
         return sead::Vector3f::zero;
 
     ksys::act::ActorLinkConstDataAccess accessor;
-    ksys::act::acquireActor(&enemy->getTargetInfo().link, &accessor);
+    ksys::act::acquireActor(&enemy->getTargetLink(), &accessor);
     return accessor.getVelocity();
 }
 
 const sead::Vector3f& getEnemyTargetAttentionPos(ksys::act::Actor* actor) {
     auto* enemy = sead::DynamicCast<act::Enemy>(actor);
-    if (!enemy)
-        return sead::Vector3f::zero;
-    return enemy->getTargetInfo().attention_pos;
+    return enemy ? enemy->getTargetAttentionPos() : sead::Vector3f::zero;
 }
 
 const sead::Matrix34f& getEnemyTargetMtx(ksys::act::Actor* actor) {
     auto* enemy = sead::DynamicCast<act::Enemy>(actor);
-    if (!enemy)
-        return sead::Matrix34f::ident;
-    return enemy->getTargetInfo().mtx;
+    return enemy ? enemy->getTargetMtx() : sead::Matrix34f::ident;
 }
 
 s32 getEnemyTargetStateMaybe(ksys::act::Actor* actor) {
     auto* enemy = sead::DynamicCast<act::Enemy>(actor);
-    return enemy ? enemy->getTargetInfo().state : 0;
+    return enemy ? enemy->getTargetState() : 0;
 }
 
 bool enemyHasTargetNotInState2To4(ksys::act::Actor* actor) {
@@ -508,9 +545,7 @@ bool enemyHasTargetNotInState2To4(ksys::act::Actor* actor) {
 
 const sead::Vector3f& getEnemyNoticePos(ksys::act::Actor* actor) {
     auto* enemy = sead::DynamicCast<act::Enemy>(actor);
-    if (!enemy)
-        return sead::Vector3f::zero;
-    return enemy->getTargetInfo().notice_pos;
+    return enemy ? enemy->getNoticePos() : sead::Vector3f::zero;
 }
 
 void setEnemyFlagD68(ksys::act::Actor* actor, u8 flag, bool on) {
@@ -839,6 +874,61 @@ s32 getEquippedWeaponTypeBySlot(ksys::act::Actor* actor, s32 weapon_idx) {
     return weapon ? s32(weapon->getType()) : -1;
 }
 
+void startThrownPhysics(ksys::act::Actor* actor, s32 a2, u8 a3, bool a4, bool a5, bool a6,
+                        bool a7) {
+    auto* tag = sead::DynamicCast<ksys::act::PhysicsUserTag>(&actor->getPhysicsUserTag());
+    if (!tag)
+        return;
+
+    if (auto* controller = actor->getCharacterController())
+        controller->setEntityMotionFlag8(true);
+
+    if (auto* bodies = actor->getRigidBody(ksys::act::getStr_Body().cstr())) {
+        const s32 num = bodies->getRigidBodies().size();
+        for (s32 i = 0; i < num; ++i)
+            bodies->getRigidBody(i)->setEntityMotionFlag8(true);
+    }
+
+    tag->setThrownMaybe(a2, a3, a4, a5, a6, a7);
+}
+
+void setCharacterControllerThrownTagMaybe(ksys::phys::CharacterController* controller, s32 a2,
+                                          u8 a3, bool a4, bool a5, bool a6, bool a7) {
+    controller->setEntityMotionFlag8(true);
+    if (auto* tag = sead::DynamicCast<ksys::act::PhysicsUserTag>(controller->getUserTag()))
+        tag->setThrownMaybe(a2, a3, a4, a5, a6, a7);
+}
+
+void setRigidBodyThrownTagMaybe(ksys::phys::RigidBody* body, s32 a2, u8 a3, bool a4, bool a5,
+                                bool a6, bool a7) {
+    body->setEntityMotionFlag8(true);
+    if (auto* tag = sead::DynamicCast<ksys::act::PhysicsUserTag>(body->getUserTag()))
+        tag->setThrownMaybe(a2, a3, a4, a5, a6, a7);
+}
+
+void stopThrownPhysics(ksys::act::Actor* actor) {
+    auto* tag = sead::DynamicCast<ksys::act::PhysicsUserTag>(&actor->getPhysicsUserTag());
+    if (!tag)
+        return;
+
+    if (auto* controller = actor->getCharacterController())
+        controller->setEntityMotionFlag8(false);
+
+    if (auto* bodies = actor->getRigidBody(ksys::act::getStr_Body().cstr())) {
+        const s32 num = bodies->getRigidBodies().size();
+        for (s32 i = 0; i < num; ++i)
+            bodies->getRigidBody(i)->setEntityMotionFlag8(false);
+    }
+
+    tag->resetThrownMaybe();
+}
+
+void resetCharacterControllerThrownTagMaybe(ksys::phys::CharacterController* controller) {
+    controller->setEntityMotionFlag8(false);
+    if (auto* tag = sead::DynamicCast<ksys::act::PhysicsUserTag>(controller->getUserTag()))
+        tag->resetThrownMaybe();
+}
+
 void attachGrabbedActor(ksys::act::Actor* actor, ksys::act::Actor* grabbed_actor, s32 weapon_idx) {
     if (auto* state = grabbed_actor->getHeldState())
         state->beginFromCarrierMtx(ksys::act::getWeaponBoneNameMaybe(actor, weapon_idx),
@@ -944,6 +1034,27 @@ void setCarriedLinkActorMaybe(ksys::act::Actor* actor, ksys::act::Actor* carrier
         state->setCarrier(carrier);
 }
 
+bool calcFixedAngleShootVelocity(sead::Vector3f* velocity, ksys::act::Actor* actor,
+                                 const sead::Vector3f& target, f32 a4, f32 a5) {
+    if (!actor)
+        return false;
+
+    sead::Vector3f gravity;
+    act::getActorGravity(&gravity, actor);
+    return calcFixedAngleLaunchVelocity(velocity, target, gravity, a4, a5);
+}
+
+bool calcProjectileLaunchVelocityWithGravity(sead::Vector3f* velocity, ksys::act::Actor* actor,
+                                             const sead::Vector3f& target, f32 speed) {
+    if (!actor || sead::Mathf::equalsEpsilon(0.0f, speed))
+        return false;
+
+    sead::Vector3f gravity;
+    act::getActorGravityPerFrame(&gravity, actor);
+    return act::calcProjectileLaunchVelocity(velocity, sead::Vector3f::zero, target, speed,
+                                             gravity.y);
+}
+
 void enableOnlyLockOnAndAutoAimAttClients(ksys::act::Actor* actor) {
     ksys::act::disableAllAttClients(actor);
     ksys::act::enableAttClient(actor, "LockOn");
@@ -1031,6 +1142,88 @@ void clearLockOnAttClientFlag1(ksys::act::Actor* actor) {
         return;
     if (auto* client = attention->getClientByName("LockOn"))
         client->resetFlags(1);
+}
+
+void switchToTreeTrunkModelDefault(ksys::act::Actor* actor) {
+    switchToTreeTrunkModel(actor, 0, -1);
+}
+
+void calcHorizontalSideDir(sead::Vector3f* dir, ksys::act::Actor* actor,
+                           const sead::Vector3f& front) {
+    if (!actor)
+        return;
+
+    const sead::Vector3f up = sead::Vector3f::ey;
+    sead::Vector3f side;
+    side.setCross(up, front);
+    side.y = 0;
+    side.normalize();
+    dir->e = side.e;
+}
+
+bool sendMessageToRegistedBroadCastTag(ksys::act::Actor* actor, act::MessageSender* sender,
+                                       ksys::act::BaseProcLink* link) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::findLinkedActor(&accessor, actor, "RegistedActorMessageBroadCastTag");
+    if (!accessor.hasProc())
+        return false;
+
+    if (link)
+        accessor.linkAcquire(link);
+    sender->sendMessageToAccessor(accessor, true);
+    return true;
+}
+
+bool isPlayerFartherThan100(ksys::act::Actor* actor) {
+    auto* x = actor->get598();
+    if (x && x->_1c != 1) {
+        const sead::Vector3f pos = actor->getMtx().getTranslation();
+        if ((act::getPlayerPosition() - pos).length() > 100.0f)
+            return true;
+    }
+    return false;
+}
+
+bool willHitGroundThisFrame(ksys::act::Actor* actor) {
+    sead::Vector3f pos;
+    actor->getMtx().getTranslation(pos);
+    if (actor->getVelocity().y >= 0)
+        return false;
+
+    sead::Vector3f next_pos = pos;
+    next_pos += actor->getVelocity() * ksys::VFR::instance()->getDeltaFrame();
+    return act::rayCastGroundObjectRope(
+        pos, next_pos, 0, ksys::phys::RayCast::NormalCheckingMode::_0, nullptr, nullptr, nullptr);
+}
+
+bool isBeeTarget(ksys::act::BaseProcLink* link) {
+    return ksys::act::hasTag(link, 0xa7e979db) || ksys::act::isPlayerProfile(link);
+}
+
+void setRagdollConstraintsEnabled(ksys::act::Actor* actor, bool enabled) {
+    auto* physics = actor->getPhysics();
+    if (!physics)
+        return;
+    auto* ragdoll = physics->getRagdollInstance();
+    if (!ragdoll)
+        return;
+
+    const s32 num = ragdoll->getNumConstraints();
+    for (s32 i = 0; i < num; ++i)
+        ragdoll->enableConstraint(i, enabled);
+}
+
+bool isEnemyForceTiredLOD(ksys::act::Actor* actor) {
+    auto* global = ksys::act::GlobalParameter::instance();
+    if (!global)
+        return false;
+    auto* param = global->getGlobalParam();
+    if (!param)
+        return false;
+
+    auto* enemy = sead::DynamicCast<act::Enemy>(actor);
+    const f32 time = enemy ? enemy->getForceTiredLODCountMaybe() : 0;
+    return time >= param->mEnemyForceTiredLODCount.ref();
 }
 
 }  // namespace uking::ai

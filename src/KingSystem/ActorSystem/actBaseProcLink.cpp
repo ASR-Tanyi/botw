@@ -7,6 +7,8 @@
 
 namespace ksys::act {
 
+BaseProcLink gDummyProcLink;
+
 BaseProcLink::BaseProcLink() = default;
 
 BaseProcLink& BaseProcLink::operator=(const BaseProcLink& rhs) {

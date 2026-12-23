@@ -147,6 +147,8 @@ public:
         void* _8;
         sead::BitFlag32 _10;
         sead::BitFlag32 _14;
+        s32 _18;
+        s32 _1c;
     };
 
     explicit Actor(const CreateArg& arg);
@@ -185,6 +187,7 @@ public:
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }
     phys::InstanceSet* getPhysics() const { return mPhysics; }
+    PhysicsUserTag& getPhysicsUserTag() { return mPhysicsUserTag; }
     AwarenessInstance* getAwareness() const { return mAwareness; }
     Unk3* get598() const { return _598; }
     AwarenessSourceHolder* getAwarenessSourceHolder() const { return mAwarenessSourceHolder; }

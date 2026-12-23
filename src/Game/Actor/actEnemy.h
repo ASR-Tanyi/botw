@@ -70,9 +70,17 @@ public:
                                       ksys::act::BaseProcAccessor* target);
 
     EnemyTargetInfo& getTargetInfo() { return mTargetInfo; }
+    ksys::act::BaseProcLink& getTargetLink() { return mTargetInfo.link; }
+    const sead::Vector3f& getTargetPos() const { return mTargetInfo.pos; }
+    const sead::Matrix34f& getTargetMtx() const { return mTargetInfo.mtx; }
+    const sead::Vector3f& getTargetAttentionPos() const { return mTargetInfo.attention_pos; }
+    const sead::Vector3f& getNoticePos() const { return mTargetInfo.notice_pos; }
+    s32 getTargetState() const { return mTargetInfo.state; }
     NoticedActorLinks& getNoticedActorLinks() { return mNoticedActorLinks; }
     ksys::act::BaseProcLink& getPlayerLinkMaybe() { return mPlayerLinkMaybe; }
     const sead::BitFlag32& getFlags() const { return mFlags; }
+
+    f32 getForceTiredLODCountMaybe() const { return mForceTiredLODCountMaybe; }
 
     // FIXME: figure out the return types and parameters
     virtual void equipCreatedWeaponMaybe();
@@ -87,7 +95,9 @@ protected:
     /* 0x0e08 */ ksys::act::BaseProcLink mPlayerLinkMaybe;
     /* 0x0e18 */ u8 _e18[0xe84 - 0xe18];
     /* 0x0e84 */ sead::BitFlag32 mFlags;
-    /* 0x0e88 */ u8 _e88[0x14c8 - 0xe88];
+    /* 0x0e88 */ u8 _e88[0xf4c - 0xe88];
+    /* 0x0f4c */ f32 mForceTiredLODCountMaybe = 0;
+    /* 0x0f50 */ u8 _f50[0x14c8 - 0xf50];
 };
 KSYS_CHECK_SIZE_NX150(Enemy, 0x14c8);
 
