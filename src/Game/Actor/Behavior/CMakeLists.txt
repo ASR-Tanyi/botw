@@ -129,12 +129,78 @@ target_sources(uking PRIVATE
   behaviorEnemyNoticeMasqueradeFlagSetter.h
   behaviorEyeBlink.cpp
   behaviorEyeBlink.h
+  behaviorFadeLeaf.cpp
+  behaviorFadeLeaf.h
+  behaviorFootstepChanger.cpp
+  behaviorFootstepChanger.h
+  behaviorFootstepReactionChanger.cpp
+  behaviorFootstepReactionChanger.h
+  behaviorFootstepSilencer.cpp
+  behaviorFootstepSilencer.h
+  behaviorForceConfront.cpp
+  behaviorForceConfront.h
+  behaviorForceDispLifeGage.cpp
+  behaviorForceDispLifeGage.h
+  behaviorForceFallCliffEdgeChanger.cpp
+  behaviorForceFallCliffEdgeChanger.h
+  behaviorForceFixed.cpp
+  behaviorForceFixed.h
+  behaviorForceSealSilentKill.cpp
+  behaviorForceSealSilentKill.h
+  behaviorGanonBeastFirstMessage.cpp
+  behaviorGanonBeastFirstMessage.h
+  behaviorGelDisableEyeControl.cpp
+  behaviorGelDisableEyeControl.h
+  behaviorGiantDownReaction.cpp
+  behaviorGiantDownReaction.h
+  behaviorGiantEyeBlink.cpp
+  behaviorGiantEyeBlink.h
+  behaviorGiantWeaponGrabAS.cpp
+  behaviorGiantWeaponGrabAS.h
+  behaviorGreatGoddesStatueLightEffect.cpp
+  behaviorGreatGoddesStatueLightEffect.h
   behaviorGuardFrontBarrier.cpp
   behaviorGuardFrontBarrier.h
   behaviorGuardFrontBarrierBase.cpp
   behaviorGuardFrontBarrierBase.h
+  behaviorGuardTgtControl.cpp
+  behaviorGuardTgtControl.h
+  behaviorGuardToTargetBarrier.cpp
+  behaviorGuardToTargetBarrier.h
+  behaviorHideLifeGage.cpp
+  behaviorHideLifeGage.h
+  behaviorHorseAttackBehavior.cpp
+  behaviorHorseAttackBehavior.h
+  behaviorHorseNoise.cpp
+  behaviorHorseNoise.h
+  behaviorHorseSetCollarBehavior.cpp
+  behaviorHorseSetCollarBehavior.h
+  behaviorHorseSlipBehavior.cpp
+  behaviorHorseSlipBehavior.h
+  behaviorHorseSwitchAttRideBehavior.cpp
+  behaviorHorseSwitchAttRideBehavior.h
+  behaviorHorseTerrorBehavior.cpp
+  behaviorHorseTerrorBehavior.h
+  behaviorIgnoreGiantArmorCondition.cpp
+  behaviorIgnoreGiantArmorCondition.h
+  behaviorInWaterNoise.cpp
+  behaviorInWaterNoise.h
   behaviorInterestNeckControl.cpp
   behaviorInterestNeckControl.h
+  behaviorInvalidateCondition.cpp
+  behaviorInvalidateCondition.h
+  behaviorInvincible.cpp
+  behaviorInvincible.h
+  behaviorLookAtOwnedHorse.cpp
+  behaviorLookAtOwnedHorse.h
+  behaviorLowCeilingController.cpp
+  behaviorLowCeilingController.h
+  behaviorLynelBodyFitToGroundNormal.cpp
+  behaviorLynelBodyFitToGroundNormal.h
+  behaviorLynelGearAttackCollision.cpp
+  behaviorLynelGearAttackCollision.h
+  behaviorLynelStandBody.cpp
+  behaviorLynelStandBody.h
   behaviorNeckControlBase.cpp
   behaviorNeckControlBase.h
   behaviorNoSensorNoiseBase.cpp
