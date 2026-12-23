@@ -10,6 +10,20 @@ public:
     explicit SeqGroundHit(const InitArg& arg);
     ~SeqGroundHit() override;
 
+    bool isFailed() const override {
+        if (mFlags.isOn(Flag::Failed))
+            return true;
+        if (!getCurrentChild()->isFailed())
+            return false;
+        return isCurrentChild("地上") || *mIsNoHitEnd_s;
+    }
+    bool isFinished() const override {
+        if (mFlags.isOn(Flag::Finished))
+            return true;
+        if (!getCurrentChild()->isFinished())
+            return false;
+        return isCurrentChild("地上") || *mIsNoHitEnd_s;
+    }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

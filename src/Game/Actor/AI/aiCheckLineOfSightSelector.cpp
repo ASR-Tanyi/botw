@@ -15,7 +15,10 @@ void CheckLineOfSightSelector::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void CheckLineOfSightSelector::calc_() {
-    ksys::act::ai::Ai::calc_();
+    if (getCurrentChild()->isFinished())
+        setFinished();
+    else if (getCurrentChild()->isFailed())
+        setFailed();
 }
 
 void CheckLineOfSightSelector::leave_() {

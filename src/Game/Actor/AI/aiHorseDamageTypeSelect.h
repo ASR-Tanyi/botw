@@ -10,8 +10,17 @@ public:
     explicit HorseDamageTypeSelect(const InitArg& arg);
     ~HorseDamageTypeSelect() override;
 
+    bool isFailed() const override {
+        const auto* child = getCurrentChild();
+        return mFlags.isOn(Flag::Failed) || (child && child->isFailed());
+    }
+    bool isFinished() const override {
+        const auto* child = getCurrentChild();
+        return mFlags.isOn(Flag::Finished) || (child && child->isFinished());
+    }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
+    void calc_() override;
     void leave_() override;
     void loadParams_() override;
 

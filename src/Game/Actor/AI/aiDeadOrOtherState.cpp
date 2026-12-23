@@ -18,4 +18,16 @@ void DeadOrOtherState::leave_() {
 
 void DeadOrOtherState::loadParams_() {}
 
+bool DeadOrOtherState::isFinished() const {
+    if (isCurrentChild("死亡"))
+        return mFlags.isOn(Flag::Finished);
+    return mFlags.isOn(Flag::Finished) || getCurrentChild()->isFinished();
+}
+
+bool DeadOrOtherState::isFailed() const {
+    if (isCurrentChild("死亡"))
+        return mFlags.isOn(Flag::Failed);
+    return mFlags.isOn(Flag::Failed) || getCurrentChild()->isFailed();
+}
+
 }  // namespace uking::ai

@@ -11,6 +11,10 @@ public:
     explicit FreezeInWaterSelect(const InitArg& arg);
     ~FreezeInWaterSelect() override;
 
+    bool isFinished() const override {
+        return getCurrentChild()->isFinished() ||
+               (isCurrentChild("凍結解除") && mFlags.isOn(Flag::Finished));
+    }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;

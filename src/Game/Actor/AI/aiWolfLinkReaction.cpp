@@ -20,4 +20,11 @@ void WolfLinkReaction::leave_() {
 
 void WolfLinkReaction::loadParams_() {}
 
+bool WolfLinkReaction::isFinished() const {
+    const auto* child = getCurrentChild();
+    if (!child->isFinished() && !child->isFailed())
+        return false;
+    return true;
+}
+
 }  // namespace uking::ai

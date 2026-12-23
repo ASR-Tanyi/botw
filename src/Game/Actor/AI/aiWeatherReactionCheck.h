@@ -10,6 +10,16 @@ public:
     explicit WeatherReactionCheck(const InitArg& arg);
     ~WeatherReactionCheck() override;
 
+    bool isFailed() const override {
+        if (!getCurrentChild()->isFailed())
+            return false;
+        return !*mIsReturnNormal_s || isCurrentChild("通常");
+    }
+    bool isFinished() const override {
+        if (!getCurrentChild()->isFinished())
+            return false;
+        return !*mIsReturnNormal_s || isCurrentChild("通常");
+    }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

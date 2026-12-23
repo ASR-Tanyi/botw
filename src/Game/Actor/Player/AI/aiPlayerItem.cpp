@@ -12,6 +12,13 @@ void PlayerItem::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+bool PlayerItem::isFinished() const {
+    const auto* child = getCurrentChild();
+    if (!child->isFinished() && !child->isFailed())
+        return false;
+    return true;
+}
+
 bool PlayerItem::isChangeable() const {
     return false;
 }

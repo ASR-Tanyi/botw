@@ -16,4 +16,11 @@ void PlayerCaught::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+bool PlayerCaught::isFinished() const {
+    const auto* child = getCurrentChild();
+    if (!child->isFinished() && !child->isFailed())
+        return false;
+    return true;
+}
+
 }  // namespace uking::ai
