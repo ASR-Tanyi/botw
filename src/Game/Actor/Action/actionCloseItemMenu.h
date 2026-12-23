@@ -10,6 +10,7 @@ public:
     explicit CloseItemMenu(const InitArg& arg);
     ~CloseItemMenu() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

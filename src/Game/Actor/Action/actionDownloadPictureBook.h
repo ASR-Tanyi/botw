@@ -17,6 +17,8 @@ public:
 
 protected:
     void calc_() override;
+
+    s32 mState{};
 };
 
 }  // namespace uking::action

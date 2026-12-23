@@ -39,10 +39,42 @@ int getItemGeneralLife(const char* name);
 // TODO: move this to yet another translation unit (TBD but not the same one as the above)
 void addItemForDebug(const sead::SafeString& name, int value);
 
+bool appearNumKorokNuts(bool mode);
+bool disappearNumKorokNuts();
+bool appearNumDungeonClearSeal(bool mode);
+bool disappearNumDungeonClearSeal();
+bool appearNumHeroSeal(s32 relic_pattern, bool mode);
+bool disappearNumHeroSeal();
+
+void closeShopArmorProcessing();
+bool isShopArmorProcessing();
+void checkHorseCustomizeEdit();
+
+bool openReadyGoScreen(s32 text_type);
+bool isReadyGoScreenAnimFinished();
+bool openMinigameFinishScreen();
+void minigameScreenHideGolfCount();
+void closeMiniGameNumTargetsPart();
+void minigameScreenHideFlyDistance();
+void minigameScreenHideCheckPointNum();
+void minigameScreenHideRaceResult();
 void setShowCheckPoint(s32 icon_type, const sead::SafeString& counter_name);
 void setShowFlyDistance(const sead::SafeString& distance);
 void setShowGolfCount(const sead::SafeString& counter_name);
 void setShowRaceResult(s32 result_type);
+
+void notifyItemDownloadEndMaybe();
+void closeItemMenu();
+void startAlbumDownload();
+bool isAlbumDownloadDone();
+void startPictureBookDownload();
+bool isPictureBookDownloadDone();
+void startShiekSensorDownload();
+void startShiekSensorMoveIconDownload();
+bool isAppMapShiekSensorDownloadDone(bool is_move_icon);
+void startRemainsMapDownload(bool is_player_close);
+bool isRemainsMapDownloadDoneMaybe();
+void initPouchForQuest();
 
 int countCookResultsCheck(const sead::SafeString& name, s32 effect_type);
 int countCookResultsAllOk(const sead::SafeString& name);

@@ -10,6 +10,7 @@ public:
     explicit EventDisappearCheckPointNum(const InitArg& arg);
     ~EventDisappearCheckPointNum() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

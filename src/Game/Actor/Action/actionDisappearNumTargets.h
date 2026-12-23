@@ -10,6 +10,7 @@ public:
     explicit DisappearNumTargets(const InitArg& arg);
     ~DisappearNumTargets() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

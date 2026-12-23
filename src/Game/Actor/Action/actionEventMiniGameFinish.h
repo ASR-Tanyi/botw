@@ -10,6 +10,7 @@ public:
     explicit EventMiniGameFinish(const InitArg& arg);
     ~EventMiniGameFinish() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionEventMiniGameFinish.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -8,6 +9,10 @@ EventMiniGameFinish::~EventMiniGameFinish() = default;
 
 bool EventMiniGameFinish::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
+}
+
+bool EventMiniGameFinish::oneShot_() {
+    return ui::openMinigameFinishScreen();
 }
 
 void EventMiniGameFinish::loadParams_() {

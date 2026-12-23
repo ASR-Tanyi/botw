@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionEventMiniGameStart.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -11,7 +12,7 @@ bool EventMiniGameStart::init_(sead::Heap* heap) {
 }
 
 void EventMiniGameStart::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    ui::openReadyGoScreen(*mTextType_d);
 }
 
 void EventMiniGameStart::leave_() {

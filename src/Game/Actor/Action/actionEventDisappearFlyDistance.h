@@ -10,6 +10,7 @@ public:
     explicit EventDisappearFlyDistance(const InitArg& arg);
     ~EventDisappearFlyDistance() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

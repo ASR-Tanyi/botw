@@ -10,6 +10,7 @@ public:
     explicit AppearNumKorokNuts(const InitArg& arg);
     ~AppearNumKorokNuts() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

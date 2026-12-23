@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionDisappearNumDungeonClearSeal.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -9,6 +10,10 @@ DisappearNumDungeonClearSeal::~DisappearNumDungeonClearSeal() = default;
 
 bool DisappearNumDungeonClearSeal::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
+}
+
+bool DisappearNumDungeonClearSeal::oneShot_() {
+    return ui::disappearNumDungeonClearSeal();
 }
 
 void DisappearNumDungeonClearSeal::loadParams_() {}

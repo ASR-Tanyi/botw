@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionDownloadShiekSensor.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -11,7 +12,7 @@ bool DownloadShiekSensor::init_(sead::Heap* heap) {
 }
 
 void DownloadShiekSensor::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mState = 0;
 }
 
 void DownloadShiekSensor::leave_() {
@@ -21,7 +22,13 @@ void DownloadShiekSensor::leave_() {
 void DownloadShiekSensor::loadParams_() {}
 
 void DownloadShiekSensor::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (mState == 1 && ui::isAppMapShiekSensorDownloadDone(false))
+        setFinished();
+
+    if (mState == 0) {
+        ui::startShiekSensorDownload();
+        ++mState;
+    }
 }
 
 }  // namespace uking::action

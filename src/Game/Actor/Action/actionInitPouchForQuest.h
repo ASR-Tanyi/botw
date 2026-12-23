@@ -10,6 +10,7 @@ public:
     explicit InitPouchForQuest(const InitArg& arg);
     ~InitPouchForQuest() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

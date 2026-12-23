@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionDownloadAlbum.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -11,7 +12,8 @@ bool DownloadAlbum::init_(sead::Heap* heap) {
 }
 
 void DownloadAlbum::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mState = 0;
+    ui::notifyItemDownloadEndMaybe();
 }
 
 void DownloadAlbum::leave_() {
@@ -21,7 +23,18 @@ void DownloadAlbum::leave_() {
 void DownloadAlbum::loadParams_() {}
 
 void DownloadAlbum::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (ui::isAlbumDownloadDone())
+        setFinished();
+
+    switch (mState) {
+    case 0:
+        ++mState;
+        break;
+    case 1:
+        ui::startAlbumDownload();
+        ++mState;
+        break;
+    }
 }
 
 }  // namespace uking::action

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionDownloadShiekSensorMoveIcon.h"
+#include "Game/UI/uiUtils.h"
 
 namespace uking::action {
 
@@ -12,7 +13,7 @@ bool DownloadShiekSensorMoveIcon::init_(sead::Heap* heap) {
 }
 
 void DownloadShiekSensorMoveIcon::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mState = 0;
 }
 
 void DownloadShiekSensorMoveIcon::leave_() {
@@ -22,7 +23,13 @@ void DownloadShiekSensorMoveIcon::leave_() {
 void DownloadShiekSensorMoveIcon::loadParams_() {}
 
 void DownloadShiekSensorMoveIcon::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (mState == 1 && ui::isAppMapShiekSensorDownloadDone(true))
+        setFinished();
+
+    if (mState == 0) {
+        ui::startShiekSensorMoveIconDownload();
+        ++mState;
+    }
 }
 
 }  // namespace uking::action

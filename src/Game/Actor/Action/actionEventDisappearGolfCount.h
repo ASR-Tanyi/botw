@@ -10,6 +10,7 @@ public:
     explicit EventDisappearGolfCount(const InitArg& arg);
     ~EventDisappearGolfCount() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 

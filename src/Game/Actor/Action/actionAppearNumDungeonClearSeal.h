@@ -10,6 +10,7 @@ public:
     explicit AppearNumDungeonClearSeal(const InitArg& arg);
     ~AppearNumDungeonClearSeal() override;
 
+    bool oneShot_() override;
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;
 
