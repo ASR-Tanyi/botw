@@ -34,7 +34,6 @@ void ControlBombEffect::calc_() {
     AreaActionBase::calc_();
 }
 
-// NON_MATCHING: stack slot of the message type
 bool ControlBombEffect::observeActor(const ksys::act::ActorLinkConstDataAccess& accessor) {
     if (accessor.hasProc())
         mActor->sendMessage(*accessor.getMessageTransceiverId(), ksys::MessageType(0x800000b),

@@ -37,7 +37,6 @@ void AreaActorObserve::preObserve() {
     mObservedCount = 0;
 }
 
-// NON_MATCHING: stack slot of the message type
 bool AreaActorObserve::observeActor(const ksys::act::ActorLinkConstDataAccess& accessor) {
     if (!accessor.hasProc())
         return false;

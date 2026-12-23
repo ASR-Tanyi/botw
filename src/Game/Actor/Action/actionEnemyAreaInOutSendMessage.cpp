@@ -37,13 +37,11 @@ void EnemyAreaInOutSendMessage::calc_() {
     AreaInOutSendMessage::calc_();
 }
 
-// NON_MATCHING: stack slot of the message type
 void EnemyAreaInOutSendMessage::onActorEnter(const ksys::act::ActorLinkConstDataAccess& accessor) {
     if (*mMessageID_s == 0)
         sendMessage(*accessor.getMessageTransceiverId(), ksys::MessageType(0x3000015), nullptr);
 }
 
-// NON_MATCHING: stack slot of the message type
 void EnemyAreaInOutSendMessage::onActorLeave(const ksys::act::ActorLinkConstDataAccess& accessor) {
     if (*mMessageID_s == 0)
         sendMessage(*accessor.getMessageTransceiverId(), ksys::MessageType(0x3000016), nullptr);
