@@ -9,7 +9,7 @@ void PlayerHorseJump::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerHorseJump::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_c44.reset(2);
 }
 
 void PlayerHorseJump::loadParams_() {
@@ -26,6 +26,12 @@ void PlayerHorseJump::loadParams_() {
 
 void PlayerHorseJump::calc_() {
     PlayerAction::calc_();
+}
+
+bool PlayerHorseJump::isFinished() const {
+    if (getPlayer()->isSurfingOnGround())
+        return true;
+    return getPlayer()->mPos.y < getPlayer()->_2158 + -0.5f;
 }
 
 }  // namespace uking::action

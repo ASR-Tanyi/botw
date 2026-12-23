@@ -2,12 +2,18 @@
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
+#include <prim/seadEnum.h>
 #include "KingSystem/Physics/physDefines.h"
 
 namespace ksys::phys {
 
 class UserTag;
 class RigidBody;
+
+/// See hkpCharacterStateType.
+// clang-format off
+SEAD_ENUM(CharacterState, OnGround, Jumping, InAir, Climbing, Flying)
+// clang-format on
 
 class CharacterController {
 public:
@@ -31,7 +37,7 @@ public:
     f32 sub_7100F62B78() const;
     /// @return false if there is no ground.
     bool sub_7100F5F234(sead::Vector3f* normal);
-    void sub_7100F5F458(int state);
+    void sub_7100F5F458(CharacterState state);
     void sub_7100F5F6FC(const sead::Vector3f& velocity);
     void sub_7100F5F938(const sead::Matrix34f& mtx);
     void sub_7100F5FB24(const sead::Vector3f& velocity);
@@ -41,6 +47,8 @@ public:
     void sub_7100F60500(const sead::Matrix34f& mtx);
     void sub_7100F605F0();
     void sub_7100F60604();
+    // 0x0000007100f6059c
+    void sub_7100F6059C();
     void sub_7100F60AE0();
     void enableContactLayer(ContactLayer);
     void disableContactLayer(ContactLayer);
@@ -62,7 +70,7 @@ public:
     // 0x0000007100f5ef08
     void sub_7100F5EF08(bool on);
     // 0x0000007100f5f0e4
-    s32 getState() const;
+    CharacterState getState() const;
     // 0x0000007100f5f270
     bool changeFormMaybe(s32 form);
     // 0x0000007100f5f6e0

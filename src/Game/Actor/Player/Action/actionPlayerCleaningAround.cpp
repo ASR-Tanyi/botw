@@ -23,7 +23,7 @@ void PlayerCleaningAround::leave_() {
     if (auto* controller = mActor->getCharacterController()) {
         controller->setGravityFactor(1.0f);
         controller->sub_7100F63388(false, -1);
-        controller->sub_7100F5F458(0);
+        controller->sub_7100F5F458(ksys::phys::CharacterState::OnGround);
     }
 }
 

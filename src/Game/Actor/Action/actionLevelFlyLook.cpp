@@ -19,7 +19,7 @@ void LevelFlyLook::enter_(ksys::act::ai::InlineParamPack* params) {
     if (!controller)
         return;
 
-    controller->sub_7100F5F458(3);
+    controller->sub_7100F5F458(ksys::phys::CharacterState::Climbing);
     auto* actor = mActor;
     mSpeedY = actor->getVelocity().y;
     mRotSpeedY = actor->getAngVelocity().y;

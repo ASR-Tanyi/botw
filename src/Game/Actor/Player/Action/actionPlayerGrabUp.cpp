@@ -9,7 +9,7 @@ void PlayerGrabUp::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerGrabUp::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_c4c.reset(0x4000);
 }
 
 void PlayerGrabUp::calc_() {

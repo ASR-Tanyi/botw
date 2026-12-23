@@ -86,7 +86,7 @@ public:
     virtual bool isPlayingWeaponEquipAS();
     virtual bool isPlayingItemEquipOrBombReadyAS();
     virtual bool isHoldingKatana();
-    virtual void releaseCarriedObject();
+    virtual void releaseCarriedObject(bool x);
     virtual void stopSlowTime();
     virtual void m230();
     virtual f32 getWeaponBonusRate();

@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerFrontRoll.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -9,7 +10,9 @@ void PlayerFrontRoll::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerFrontRoll::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_14c0 = false;
+    if (auto* controller = getPlayer()->getCharacterController())
+        controller->changeFormMaybe(getPlayer()->_1cd4);
 }
 
 void PlayerFrontRoll::loadParams_() {

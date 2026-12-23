@@ -9,7 +9,7 @@ void PlayerLadderJump::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerLadderJump::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_181c = getPlayer()->_1810;
 }
 
 void PlayerLadderJump::loadParams_() {

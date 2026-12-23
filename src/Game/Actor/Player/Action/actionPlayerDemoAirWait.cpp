@@ -11,7 +11,7 @@ void PlayerDemoAirWait::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void PlayerDemoAirWait::leave_() {
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F5F458(1);
+        controller->sub_7100F5F458(ksys::phys::CharacterState::Jumping);
 }
 
 void PlayerDemoAirWait::calc_() {

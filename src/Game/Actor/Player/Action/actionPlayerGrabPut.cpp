@@ -9,7 +9,8 @@ void PlayerGrabPut::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerGrabPut::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_14c0 = false;
+    getPlayer()->stopSlot0Layer1AS(-1.0f);
 }
 
 void PlayerGrabPut::loadParams_() {

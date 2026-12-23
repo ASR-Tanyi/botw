@@ -2,6 +2,7 @@
 
 #include "Game/Actor/Action/actionTurnBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -25,7 +26,7 @@ protected:
 
     // static_param at offset 0x90
     sead::SafeString mASName_s{};
-    s32 mPrevState = 0;
+    ksys::phys::CharacterState mPrevState;
 };
 
 }  // namespace uking::action

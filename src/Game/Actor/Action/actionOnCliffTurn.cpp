@@ -18,7 +18,7 @@ void OnCliffTurn::enter_(ksys::act::ai::InlineParamPack* params) {
     playAS(mASName_s.cstr(), false, 0, 0, -1.0f);
     if (auto* controller = mActor->getCharacterController()) {
         mPrevState = controller->getState();
-        controller->sub_7100F5F458(3);
+        controller->sub_7100F5F458(ksys::phys::CharacterState::Climbing);
     }
     mFlags.set(Flag::Changeable);
 }

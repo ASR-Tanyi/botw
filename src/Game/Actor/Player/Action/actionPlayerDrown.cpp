@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerDrown.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -9,7 +10,12 @@ void PlayerDrown::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerDrown::leave_() {
-    PlayerAction::leave_();
+    if (auto* controller = getPlayer()->getCharacterController()) {
+        controller->sub_7100F6059C();
+        controller->setGravityFactor(1.0f);
+    }
+    getPlayer()->_c48.reset(0x400000);
+    getPlayer()->_d18 = -1;
 }
 
 void PlayerDrown::loadParams_() {}

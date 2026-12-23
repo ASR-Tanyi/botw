@@ -18,6 +18,10 @@ inline float clampAndRemapRange(float value, float low, float high, float new_lo
     return remapRange(value, low, high, new_low, new_high);
 }
 
+/// Moves a position horizontally.
+/// @param angle Yaw angle, as an index
+void moveByAngleMaybe(sead::Vector3f* pos, const u32& angle, f32 distance);
+
 // too specific for sead
 inline float sqXZDistance(const sead::Vector3f& a, const sead::Vector3f& b) {
     return sead::Mathf::square(a.x - b.x) + sead::Mathf::square(a.z - b.z);

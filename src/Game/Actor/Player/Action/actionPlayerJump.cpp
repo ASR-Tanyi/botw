@@ -9,7 +9,8 @@ void PlayerJump::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerJump::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_c44.reset(0x80000);
+    getPlayer()->_c44.reset(0x1000000);
 }
 
 void PlayerJump::loadParams_() {
@@ -27,6 +28,12 @@ void PlayerJump::loadParams_() {
 
 void PlayerJump::calc_() {
     PlayerAction::calc_();
+}
+
+bool PlayerJump::isFinished() const {
+    if (getPlayer()->isSurfingOnGround())
+        return true;
+    return getPlayer()->mPos.y < getPlayer()->_2158 + -0.5f;
 }
 
 }  // namespace uking::action

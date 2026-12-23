@@ -11,7 +11,8 @@ void PlayerIceBlockRemove::enter_(ksys::act::ai::InlineParamPack* params) {
 void PlayerIceBlockRemove::leave_() {}
 
 void PlayerIceBlockRemove::calc_() {
-    PlayerAction::calc_();
+    getPlayer()->actionCommon();
+    setFinished();
 }
 
 }  // namespace uking::action

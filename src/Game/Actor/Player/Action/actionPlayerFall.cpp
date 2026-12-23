@@ -22,4 +22,10 @@ void PlayerFall::calc_() {
     PlayerAction::calc_();
 }
 
+bool PlayerFall::isFinished() const {
+    if (getPlayer()->isSurfingOnGround())
+        return true;
+    return PlayerAction::isFinished();
+}
+
 }  // namespace uking::action

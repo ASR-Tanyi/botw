@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerGrabThrow.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
 
 namespace uking::action {
 
@@ -9,7 +10,9 @@ void PlayerGrabThrow::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerGrabThrow::leave_() {
-    PlayerAction::leave_();
+    if (getPlayer()->isPlayingGrabThrowAS())
+        getPlayer()->stopUpperBodyAS(true);
+    getPlayer()->_c44.reset(0x100);
 }
 
 void PlayerGrabThrow::loadParams_() {
@@ -21,7 +24,14 @@ void PlayerGrabThrow::loadParams_() {
 }
 
 void PlayerGrabThrow::calc_() {
-    PlayerAction::calc_();
+    getPlayer()->mMoveSpeed.chase(0, 0.03f);
+    if (getPlayer()->getASList()->checkEvent(0x47, nullptr, 0, 0,
+                                             &ksys::as::ASPlayer::checkTriggerEvent, true)) {
+        throwObjectMaybe();
+        getPlayer()->_cec.reset(0x20);
+    }
+    checkASFinishedOrHoldEvent();
+    getPlayer()->actionCommon();
 }
 
 }  // namespace uking::action

@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerHangWallCatch.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -9,7 +10,8 @@ void PlayerHangWallCatch::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerHangWallCatch::leave_() {
-    PlayerAction::leave_();
+    if (auto* controller = getPlayer()->getCharacterController())
+        controller->sub_7100F5F458(ksys::phys::CharacterState::Jumping);
 }
 
 void PlayerHangWallCatch::calc_() {

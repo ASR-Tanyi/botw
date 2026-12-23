@@ -9,7 +9,12 @@ void PlayerLand::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerLand::leave_() {
-    PlayerAction::leave_();
+    if (getPlayer()->isParagliderOut()) {
+        auto* paraglider = sead::DynamicCast<ksys::act::Actor>(
+            getPlayer()->mParagliderLinkMaybe.getProc(nullptr, nullptr));
+        if (paraglider)
+            paraglider->sleep(ksys::act::BaseProc::SleepWakeReason::_0);
+    }
 }
 
 void PlayerLand::calc_() {

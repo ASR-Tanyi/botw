@@ -14,7 +14,7 @@ bool RideHorseForEventAction::init_(sead::Heap* heap) {
 
 void RideHorseForEventAction::enter_(ksys::act::ai::InlineParamPack* params) {
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F5F458(3);
+        controller->sub_7100F5F458(ksys::phys::CharacterState::Climbing);
 }
 
 void RideHorseForEventAction::leave_() {

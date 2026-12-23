@@ -214,6 +214,8 @@ void setWarpEffectValueWithLinkedEnemies(ksys::act::Actor* actor, f32 value, boo
 void setActorMaxFallSpeed60(ksys::act::Actor* actor);
 /// Always returns 0.
 s32 getPlayerSwordSlotIndex(ksys::act::Actor* actor);
+/// Always returns 1.
+s32 getPlayerShieldSlotIndex(ksys::act::Actor* actor);
 
 void setTgIgnoreObstacle(ksys::act::Actor* actor, bool ignore);
 
@@ -324,7 +326,7 @@ void setCharacterControllerFrontDir(ksys::phys::CharacterController* controller,
 void setCharacterControllerMoveSpeedPerFrame(ksys::phys::CharacterController* controller,
                                              f32 speed);
 void dampLinearVelocity(ksys::act::Actor* actor, f32 ratio);
-// The gravity is not used.
+/// @param gravity Unused
 void dampHorizontalLinearVelocity(ksys::act::Actor* actor, const sead::Vector3f& gravity,
                                   f32 ratio);
 void applyAnimDrivenSpeedToCharacterController(ksys::as::ASList* as_list,

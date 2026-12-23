@@ -13,6 +13,7 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     bool isChangeable() const override { return true; }
+    bool isFinished() const override;
 
 protected:
     void calc_() override;

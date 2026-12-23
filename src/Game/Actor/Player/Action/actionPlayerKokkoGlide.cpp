@@ -20,6 +20,24 @@ void PlayerKokkoGlide::loadParams_() {
 
 void PlayerKokkoGlide::calc_() {
     PlayerParashawlGlideBase::calc_();
+    if (!(getPlayer()->_1844.value <= sead::Mathf::epsilon())) {
+        getPlayer()->_1844.update();
+        getPlayer()->_cf4.set(0x80);
+    } else {
+        getPlayer()->decreaseStaminaPerSecondImpl(*mEnergyGlide_s, false);
+        getPlayer()->_cf4.reset(0x80);
+    }
+    if (getPlayer()->_1844.value <= sead::Mathf::epsilon() &&
+        getPlayer()->isStaminaExhaustedImpl()) {
+        getPlayer()->releaseCarriedObject(false);
+        _98 = true;
+    }
+}
+
+bool PlayerKokkoGlide::isFinished() const {
+    if (getPlayer()->isSurfingOnGround())
+        return true;
+    return _98;
 }
 
 }  // namespace uking::action

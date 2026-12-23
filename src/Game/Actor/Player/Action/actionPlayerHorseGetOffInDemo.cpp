@@ -11,7 +11,8 @@ void PlayerHorseGetOffInDemo::enter_(ksys::act::ai::InlineParamPack* params) {
 void PlayerHorseGetOffInDemo::leave_() {}
 
 void PlayerHorseGetOffInDemo::calc_() {
-    PlayerAction::calc_();
+    getPlayer()->actionCommon();
+    setFinished();
 }
 
 }  // namespace uking::action

@@ -1,4 +1,6 @@
 #include "Game/Actor/Player/Action/actionPlayerLadderJumpLand.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/physDefines.h"
 
 namespace uking::action {
 
@@ -9,7 +11,11 @@ void PlayerLadderJumpLand::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerLadderJumpLand::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_181c = getPlayer()->_1810;
+    if (auto* controller = getPlayer()->getCharacterController()) {
+        controller->disableContactLayer(ksys::phys::ContactLayer::EntityGround);
+        controller->disableContactLayer(ksys::phys::ContactLayer::EntityGroundObject);
+    }
 }
 
 void PlayerLadderJumpLand::loadParams_() {

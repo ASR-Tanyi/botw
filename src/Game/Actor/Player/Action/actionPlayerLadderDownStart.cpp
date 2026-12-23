@@ -1,4 +1,7 @@
 #include "Game/Actor/Player/Action/actionPlayerLadderDownStart.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/physDefines.h"
+#include "KingSystem/Utils/MathUtil.h"
 
 namespace uking::action {
 
@@ -9,7 +12,13 @@ void PlayerLadderDownStart::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerLadderDownStart::leave_() {
-    PlayerAction::leave_();
+    if (auto* controller = getPlayer()->getCharacterController())
+        controller->disableContactLayer(ksys::phys::ContactLayer::EntityGround);
+    getPlayer()->_1c70 = sead::Mathf::cHalfRoundIdx;
+    getPlayer()->_d1c = true;
+    getPlayer()->_1c84 = getPlayer()->_1c84 + sead::Mathf::cHalfRoundIdx;
+    ksys::util::moveByAngleMaybe(&getPlayer()->_22f4, getPlayer()->_1c84.idx,
+                                 act::cLadderOffsetMaybe);
 }
 
 void PlayerLadderDownStart::calc_() {
