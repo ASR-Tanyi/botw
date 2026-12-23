@@ -1,6 +1,7 @@
 #include "KingSystem/ActorSystem/actAiBehavior.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
+#include "KingSystem/ActorSystem/actAiClassDef.h"
 #include "KingSystem/ActorSystem/aiRootAi.h"
 #include "KingSystem/ActorSystem/behaviorDummyBehavior.h"
 #include "KingSystem/Resource/Actor/resResourceAIProgram.h"
@@ -8,7 +9,110 @@
 namespace ksys::act::ai {
 
 Behavior::Behavior(const InitArg& arg)
-    : mActor(arg.actor), mDefIdx(static_cast<u16>(arg.def_idx)) {}
+    : mActor(arg.actor), mDefIdx(static_cast<s16>(arg.def_idx)) {}
+
+inline res::AIProgram* Behavior::getAIProg() const {
+    return mActor->getParam()->getRes().mAIProgram;
+}
+
+bool Behavior::init(sead::Heap* heap) {
+    AIDefSet set;
+    set.dynamic_params.num_params = 0;
+    set.ai_tree_params.num_params = 0;
+
+    auto* inst = AIClassDef::instance();
+    const auto& def = getAIProg()->getBehaviors()[mDefIdx];
+    inst->getDef(def.mClassName, &set, AIDefType::Behavior);
+
+    if (!mActor->getRootAi()->loadMapUnitParams(set.map_unit_params, heap))
+        return false;
+    if (!mActor->getRootAi()->loadAITreeParams(set.ai_tree_params, heap))
+        return false;
+
+    loadParams();
+    return init_(heap);
+}
+
+inline void Behavior::updatePendingState(Behavior** pending_list) {
+    switch (mPendingState) {
+    case PendingState::None:
+    case PendingState::Cancelled:
+        if (mNextPending == nullptr && mPendingState == PendingState::None) {
+            mNextPending = *pending_list;
+            *pending_list = this;
+        }
+        mPendingState = mActiveCount != 0 ? PendingState::Enter : PendingState::Leave;
+        return;
+    case PendingState::Enter:
+        if (mActiveCount != 0)
+            return;
+        break;
+    case PendingState::Leave:
+        if (mActiveCount == 0)
+            return;
+        break;
+    }
+    // The pending enter/leave was undone before it could be processed.
+    mPendingState = PendingState::Cancelled;
+}
+
+bool Behavior::activate(Behavior** active_list, Behavior** pending_list) {
+    if (mActiveCount != 0) {
+        ++mActiveCount;
+        return false;
+    }
+
+    mNextActive = *active_list;
+    *active_list = this;
+    ++mActiveCount;
+    updatePendingState(pending_list);
+    return true;
+}
+
+bool Behavior::deactivate(Behavior** active_list, Behavior** pending_list) {
+    if (mActiveCount != 0) {
+        --mActiveCount;
+        if (mActiveCount != 0)
+            return false;
+    }
+
+    if (*active_list == this) {
+        *active_list = mNextActive;
+    } else {
+        for (Behavior* it = *active_list; it != nullptr; it = it->mNextActive) {
+            if (it->mNextActive == this) {
+                it->mNextActive = mNextActive;
+                break;
+            }
+        }
+    }
+    mNextActive = nullptr;
+    updatePendingState(pending_list);
+    return true;
+}
+
+Behavior* Behavior::processPendingLeave() {
+    if (mPendingState == PendingState::Leave) {
+        leave();
+        mPendingState = PendingState::None;
+    }
+    return mNextPending;
+}
+
+Behavior* Behavior::processPendingEnter() {
+    if (mPendingState == PendingState::Enter)
+        enter();
+    mPendingState = PendingState::None;
+    return mNextPending;
+}
+
+s32 Behavior::getCalcTiming() const {
+    return static_cast<s16>(getAIProg()->getBehaviors()[mDefIdx].mCalcTiming);
+}
+
+bool Behavior::isNoStop() const {
+    return getAIProg()->getBehaviors()[mDefIdx].mNoStop != 0;
+}
 
 Behaviors::Behaviors() = default;
 

@@ -10,6 +10,10 @@ namespace ksys::act {
 class Actor;
 }
 
+namespace ksys::res {
+class AIProgram;
+}
+
 namespace ksys::act::ai {
 
 class Behavior {
@@ -28,6 +32,19 @@ public:
 
     bool init(sead::Heap* heap);
 
+    s32 getCalcTiming() const;
+    bool isNoStop() const;
+
+    /// Adds this behavior to the active list. Returns false if it was already active.
+    bool activate(Behavior** active_list, Behavior** pending_list);
+    /// Removes this behavior from the active list once nothing else needs it.
+    /// Returns false if it is still active.
+    bool deactivate(Behavior** active_list, Behavior** pending_list);
+    /// Calls leave() if a leave is pending. Returns the next behavior in the pending list.
+    Behavior* processPendingLeave();
+    /// Calls enter() if an enter is pending. Returns the next behavior in the pending list.
+    Behavior* processPendingEnter();
+
     virtual bool hasPreDeleteCb() { return false; }
     virtual bool hasUpdateForPreDeleteCb() { return false; }
     virtual bool init_(sead::Heap*) { return true; }
@@ -40,12 +57,22 @@ public:
     virtual void onPreDelete() {}
 
 protected:
+    enum class PendingState : u8 {
+        None = 0,
+        Enter = 1,
+        Leave = 2,
+        Cancelled = 3,
+    };
+
+    res::AIProgram* getAIProg() const;
+    void updatePendingState(Behavior** pending_list);
+
     Actor* mActor{};
-    u16 mDefIdx{};
-    u8 _12{};
-    u8 _13{};
-    void* _18{};
-    void* _20{};
+    s16 mDefIdx{};
+    u8 mActiveCount{};
+    PendingState mPendingState{};
+    Behavior* mNextActive{};
+    Behavior* mNextPending{};
 };
 KSYS_CHECK_SIZE_NX150(Behavior, 0x28);
 

@@ -154,4 +154,14 @@ const char* getDefaultActionName(s32) {
     return "";
 }
 
+void RootAi::setBehavior(Behavior* behavior) {
+    auto& list = mBehaviorsByStopAndCalcTiming[behavior->isNoStop()][behavior->getCalcTiming()];
+    behavior->activate(&list, &mPendingBehaviors);
+}
+
+void RootAi::resetBehavior(Behavior* behavior) {
+    auto& list = mBehaviorsByStopAndCalcTiming[behavior->isNoStop()][behavior->getCalcTiming()];
+    behavior->deactivate(&list, &mPendingBehaviors);
+}
+
 }  // namespace ksys::act::ai

@@ -92,7 +92,8 @@ private:
     Behaviors mBehaviors;
     Queries mQueries;
     sead::SafeArray<Behavior*, 3> mBehaviorsByStopAndCalcTiming[2]{};
-    void* _138{};
+    /// Behaviors with an enter() or leave() call that has not been processed yet.
+    Behavior* mPendingBehaviors{};
     SomeStruct* _140{};
     u32 mI{};
     u16 mAt{};
