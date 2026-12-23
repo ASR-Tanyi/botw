@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void calcFlyWaitMtx() override;
+
     // static_param at offset 0xa0
     const float* mTurnStartDiffAng_s{};
     // static_param at offset 0xa8

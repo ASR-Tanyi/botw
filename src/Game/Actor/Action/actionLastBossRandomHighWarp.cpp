@@ -1,4 +1,8 @@
 #include "Game/Actor/Action/actionLastBossRandomHighWarp.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
 
 namespace uking::action {
 
@@ -20,6 +24,17 @@ void LastBossRandomHighWarp::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void LastBossRandomHighWarp::leave_() {
     LastBossNormalWarp::leave_();
+    auto* controller = mActor->getCharacterController();
+    if (!controller)
+        return;
+
+    if (auto* body = controller->getRigidBody()) {
+        if (auto* physics = mActor->getPhysics()) {
+            body->setContactLayerAndHandler(
+                ksys::phys::ContactLayer::EntityHitOnlyGround,
+                physics->getGroupHandler(ksys::phys::ContactLayerType::Entity));
+        }
+    }
 }
 
 void LastBossRandomHighWarp::loadParams_() {

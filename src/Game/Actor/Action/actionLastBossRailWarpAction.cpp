@@ -1,4 +1,8 @@
 #include "Game/Actor/Action/actionLastBossRailWarpAction.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
 
 namespace uking::action {
 
@@ -15,7 +19,22 @@ void LastBossRailWarpAction::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void LastBossRailWarpAction::leave_() {
-    ksys::act::ai::Action::leave_();
+    auto* controller = mActor->getCharacterController();
+    if (!controller)
+        return;
+
+    controller->sub_7100F60604();
+    controller->clearEntityMotionFlag10(true);
+    controller->clearEntityMotionFlag4(true);
+    if (auto* physics = mActor->getPhysics())
+        physics->sub_7100FBAD74();
+    if (auto* body = controller->getRigidBody()) {
+        if (auto* physics = mActor->getPhysics()) {
+            body->setContactLayerAndHandler(
+                ksys::phys::ContactLayer::EntityHitOnlyGround,
+                physics->getGroupHandler(ksys::phys::ContactLayerType::Entity));
+        }
+    }
 }
 
 void LastBossRailWarpAction::loadParams_() {

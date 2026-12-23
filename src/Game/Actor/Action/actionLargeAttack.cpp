@@ -1,11 +1,16 @@
 #include "Game/Actor/Action/actionLargeAttack.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
 LargeAttack::LargeAttack(const InitArg& arg) : ActionEx(arg) {}
 
 void LargeAttack::enter_(ksys::act::ai::InlineParamPack* params) {
-    ActionEx::enter_(params);
+    act::initActorRotationMatrix(&mRotMtx, mActor);
+    _b0 = 0;
+    playAS("LargeAttack", false, 0, 0, -1.0f);
+    ai::addDamageCallback(mActor, 4, &mDamageCallback);
 }
 
 void LargeAttack::leave_() {

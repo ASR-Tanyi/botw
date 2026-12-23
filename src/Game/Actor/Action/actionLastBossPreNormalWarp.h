@@ -18,6 +18,9 @@ public:
 
 protected:
     void calc_() override;
+    virtual void disableTargetBodies();
+    virtual void disableAttentionClients();
+    virtual void setWarpEffectValue(ksys::act::Actor* actor, f32 value, bool x);
 
     // static_param at offset 0x20
     const float* mPreWarpWaitTime_s{};

@@ -22,6 +22,9 @@ public:
 
 protected:
     void calc_() override;
+    virtual u32 getAttackType() const { return 0x2000; }
+    virtual void getTargetUpDir(sead::Vector3f* dir) const;
+    virtual f32 getUpRotateSpeed() const { return 30.0f; }
 
     // static_param at offset 0x20
     const int* mTime_s{};

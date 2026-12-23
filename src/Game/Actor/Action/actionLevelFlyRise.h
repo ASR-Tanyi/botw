@@ -31,13 +31,11 @@ protected:
     const float* mRotRatio_s{};
     // static_param at offset 0x40
     sead::SafeString mASName_s{};
-    ksys::VFRValue _50;
+    ksys::VFRValue mSpeed;
     sead::Matrix33f mRotMtx;
-    f32 _80;
-    f32 _84;
-    f32 _88;
+    sead::Vector3f mStartPos;
     ksys::Timer mTimer;
-    f32 _98 = 0;
+    f32 mPrevHeightMaybe = 0;
     ksys::act::CCAccessor mCCAccessor;
 };
 

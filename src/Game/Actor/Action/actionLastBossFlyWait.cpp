@@ -52,4 +52,6 @@ void LastBossFlyWait::calc_() {
     ksys::act::ai::Action::calc_();
 }
 
+void LastBossFlyWait::onASTriggerEvent() {}
+
 }  // namespace uking::action

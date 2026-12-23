@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionLastBossChemicalPillarAttack.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -12,7 +13,13 @@ bool LastBossChemicalPillarAttack::init_(sead::Heap* heap) {
 }
 
 void LastBossChemicalPillarAttack::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    _40 = 0;
+    mCreateTimer.reset(*mCreateInterval_s);
+    playAS("Chemical_Attack", true, 0, 0, -1.0f);
+    _48 = -1;
+    _4c = false;
+    _4e = false;
+    mEndTimerMaybe.reset(300.0f);
 }
 
 void LastBossChemicalPillarAttack::leave_() {

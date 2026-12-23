@@ -19,6 +19,9 @@ public:
 
 protected:
     void calc_() override;
+    virtual void calcFlyWaitMtx();
+    virtual f32* getBaseHeightPtr() { return &mBaseHeight; }
+    virtual void onASTriggerEvent();
 
     // static_param at offset 0x20
     const int* mDamageCounter_s{};

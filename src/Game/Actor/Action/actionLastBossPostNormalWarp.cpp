@@ -1,4 +1,10 @@
 #include "Game/Actor/Action/actionLastBossPostNormalWarp.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/Attention/actActorAttention.h"
+#include "KingSystem/ActorSystem/Attention/actAttClient.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -15,7 +21,46 @@ void LastBossPostNormalWarp::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void LastBossPostNormalWarp::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (auto* controller = mActor->getCharacterController()) {
+        controller->sub_7100F5F6FC(sead::Vector3f::zero);
+        controller->sub_7100F5FB24(sead::Vector3f::zero);
+    }
+
+    if (!*mIsKeepDisableDraw_d) {
+        if (auto* client = mActor->getAttention()->getClientByName("LockOn"))
+            client->enable();
+        if (auto* client = mActor->getAttention()->getClientByName("AutoAim"))
+            client->enable();
+        enableTgtRigidBodies();
+        mActor->getActorFlags2().reset(ksys::act::Actor::ActorFlag2::_10000);
+    }
+
+    if (!*mIsTurnToTarget_s)
+        ai::resumeActorBoneControl(mActor);
+}
+
+bool LastBossPostNormalWarp::isFinished() const {
+    if ((!_70 && isFinishedAS(0, 0) && *mWaitTime_s <= 0) ||
+        (_70 && _78.value <= sead::Mathf::epsilon())) {
+        if (!*mIsCheckDistFromTarget_s)
+            return true;
+        return !((mActor->getMtx().getTranslation() - *mTargetPos_d).length() >= 140.0f);
+    }
+    return false;
+}
+
+bool LastBossPostNormalWarp::isFailed() const {
+    if ((!_70 && isFinishedAS(0, 0) && *mWaitTime_s <= 0) || _78.value <= sead::Mathf::epsilon()) {
+        if (*mIsCheckDistFromTarget_s &&
+            (mActor->getMtx().getTranslation() - *mTargetPos_d).length() >= 140.0f) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void LastBossPostNormalWarp::updateWarpEffect(ksys::act::Actor* actor, f32 value, bool x) {
+    act::setWarpEffectValueWithLinkedEnemies(actor, value, x);
 }
 
 void LastBossPostNormalWarp::loadParams_() {

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionLevelFlyMoveBase.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/System/VFRValue.h"
 #include "KingSystem/Utils/MathUtil.h"
@@ -120,6 +121,23 @@ void LevelFlyMoveBase::updateMoveSpeed(ksys::VFRValue* speed, const sead::Vector
 
     speed->setToMin(max_speed);
     speed->updateStats();
+}
+
+void LevelFlyMoveBase::updateVerticalSpeedAndASKey(ksys::VFRValue* speed, f32 height_diff,
+                                                   f32 max_speed) {
+    if (height_diff >= 0) {
+        speed->chase(*mRiseSpeed_s, *mRiseSpeed_s * 0.1f);
+        if (!*mIsOverRise_s)
+            speed->setToMin(max_speed);
+    } else {
+        const f32 step = *mDownSpeed_s * 0.1f;
+        const f32 target_speed = -*mDownSpeed_s;
+        speed->chase(target_speed, step);
+        if (!*mIsOverRise_s)
+            speed->setToMax(-max_speed);
+    }
+    speed->updateStats();
+    mActor->getASList()->x_6(speed->value, 10, 0);
 }
 
 }  // namespace uking::action

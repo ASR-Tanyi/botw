@@ -16,9 +16,12 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool isChangeable() const override;
 
 protected:
     void calc_() override;
+    virtual void m32() {}
+    virtual s32 getNextIronPileIndex();
 
     // static_param at offset 0x20
     const int* mPillarNum_s{};
@@ -34,8 +37,8 @@ protected:
     bool _4c = false;
     bool _4d = false;
     bool _4e = false;
-    ksys::Timer _50;
-    ksys::Timer _5c;
+    ksys::Timer mCreateTimer;
+    ksys::Timer mEndTimerMaybe;
     sead::Matrix33f mRotMtx;
 };
 

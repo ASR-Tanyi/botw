@@ -1,4 +1,8 @@
 #include "Game/Actor/Action/actionLastBossDemoWarp.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
 
 namespace uking::action {
 
@@ -15,7 +19,19 @@ void LastBossDemoWarp::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void LastBossDemoWarp::leave_() {
-    ksys::act::ai::Action::leave_();
+    auto* controller = mActor->getCharacterController();
+    if (!controller)
+        return;
+
+    controller->sub_7100F5F6FC(sead::Vector3f::zero);
+    controller->sub_7100F5FB24(sead::Vector3f::zero);
+    if (auto* body = controller->getRigidBody()) {
+        if (auto* physics = mActor->getPhysics()) {
+            body->setContactLayerAndHandler(
+                ksys::phys::ContactLayer::EntityHitOnlyGround,
+                physics->getGroupHandler(ksys::phys::ContactLayerType::Entity));
+        }
+    }
 }
 
 void LastBossDemoWarp::loadParams_() {

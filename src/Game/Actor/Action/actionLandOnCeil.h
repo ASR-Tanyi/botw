@@ -30,9 +30,9 @@ protected:
     sead::Vector3f _44;
     sead::Vector3f _50;
     sead::Matrix33f mRotMtx;
-    sead::Vector3f _80;
+    sead::Vector3f mSavedGravity;
     s32 _8c = 0;
-    f32 _90 = 1.0f;
+    f32 mSavedGravityFactor = 1.0f;
 };
 
 }  // namespace uking::action

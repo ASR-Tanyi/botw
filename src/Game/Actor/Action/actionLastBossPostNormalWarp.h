@@ -16,9 +16,13 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool isFinished() const override;
+    bool isFailed() const override;
 
 protected:
     void calc_() override;
+    virtual void enableTgtRigidBodies();
+    virtual void updateWarpEffect(ksys::act::Actor* actor, f32 value, bool x);
 
     // static_param at offset 0x20
     const float* mWaitTime_s{};

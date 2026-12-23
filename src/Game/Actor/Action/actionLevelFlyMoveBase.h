@@ -32,6 +32,7 @@ protected:
                                  const sead::Vector3f& target_dir, f32 max_speed);
     virtual void getLookDir(sead::Vector3f* dir) const {}
     virtual void updateFrontDirMaybe() {}
+    void updateVerticalSpeedAndASKey(ksys::VFRValue* speed, f32 height_diff, f32 max_speed);
 
     // static_param at offset 0x20
     const float* mXZSpeed_s{};

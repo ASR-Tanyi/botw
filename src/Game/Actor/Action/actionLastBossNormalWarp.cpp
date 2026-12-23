@@ -1,10 +1,16 @@
 #include "Game/Actor/Action/actionLastBossNormalWarp.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
 
 namespace uking::action {
 
 LastBossNormalWarp::LastBossNormalWarp(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-LastBossNormalWarp::~LastBossNormalWarp() = default;
+LastBossNormalWarp::~LastBossNormalWarp() {
+    if (auto* physics = mActor->getPhysics())
+        physics->setGroupHandler(physics->getOwnGroupHandler(ksys::phys::ContactLayerType::Entity));
+}
 
 bool LastBossNormalWarp::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
@@ -15,7 +21,24 @@ void LastBossNormalWarp::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void LastBossNormalWarp::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (!_b2) {
+        _b2 = true;
+        if (auto* controller = mActor->getCharacterController()) {
+            controller->sub_7100F60604();
+            if (auto* physics = mActor->getPhysics()) {
+                physics->setGroupHandler(
+                    physics->getOwnGroupHandler(ksys::phys::ContactLayerType::Entity));
+                if (!*mIsKeepDisableDraw_d)
+                    physics->sub_7100FBAD74();
+            }
+        }
+    }
+
+    if (auto* controller = mActor->getCharacterController()) {
+        controller->sub_7100F63554(true);
+        controller->clearEntityMotionFlag10(true);
+        controller->clearEntityMotionFlag4(true);
+    }
 }
 
 void LastBossNormalWarp::loadParams_() {

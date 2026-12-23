@@ -1,4 +1,8 @@
 #include "Game/Actor/Action/actionLastBossPreNormalWarp.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/Attention/actActorAttention.h"
+#include "KingSystem/ActorSystem/Attention/actAttClient.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -28,6 +32,17 @@ void LastBossPreNormalWarp::loadParams_() {
 
 void LastBossPreNormalWarp::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+void LastBossPreNormalWarp::disableAttentionClients() {
+    if (auto* client = mActor->getAttention()->getClientByName("LockOn"))
+        client->disable();
+    if (auto* client = mActor->getAttention()->getClientByName("AutoAim"))
+        client->disable();
+}
+
+void LastBossPreNormalWarp::setWarpEffectValue(ksys::act::Actor* actor, f32 value, bool x) {
+    act::setWarpEffectValueWithLinkedEnemies(actor, value, x);
 }
 
 }  // namespace uking::action

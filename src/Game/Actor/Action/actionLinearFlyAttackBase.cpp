@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionLinearFlyAttackBase.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -29,6 +30,15 @@ void LinearFlyAttackBase::loadParams_() {
 
 void LinearFlyAttackBase::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+void LinearFlyAttackBase::getTargetUpDir(sead::Vector3f* dir) const {
+    sead::Vector3f gravity;
+    act::getActorGravity(&gravity, mActor);
+    sead::Vector3f up = -gravity;
+    if (up.normalize() < sead::Mathf::epsilon())
+        up.set(sead::Vector3f::ey);
+    dir->set(up);
 }
 
 }  // namespace uking::action

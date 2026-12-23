@@ -22,4 +22,8 @@ void LargeDamage::calc_() {
     ActionEx::calc_();
 }
 
+bool LargeDamage::isChangeable() const {
+    return mState == 1;
+}
+
 }  // namespace uking::action

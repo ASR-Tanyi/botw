@@ -1,5 +1,7 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include "Game/Actor/actRefPosVibrateCheck.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -17,6 +19,9 @@ public:
 
 protected:
     void calc_() override;
+    sead::Vector3f mVelocity;
+    act::RefPosVibrateCheck mVibrateCheck;
+    bool _d0 = true;
 };
 
 }  // namespace uking::action

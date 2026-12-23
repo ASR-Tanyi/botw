@@ -11,6 +11,7 @@ LastBossFlyWaitTurnToTarget::~LastBossFlyWaitTurnToTarget() = default;
 
 void LastBossFlyWaitTurnToTarget::enter_(ksys::act::ai::InlineParamPack* params) {
     LastBossFlyWait::enter_(params);
+    mRotSpeed.value = mRotSpeed.prev_value = mActor->getAngVelocity().length();
 }
 
 void LastBossFlyWaitTurnToTarget::leave_() {

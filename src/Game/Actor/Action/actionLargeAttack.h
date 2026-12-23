@@ -1,7 +1,10 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include "Game/Actor/Action/actionActionEx.h"
+#include "Game/Actor/Damage/actDamageCallbacks.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -32,6 +35,10 @@ protected:
     const float* mJustAvoidBackDist_s{};
     // static_param at offset 0x50
     const float* mJustAvoidAngle_s{};
+    act::IgnoreSmallHitDamageCallback mDamageCallback;
+    ksys::VFRValue _80;
+    sead::Matrix33f mRotMtx;
+    s32 _b0 = 2;
 };
 
 }  // namespace uking::action
