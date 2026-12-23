@@ -286,6 +286,9 @@ void setCharacterControllerRotationMatrix2(const sead::Matrix33f& mtx,
 void rotateMatrixTowardsDir2(sead::Matrix33f* mtx, const sead::Vector3f& dir,
                              const sead::Vector3f& up, f32 ratio, f32 max, f32 min, bool x);
 
+void rotateMtx33TowardsMtx34Eased2(sead::Matrix33f* mtx, const sead::Matrix34f& target, f32 ratio,
+                                   f32 max, f32 min);
+
 void setCharacterControllerFrontDir(ksys::phys::CharacterController* controller,
                                     const sead::Vector3f& dir);
 void setCharacterControllerMoveSpeedPerFrame(ksys::phys::CharacterController* controller,

@@ -99,7 +99,7 @@ void TurnBase::getUpDir(sead::Vector3f* dir) {
             up.set(sead::Vector3f::ey);
         dir->set(up);
     } else {
-        *dir = sead::Vector3f(sead::Vector3f::ey);
+        dir->e = sead::Vector3f::ey.e;
     }
 }
 

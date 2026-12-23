@@ -40,11 +40,11 @@ protected:
     sead::SafeString mWaitAS_s{};
     // dynamic_param at offset 0x70
     bool* mIsResetEndTime_d{};
-    ksys::Timer _78;
-    ksys::Timer _84;
-    f32 _90 = 0;
+    ksys::Timer mTimer;
+    ksys::Timer mEndTimer;
+    f32 mBaseHeight = 0;
     f32 _94 = 0;
-    s32 _98 = 0;
+    f32 _98 = 0;
 };
 
 }  // namespace uking::action

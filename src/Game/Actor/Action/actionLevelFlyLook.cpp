@@ -1,4 +1,7 @@
 #include "Game/Actor/Action/actionLevelFlyLook.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -11,7 +14,20 @@ bool LevelFlyLook::init_(sead::Heap* heap) {
 }
 
 void LevelFlyLook::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mFlags.set(Flag::Changeable);
+    auto* controller = mActor->getCharacterController();
+    if (!controller)
+        return;
+
+    controller->sub_7100F5F458(3);
+    auto* actor = mActor;
+    mSpeedY = actor->getVelocity().y;
+    mRotSpeedY = actor->getAngVelocity().y;
+    act::initActorRotationMatrix2(&mRotMtx, actor);
+    actor->getMtx().getTranslation(mStartPos);
+    mTimer.reset(8.0f);
+    _a4 = mStartPos.y;
+    playAS(mASName_s.cstr(), true, 0, 0, -1.0f);
 }
 
 void LevelFlyLook::leave_() {

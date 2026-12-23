@@ -5,6 +5,10 @@
 #include "Game/Actor/Action/actionActionEx.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
+namespace ksys::phys {
+class CharacterController;
+}
+
 namespace uking::action {
 
 class MoveBase : public ActionEx {
@@ -18,6 +22,11 @@ public:
 
 protected:
     void calc_() override;
+    virtual void getMoveDir(sead::Vector3f* dir);
+    virtual void onReachTarget();
+    virtual f32 getObstacleCheckDist() { return 2.0f; }
+    virtual void rotateToMoveDir(ksys::phys::CharacterController* controller,
+                                 const sead::Vector3f& dir);
 
     // static_param at offset 0x20
     const int* mWeaponIdx_s{};

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/System/Timer.h"
 
@@ -19,6 +20,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual f32 getTargetHeight() const { return mStartPos.y + *mHeight_s; }
+    virtual bool isTargetHeightReached(f32 height) const { return false; }
 
     // static_param at offset 0x20
     const float* mHeight_s{};
@@ -34,13 +37,11 @@ protected:
     sead::SafeString mASName_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
-    f32 _60 = 0;
-    f32 _64 = 0;
+    f32 mSpeedY = 0;
+    f32 mRotSpeedY = 0;
     sead::Matrix33f mRotMtx;
-    f32 _8c = 0;
-    f32 _90 = 0;
-    f32 _94 = 0;
-    ksys::Timer _98;
+    sead::Vector3f mStartPos{0, 0, 0};
+    ksys::Timer mTimer;
     f32 _a4 = 0;
 };
 

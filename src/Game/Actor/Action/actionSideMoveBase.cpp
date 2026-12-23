@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionSideMoveBase.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -25,6 +26,16 @@ void SideMoveBase::loadParams_() {
 
 void SideMoveBase::calc_() {
     MoveBase::calc_();
+}
+
+void SideMoveBase::getMoveDir(sead::Vector3f* dir) {
+    if (!dir)
+        return;
+
+    mActor->getMtx().getBase(*dir, 0);
+    dir->normalize();
+    if (!*mLeftMove_s)
+        dir->negate();
 }
 
 }  // namespace uking::action

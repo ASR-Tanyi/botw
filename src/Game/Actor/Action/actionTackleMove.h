@@ -18,6 +18,10 @@ public:
 
 protected:
     void calc_() override;
+    virtual void getTargetPos(sead::Vector3f* pos) { pos->e = mTargetPos_d->e; }
+    virtual void onReachTarget() { setFailed(); }
+    virtual f32 getTargetSpeed() { return *mSpeed_s; }
+    virtual f32 getSpeedChaseRatio() { return 0.2f; }
 
     // static_param at offset 0x20
     const int* mWeaponIdx_s{};

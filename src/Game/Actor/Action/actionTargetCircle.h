@@ -31,8 +31,8 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     ksys::VFRValue mSpeed;
     sead::Matrix33f mRotMtx;
-    f32 _78 = 0;
-    bool _7c = false;
+    f32 mRotSpeed = 0;
+    s8 mRotDir = 0;
 };
 
 }  // namespace uking::action

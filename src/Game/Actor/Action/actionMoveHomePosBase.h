@@ -2,6 +2,7 @@
 
 #include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -18,6 +19,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual ksys::phys::RigidBody* getMainBody() const;
 
     // static_param at offset 0x20
     const bool* mIsReturn_s{};
@@ -25,8 +27,8 @@ protected:
     float* mDynMoveDis_d{};
     // dynamic_param at offset 0x30
     float* mDynMoveSpeed_d{};
-    sead::Vector3f _38 = sead::Vector3f::zero;
-    sead::Vector3f _44 = sead::Vector3f::zero;
+    sead::Vector3f mStartOffset = sead::Vector3f::zero;
+    sead::Vector3f mEndOffset = sead::Vector3f::zero;
 };
 
 }  // namespace uking::action

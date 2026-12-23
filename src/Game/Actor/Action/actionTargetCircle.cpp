@@ -1,4 +1,9 @@
 #include "Game/Actor/Action/actionTargetCircle.h"
+#include <random/seadGlobalRandom.h>
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Utils/MathUtil.h"
 
 namespace uking::action {
 
@@ -9,7 +14,27 @@ bool TargetCircle::init_(sead::Heap* heap) {
 }
 
 void TargetCircle::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    auto* actor = mActor;
+    sead::Vector3f vec;
+    act::getActorGravity(&vec, actor);
+    const auto& velocity = actor->getVelocity();
+    sead::Vector3f up_dir = -vec;
+    if (up_dir.normalize() < sead::Mathf::epsilon())
+        up_dir.set(sead::Vector3f::ey);
+
+    sead::Vector3f up;
+    up.set(up_dir);
+    ksys::util::projectOnPlane(&vec, velocity, up);
+    mSpeed.value = mSpeed.prev_value = vec.length();
+    mRotSpeed = actor->getAngVelocity().length();
+    act::initActorRotationMatrix(&mRotMtx, actor);
+
+    mRotDir = *mRotDir_d;
+    if (mRotDir == 0)
+        mRotDir = (sead::GlobalRandom::instance()->getU32() & 2) - 1;
+
+    actor->getASList()->x_6(-mRotDir * 90.0f, 9, 0);
+    mFlags.set(Flag::Changeable);
 }
 
 void TargetCircle::leave_() {

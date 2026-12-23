@@ -67,6 +67,11 @@ void projectOnPlane(sead::Vector3f* out, const sead::Vector3f& vec, const sead::
 /// Projects a vector onto a (normalized) direction vector.
 void projectOnDir(sead::Vector3f* out, const sead::Vector3f& vec, const sead::Vector3f& dir);
 /// Returns the absolute value of the dot product.
+/// @param x Whether the front direction has priority over the up direction (?)
+void makeMtxFromFrontAndUpMaybe(sead::Matrix34f* mtx, const sead::Vector3f& front,
+                                const sead::Vector3f& up, const sead::Vector3f& translation,
+                                bool x);
+
 /// Calculates the axis and the angle of the rotation from one direction to another.
 /// @param default_axis Used when the directions are parallel.
 void calcRotationAxisAndAngle(sead::Vector3f* axis, f32* angle, const sead::Vector3f& from,

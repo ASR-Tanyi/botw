@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionTackleMove.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -11,7 +13,21 @@ bool TackleMove::init_(sead::Heap* heap) {
 }
 
 void TackleMove::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    auto* actor = mActor;
+    auto* controller = actor->getCharacterController();
+    if (!controller) {
+        setFailed();
+        return;
+    }
+
+    sead::Vector3f front_dir;
+    actor->getMtx().getBase(front_dir, 2);
+    front_dir.normalize();
+    act::setCharacterControllerFrontDir(controller, front_dir);
+    act::initActorRotationMatrix(&mRotMtx, actor);
+    _58 = 0;
+    _5c = 0;
+    _60 = 1.0f;
 }
 
 void TackleMove::leave_() {

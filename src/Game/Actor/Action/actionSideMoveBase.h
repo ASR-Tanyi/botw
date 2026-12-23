@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void getMoveDir(sead::Vector3f* dir) override;
 
     // static_param at offset 0xe0
     const bool* mLeftMove_s{};

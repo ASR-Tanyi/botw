@@ -1,4 +1,7 @@
 #include "Game/Actor/Action/actionLastBossFlyWait.h"
+#include <random/seadGlobalRandom.h>
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -11,11 +14,25 @@ bool LastBossFlyWait::init_(sead::Heap* heap) {
 }
 
 void LastBossFlyWait::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    if (*mIsResetEndTime_d || mEndTimer.value <= 0.0f) {
+        mTimer.reset(*mTime_s);
+        const f32 rand = *mEndTimeRandRange_s * sead::GlobalRandom::instance()->getF32();
+        mEndTimer.reset(*mEndTime_s + rand);
+    }
+
+    mBaseHeight = mActor->getMtx()(1, 3) + *mBaseYOffset_s;
+    _94 = 0.5f;
+    _98 = 0;
+    playAS(mWaitAS_s.cstr(), true, 0, 0, -1.0f);
+    if (*mEndTime_s <= 0.0f)
+        setFinished();
 }
 
 void LastBossFlyWait::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (auto* controller = mActor->getCharacterController()) {
+        controller->sub_7100F5F6FC(sead::Vector3f::zero);
+        controller->sub_7100F5FB24(sead::Vector3f::zero);
+    }
 }
 
 void LastBossFlyWait::loadParams_() {
