@@ -12,10 +12,14 @@ bool GuardianStopWait::init_(sead::Heap* heap) {
 
 void GuardianStopWait::enter_(ksys::act::ai::InlineParamPack* params) {
     GuardianActionBase::enter_(params);
+    if (auto* guardian = getGuardianActor())
+        guardian->setMode(1);
 }
 
 void GuardianStopWait::leave_() {
     GuardianActionBase::leave_();
+    if (auto* guardian = getGuardianActor())
+        guardian->setMode(0);
 }
 
 void GuardianStopWait::loadParams_() {
@@ -27,6 +31,11 @@ void GuardianStopWait::loadParams_() {
 
 void GuardianStopWait::calc_() {
     GuardianActionBase::calc_();
+    auto* guardian = getGuardianActor();
+    if (!guardian)
+        setFailed();
+    else if (*mDynStopTime_d <= guardian->getModeTimeMaybe())
+        setFinished();
 }
 
 }  // namespace uking::action

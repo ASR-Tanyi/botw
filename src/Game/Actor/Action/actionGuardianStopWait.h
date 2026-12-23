@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void calcMoveDir(act::GuardianMoveDirInfo* info, act::Guardian* guardian) override;
 
     // static_param at offset 0x28
     const float* mSpeed_s{};

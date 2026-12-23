@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionGuardianActionBase.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -11,17 +12,27 @@ bool GuardianActionBase::init_(sead::Heap* heap) {
 }
 
 void GuardianActionBase::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    if (auto* controller = getGuardianMoveController())
+        controller->setMoveDirCalc(this);
 }
 
 void GuardianActionBase::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (auto* controller = getGuardianMoveController())
+        controller->setMoveDirCalc(nullptr);
 }
 
 void GuardianActionBase::loadParams_() {}
 
 void GuardianActionBase::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+act::Guardian* GuardianActionBase::getGuardian() const {
+    return sead::DynamicCast<act::Guardian>(mActor);
+}
+
+act::Guardian* GuardianActionBase::getGuardianActor() const {
+    return sead::DynamicCast<act::Guardian>(mActor);
 }
 
 }  // namespace uking::action

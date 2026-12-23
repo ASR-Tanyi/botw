@@ -18,6 +18,10 @@ public:
 
 protected:
     void calc_() override;
+    bool shouldReflect(act::AttackInfo* info) override;
+    bool shouldDeflect(act::AttackInfo* info) override;
+    s32 getAttackPower() override;
+    s32 getAttackPowerForPlayer() override;
 
     // map_unit_param at offset 0x70
     const int* mAttackPower_m{};

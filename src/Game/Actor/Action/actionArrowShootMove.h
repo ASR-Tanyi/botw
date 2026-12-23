@@ -1,7 +1,16 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/System/VFRValue.h"
+
+namespace ksys::act {
+class ActorLinkConstDataAccess;
+}
+
+namespace ksys::phys {
+class RigidBody;
+}
 
 namespace uking::action {
 
@@ -16,6 +25,19 @@ public:
 
 protected:
     void calc_() override;
+    virtual f32 getStickOffset();
+    virtual void updateMove();
+    virtual bool checkHit(sead::Vector3f* hit_pos, bool* x, bool* y, sead::Vector3f* z);
+    virtual bool isSpecialHitActor(const ksys::act::ActorLinkConstDataAccess& accessor);
+    virtual void onHitSpecialActor(bool* x, const ksys::act::ActorLinkConstDataAccess& accessor);
+    virtual void updateVelocity();
+    virtual bool alignRotationToVelocity();
+    virtual void calcAimDir(sead::Vector3f* dir);
+    virtual bool shouldStartFall();
+    virtual f32 getRayCastExtraDist();
+    virtual void onStick();
+    void initShoot();
+    void requestHitReactionFromAttackInfo();
 
     // dynamic_param at offset 0x20
     bool* mIsShootByPlayer_d{};
@@ -56,9 +78,7 @@ protected:
     f32 _b0{};
     ksys::VFRValue _b4{0.0f};
     ksys::VFRVec3f _c0;
-    f32 _e4{};
-    f32 _e8{};
-    f32 _ec{};
+    sead::Vector3f _e4{0, 0, 0};
     f32 _f0{};
     f32 _f4{};
     f32 _f8{};
@@ -70,13 +90,11 @@ protected:
     f32 _110{};
     f32 _114{};
     f32 _118{};
-    f32 _11c{};
-    f32 _120{};
-    f32 _124{};
+    sead::Vector3f _11c{0, 0, 0};
     f32 _128{};
     f32 _12c{};
     f32 _130{};
-    void* _138{};
+    ksys::phys::RigidBody* mAtkBody{};
     s8 _140 = -1;
     s32 _144{};
     bool _148{};

@@ -9,6 +9,7 @@ ArrowShootMoveForLargeObject::~ArrowShootMoveForLargeObject() = default;
 
 void ArrowShootMoveForLargeObject::enter_(ksys::act::ai::InlineParamPack* params) {
     ArrowShootMove::enter_(params);
+    mHasStuck = false;
 }
 
 void ArrowShootMoveForLargeObject::loadParams_() {
@@ -19,7 +20,17 @@ void ArrowShootMoveForLargeObject::loadParams_() {
 }
 
 void ArrowShootMoveForLargeObject::calc_() {
+    if (*mIsReInitShoot_d)
+        initShoot();
     ArrowShootMove::calc_();
+}
+
+f32 ArrowShootMoveForLargeObject::getStickOffset() {
+    return *mRayCastDist_s * 0.5f;
+}
+
+f32 ArrowShootMoveForLargeObject::getRayCastExtraDist() {
+    return *mRayCastDist_s;
 }
 
 }  // namespace uking::action

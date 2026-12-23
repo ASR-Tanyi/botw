@@ -19,6 +19,8 @@ public:
 
 protected:
     void calc_() override;
+    f32 getWindSpeedY() override;
+    f32 chaseRiseSpeed(f32 speed, f32 target_speed, f32 step) override;
 
     // static_param at offset 0xf0
     const float* mConnectReleaseTimer_s{};

@@ -16,6 +16,9 @@ public:
 
 protected:
     void calc_() override;
+    f32 getStickOffset() override;
+    f32 getRayCastExtraDist() override;
+    void onStick() override;
 
     // static_param at offset 0x150
     const float* mRayCastDist_s{};
@@ -23,7 +26,7 @@ protected:
     sead::SafeString mCallSEKeyAtStick_s{};
     // dynamic_param at offset 0x168
     bool* mIsReInitShoot_d{};
-    bool _170{};
+    bool mHasStuck{};
 };
 
 }  // namespace uking::action

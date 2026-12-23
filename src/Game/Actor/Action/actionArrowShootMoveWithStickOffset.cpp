@@ -28,4 +28,17 @@ void ArrowShootMoveWithStickOffset::calc_() {
     ArrowShootMove::calc_();
 }
 
+void ArrowShootMoveWithStickOffset::onHitSpecialActor(
+    bool* x, const ksys::act::ActorLinkConstDataAccess& accessor) {
+    *x = false;
+}
+
+f32 ArrowShootMoveWithStickOffset::getStickOffset() {
+    return *mStickOffset_s;
+}
+
+f32 ArrowShootMoveWithStickOffset::getRayCastExtraDist() {
+    return 1.0f;
+}
+
 }  // namespace uking::action

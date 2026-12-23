@@ -1,4 +1,7 @@
 #include "Game/Actor/Action/actionArrowShootMove.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -9,7 +12,13 @@ void ArrowShootMove::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void ArrowShootMove::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (!_149)
+        requestHitReactionFromAttackInfo();
+    if (mAtkBody) {
+        mAtkBody->setLinearVelocity(sead::Vector3f::zero);
+        mAtkBody->setAngularVelocity(sead::Vector3f::zero);
+        act::removeAttackRigidBodyFromWorld(mAtkBody);
+    }
 }
 
 void ArrowShootMove::loadParams_() {
@@ -34,5 +43,34 @@ void ArrowShootMove::loadParams_() {
 void ArrowShootMove::calc_() {
     ksys::act::ai::Action::calc_();
 }
+
+f32 ArrowShootMove::getStickOffset() {
+    return 0.5f;
+}
+
+bool ArrowShootMove::isSpecialHitActor(const ksys::act::ActorLinkConstDataAccess& accessor) {
+    return false;
+}
+
+void ArrowShootMove::onHitSpecialActor(bool* x,
+                                       const ksys::act::ActorLinkConstDataAccess& accessor) {}
+
+void ArrowShootMove::calcAimDir(sead::Vector3f* dir) {
+    *dir = _e4;
+}
+
+bool ArrowShootMove::shouldStartFall() {
+    if (*mAtRange_d <= 10.0f)
+        return true;
+    sead::Vector3f diff = _11c;
+    diff -= mActor->getMtx().getTranslation();
+    return diff.length() >= *mAtRange_d;
+}
+
+f32 ArrowShootMove::getRayCastExtraDist() {
+    return 0.0f;
+}
+
+void ArrowShootMove::onStick() {}
 
 }  // namespace uking::action

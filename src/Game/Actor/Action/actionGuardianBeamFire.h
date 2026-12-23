@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void initMoveDirAndSpeed() override;
 
     // static_param at offset 0x70
     const float* mSpeed_s{};

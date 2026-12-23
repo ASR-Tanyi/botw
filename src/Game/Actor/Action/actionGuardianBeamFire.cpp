@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionGuardianBeamFire.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -26,6 +27,12 @@ void GuardianBeamFire::loadParams_() {
 
 void GuardianBeamFire::calc_() {
     BeamMove::calc_();
+}
+
+void GuardianBeamFire::initMoveDirAndSpeed() {
+    mMoveDir = mActor->getMtx().getBase(2);
+    mMoveDir.normalize();
+    mMoveSpeed = *mSpeed_s;
 }
 
 }  // namespace uking::action

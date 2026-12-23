@@ -1,5 +1,6 @@
 #include "Game/Actor/Action/actionChemicalPhysHitBreakBall.h"
 #include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/actAttackInfo.h"
 #include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {

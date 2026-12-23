@@ -3,6 +3,14 @@
 #include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
 
+namespace ksys::phys {
+class RigidBody;
+}
+
+namespace uking::act {
+struct AttackInfo;
+}
+
 namespace uking::action {
 
 class BeamMove : public ksys::act::ai::Action {
@@ -18,6 +26,19 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool shouldReflect(act::AttackInfo* info);
+    virtual void reflect(act::AttackInfo* info);
+    virtual bool shouldDeflect(act::AttackInfo* info);
+    virtual void getReflectDir(sead::Vector3f* dir);
+    virtual void stopAtHitPos(act::AttackInfo* info);
+    virtual f32 getReflectSpeedScale();
+    virtual bool checkRayCastHitAndStop();
+    virtual bool rayCastMoveSegment(sead::Vector3f* hit_pos);
+    virtual void initMoveDirAndSpeed();
+    virtual s32 getAttackPower();
+    virtual s32 getAttackPowerForPlayer();
+    virtual s32 getAttackAttr();
+    void setBeamLinearVelocity();
 
     // static_param at offset 0x20
     const int* mAtMinDamage_s{};
@@ -27,11 +48,11 @@ protected:
     const float* mForceExplodeFrame_s{};
     // aitree_variable at offset 0x38
     bool* mIsReflectThrownBullet_a{};
-    sead::Vector3f _40 = sead::Vector3f::ez;
-    f32 _4c{};
-    void* _50{};
-    void* _58{};
-    void* _60{};
+    sead::Vector3f mMoveDir = sead::Vector3f::ez;
+    f32 mMoveSpeed{};
+    ksys::phys::RigidBody* mMainBody{};
+    ksys::phys::RigidBody* mAtkBody{};
+    ksys::phys::RigidBody* mAtkExplodeBody{};
     bool _68{};
     bool _69{};
     bool _6a{};

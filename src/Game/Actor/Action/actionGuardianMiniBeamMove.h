@@ -3,6 +3,7 @@
 #include <xlink2/xlink2Handle.h>
 #include "Game/Actor/Action/actionBeamMove.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/XLink/xlinkHandles.h"
 
 namespace uking::action {
 
@@ -18,13 +19,12 @@ public:
 
 protected:
     void calc_() override;
+    f32 getReflectSpeedScale() override;
+    s32 getAttackAttr() override;
 
     // static_param at offset 0x70
     const float* mReboundDeccel_s{};
-    xlink2::Handle mXLinkHandle;
-    s32 _84{};
-    void* _88{};
-    void* _90{};
+    ksys::xlink::Handles mXLinkHandles;
     s32 _98 = -1;
 };
 

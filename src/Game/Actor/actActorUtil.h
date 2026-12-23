@@ -187,8 +187,6 @@ bool hasSteepContact(ksys::act::Actor* actor, bool x);
 void dampCharacterControllerAngularVelocity(ksys::phys::CharacterController* controller, f32 ratio);
 void dampRigidBodyAngularVelocity(ksys::phys::RigidBody* body, f32 ratio);
 
-bool hasAttackInfo(ksys::act::Actor* actor);
-s32 getNumAttackInfo(ksys::act::Actor* actor);
 void setAtkBodiesNoHit(ksys::act::Actor* actor, ksys::phys::SystemGroupHandler* handler);
 void addAttackRigidBodyToWorld(ksys::phys::RigidBody* body, const sead::Matrix34f* mtx);
 void removeAttackRigidBodyFromWorld(ksys::phys::RigidBody* body);

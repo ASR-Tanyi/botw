@@ -29,4 +29,24 @@ void GanonBeamMove::calc_() {
     BeamMove::calc_();
 }
 
+bool GanonBeamMove::shouldReflect(act::AttackInfo* info) {
+    if (*mIsReflectThrownBullet_a)
+        return false;
+    return BeamMove::shouldReflect(info);
+}
+
+bool GanonBeamMove::shouldDeflect(act::AttackInfo* info) {
+    if (*mIsReflectThrownBullet_a)
+        return false;
+    return BeamMove::shouldDeflect(info);
+}
+
+s32 GanonBeamMove::getAttackPower() {
+    return *mAttackPower_m;
+}
+
+s32 GanonBeamMove::getAttackPowerForPlayer() {
+    return *mAttackPowerForPlayer_m;
+}
+
 }  // namespace uking::action

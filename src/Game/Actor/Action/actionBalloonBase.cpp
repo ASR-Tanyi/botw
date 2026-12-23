@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionBalloonBase.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -7,7 +9,8 @@ BalloonBase::BalloonBase(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 BalloonBase::~BalloonBase() = default;
 
 bool BalloonBase::init_(sead::Heap* heap) {
-    return ksys::act::ai::Action::init_(heap);
+    mBaseHeight = mActor->getMtx()(1, 3);
+    return true;
 }
 
 void BalloonBase::enter_(ksys::act::ai::InlineParamPack* params) {
@@ -37,6 +40,36 @@ void BalloonBase::loadParams_() {
 
 void BalloonBase::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+void BalloonBase::setBaseHeight(f32 height) {
+    mBaseHeight = height;
+}
+
+bool BalloonBase::shouldBreak() {
+    if (auto* life = mActor->getLife()) {
+        if (*life <= 0)
+            return true;
+    }
+    if (*mBreakTimer_s > 0 && mBreakTimer.value <= sead::Mathf::epsilon())
+        return true;
+    if (isAboveBreakHeightMaybe())
+        return true;
+    return false;
+}
+
+bool BalloonBase::isAboveBreakHeightMaybe() const {
+    const f32 limit = _b5 ? *mRemainsHeightLimit_s : *mHeightLimit_s;
+    return limit > 0 && mActor->getMtx()(1, 3) >= limit;
+}
+
+f32 BalloonBase::chaseRiseSpeed(f32 speed, f32 target_speed, f32 step) {
+    return target_speed;
+}
+
+void BalloonBase::setGravityFactor(f32 factor) {
+    if (auto* body = mActor->getMainBody())
+        body->setGravityFactor(factor);
 }
 
 }  // namespace uking::action

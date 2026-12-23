@@ -41,6 +41,7 @@ target_sources(uking PRIVATE
   actCombatActor.h
   actAttentionBinder.cpp
   actAttentionBinder.h
+  actAttackInfo.h
   actBoneRotationHandle.cpp
   actBoneRotationHandle.h
   actDragon.cpp
@@ -53,6 +54,7 @@ target_sources(uking PRIVATE
   actGiantGuardWeakPointPart.h
   actHitInfo.cpp
   actHitInfo.h
+  actGuardian.h
   actListenerNode.h
   actMessage3DText.h
   actMessagePayload.h

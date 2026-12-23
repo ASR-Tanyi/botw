@@ -20,6 +20,12 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool shouldBreak();
+    virtual f32 getWindSpeedY();
+    virtual f32 chaseRiseSpeed(f32 speed, f32 target_speed, f32 step);
+    void setBaseHeight(f32 height);
+    bool isAboveBreakHeightMaybe() const;
+    void setGravityFactor(f32 factor);
 
     ksys::act::BaseProcLink _20;
     // static_param at offset 0x30
@@ -51,14 +57,14 @@ protected:
     // aitree_variable at offset 0x98
     bool* mIsFlyingBalloon_a{};
     f32 _a0 = 1.0f;
-    f32 _a4{};
+    f32 mBaseHeight{};
     f32 _a8{};
     f32 _ac = 1.0f;
     f32 _b0 = 1.0f;
     bool _b4{};
     bool _b5{};
     ksys::act::BaseProcLink _b8;
-    ksys::act::ActorTimer _c8{mActor, 0, 0};
+    ksys::act::ActorTimer mBreakTimer{mActor, 0, 0};
     sead::Vector3f _e0 = sead::Vector3f::zero;
 };
 

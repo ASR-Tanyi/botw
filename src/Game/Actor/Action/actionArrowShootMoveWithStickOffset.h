@@ -18,6 +18,9 @@ public:
 
 protected:
     void calc_() override;
+    f32 getStickOffset() override;
+    void onHitSpecialActor(bool* x, const ksys::act::ActorLinkConstDataAccess& accessor) override;
+    f32 getRayCastExtraDist() override;
 
     // static_param at offset 0x150
     const float* mStickOffset_s{};
