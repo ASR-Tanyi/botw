@@ -15,7 +15,7 @@ public:
     virtual f32 getFallHighestPosY();
     virtual void clearElementState();
     virtual void clearAllElementStates();
-    virtual bool hasElementState();
+    virtual bool hasElementState(s32 type);
     virtual bool hasAnyElementState();
     virtual f32 getIceBreakDamageRatio();
     virtual bool isIceBreakableByAtk();
