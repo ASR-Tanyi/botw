@@ -1,6 +1,8 @@
 #pragma once
 
 #include <container/seadBuffer.h>
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include <prim/seadSafeString.h>
 #include <utility/aglParameter.h>
 #include <utility/aglParameterList.h>
@@ -11,9 +13,22 @@
 #include "KingSystem/Utils/ParamIO.h"
 #include "KingSystem/Utils/Types.h"
 
+namespace gsys {
+struct BoneAccessKey;
+}
+
+namespace ksys::act {
+class Actor;
+class ActorLinkConstDataAccess;
+}  // namespace ksys::act
+
 namespace ksys::res {
 
 class AttCheck;
+
+// TODO: incomplete
+/// If specified, this is used for attention checks instead of the player's current state.
+struct AttPlayerParam;
 
 class AttClient : public ParamIO, public Resource {
     SEAD_RTTI_OVERRIDE(AttClient, Resource)
@@ -29,7 +44,15 @@ public:
 
     int getNumChecks() const;
 
-    // TODO: check functions
+    static constexpr s32 CheckSuccess = -1;
+
+    void calcCheckMtx(act::Actor* actor, sead::Buffer<sead::Matrix34f>* mtx) const;
+    /// @return -1 if all checks succeeded, the index of the first check that failed otherwise.
+    s32 check(act::Actor* actor, const act::ActorLinkConstDataAccess& player,
+              const sead::Buffer<sead::Matrix34f>& mtx, const sead::Vector3f& scale,
+              const AttPlayerParam* player_param, bool x, bool y) const;
+    f32 calcMaxRange(const act::ActorLinkConstDataAccess& player,
+                     const sead::Vector3f& scale) const;
 
     void appendPriority(sead::BufferedSafeString* str);
 
@@ -73,7 +96,7 @@ public:
     bool isForceEdit() const;
     const sead::Buffer<Client>& getClients() const { return mClients; }
 
-    // TODO: one more function
+    void calcAttPos(sead::Vector3f* pos, act::Actor* actor, const gsys::BoneAccessKey& key) const;
 
     void addClient_(s32 index, AttClient* client) { mClients[index].client = client; }
 

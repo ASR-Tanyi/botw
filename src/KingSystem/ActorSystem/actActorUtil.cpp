@@ -2,7 +2,8 @@
 #include <container/seadSafeArray.h>
 #include <math/seadMathCalcCommon.h>
 #include <random/seadGlobalRandom.h>
-#include "KingSystem/ActorSystem/Attention/actAttention.h"
+#include "KingSystem/ActorSystem/Attention/actActorAttention.h"
+#include "KingSystem/ActorSystem/Attention/actAttClient.h"
 #include "KingSystem/ActorSystem/Profiles/actRopeBase.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
@@ -595,7 +596,7 @@ AttClient* getAttClientByName(Actor* actor, const sead::SafeString& client) {
 const AttClient* getAttClientByName(const Actor* actor, const sead::SafeString& client) {
     if (!actor)
         return nullptr;
-    const Attention* attention = actor->getAttention();
+    const ActorAttention* attention = actor->getAttention();
     return attention ? attention->getClientByName(client) : nullptr;
 }
 
