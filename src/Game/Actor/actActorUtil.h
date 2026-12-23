@@ -11,6 +11,10 @@ class ActorLinkConstDataAccess;
 class BaseProcLink;
 }  // namespace ksys::act
 
+namespace ksys::map {
+class Object;
+}
+
 namespace ksys::phys {
 class RayCastForRequest;
 }
@@ -161,5 +165,24 @@ bool isPlayerInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, f32 min_he
 
 const s32& getItemBuyingPrice(const ksys::act::ActorLinkConstDataAccess& accessor);
 bool setIsPlayerPut(ksys::act::Actor* actor, bool is_player_put);
+
+// Game data flags for enemies. Most of these are per map object, so they do nothing (or return
+// false) for actors that were not placed on the map.
+
+/// Sets the defeat flag of a Talus, Hinox or Molduga and updates the number of defeated enemies.
+void onBigEnemyDefeated(ksys::act::Actor* actor);
+bool isDefeated(ksys::act::Actor* actor);
+/// Checks whether Kilton's shop has been activated for this kind of enemy.
+bool isMonsterShopActivated(ksys::act::Actor* actor);
+void incrementDefeatedCount(ksys::act::Actor* actor);
+void setNecklaceFlag(ksys::act::Actor* actor, s32 idx);
+bool checkNecklaceFlag(ksys::act::Actor* actor, s32 idx);
+void setOreDropFlag(ksys::act::Actor* actor, s32 idx);
+bool checkOreDropFlag(ksys::act::Actor* actor, s32 idx);
+void setWeaponDropFlag(ksys::act::Actor* actor);
+bool checkWeaponDropFlag(ksys::act::Actor* actor);
+bool checkWeaponDropFlag(const ksys::map::Object* object);
+void setPartsDropFlag(ksys::act::Actor* actor, s32 idx);
+bool checkPartsDropFlag(ksys::act::Actor* actor, s32 idx);
 
 }  // namespace uking::act

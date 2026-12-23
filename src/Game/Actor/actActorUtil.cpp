@@ -1,4 +1,5 @@
 #include "Game/Actor/actActorUtil.h"
+#include "Game/AOC/aocHardModeManager.h"
 #include "Game/Actor/Damage/actDamageManagerBase.h"
 #include "Game/Actor/Player/actPlayerBase.h"
 #include "Game/Actor/Player/actPlayerInfo.h"
@@ -9,7 +10,11 @@
 #include "KingSystem/ActorSystem/actActorUtil.h"
 #include "KingSystem/ActorSystem/actChemical.h"
 #include "KingSystem/ActorSystem/actRayCastUtil.h"
+#include "KingSystem/ActorSystem/actTag.h"
 #include "KingSystem/ActorSystem/aiRootAi.h"
+#include "KingSystem/GameData/gdtCommonFlagsUtils.h"
+#include "KingSystem/GameData/gdtManager.h"
+#include "KingSystem/Map/mapObject.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
 #include "KingSystem/Physics/CharacterController/physCharacterController.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
@@ -770,6 +775,306 @@ const s32& getItemBuyingPrice(const ksys::act::ActorLinkConstDataAccess& accesso
 
 bool setIsPlayerPut(ksys::act::Actor* actor, bool is_player_put) {
     return actor->getRootAi()->setMapUnitParam("IsPlayerPut", is_player_put);
+}
+
+static bool isHardModeEnabled() {
+    auto* hard_mode_mgr = aoc::HardModeManager::instance();
+    return hard_mode_mgr && hard_mode_mgr->checkFlag(aoc::HardModeManager::Flag::EnableHardMode);
+}
+
+void onBigEnemyDefeated(ksys::act::Actor* actor) {
+    if (!actor)
+        return;
+
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!gdm)
+        return;
+
+    auto* object = actor->getMapObject();
+    if (!object)
+        return;
+
+    const sead::SafeString& map_name = gdm->getMapName();
+    const u32 hash_id = object->getHashId();
+    sead::FormatFixedSafeString<128> flag("%s_IsDefeat_%s_%u", map_name.cstr(),
+                                          actor->getName().cstr(), hash_id);
+    if (isHardModeEnabled())
+        flag.format("%s_IsDefeat_%s_%u", map_name.cstr(), object->getUnitConfigName(), hash_id);
+
+    bool defeated = false;
+    if (!gdm->getParam().get().getBool(&defeated, flag))
+        return;
+    if (defeated)
+        return;
+
+    if (ksys::act::hasTag(actor, ksys::act::tags::TeamGolem)) {
+        if (map_name.include("AocField") ||
+            ksys::act::hasTag(actor, ksys::act::tags::ExclusionDefeatFlagCount)) {
+            return;
+        }
+        const s32 num = ksys::gdt::getFlag_DefeatedGolemNum();
+        const s32 count = gdm->getParam().get().getBuffer()->getNumBoolFlagsForCategory0(10);
+        if (num == count)
+            ksys::gdt::increaseFlag_DefeatedGolemNum(1);
+        else
+            ksys::gdt::setFlag_DefeatedGolemNum(count + 1);
+    } else if (ksys::act::hasTag(actor, ksys::act::tags::TeamForestGiant)) {
+        if (map_name.include("AocField"))
+            return;
+        const s32 num = ksys::gdt::getFlag_DefeatedForestGiantNum();
+        const s32 count = gdm->getParam().get().getBuffer()->getNumBoolFlagsForCategory0(8);
+        if (num == count)
+            ksys::gdt::increaseFlag_DefeatedForestGiantNum(1);
+        else
+            ksys::gdt::setFlag_DefeatedForestGiantNum(count + 1);
+    } else if (actor->getProfile() == "Sandworm") {
+        if (map_name.include("AocField") ||
+            ksys::act::hasTag(actor, ksys::act::tags::ExclusionDefeatFlagCount)) {
+            return;
+        }
+        const s32 num = ksys::gdt::getFlag_DefeatedSandwormNum();
+        const s32 count = gdm->getParam().get().getBuffer()->getNumBoolFlagsForCategory0(9);
+        if (num == count)
+            ksys::gdt::increaseFlag_DefeatedSandwormNum(1);
+        else
+            ksys::gdt::setFlag_DefeatedSandwormNum(count + 1);
+    }
+
+    gdm->setBool(true, flag);
+}
+
+bool isDefeated(ksys::act::Actor* actor) {
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!actor || !gdm)
+        return false;
+
+    auto* object = actor->getMapObject();
+    if (!object)
+        return false;
+
+    const sead::SafeString& map_name = gdm->getMapName();
+    const u32 hash_id = object->getHashId();
+    sead::FormatFixedSafeString<128> flag("%s_IsDefeat_%s_%u", map_name.cstr(),
+                                          actor->getName().cstr(), hash_id);
+    if (isHardModeEnabled())
+        flag.format("%s_IsDefeat_%s_%u", map_name.cstr(), object->getUnitConfigName(), hash_id);
+
+    bool defeated = false;
+    gdm->getParam().get().getBool(&defeated, flag, false);
+    return defeated;
+}
+
+bool isMonsterShopActivated(ksys::act::Actor* actor) {
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!actor || !gdm)
+        return false;
+
+    bool activated = false;
+    if (ksys::act::hasTag(actor, ksys::act::tags::TeamGolem))
+        gdm->getParam().get().getBool(&activated, "MamonoShop_BigEnemy_Golem_Activated");
+    else if (ksys::act::hasTag(actor, ksys::act::tags::TeamForestGiant))
+        gdm->getParam().get().getBool(&activated, "MamonoShop_BigEnemy_Giant_Activated");
+    else if (actor->getProfile() == "Sandworm")
+        gdm->getParam().get().getBool(&activated, "MamonoShop_BigEnemy_Sandworm_Activated");
+    return activated;
+}
+
+void incrementDefeatedCount(ksys::act::Actor* actor) {
+    if (!actor)
+        return;
+
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!gdm)
+        return;
+
+    if (ksys::act::hasTag(actor, ksys::act::tags::NotCountDefeatedNum))
+        return;
+
+    sead::SafeString name = actor->getName();
+    ksys::act::getSameGroupActorName(&name, actor);
+    sead::FormatFixedSafeString<128> flag("Defeated_%s_Num", name.cstr());
+
+    s32 count = 0;
+    if (gdm->getParam().get().getS32(&count, flag) && count < 10)
+        gdm->incrementS32(1, flag);
+}
+
+void setNecklaceFlag(ksys::act::Actor* actor, s32 idx) {
+    if (!actor)
+        return;
+
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!gdm)
+        return;
+
+    auto* object = actor->getMapObject();
+    if (!object)
+        return;
+
+    const sead::SafeString& map_name = gdm->getMapName();
+    if (map_name.include("AocField"))
+        return;
+
+    const u32 hash_id = object->getHashId();
+    sead::FormatFixedSafeString<128> flag("%s_Necklace_%d_%s_%u", map_name.cstr(), idx,
+                                          actor->getName().cstr(), hash_id);
+    if (isHardModeEnabled())
+        flag.format("%s_Necklace_%d_%s_%u", map_name.cstr(), idx, object->getUnitConfigName(),
+                    hash_id);
+    gdm->setBool(true, flag);
+}
+
+bool checkNecklaceFlag(ksys::act::Actor* actor, s32 idx) {
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!actor || !gdm)
+        return false;
+
+    auto* object = actor->getMapObject();
+    if (!object)
+        return false;
+
+    const sead::SafeString& map_name = gdm->getMapName();
+    const u32 hash_id = object->getHashId();
+    sead::FormatFixedSafeString<128> flag("%s_Necklace_%d_%s_%u", map_name.cstr(), idx,
+                                          actor->getName().cstr(), hash_id);
+    if (isHardModeEnabled())
+        flag.format("%s_Necklace_%d_%s_%u", map_name.cstr(), idx, object->getUnitConfigName(),
+                    hash_id);
+
+    bool value = false;
+    gdm->getParam().get().getBool(&value, flag, false);
+    return value;
+}
+
+void setOreDropFlag(ksys::act::Actor* actor, s32 idx) {
+    if (!actor)
+        return;
+
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!gdm)
+        return;
+
+    auto* object = actor->getMapObject();
+    if (!object)
+        return;
+
+    const sead::SafeString& map_name = gdm->getMapName();
+    const u32 hash_id = object->getHashId();
+    sead::FormatFixedSafeString<128> flag("%s_OreDrop%d_%s_%u", map_name.cstr(), idx,
+                                          actor->getName().cstr(), hash_id);
+    if (isHardModeEnabled())
+        flag.format("%s_OreDrop%d_%s_%u", map_name.cstr(), idx, object->getUnitConfigName(),
+                    hash_id);
+    gdm->setBool(true, flag);
+}
+
+bool checkOreDropFlag(ksys::act::Actor* actor, s32 idx) {
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!actor || !gdm)
+        return false;
+
+    auto* object = actor->getMapObject();
+    if (!object)
+        return false;
+
+    const sead::SafeString& map_name = gdm->getMapName();
+    const u32 hash_id = object->getHashId();
+    sead::FormatFixedSafeString<128> flag("%s_OreDrop%d_%s_%u", map_name.cstr(), idx,
+                                          actor->getName().cstr(), hash_id);
+    if (isHardModeEnabled())
+        flag.format("%s_OreDrop%d_%s_%u", map_name.cstr(), idx, object->getUnitConfigName(),
+                    hash_id);
+
+    bool value = false;
+    gdm->getParam().get().getBool(&value, flag, false);
+    return value;
+}
+
+void setWeaponDropFlag(ksys::act::Actor* actor) {
+    if (!actor)
+        return;
+
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!gdm)
+        return;
+
+    auto* object = actor->getMapObject();
+    if (!object)
+        return;
+
+    const sead::SafeString& map_name = gdm->getMapName();
+    if (map_name.include("AocField"))
+        return;
+
+    const u32 hash_id = object->getHashId();
+    sead::FormatFixedSafeString<128> flag("%s_WeaponDrop_%u", map_name.cstr(), hash_id);
+    gdm->setBool(true, flag);
+}
+
+bool checkWeaponDropFlag(ksys::act::Actor* actor) {
+    return checkWeaponDropFlag(actor->getMapObject());
+}
+
+bool checkWeaponDropFlag(const ksys::map::Object* object) {
+    if (!object)
+        return false;
+
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!gdm)
+        return false;
+
+    const u32 hash_id = object->getHashId();
+    sead::FormatFixedSafeString<128> flag("%s_WeaponDrop_%u", gdm->getMapName().cstr(), hash_id);
+
+    bool dropped = false;
+    gdm->getParam().get().getBool(&dropped, flag, false);
+    return dropped;
+}
+
+void setPartsDropFlag(ksys::act::Actor* actor, s32 idx) {
+    if (!actor)
+        return;
+
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!gdm)
+        return;
+
+    auto* object = actor->getMapObject();
+    if (!object)
+        return;
+
+    const sead::SafeString& map_name = gdm->getMapName();
+    const u32 hash_id = object->getHashId();
+    sead::FormatFixedSafeString<128> flag("%s_PartsDrop_%u", map_name.cstr(), hash_id);
+
+    s32 value = 0;
+    if (gdm->getParam().get().getS32(&value, flag, false)) {
+        sead::BitFlag8 parts(value);
+        parts.setBit(idx);
+        gdm->setS32(parts.getDirect(), flag);
+    }
+}
+
+bool checkPartsDropFlag(ksys::act::Actor* actor, s32 idx) {
+    auto* gdm = ksys::gdt::Manager::instance();
+    if (!actor || !gdm)
+        return false;
+
+    auto* object = actor->getMapObject();
+    if (!object)
+        return false;
+
+    const sead::SafeString& map_name = gdm->getMapName();
+    const u32 hash_id = object->getHashId();
+    sead::FormatFixedSafeString<128> flag("%s_PartsDrop_%u", map_name.cstr(), hash_id);
+
+    s32 value = 0;
+    gdm->getParam().get().getS32(&value, flag, false);
+    if (value == 0)
+        return false;
+
+    const sead::BitFlag8 parts(value);
+    return parts.isOnBit(idx);
 }
 
 }  // namespace uking::act

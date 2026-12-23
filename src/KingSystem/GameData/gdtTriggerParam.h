@@ -253,6 +253,10 @@ public:
 
     // endregion
 
+    s32 getNumBoolFlagsForCategory0(s32 category) const {
+        return mNumBoolFlagsPerCategory0[category - 1];
+    }
+
     bool getMinValueForS32(s32* min, const sead::SafeString& name) const;
     bool getMaxValueForS32(s32* max, const sead::SafeString& name) const;
 

@@ -82,8 +82,8 @@ public:
     bool GET_NAME(TYPE* value, s32 array_index, s32 index) const {                                 \
         return getBuffer()->GET_NAME(value, array_index, index, mRef.mCheckPermissions);           \
     }                                                                                              \
-    bool GET_NAME(TYPE* value, const sead::SafeString& name) const {                               \
-        return getBuffer()->GET_NAME(value, name, mRef.mCheckPermissions);                         \
+    bool GET_NAME(TYPE* value, const sead::SafeString& name, bool x = true) const {                \
+        return getBuffer()->GET_NAME(value, name, mRef.mCheckPermissions, x);                      \
     }                                                                                              \
     bool GET_NAME(TYPE* value, const sead::SafeString& array_name, s32 index) const {              \
         return getBuffer()->GET_NAME(value, array_name, index, mRef.mCheckPermissions);            \
@@ -248,6 +248,10 @@ public:
     sead::Heap* getGameDataHeap() const { return mGameDataHeap; }
     sead::Heap* getSaveAreaHeap() const { return mSaveAreaHeap; }
     sead::Heap* getGameDataComHeap() const { return mGameDataComHeap; }
+
+    const sead::SafeString& getMapName() const {
+        return mGetMapNameDelegate ? mGetMapNameDelegate->invoke() : sead::SafeString::cEmptyString;
+    }
 
     TriggerParamRef& getParam() { return mParam; }
     TriggerParamRef& getParamBypassPerm() { return mParamBypassPerm; }
