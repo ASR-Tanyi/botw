@@ -174,7 +174,7 @@ struct WeaponAttackRequest {
     f32 _8 = 1.0;
     f32 _c = 1.0;
     AttackDirType dir = AttackDirType::Invalid;
-    bool _14 = false;
+    sead::BitFlag8 _14 = 0;
     s32 _18 = 1;
     s32 _1c = 1;
     s32 _20 = 0;

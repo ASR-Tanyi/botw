@@ -3,6 +3,7 @@
 #include <basis/seadTypes.h>
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
 
 namespace ksys::act {
@@ -91,14 +92,14 @@ void setEquippedWeaponAttackRequest(ksys::act::Actor* actor, s32 weapon_idx,
 ///            the first comma is used.
 /// @param a6 Optional
 void attackWithDirTypeString(ksys::act::Actor* actor, s32 weapon_idx, s32 attack_flags, f32 a3,
-                             const sead::SafeString* dir, f32 a5, const bool* a6, s32 a7, s32 a8,
-                             s32 a9, s32 a10);
+                             const sead::SafeString* dir, f32 a5, const sead::BitFlag8* a6, s32 a7,
+                             s32 a8, s32 a9, s32 a10);
 void attackWithDirTypeStringNoCol(ksys::act::Actor* actor, s32 weapon_idx, s32 attack_flags, f32 a3,
-                                  const sead::SafeString* dir, f32 a5, const bool* a6, s32 a7,
-                                  s32 a8, s32 a9, s32 a10);
+                                  const sead::SafeString* dir, f32 a5, const sead::BitFlag8* a6,
+                                  s32 a7, s32 a8, s32 a9, s32 a10);
 void startWeaponAttackWithDirMaybe(ksys::act::Actor* actor, s32 weapon_idx, s32 attack_flags,
-                                   f32 a3, const sead::SafeString* dir, f32 a5, const bool* a6,
-                                   s32 a7);
+                                   f32 a3, const sead::SafeString* dir, f32 a5,
+                                   const sead::BitFlag8* a6, s32 a7);
 void requestEquippedWeaponShootArrow(ksys::act::Actor* actor, s32 weapon_idx,
                                      const sead::Vector3f& pos, s32 a4, f32 a5,
                                      const sead::Vector3f* a6,

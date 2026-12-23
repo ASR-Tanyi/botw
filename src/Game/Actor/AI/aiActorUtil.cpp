@@ -201,8 +201,8 @@ void setEquippedWeaponAttackRequest(ksys::act::Actor* actor, s32 weapon_idx,
 }
 
 void attackWithDirTypeString(ksys::act::Actor* actor, s32 weapon_idx, s32 attack_flags, f32 a3,
-                             const sead::SafeString* dir, f32 a5, const bool* a6, s32 a7, s32 a8,
-                             s32 a9, s32 a10) {
+                             const sead::SafeString* dir, f32 a5, const sead::BitFlag8* a6, s32 a7,
+                             s32 a8, s32 a9, s32 a10) {
     sead::FixedSafeString<9> dir_type;
     if (dir)
         getFirstCommaToken(&dir_type, *dir);
@@ -235,8 +235,8 @@ bool getFirstCommaToken(sead::BufferedSafeString* token, const sead::SafeString&
 }
 
 void attackWithDirTypeStringNoCol(ksys::act::Actor* actor, s32 weapon_idx, s32 attack_flags, f32 a3,
-                                  const sead::SafeString* dir, f32 a5, const bool* a6, s32 a7,
-                                  s32 a8, s32 a9, s32 a10) {
+                                  const sead::SafeString* dir, f32 a5, const sead::BitFlag8* a6,
+                                  s32 a7, s32 a8, s32 a9, s32 a10) {
     sead::FixedSafeString<9> dir_type;
     if (dir)
         getFirstCommaToken(&dir_type, *dir);
@@ -258,8 +258,8 @@ void attackWithDirTypeStringNoCol(ksys::act::Actor* actor, s32 weapon_idx, s32 a
 }
 
 void startWeaponAttackWithDirMaybe(ksys::act::Actor* actor, s32 weapon_idx, s32 attack_flags,
-                                   f32 a3, const sead::SafeString* dir, f32 a5, const bool* a6,
-                                   s32 a7) {
+                                   f32 a3, const sead::SafeString* dir, f32 a5,
+                                   const sead::BitFlag8* a6, s32 a7) {
     sead::FixedSafeString<9> dir_type;
     if (dir)
         getFirstCommaToken(&dir_type, *dir);
