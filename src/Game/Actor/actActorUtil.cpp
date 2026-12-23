@@ -6,8 +6,11 @@
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
 #include "KingSystem/ActorSystem/actChemical.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectBow.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectEnemyRace.h"
@@ -19,6 +22,7 @@
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectSpear.h"
 #include "KingSystem/System/VFR.h"
 #include "KingSystem/Terrain/teraSystem.h"
+#include "KingSystem/Utils/MathUtil.h"
 
 namespace uking::act {
 
@@ -197,6 +201,32 @@ void removeMtx34Scale(sead::Matrix34f* out, const sead::Matrix34f& mtx) {
     out->setTranslation(mtx.getTranslation());
 }
 
+bool calcJumpSpeedAndTimeForHeight(f32* speed, f32* time, const sead::Vector3f& pos,
+                                   const sead::Vector3f& target, const sead::Vector3f& gravity,
+                                   f32 height) {
+    sead::Vector3f gravity_dir = gravity;
+    const f32 gravity_accel = gravity_dir.normalize();
+
+    sead::Vector3f diff = target;
+    diff -= pos;
+
+    // Jump a bit higher than necessary.
+    const f32 jump_height = height * 1.1f;
+    if (jump_height < 0.0f || jump_height < -diff.dot(gravity_dir) ||
+        sead::Mathf::equalsEpsilon(0.0f, gravity_accel)) {
+        *speed = 0.0f;
+        *time = 0.0f;
+        return false;
+    }
+
+    const f32 half_accel = gravity_accel * 0.5f;
+    const f32 rise_time = sead::Mathf::sqrt(jump_height / half_accel);
+    const f32 fall_time = sead::Mathf::sqrt((jump_height + diff.dot(gravity_dir)) / half_accel);
+    *time = rise_time + fall_time;
+    *speed = ksys::util::calcLengthOnPlane(diff, gravity_dir) / *time;
+    return true;
+}
+
 bool calcJumpFrameCountAndHorizontalSpeed(f32* speed, f32* frame_count, const sead::Vector3f& pos,
                                           const sead::Vector3f& target,
                                           const sead::Vector3f& gravity, f32 jump_speed) {
@@ -236,6 +266,69 @@ f32 calcJumpDurationForHeight(const sead::Vector3f& gravity, f32 height) {
     if (sead::Mathf::equalsEpsilon(gravity_accel, 0.0f))
         return sead::Mathf::infinity();
     return sead::Mathf::sqrt(height * 8.0f / gravity_accel);
+}
+
+// NON_MATCHING: the original also calculates the length of diff but never uses it.
+[[gnu::noinline]] bool calcProjectileLaunchAngles(f32* angle1, const sead::Vector3f& pos,
+                                                  const sead::Vector3f& target, f32 speed,
+                                                  f32 gravity, f32* angle2) {
+    const sead::Vector3f diff = target - pos;
+    const f32 distance_xz = sead::Mathf::sqrt(diff.x * diff.x + diff.z * diff.z);
+
+    if (gravity == 0.0f) {
+        *angle1 = sead::Mathf::atan2(diff.y, distance_xz);
+        if (angle2)
+            *angle2 = *angle1;
+        return true;
+    }
+
+    if (sead::Mathf::equalsEpsilon(distance_xz, 0.0f)) {
+        f32 angle;
+        if (sead::Mathf::equalsEpsilon(diff.y, 0.0f))
+            angle = sead::Mathf::pi() / 4.0f;
+        else
+            angle = diff.y > 0.0f ? sead::Mathf::piHalf() : -sead::Mathf::piHalf();
+        *angle1 = angle;
+        if (angle2)
+            *angle2 = angle;
+        return false;
+    }
+
+    // Solve the trajectory equation (which is a quadratic equation in tan(angle)).
+    const f32 a = 1.0f / (distance_xz * distance_xz * gravity / (2.0f * (speed * speed)));
+    const f32 discriminant = diff.y * a + distance_xz * distance_xz * 0.25f * (a * a) - 1.0f;
+    if (discriminant < 0.0f) {
+        *angle1 = sead::Mathf::pi() / 4.0f;
+        if (angle2)
+            *angle2 = sead::Mathf::pi() / 4.0f;
+        return false;
+    }
+
+    *angle1 = sead::Mathf::atan(-sead::Mathf::sqrt(discriminant) - distance_xz * a * 0.5f);
+    if (angle2)
+        *angle2 = sead::Mathf::atan(sead::Mathf::sqrt(discriminant) - distance_xz * a * 0.5f);
+    return true;
+}
+
+bool calcProjectileLaunchVelocity(sead::Vector3f* velocity, const sead::Vector3f& pos,
+                                  const sead::Vector3f& target, f32 speed, f32 gravity) {
+    f32 pitch;
+    const bool reachable = calcProjectileLaunchAngles(&pitch, pos, target, speed, gravity);
+
+    sead::Vector3f dir = target;
+    dir -= pos;
+    ksys::util::projectOnPlane(&dir, dir, sead::Vector3f::ey);
+    dir.normalize();
+    const f32 yaw = sead::Mathf::atan2(dir.x, dir.z);
+
+    sead::Matrix34f rotation;
+    rotation.makeR({-pitch, yaw, 0.0f});
+    sead::Vector3f result = sead::Vector3f::ez;
+    result *= speed;
+    result.rotate(rotation);
+    *velocity = result;
+    velocity->y -= gravity;
+    return reachable;
 }
 
 const sead::SafeString& getGiantArmorSlotRigidBodyName(ksys::act::Actor* actor, s32 slot) {
@@ -360,6 +453,29 @@ const sead::SafeString& getWeaponSubType(const ksys::act::ActorLinkConstDataAcce
     default:
         return sead::SafeString::cEmptyString;
     }
+}
+
+void getActorGravity(sead::Vector3f* gravity, ksys::act::Actor* actor) {
+    ksys::act::getGravity(gravity, actor);
+}
+
+void getActorGravityPerFrame(sead::Vector3f* gravity, ksys::act::Actor* actor) {
+    ksys::act::getGravityPerFrame(gravity, actor);
+}
+
+f32 getActorGravityFactor(ksys::act::Actor* actor) {
+    if (auto* controller = actor->getCharacterController())
+        return controller->getGravityFactor();
+    if (auto* body = actor->getMainBody())
+        return body->getGravityFactor();
+    return 1.0f;
+}
+
+void setActorGravityFactor(ksys::act::Actor* actor, f32 factor) {
+    if (auto* controller = actor->getCharacterController())
+        controller->setGravityFactor(factor);
+    else if (auto* body = actor->getMainBody())
+        body->setGravityFactor(factor);
 }
 
 bool isHorizontalDirWithinAngle(const sead::Vector3f& to, const sead::Vector3f& from,

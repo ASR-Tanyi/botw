@@ -209,5 +209,9 @@ void setPhysicsAngularVelocity(Actor* actor, const sead::Vector3f& velocity);
 void applyPhysicsLinearImpulse(Actor* actor, const sead::Vector3f& impulse);
 void setPhysicsMtx(Actor* actor, const sead::Matrix34f& mtx);
 void setPhysicsMtxTranslation(Actor* actor, const sead::Vector3f& translation);
+/// Get the gravity acceleration that applies to an actor, taking its gravity factor into account.
+void getGravity(sead::Vector3f* gravity, Actor* actor);
+/// Same as getGravity, but in units per frame^2 (at 30 FPS).
+void getGravityPerFrame(sead::Vector3f* gravity, Actor* actor);
 
 }  // namespace ksys::act

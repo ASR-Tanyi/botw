@@ -51,10 +51,29 @@ void removeMtx34Scale(sead::Matrix34f* out, const sead::Matrix34f& mtx);
 bool calcJumpFrameCountAndHorizontalSpeed(f32* speed, f32* frame_count, const sead::Vector3f& pos,
                                           const sead::Vector3f& target,
                                           const sead::Vector3f& gravity, f32 jump_speed);
+/// Calculates how to jump to a target.
+/// @param speed [out] Horizontal speed
+/// @param time [out] Duration of the jump
+/// @param height Jump height
+/// @return false if the target cannot be reached.
+bool calcJumpSpeedAndTimeForHeight(f32* speed, f32* time, const sead::Vector3f& pos,
+                                   const sead::Vector3f& target, const sead::Vector3f& gravity,
+                                   f32 height);
 /// Returns the initial speed that is required to jump to the specified height.
 f32 calcJumpSpeedForHeight(const sead::Vector3f& gravity, f32 height);
 /// Returns how long it takes to jump to the specified height and to fall back down.
 f32 calcJumpDurationForHeight(const sead::Vector3f& gravity, f32 height);
+
+/// Calculates the pitch angles at which a projectile must be launched to hit a target.
+/// @param angle1 [out] First solution
+/// @param angle2 [out] Second solution (optional)
+/// @return false if the target cannot be reached. The angles are still set to a reasonable value.
+bool calcProjectileLaunchAngles(f32* angle1, const sead::Vector3f& pos,
+                                const sead::Vector3f& target, f32 speed, f32 gravity,
+                                f32* angle2 = nullptr);
+/// @return false if the target cannot be reached.
+bool calcProjectileLaunchVelocity(sead::Vector3f* velocity, const sead::Vector3f& pos,
+                                  const sead::Vector3f& target, f32 speed, f32 gravity);
 
 /// These return an empty string if the slot index is invalid.
 const sead::SafeString& getGiantArmorSlotRigidBodyName(ksys::act::Actor* actor, s32 slot);
@@ -67,6 +86,11 @@ f32 getEnemyRaceWeaponScaleByType(ksys::act::Actor* actor, const WeaponType& typ
 const sead::SafeString& getWeaponSubType(ksys::act::Actor* actor);
 const sead::SafeString& getWeaponSubType(ksys::act::BaseProcLink* link);
 const sead::SafeString& getWeaponSubType(const ksys::act::ActorLinkConstDataAccess& accessor);
+
+void getActorGravity(sead::Vector3f* gravity, ksys::act::Actor* actor);
+void getActorGravityPerFrame(sead::Vector3f* gravity, ksys::act::Actor* actor);
+f32 getActorGravityFactor(ksys::act::Actor* actor);
+void setActorGravityFactor(ksys::act::Actor* actor, f32 factor);
 
 /// Checks whether the horizontal direction from `from` to `to` is within `angle` of `dir`.
 bool isHorizontalDirWithinAngle(const sead::Vector3f& to, const sead::Vector3f& from,

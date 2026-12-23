@@ -19,6 +19,19 @@ public:
     void sub_7100F60500(const sead::Matrix34f& mtx);
     void sub_7100F60604();
     void disableContactLayer(ContactLayer);
+
+    const sead::Vector3f& getGravity() const { return mGravity; }
+    f32 getGravityFactor() const { return mGravityFactor; }
+    // 0x0000007100f5eeb8
+    void setGravityFactor(f32 factor);
+
+private:
+    // TODO: incomplete
+    u8 _0[0x70];
+    sead::Vector3f mGravity;
+    u8 _7c[0x110 - 0x7c];
+    f32 mGravityFactor;
+    u16 mFlags;
 };
 
 }  // namespace ksys::phys

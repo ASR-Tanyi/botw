@@ -18,6 +18,7 @@
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodySet.h"
 #include "KingSystem/Physics/System/physInstanceSet.h"
+#include "KingSystem/Physics/System/physSystem.h"
 #include "KingSystem/Resource/Actor/resResourceActorLink.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectNpc.h"
@@ -838,6 +839,22 @@ void setPhysicsMtxTranslation(Actor* actor, const sead::Vector3f& translation) {
     sead::Matrix34f mtx = actor->getMtx();
     mtx.setTranslation(translation);
     setPhysicsMtx(actor, mtx);
+}
+
+void getGravity(sead::Vector3f* gravity, Actor* actor) {
+    if (auto* controller = actor->getCharacterController()) {
+        *gravity = controller->getGravity();
+        *gravity *= controller->getGravityFactor();
+    } else {
+        *gravity = phys::System::instance()->getGravity();
+        if (auto* body = actor->getMainBody())
+            *gravity *= body->getGravityFactor();
+    }
+}
+
+void getGravityPerFrame(sead::Vector3f* gravity, Actor* actor) {
+    getGravity(gravity, actor);
+    *gravity *= 1.0f / (30.0f * 30.0f);
 }
 
 }  // namespace ksys::act

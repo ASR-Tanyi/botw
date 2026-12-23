@@ -3,6 +3,7 @@
 #include <basis/seadTypes.h>
 #include <container/seadPtrArray.h>
 #include <heap/seadDisposer.h>
+#include <math/seadVector.h>
 #include <thread/seadCriticalSection.h>
 #include "KingSystem/Physics/physDefines.h"
 #include "KingSystem/Utils/Types.h"
@@ -45,6 +46,7 @@ class System {
     virtual ~System();
 
 public:
+    const sead::Vector3f& getGravity() const { return mGravity; }
     float get64() const { return _64; }
     float get6c() const { return _6c; }
     float getTimeFactor() const { return mTimeFactor; }
@@ -139,7 +141,9 @@ public:
     sead::Heap* getPhysicsTempHeap(LowPriority low_priority) const;
 
 private:
-    u8 _28[0x60 - 0x28];
+    u8 _28[0x48 - 0x28];
+    sead::Vector3f mGravity;
+    u8 _54[0x60 - 0x54];
     bool mPaused;
     u8 _61[0x64 - 0x61];
     float _64 = 1.0 / 30.0;
