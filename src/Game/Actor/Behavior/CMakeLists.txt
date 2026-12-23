@@ -1,4 +1,6 @@
 target_sources(uking PRIVATE
+  behaviorAcceptLSwordDamageDCCallback.cpp
+  behaviorAcceptLSwordDamageDCCallback.h
   behaviorCancelMessageSendToPartsBase.cpp
   behaviorCancelMessageSendToPartsBase.h
   behaviorCreateEaselBase.cpp
@@ -31,12 +33,48 @@ target_sources(uking PRIVATE
   behaviorOnTrgGuardOffTargetXLinkCreateBase.h
   behaviorPlayerLandNoiseBase.cpp
   behaviorPlayerLandNoiseBase.h
+  behaviorSetAcceptOnlyBombDCCallback.cpp
+  behaviorSetAcceptOnlyBombDCCallback.h
+  behaviorSetAllNoDamageDCCallback.cpp
+  behaviorSetAllNoDamageDCCallback.h
+  behaviorSetAllOneDamageDCCallback.cpp
+  behaviorSetAllOneDamageDCCallback.h
+  behaviorSetBasicThrownEnemyDCCallback.cpp
+  behaviorSetBasicThrownEnemyDCCallback.h
   behaviorSetChemicalPowerBase.cpp
   behaviorSetChemicalPowerBase.h
   behaviorSetDamageCallback.cpp
   behaviorSetDamageCallback.h
   behaviorSetDefenselessDCCallback.cpp
   behaviorSetDefenselessDCCallback.h
+  behaviorSetDefenselessInAirDCCallback.cpp
+  behaviorSetDefenselessInAirDCCallback.h
+  behaviorSetFixedNoActionDCCallBack.cpp
+  behaviorSetFixedNoActionDCCallBack.h
+  behaviorSetGuardJustDamageCallback.cpp
+  behaviorSetGuardJustDamageCallback.h
+  behaviorSetIgnoreDrownDCCallBack.cpp
+  behaviorSetIgnoreDrownDCCallBack.h
+  behaviorSetIgnoreGustDCCallback.cpp
+  behaviorSetIgnoreGustDCCallback.h
+  behaviorSetIgnoreHorseDamage.cpp
+  behaviorSetIgnoreHorseDamage.h
+  behaviorSetIgnoreMultiDamageDCCallback.cpp
+  behaviorSetIgnoreMultiDamageDCCallback.h
+  behaviorSetIgnoreReboundDCCallback.cpp
+  behaviorSetIgnoreReboundDCCallback.h
+  behaviorSetIgnoreSmallHitDCCallBack.cpp
+  behaviorSetIgnoreSmallHitDCCallBack.h
+  behaviorSetJustAvoidHit1DamageDCCB.cpp
+  behaviorSetJustAvoidHit1DamageDCCB.h
+  behaviorSetNoReactionDCCallBack.cpp
+  behaviorSetNoReactionDCCallBack.h
+  behaviorSetNoWeakHitReactionDCCallBack.cpp
+  behaviorSetNoWeakHitReactionDCCallBack.h
+  behaviorSetPlayerLargeAttackDeathDCCB.cpp
+  behaviorSetPlayerLargeAttackDeathDCCB.h
+  behaviorSetPopPoolDamageAttrDCCallback.cpp
+  behaviorSetPopPoolDamageAttrDCCallback.h
   behaviorShowMessage3D.cpp
   behaviorShowMessage3D.h
   behaviorSimpleAtvUnitOpDlgRestWpTimeR3Base.cpp
@@ -51,6 +89,8 @@ target_sources(uking PRIVATE
   behaviorSwarmPatternBase.h
   behaviorTerrorBehavior.cpp
   behaviorTerrorBehavior.h
+  behaviorUnderSelectedReactionNoAction.cpp
+  behaviorUnderSelectedReactionNoAction.h
   behaviorXLinkCreateBase.cpp
   behaviorXLinkCreateBase.h
 )
