@@ -3,6 +3,10 @@
 #include "Game/Actor/Action/actionBackWalkBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
+namespace ksys::phys {
+class CharacterController;
+}
+
 namespace uking::action {
 
 class SlippedBackWalkBase : public BackWalkBase {
@@ -18,6 +22,8 @@ public:
 
 protected:
     void calc_() override;
+    void updateMoveWhileTurning(ksys::phys::CharacterController* controller) override;
+    void updateMove(ksys::phys::CharacterController* controller) override;
 
     // static_param at offset 0xb0
     const float* mAccRatio_s{};

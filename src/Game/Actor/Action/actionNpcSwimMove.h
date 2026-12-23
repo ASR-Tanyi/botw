@@ -17,6 +17,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual void playASIfSet();
+    virtual const sead::SafeString& getASName() const { return mASName_s; }
 
     // static_param at offset 0x20
     const float* mRotRadPerSec_s{};

@@ -1,7 +1,13 @@
 #pragma once
 
+#include <container/seadObjArray.h>
 #include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+
+namespace ksys::phys {
+class CharacterController;
+class NavMeshCharacter;
+}  // namespace ksys::phys
 
 namespace uking::action {
 
@@ -16,6 +22,9 @@ public:
 
 protected:
     void calc_() override;
+    virtual s32 collectTargetPosCandidates(sead::ObjArray<sead::Vector3f>* candidates) { return 0; }
+    virtual void resumeNavMeshMove(ksys::phys::CharacterController* controller,
+                                   ksys::phys::NavMeshCharacter* nav_mesh_character);
 
     // static_param at offset 0x20
     const bool* mIsSuccessWhenGoalReached_s{};

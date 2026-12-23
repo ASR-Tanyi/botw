@@ -14,10 +14,6 @@ void NpcSwimNavMove::enter_(ksys::act::ai::InlineParamPack* params) {
     RandomMoveAction::enter_(params);
 }
 
-void NpcSwimNavMove::leave_() {
-    RandomMoveAction::leave_();
-}
-
 void NpcSwimNavMove::loadParams_() {
     RandomMoveAction::loadParams_();
     getStaticParam(&mUpdateTargetPosInterval_s, "UpdateTargetPosInterval");
@@ -39,6 +35,20 @@ void NpcSwimNavMove::loadParams_() {
 
 void NpcSwimNavMove::calc_() {
     RandomMoveAction::calc_();
+}
+
+void NpcSwimNavMove::playASIfSet() {
+    if (!getASName().isEmpty())
+        playAS(getASName().cstr(), true, 0, 0, -1.0f);
+}
+
+s32 NpcSwimNavMove::collectTargetPosCandidates(sead::ObjArray<sead::Vector3f>* candidates) {
+    candidates->emplaceBack(*mTargetPos_d);
+    return *mWallHitTime_s;
+}
+
+void NpcSwimNavMove::leave_() {
+    RandomMoveAction::leave_();
 }
 
 }  // namespace uking::action

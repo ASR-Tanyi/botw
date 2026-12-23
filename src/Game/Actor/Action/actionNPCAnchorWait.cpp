@@ -1,5 +1,7 @@
 #include "Game/Actor/Action/actionNPCAnchorWait.h"
 #include "Game/Actor/actNPC.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/NavMesh/physNavMeshCharacter.h"
 
 namespace uking::action {
 
@@ -17,7 +19,9 @@ void NPCAnchorWait::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void NPCAnchorWait::leave_() {
-    ksys::act::ai::Action::leave_();
+    mIsAnchorMessageSent = false;
+    if (auto* nav_mesh_character = mActor->getNavMeshCharacter())
+        nav_mesh_character->resumeMaybe();
 }
 
 void NPCAnchorWait::loadParams_() {

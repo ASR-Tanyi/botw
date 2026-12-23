@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionNPCTravelerRest.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -19,7 +20,8 @@ void NPCTravelerRest::loadParams_() {
 }
 
 void NPCTravelerRest::calc_() {
-    ksys::act::ai::Action::calc_();
+    act::dampHorizontalLinearVelocity(mActor, -sead::Vector3f::ey, 0);
+    act::reduceAngularVelocityByRatio(mActor, 0);
 }
 
 }  // namespace uking::action

@@ -20,6 +20,8 @@ public:
 protected:
     void calc_() override;
     void playMoveAS() override;
+    void applyMoveVelocity(ksys::phys::CharacterController* controller, f32 speed,
+                           const sead::Vector3f& dir) override;
 
     // static_param at offset 0xa8
     const float* mInWaterDepth_s{};

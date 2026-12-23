@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionSlippedBackWalkBase.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -25,6 +27,25 @@ void SlippedBackWalkBase::loadParams_() {
 
 void SlippedBackWalkBase::calc_() {
     BackWalkBase::calc_();
+}
+
+void SlippedBackWalkBase::updateMoveWhileTurning(ksys::phys::CharacterController* controller) {
+    auto* actor = mActor;
+    sead::Vector3f front;
+    actor->getMtx().getBase(front, 2);
+    front.normalize();
+    const sead::Vector3f dir = front;
+    ai::turnCharacterControllerTowardDir(controller, actor, -dir * (*mDecelRatio_s * *mSpeed_s),
+                                         0.1f);
+}
+
+void SlippedBackWalkBase::updateMove(ksys::phys::CharacterController* controller) {
+    auto* actor = mActor;
+    sead::Vector3f front;
+    actor->getMtx().getBase(front, 2);
+    front.normalize();
+    const sead::Vector3f dir = front;
+    ai::turnCharacterControllerTowardDir(controller, actor, -dir * *mSpeed_s, 0.1f);
 }
 
 }  // namespace uking::action

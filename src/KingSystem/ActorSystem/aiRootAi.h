@@ -18,6 +18,7 @@ public:
 };
 
 enum class RootAiFlag {
+    _5 = 5,
     _8 = 8,
 };
 

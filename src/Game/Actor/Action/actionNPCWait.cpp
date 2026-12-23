@@ -1,5 +1,9 @@
 #include "Game/Actor/Action/actionNPCWait.h"
+#include "Game/Actor/actActorUtil.h"
 #include "Game/Actor/actNPC.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/NavMesh/physNavMeshCharacter.h"
 
 namespace uking::action {
 
@@ -13,11 +17,18 @@ bool NPCWait::init_(sead::Heap* heap) {
 }
 
 void NPCWait::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    if (!getASName().isEmpty())
+        playAS(getASName().cstr(), *mIsIgnoreSameKey_s, 0, 0, -1.0f);
+    if (auto* controller = mActor->getCharacterController())
+        controller->setMoveSpeed(0);
+    if (auto* nav_mesh_character = mActor->getNavMeshCharacter())
+        nav_mesh_character->stopMaybe();
+    mFlags.set(Flag::Changeable);
 }
 
 void NPCWait::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (auto* nav_mesh_character = mActor->getNavMeshCharacter())
+        nav_mesh_character->resumeMaybe();
 }
 
 void NPCWait::loadParams_() {

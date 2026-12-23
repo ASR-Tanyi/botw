@@ -31,6 +31,7 @@ struct ASEventInfo;
 
 namespace uking::act {
 class MessageSender;
+class DamageManagerBase;
 struct NoticedActorLinks;
 class Weapon;
 struct WeaponActionRequest;
@@ -184,6 +185,11 @@ bool calcFixedAngleShootVelocity(sead::Vector3f* velocity, ksys::act::Actor* act
                                  const sead::Vector3f& target, f32 a4, f32 a5);
 bool calcProjectileLaunchVelocityWithGravity(sead::Vector3f* velocity, ksys::act::Actor* actor,
                                              const sead::Vector3f& target, f32 speed);
+void calcJumpVelocityToPos(sead::Vector3f* velocity, ksys::act::Actor* actor,
+                           const sead::Vector3f& pos, f32* time, f32 height, f32 gravity);
+void turnCharacterControllerTowardDir(ksys::phys::CharacterController* controller,
+                                      ksys::act::Actor* actor, const sead::Vector3f& dir,
+                                      f32 ratio);
 /// Returns null if the actor is not riding anything.
 ksys::act::Actor* getRideHorseActor(ksys::act::Actor* actor);
 bool hasPlacementRails(ksys::act::Actor* actor);
@@ -224,6 +230,16 @@ void setBoneControlOffsetAngleUD(ksys::act::Actor* actor, f32 angle, bool keep_t
 void setBoneControlNeckPosOffset(ksys::act::Actor* actor, const sead::Vector3f& offset);
 
 // Actors that are thrown or carried by other actors
+
+/// Gets the direction in which an actor was hit, or its backward direction if there is none.
+void getDamageImpactDirOrBackwardMaybe(sead::Vector3f* dir, ksys::act::Actor* actor,
+                                       act::DamageManagerBase* damage_mgr);
+/// Calculates the vertical speed (per frame) of an actor that floats in water.
+/// @param depth The current depth of the actor
+void calcFloatVerticalSpeed(f32* new_speed, f32 speed, f32 depth, f32 float_depth,
+                            f32 in_water_depth, f32 a6, f32 a7, f32 a8);
+/// @param rate 0 to disable the effect
+void applyMimicMaterialToModelAndWeapons(ksys::act::Actor* actor, s32 material, f32 rate);
 
 /// Marks an actor as thrown. This is used to damage other actors.
 void startThrownPhysics(ksys::act::Actor* actor, s32 a2, u8 a3, bool a4, bool a5, bool a6, bool a7);

@@ -18,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual void playMoveAS() { playAS(mASKeyName_s.cstr(), true, 0, 0, -1.0f); }
+    virtual sead::SafeString getMoveASName() const { return mASKeyName_s; }
 
     // static_param at offset 0x38
     const int* mUpdateTargetPosInterval_s{};

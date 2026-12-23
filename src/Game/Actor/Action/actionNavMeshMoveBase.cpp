@@ -42,8 +42,8 @@ void NavMeshMoveBase::setRotationMtx(const sead::Matrix34f& mtx) {
         controller->setRotationMaybe(mtx);
 }
 
-void NavMeshMoveBase::applyMoveVelocity(ksys::phys::CharacterController* controller,
-                                        const sead::Vector3f& dir, f32 speed) {
+void NavMeshMoveBase::applyMoveVelocity(ksys::phys::CharacterController* controller, f32 speed,
+                                        const sead::Vector3f& dir) {
     if (!controller)
         return;
     controller->setMoveSpeed(speed * 30.0f);

@@ -19,6 +19,8 @@ protected:
 
     // dynamic_param at offset 0x20
     bool* mIsWarpHorse_d{};
+    bool _28 = false;
+    bool _29 = false;
 };
 
 }  // namespace uking::action

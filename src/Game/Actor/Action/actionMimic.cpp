@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionMimic.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::action {
 
@@ -15,6 +16,9 @@ void Mimic::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void Mimic::leave_() {
+    if (*mMimicryMaterial_a >= 0)
+        ai::applyMimicMaterialToModelAndWeapons(mActor, *mMimicryMaterial_a, 0);
+    ai::setChemicalPowerEnabledAndResetVoltage(mActor, true);
     StopBase::leave_();
 }
 

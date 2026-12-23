@@ -1,6 +1,8 @@
 #include "Game/Actor/Action/actionLargeAttack.h"
 #include "Game/Actor/AI/aiActorUtil.h"
 #include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/actWeapon.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
 
 namespace uking::action {
 
@@ -14,7 +16,9 @@ void LargeAttack::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void LargeAttack::leave_() {
-    ActionEx::leave_();
+    ai::setEquippedWeaponAttackRequest(mActor, *mWeaponIdx_s, act::WeaponAttackRequest{1});
+    ksys::act::disableAttClient(mActor, "Counter");
+    ai::removeDamageCallback(mActor, &mDamageCallback);
 }
 
 void LargeAttack::loadParams_() {

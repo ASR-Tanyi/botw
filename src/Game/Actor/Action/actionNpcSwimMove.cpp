@@ -39,4 +39,9 @@ void NpcSwimMove::calc_() {
     ksys::act::ai::Action::calc_();
 }
 
+void NpcSwimMove::playASIfSet() {
+    if (!getASName().isEmpty())
+        playAS(getASName().cstr(), true, 0, 0, -1.0f);
+}
+
 }  // namespace uking::action

@@ -1,4 +1,7 @@
 #include "Game/Actor/Action/actionMoveByAnimeDriven.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -15,7 +18,17 @@ void MoveByAnimeDriven::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void MoveByAnimeDriven::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (mIsAnimDrivenMotionActive) {
+        mIsAnimDrivenMotionActive = false;
+        mActor->getASList()->stopAnimDrivenMotionMaybe();
+    }
+}
+
+void MoveByAnimeDriven::applyAnimDrivenMotion() {
+    auto* as_list = mActor->getASList();
+    auto* controller = mActor->getCharacterController();
+    if (as_list && controller)
+        act::applyAnimDrivenMotionToCharacterControllerScaled(as_list, controller, 1.0f);
 }
 
 void MoveByAnimeDriven::loadParams_() {

@@ -27,8 +27,8 @@ protected:
     virtual void updateRotation();
     virtual void playMoveAS() = 0;
     virtual const sead::Vector3f& getTargetPos() const;
-    virtual void applyMoveVelocity(ksys::phys::CharacterController* controller,
-                                   const sead::Vector3f& dir, f32 speed);
+    virtual void applyMoveVelocity(ksys::phys::CharacterController* controller, f32 speed,
+                                   const sead::Vector3f& dir);
     virtual void setRotationMtx(const sead::Matrix34f& mtx);
     bool isTargetInAttackRange() const;
     f32 getSpeed() const;

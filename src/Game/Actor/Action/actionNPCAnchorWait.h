@@ -33,7 +33,7 @@ protected:
     // dynamic_param at offset 0x30
     sead::SafeString mASName_d{};
     act::NPC* mNPC{};
-    bool _48 = false;
+    bool mIsAnchorMessageSent = false;
     sead::CriticalSection mCS;
     sead::Vector3f _90;
 };

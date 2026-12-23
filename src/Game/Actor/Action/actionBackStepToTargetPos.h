@@ -18,6 +18,13 @@ public:
 
 protected:
     void calc_() override;
+    void getDirToTarget(sead::Vector3f* dir, const sead::Vector3f& normal) const override;
+    void playStartAS() override;
+    void playLoopAS() override;
+    void playPreLandAS() override;
+    void playEndAS() override;
+    void calcJumpVelocity(f32* speed, sead::Vector3f* dir) const override;
+    f32 getJumpHeight() const override;
 
     // static_param at offset 0xc0
     const bool* mIsJumpHeightFromHigherPos_s{};
@@ -29,9 +36,7 @@ protected:
     sead::SafeString mPreLandAS_s{};
     // static_param at offset 0xf8
     sead::SafeString mEndAS_s{};
-    f32 _108{};
-    f32 _10c{};
-    f32 _110{};
+    sead::Vector3f mStartPos{0, 0, 0};
 };
 
 }  // namespace uking::action

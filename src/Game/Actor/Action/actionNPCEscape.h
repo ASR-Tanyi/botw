@@ -24,6 +24,7 @@ public:
 
 protected:
     void calc_() override;
+    s32 collectTargetPosCandidates(sead::ObjArray<sead::Vector3f>* candidates) override;
 
     // static_param at offset 0x38
     const int* mWallHitTime_s{};
@@ -46,7 +47,7 @@ protected:
     // dynamic_param at offset 0x88
     sead::Vector3f* mTargetVel_d{};
     sead::Vector3f _90 = sead::Vector3f::zero;
-    sead::Vector3f _9c = sead::Vector3f::zero;
+    sead::Vector3f mEscapePos = sead::Vector3f::zero;
     act::NPC* mNPC{};
     ksys::Timer mTimer;
     // map_unit_param at offset 0xc0

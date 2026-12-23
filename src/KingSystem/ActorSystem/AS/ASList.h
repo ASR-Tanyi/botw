@@ -2,6 +2,7 @@
 
 #include <basis/seadTypes.h>
 #include <container/seadBuffer.h>
+#include <math/seadVector.h>
 #include <prim/seadSafeString.h>
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/Utils/Types.h"
@@ -28,13 +29,24 @@ public:
     bool checkHoldEventEnd(ASEventInfo* info, s32 event_id, bool check_speed) const;
     bool checkHoldEvent(ASEventInfo* info, s32 event_id, bool check_speed) const;
     bool sub_7101163940() const;
+    // 0x0000007101162f2c
+    bool sub_7101162F2C() const;
     // 0x0000007101162fe8
     bool sub_7101162FE8() const;
+    // 0x00000071011630a4
+    f32 sub_71011630A4() const;
+    // 0x0000007101163100
+    void sub_7101163100(f32 value);
     // 0x00000071011631bc
     void setRateMaybe(f32 rate);
+    // 0x000000710116323c
+    f32 getFrameCountMaybe() const;
     // 0x0000007101163298
     void setFrameMaybe(f32 frame);
+    // 0x00000071011632f8
+    f32 getFrameMaybe() const;
 
+    bool has18() const { return _18 != nullptr; }
     bool isFinishedMaybe() const { return mFlags & 1; }
 
 private:
@@ -68,7 +80,21 @@ public:
     bool goLimpFromHeadShotMaybe(u32 a1, const sead::SafeString& a2, u32 a3);  // x_8
     void x_6(f32 value, s32 type, u32 slot);
     s64 x_2(u32 a1, int a2, bool m, u32 a4);
-    u8 sub_710115D3B8();
+    // 0x000000710115d2d4
+    const sead::Vector3f& getAnimDrivenVelocityMaybe();
+    // 0x000000710115d3b8
+    const sead::Vector3f& getAnimDrivenAngularVelocityMaybe();
+    // 0x000000710115ce44
+    void startAnimDrivenMotionMaybe(const sead::SafeString& bone_name);
+    // 0x000000710115d0ac
+    void stopAnimDrivenMotionMaybe();
+    // 0x000000710115c11c
+    bool sub_710115C11C();
+    // 0x000000710115ecf4
+    const char* getASKeyString(s32 key, bool a2) const;
+
+    /// Returns an empty string if there is no such slot or bank.
+    const sead::SafeString& getCurrentASName(s32 slot, s32 seq_bank) const;
 
     s32 getNumSeqBanks(s32 slot) const {
         return slot < mSlots.size() ? mSlots[slot].players.size() : 0;

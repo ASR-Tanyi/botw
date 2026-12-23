@@ -18,6 +18,9 @@ public:
 
 protected:
     void calc_() override;
+    s32 collectTargetPosCandidates(sead::ObjArray<sead::Vector3f>* candidates) override;
+    virtual void playASIfSet();
+    virtual const sead::SafeString& getASName() const { return mASName_s; }
 
     // static_param at offset 0x38
     const int* mUpdateTargetPosInterval_s{};

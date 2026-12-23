@@ -39,4 +39,9 @@ void NPCEscape::calc_() {
     RandomMoveAction::calc_();
 }
 
+s32 NPCEscape::collectTargetPosCandidates(sead::ObjArray<sead::Vector3f>* candidates) {
+    candidates->emplaceBack(mEscapePos);
+    return -1;
+}
+
 }  // namespace uking::action

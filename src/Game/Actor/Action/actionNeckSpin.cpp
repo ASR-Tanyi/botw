@@ -12,6 +12,13 @@ bool NeckSpin::init_(sead::Heap* heap) {
 
 void NeckSpin::enter_(ksys::act::ai::InlineParamPack* params) {
     StopASPlay::enter_(params);
+    auto* actor = mActor;
+    sead::Vector3f pos;
+    ai::getActorBonePos(&pos, actor);
+    _58.value = _58.prev_value = *mSpinSpeed_s / 30.0f;
+    _64 = ai::getBoneControlTotalAngleLR(actor);
+    updateNeckSpin();
+    mFlags.set(Flag::Changeable);
 }
 
 void NeckSpin::leave_() {

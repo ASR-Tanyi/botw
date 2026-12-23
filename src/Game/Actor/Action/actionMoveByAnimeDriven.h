@@ -18,6 +18,7 @@ public:
 protected:
     void calc_() override;
     virtual const char* getASName() const;
+    virtual void applyAnimDrivenMotion();
 
     // static_param at offset 0x20
     const bool* mIsChangeable_s{};
@@ -27,7 +28,7 @@ protected:
     sead::SafeString mASKeyName_s{};
     // static_param at offset 0x40
     sead::SafeString mTargetBoneName_s{};
-    bool _50 = false;
+    bool mIsAnimDrivenMotionActive = false;
 };
 
 }  // namespace uking::action

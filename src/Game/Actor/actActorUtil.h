@@ -201,6 +201,11 @@ bool isBgGroundHit(ksys::act::Actor* actor, bool x);
 bool hasSteepContact(ksys::act::Actor* actor, bool x);
 
 void dampCharacterControllerAngularVelocity(ksys::phys::CharacterController* controller, f32 ratio);
+/// @param scale Factor for the velocity of the animation
+void applyAnimDrivenMotionToCharacterControllerScaled(ksys::as::ASList* as_list,
+                                                      ksys::phys::CharacterController* controller,
+                                                      f32 scale);
+
 void dampRigidBodyLinearVelocity(ksys::phys::RigidBody* body, f32 ratio);
 void dampRigidBodyAngularVelocity(ksys::phys::RigidBody* body, f32 ratio);
 
