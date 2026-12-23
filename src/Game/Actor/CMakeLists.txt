@@ -15,6 +15,8 @@ target_sources(uking PRIVATE
   aiActionFactories.h
   aiAiFactories.cpp
   aiAiFactories.h
+  aiBehaviorFactories.cpp
+  aiBehaviorFactories.h
   aiQueryFactories.cpp
   aiQueryFactories.h
   actActorFactory.cpp
@@ -24,6 +26,9 @@ target_sources(uking PRIVATE
   actDragon.cpp
   actDragon.h
   actEnemy.h
+  actGiantGuardWeakPointPart.cpp
+  actGiantGuardWeakPointPart.h
+  actListenerNode.h
   actMessage3DText.h
   actMessageSender.cpp
   actMessageSender.h

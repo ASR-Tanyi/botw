@@ -1,6 +1,8 @@
 add_subdirectory(Actor)
 
 target_sources(uking PRIVATE
+  sndBgmCtrlBehavior.cpp
+  sndBgmCtrlBehavior.h
   sndInfoData.cpp
   sndInfoData.h
   sndMusicDefinition.cpp

@@ -19,6 +19,7 @@ target_sources(uking PRIVATE
     Awareness/actAwarenessInstance.h
     Awareness/actAwarenessMiscUtils.cpp
     Awareness/actAwarenessMiscUtils.h
+    Awareness/actAwarenessSensorParam.h
     Awareness/actAwarenessSource.cpp
     Awareness/actAwarenessSource.h
 
@@ -147,6 +148,8 @@ target_sources(uking PRIVATE
 
     behaviorDummyBehavior.cpp
     behaviorDummyBehavior.h
+    behaviorShowConstStringBoard.cpp
+    behaviorShowConstStringBoard.h
 
     queryCheckEventCancel.cpp
     queryCheckEventCancel.h

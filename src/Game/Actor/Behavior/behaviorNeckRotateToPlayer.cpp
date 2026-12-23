@@ -27,7 +27,7 @@ void NeckRotateToPlayer::leave() {
 void NeckRotateToPlayer::calcLookAtPos(sead::Vector3f* pos) {
     ksys::act::ActorLinkConstDataAccess accessor;
     uking::act::PlayerInfo::acquirePlayer(&accessor);
-    *pos = accessor.getPreviousPos();
+    pos->set(accessor.getPreviousPos());
 }
 
 void NeckRotateToPlayer::loadParams() {

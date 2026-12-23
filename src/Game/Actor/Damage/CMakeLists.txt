@@ -7,4 +7,5 @@ target_sources(uking PRIVATE
     actDamageManagerBase.h
     actDamageMgr.cpp
     actStruct20.h
+    actTgtHitFilter.h
 )

@@ -31,6 +31,8 @@ target_sources(uking PRIVATE
   behaviorAwarenessScale.h
   behaviorAwarenessScaleByASEvent.cpp
   behaviorAwarenessScaleByASEvent.h
+  behaviorAwnHearingParamChange.cpp
+  behaviorAwnHearingParamChange.h
   behaviorBalloonBehavior.cpp
   behaviorBalloonBehavior.h
   behaviorBattleTensionUp.cpp
@@ -97,6 +99,8 @@ target_sources(uking PRIVATE
   behaviorDisableBoneController.h
   behaviorDisableCloth.cpp
   behaviorDisableCloth.h
+  behaviorDisableContactLayer.cpp
+  behaviorDisableContactLayer.h
   behaviorDisableForbidJob.cpp
   behaviorDisableForbidJob.h
   behaviorDisableGiantArmorWeakPoint.cpp
@@ -155,6 +159,8 @@ target_sources(uking PRIVATE
   behaviorGiantDownReaction.h
   behaviorGiantEyeBlink.cpp
   behaviorGiantEyeBlink.h
+  behaviorGiantGuardWeakPoint.cpp
+  behaviorGiantGuardWeakPoint.h
   behaviorGiantWeaponGrabAS.cpp
   behaviorGiantWeaponGrabAS.h
   behaviorGreatGoddesStatueLightEffect.cpp
@@ -169,6 +175,8 @@ target_sources(uking PRIVATE
   behaviorGuardToTargetBarrier.h
   behaviorHideLifeGage.cpp
   behaviorHideLifeGage.h
+  behaviorHitIceBlockBreak.cpp
+  behaviorHitIceBlockBreak.h
   behaviorHorseAttackBehavior.cpp
   behaviorHorseAttackBehavior.h
   behaviorHorseNoise.cpp
@@ -381,8 +389,14 @@ target_sources(uking PRIVATE
   behaviorSetPopPoolDamageAttrDCCallback.h
   behaviorSetRagdollBodyForceKeyframed.cpp
   behaviorSetRagdollBodyForceKeyframed.h
+  behaviorSetReceivedImpulseRate.cpp
+  behaviorSetReceivedImpulseRate.h
   behaviorSetStaticSystemGroupHandler.cpp
   behaviorSetStaticSystemGroupHandler.h
+  behaviorSetThroughArrow.cpp
+  behaviorSetThroughArrow.h
+  behaviorSetThroughCloseWeapon.cpp
+  behaviorSetThroughCloseWeapon.h
   behaviorSetTransBoneForAnimeDriven.cpp
   behaviorSetTransBoneForAnimeDriven.h
   behaviorSetWindForceScale.cpp
@@ -437,6 +451,8 @@ target_sources(uking PRIVATE
   behaviorSwarmPatternMovingSphere.h
   behaviorSyncASFrameToAnimalUnit.cpp
   behaviorSyncASFrameToAnimalUnit.h
+  behaviorSyncBodyASAndAnimalUnitAS.cpp
+  behaviorSyncBodyASAndAnimalUnitAS.h
   behaviorTargetFindSpreadToTag.cpp
   behaviorTargetFindSpreadToTag.h
   behaviorTerrorBehavior.cpp
