@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actRefPosVibrateCheck.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -35,7 +36,7 @@ protected:
     // aitree_variable at offset 0x58
     void* mRefPosVibrateChecker_a{};
     bool _60 = true;
-    void* mRefPosVibrateChecker{};
+    SharedRefPosVibrateChecker mRefPosVibrateChecker;
 };
 
 }  // namespace uking::action

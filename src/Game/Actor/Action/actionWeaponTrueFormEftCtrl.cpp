@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionWeaponTrueFormEftCtrl.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -15,7 +16,8 @@ void WeaponTrueFormEftCtrl::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void WeaponTrueFormEftCtrl::leave_() {
-    ksys::act::ai::Action::leave_();
+    mXLinkHandles.fade();
+    mActor->xlinkEventOn(28, 0, false);
 }
 
 void WeaponTrueFormEftCtrl::loadParams_() {

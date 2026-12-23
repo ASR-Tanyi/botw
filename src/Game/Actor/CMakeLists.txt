@@ -19,6 +19,7 @@ target_sources(uking PRIVATE
   aiBehaviorFactories.h
   aiQueryFactories.cpp
   aiQueryFactories.h
+  aiSharedAITreeVariable.h
   actActorFactory.cpp
   actActorFactory.h
   actActorUtil.cpp
@@ -26,6 +27,8 @@ target_sources(uking PRIVATE
   actDragon.cpp
   actDragon.h
   actEnemy.h
+  actFlyHeightMinCheck.cpp
+  actFlyHeightMinCheck.h
   actGiantGuardWeakPointPart.cpp
   actGiantGuardWeakPointPart.h
   actListenerNode.h
@@ -38,6 +41,8 @@ target_sources(uking PRIVATE
   actPlayerCreateTrace.h
   actPlayerCreateUtils.cpp
   actPlayerCreateUtils.h
+  actRefPosVibrateCheck.cpp
+  actRefPosVibrateCheck.h
   actSwarm.h
   actSwarmDeadActor.h
   actWaterExitReactionState.h

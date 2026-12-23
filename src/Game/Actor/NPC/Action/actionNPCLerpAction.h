@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual const char* getASName() const;
 
     // static_param at offset 0x20
     const float* mRotateSpeed_s{};

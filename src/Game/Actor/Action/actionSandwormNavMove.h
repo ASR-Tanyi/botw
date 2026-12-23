@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionNavMeshMoveWithAS.h"
+#include "Game/Actor/actRefPosVibrateCheck.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -31,7 +32,7 @@ protected:
     const float* mVibrateMemoryStep_s{};
     // aitree_variable at offset 0xe8
     void* mRefPosVibrateChecker_a{};
-    void* mRefPosVibrateChecker{};
+    SharedRefPosVibrateChecker mRefPosVibrateChecker;
 };
 
 }  // namespace uking::action

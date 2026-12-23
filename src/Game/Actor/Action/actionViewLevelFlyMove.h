@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    void getLookDir(sead::Vector3f* dir) const override;
 
     // dynamic_param at offset 0x178
     sead::Vector3f* mAttPos_d{};

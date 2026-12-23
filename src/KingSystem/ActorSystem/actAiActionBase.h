@@ -159,9 +159,11 @@ protected:
     auto& getDef() const;
     res::GParamList* getGParamList() const;
 
+public:
     template <typename T>
     bool getStaticParam(T* value, const sead::SafeString& key) const;
 
+protected:
     void logMissingParam(const sead::SafeString& param) const;
 
     template <typename T>

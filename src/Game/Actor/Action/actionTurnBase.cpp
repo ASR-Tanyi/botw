@@ -91,7 +91,6 @@ void TurnBase::calc_() {
     }
 }
 
-// NON_MATCHING: different store order
 void TurnBase::getUpDir(sead::Vector3f* dir) {
     if (auto* controller = mActor->getCharacterController()) {
         sead::Vector3f up = -controller->getGravity();

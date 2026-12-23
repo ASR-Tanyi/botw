@@ -1,6 +1,13 @@
 #pragma once
 
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
+#include "Game/Actor/actFlyHeightMinCheck.h"
+#include "Game/Actor/actRefPosVibrateCheck.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actCCAccessor.h"
+#include "KingSystem/System/Timer.h"
+#include "KingSystem/System/VFRValue.h"
 
 namespace uking::action {
 
@@ -17,6 +24,14 @@ public:
 
 protected:
     void calc_() override;
+    void calcFlyToTargetWithCC();
+    virtual bool isTargetReached() const;
+    virtual bool isWithinHorizontalFinRadius() const;
+    virtual void getTargetPos(sead::Vector3f* pos) const;
+    virtual void updateMoveSpeed(ksys::VFRValue* speed, const sead::Vector3f& front_dir,
+                                 const sead::Vector3f& target_dir, f32 max_speed);
+    virtual void getLookDir(sead::Vector3f* dir) const {}
+    virtual void updateFrontDirMaybe() {}
 
     // static_param at offset 0x20
     const float* mXZSpeed_s{};
@@ -52,6 +67,15 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     // aitree_variable at offset 0xa0
     void* mRefPosVibrateChecker_a{};
+    ksys::VFRValue mSpeed;
+    ksys::VFRValue mVerticalSpeed;
+    ksys::Timer _c0;
+    ksys::Timer _cc;
+    sead::Matrix33f mRotMtx;
+    ksys::VFRValue _fc;
+    SharedRefPosVibrateChecker mRefPosVibrateChecker;
+    ksys::act::CCAccessor mCCAccessor;
+    act::FlyHeightMinCheck mFlyHeightMinCheck{this};
 };
 
 }  // namespace uking::action

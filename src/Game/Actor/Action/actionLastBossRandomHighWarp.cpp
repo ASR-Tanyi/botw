@@ -34,4 +34,16 @@ void LastBossRandomHighWarp::calc_() {
     LastBossNormalWarp::calc_();
 }
 
+bool LastBossRandomHighWarp::shouldSnapWarpPosToGround() const {
+    if (_118)
+        return false;
+    return *mIsWarpAtGround_s;
+}
+
+f32 LastBossRandomHighWarp::getWarpPosHeightOffset() const {
+    if (_118)
+        return *mHighOffsetY_s;
+    return LastBossNormalWarp::getWarpPosHeightOffset();
+}
+
 }  // namespace uking::action

@@ -19,6 +19,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool shouldSnapWarpPosToGround() const { return *mIsWarpAtGround_s; }
+    virtual f32 getWarpPosHeightOffset() const { return *mOffsetY_s; }
 
     // static_param at offset 0x20
     const float* mOffsetLength_s{};

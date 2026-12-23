@@ -18,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual const char* getASName() const { return nullptr; }
+    virtual void playTalkAS() {}
 
     // dynamic_param at offset 0x20
     int* mCloseDialogOption_d{};

@@ -1,5 +1,6 @@
 #include "Game/Actor/Action/actionNeckSpin.h"
 #include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 

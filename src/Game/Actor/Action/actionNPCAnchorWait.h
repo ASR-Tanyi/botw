@@ -20,6 +20,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual const char* getASName() const;
 
     // dynamic_param at offset 0x20
     bool* mIsRainAnchor_d{};

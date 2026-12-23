@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual u8 getCreateChildMask() const;
 
     // dynamic_param at offset 0x20
     bool* mIsCreateA_d{};

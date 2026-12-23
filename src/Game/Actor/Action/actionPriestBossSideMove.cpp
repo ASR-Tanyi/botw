@@ -13,6 +13,7 @@ bool PriestBossSideMove::init_(sead::Heap* heap) {
     return MoveBase::init_(heap);
 }
 
+// NON_MATCHING: _100 is reloaded after the ASName check in the original
 void PriestBossSideMove::enter_(ksys::act::ai::InlineParamPack* params) {
     MoveBase::enter_(params);
     if (*mRotDir_s == 1)

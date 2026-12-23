@@ -28,4 +28,8 @@ void NPCLerpAction::calc_() {
     ksys::act::ai::Action::calc_();
 }
 
+const char* NPCLerpAction::getASName() const {
+    return mASName_s.cstr();
+}
+
 }  // namespace uking::action

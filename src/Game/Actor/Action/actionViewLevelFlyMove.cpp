@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionViewLevelFlyMove.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -25,6 +26,12 @@ void ViewLevelFlyMove::loadParams_() {
 
 void ViewLevelFlyMove::calc_() {
     WizzrobeVisibleWalk::calc_();
+}
+
+void ViewLevelFlyMove::getLookDir(sead::Vector3f* dir) const {
+    const sead::Vector3f& target_pos = *mAttPos_d;
+    const sead::Vector3f pos = mActor->getMtx().getTranslation();
+    dir->set(target_pos.x - pos.x, 0, target_pos.z - pos.z);
 }
 
 }  // namespace uking::action

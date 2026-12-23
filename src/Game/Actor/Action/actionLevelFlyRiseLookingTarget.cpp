@@ -26,4 +26,8 @@ void LevelFlyRiseLookingTarget::calc_() {
     LevelFlyLook::calc_();
 }
 
+bool LevelFlyRiseLookingTarget::isTargetHeightReached(f32 height) const {
+    return getTargetHeight() - height <= 0;
+}
+
 }  // namespace uking::action

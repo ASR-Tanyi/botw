@@ -19,6 +19,7 @@ public:
 
 protected:
     void calc_() override;
+    f32 getSpinSpeed() const override { return _80.mean; }
 
     // static_param at offset 0x68
     const int* mTime_s{};

@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    const char* getASName() const override;
 
     // dynamic_param at offset 0xa8
     sead::SafeString mDynASName_d{};

@@ -26,6 +26,8 @@ void WizzrobeTurn::loadParams_() {
 
 void WizzrobeTurn::calc_() {
     HoverTurn::calc_();
+    if (*mSucEndWithASFinish_s && isFinishedAS(0, 0))
+        setFinished();
 }
 
 }  // namespace uking::action

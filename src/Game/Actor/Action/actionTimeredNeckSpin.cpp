@@ -8,6 +8,8 @@ TimeredNeckSpin::~TimeredNeckSpin() = default;
 
 void TimeredNeckSpin::enter_(ksys::act::ai::InlineParamPack* params) {
     NeckSpin::enter_(params);
+    mTimer.reset(*mTime_s);
+    _80.value = _80.prev_value = *mInitSpinSpeed_s / 30.0f;
 }
 
 void TimeredNeckSpin::leave_() {

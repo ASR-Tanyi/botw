@@ -30,4 +30,8 @@ void SiteBossCreateChildDevice::calc_() {
     ksys::act::ai::Action::calc_();
 }
 
+u8 SiteBossCreateChildDevice::getCreateChildMask() const {
+    return *mIsCreateA_d | *mIsCreateB_d << 1 | *mIsCreateC_d << 2 | *mIsCreateD_d << 3;
+}
+
 }  // namespace uking::action

@@ -27,4 +27,8 @@ void OpenMessageDialog::calc_() {
     OpenMessageDialogBase::calc_();
 }
 
+const char* OpenMessageDialog::getASName() const {
+    return mASName_d.cstr();
+}
+
 }  // namespace uking::action

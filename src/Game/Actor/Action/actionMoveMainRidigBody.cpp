@@ -6,14 +6,30 @@ namespace uking::action {
 
 MoveMainRidigBody::MoveMainRidigBody(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-MoveMainRidigBody::~MoveMainRidigBody() = default;
+MoveMainRidigBody::~MoveMainRidigBody() {
+    mRefPosVibrateChecker.release();
+}
 
 bool MoveMainRidigBody::init_(sead::Heap* heap) {
-    return ksys::act::ai::Action::init_(heap);
+    return mRefPosVibrateChecker.acquire(heap, mRefPosVibrateChecker_a);
 }
 
 void MoveMainRidigBody::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mFlags.set(Flag::Changeable);
+    if (auto* body = mActor->getMainBody()) {
+        _60 = !body->hasFlag(ksys::phys::RigidBody::Flag::_2000000);
+        body->clearFlag2000000(false);
+    } else {
+        setFailed();
+    }
+
+    if (*mVibrateMemoryStep_s > 0 && *mVibrateCheckFrame_s > 0) {
+        if (auto* checker = mRefPosVibrateChecker.get()) {
+            checker->setMemoryStep(*mVibrateMemoryStep_s);
+            checker->setCheckFrame(*mVibrateCheckFrame_s);
+            checker->reset();
+        }
+    }
 }
 
 void MoveMainRidigBody::leave_() {

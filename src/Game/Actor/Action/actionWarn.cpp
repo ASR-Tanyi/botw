@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionWarn.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 

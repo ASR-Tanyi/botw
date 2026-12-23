@@ -18,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+    bool shouldSnapWarpPosToGround() const override;
+    f32 getWarpPosHeightOffset() const override;
 
     // static_param at offset 0xf8
     const int* mHighPosWarpRate_s{};

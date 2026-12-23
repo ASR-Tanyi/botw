@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionRisingAirOneTime.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 

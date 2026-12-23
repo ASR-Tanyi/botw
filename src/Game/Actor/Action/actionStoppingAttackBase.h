@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual ksys::act::ai::ActionBase* getAttackASController() { return nullptr; }
 };
 
 }  // namespace uking::action

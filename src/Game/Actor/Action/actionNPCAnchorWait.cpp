@@ -28,4 +28,8 @@ void NPCAnchorWait::calc_() {
     ksys::act::ai::Action::calc_();
 }
 
+const char* NPCAnchorWait::getASName() const {
+    return mASName_d.cstr();
+}
+
 }  // namespace uking::action

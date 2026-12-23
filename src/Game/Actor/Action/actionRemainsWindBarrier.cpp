@@ -7,7 +7,8 @@ RemainsWindBarrier::RemainsWindBarrier(const InitArg& arg) : ksys::act::ai::Acti
 RemainsWindBarrier::~RemainsWindBarrier() = default;
 
 bool RemainsWindBarrier::init_(sead::Heap* heap) {
-    return ksys::act::ai::Action::init_(heap);
+    mModelBindInfo = new (heap) ksys::act::ModelBindInfo;
+    return true;
 }
 
 void RemainsWindBarrier::enter_(ksys::act::ai::InlineParamPack* params) {
