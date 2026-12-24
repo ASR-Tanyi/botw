@@ -30,4 +30,6 @@ void RailMoveRemains::loadParams_() {
     getStaticParam(&mInitPosByRailRatio_s, "InitPosByRailRatio");
 }
 
+void RailMoveRemains::applyParams() {}
+
 }  // namespace uking::ai

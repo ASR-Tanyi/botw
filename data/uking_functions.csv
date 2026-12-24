@@ -32203,7 +32203,7 @@ Address,Quality,Size,Name
 0x0000007100535a80,W,000660,_ZN5uking2ai15RailMoveRemains5calc_Ev
 0x0000007100535d14,O,000004,_ZN5uking2ai15RailMoveRemains6leave_Ev
 0x0000007100535d18,O,000184,_ZN5uking2ai15RailMoveRemains11loadParams_Ev
-0x0000007100535dd0,U,000004,_ZN5uking2ai15RailMoveRemains2m9Ev
+0x0000007100535dd0,O,000004,_ZN5uking2ai15RailMoveRemains11applyParamsEv
 0x0000007100535dd4,U,000228,_ZN5uking2ai15RailMoveRemains8reenter_EPN4ksys3act2ai10ActionBaseEb
 0x0000007100535eb8,U,000012,uking::ai::RailMoveRemains::getRail
 0x0000007100535ec4,U,000320,uking::ai::RailMoveRemains::changeToPause
