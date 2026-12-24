@@ -276,6 +276,7 @@ protected:
         return getDynamicParamImpl(value, key, &ParamPack::getPtrGeneric<T, Type>, &default_value);
     }
 
+public:
     bool getDynamicParam(sead::SafeString* value, const sead::SafeString& key) const {
         return getDynamicParamImpl(value, key, &ParamPack::getString, getDefaultString());
     }
@@ -347,6 +348,7 @@ protected:
         return getDynamicParamPtrImpl_2<AIDefParamType::Bool>(value, key, getDefaultBool());
     }
 
+protected:
     Actor* mActor;
     ParamPack mParams;
     s16 mDefinitionIdx;

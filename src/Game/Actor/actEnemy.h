@@ -71,6 +71,7 @@ public:
                                       ksys::act::BaseProcAccessor* target);
 
     ksys::act::PartsActorList* getPartsActorList() override { return &mPartsActorList; }
+    ksys::act::PartsActorList& getPartsActors() { return mPartsActorList; }
 
     EnemyTargetInfo& getTargetInfo() { return mTargetInfo; }
     ksys::act::BaseProcLink& getTargetLink() { return mTargetInfo.link; }

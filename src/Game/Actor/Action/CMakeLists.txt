@@ -179,6 +179,8 @@ target_sources(uking PRIVATE
   actionAscendingCurrentFixedSize.h
   actionAscendingCurrentShieldable.cpp
   actionAscendingCurrentShieldable.h
+  actionASController.cpp
+  actionASController.h
   actionASPlayRotateTurnToTarget.cpp
   actionASPlayRotateTurnToTarget.h
   actionASPlaySimpleAnmDriven.cpp
@@ -199,10 +201,14 @@ target_sources(uking PRIVATE
   actionAtOnWaitNoHitRope.h
   actionAttack.cpp
   actionAttack.h
+  actionAttackASController.cpp
+  actionAttackASController.h
   actionAttackJumpToTarget.cpp
   actionAttackJumpToTarget.h
   actionAttackPartBind.cpp
   actionAttackPartBind.h
+  actionAttackPartBindASController.cpp
+  actionAttackPartBindASController.h
   actionAttackWithAS.cpp
   actionAttackWithAS.h
   actionAvoidingCloseMoveActionBase.cpp
@@ -457,6 +463,8 @@ target_sources(uking PRIVATE
   actionCollaboShootingStarBrightTower.h
   actionCollaboShootingStartFlying.cpp
   actionCollaboShootingStartFlying.h
+  actionConnectIgniteActorASController.cpp
+  actionConnectIgniteActorASController.h
   actionControlBombEffect.cpp
   actionControlBombEffect.h
   actionControllerRumble.cpp
@@ -2296,6 +2304,8 @@ target_sources(uking PRIVATE
   actionPauseMenuPlayerWait.h
   actionPhysBodyPartLod.cpp
   actionPhysBodyPartLod.h
+  actionPlaceIgniteActorASController.cpp
+  actionPlaceIgniteActorASController.h
   actionPlayASForAnimalUnit.cpp
   actionPlayASForAnimalUnit.h
   actionPlayASForAnimalUnitRestricted.cpp
@@ -2962,6 +2972,8 @@ target_sources(uking PRIVATE
   actionTestAction.h
   actionThrow.cpp
   actionThrow.h
+  actionThrowASController.cpp
+  actionThrowASController.h
   actionThrowLeft.cpp
   actionThrowLeft.h
   actionThrown.cpp
@@ -3028,6 +3040,10 @@ target_sources(uking PRIVATE
   actionTurnToActorBase.h
   actionTurnToEmptySpace.cpp
   actionTurnToEmptySpace.h
+  actionTurnToTargetASController.cpp
+  actionTurnToTargetASController.h
+  actionTurnToTargetPosASControllerMaybe.cpp
+  actionTurnToTargetPosASControllerMaybe.h
   actionTurnWithAS.cpp
   actionTurnWithAS.h
   actionUKingEmitEffectLoopAction.cpp

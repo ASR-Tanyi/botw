@@ -8,6 +8,7 @@
 
 namespace ksys::act {
 class Actor;
+class BaseProcHandle;
 class BaseProcLink;
 class BoneControlSpine;
 class DamageCallback;
@@ -70,6 +71,9 @@ void setEnemyFlagD68(ksys::act::Actor* actor, u8 flag, bool on);
 /// Returns null if the actor is neither an enemy nor an NPC.
 act::NoticedActorLinks* getEnemyOrNpcNoticedActorLinks(ksys::act::Actor* actor);
 bool hasEnemyPendingDamageHitMaybe(ksys::act::Actor* actor);
+/// Tells the player that an attack can be dodged with good timing.
+void notifyPlayerJustAvoidOnAttackAS(ksys::act::Actor* actor, f32 side_dist, f32 back_dist,
+                                     f32 angle, s32 slot);
 
 // NPCs
 
@@ -240,6 +244,8 @@ void setCarriedStateThrownWithVelocityMaybe(ksys::act::Actor* actor,
 void setCarriedStateDroppedMaybe(ksys::act::Actor* actor);
 void setCarriedStatePutMaybe(ksys::act::Actor* actor);
 void setCarriedStateThrowMaybe(ksys::act::Actor* actor);
+void attachActorHandleToGrabBoneMaybe(ksys::act::Actor* actor, ksys::act::BaseProcHandle* handle,
+                                      s32 grab_idx);
 void setCarriedStateHeldMaybe(ksys::act::Actor* actor);
 bool isCarried(ksys::act::Actor* actor);
 bool isCarriedStateThrownMaybe(ksys::act::Actor* actor);

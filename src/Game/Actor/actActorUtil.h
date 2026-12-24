@@ -102,6 +102,8 @@ f32 getEnemyRaceWeaponScaleByType(ksys::act::Actor* actor, const WeaponType& typ
 const sead::SafeString& getWeaponSubType(ksys::act::Actor* actor);
 const sead::SafeString& getWeaponSubType(ksys::act::BaseProcLink* link);
 const sead::SafeString& getWeaponSubType(const ksys::act::ActorLinkConstDataAccess& accessor);
+/// Returns how close a target must be to dodge an attack with good timing.
+f32 getWeaponJustAvoidAcceptRange(ksys::act::Actor* actor, s32 weapon_idx);
 
 void getActorGravity(sead::Vector3f* gravity, ksys::act::Actor* actor);
 inline sead::Vector3f getActorGravity(ksys::act::Actor* actor) {
