@@ -2,12 +2,13 @@
 
 #include <container/seadObjArray.h>
 #include <prim/seadRuntimeTypeInfo.h>
+#include "Game/Actor/aiSharedAITreeVariable.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actAiClassDef.h"
 
 namespace uking {
-class AirOctaDataMgr {
-    SEAD_RTTI_BASE(AirOctaDataMgr)
+class AirOctaDataMgr : public AITreeVariableBase {
+    SEAD_RTTI_OVERRIDE(AirOctaDataMgr, AITreeVariableBase)
 public:
     ksys::act::BaseProcLink& getProc() { return mBaseProcLink; }
     void changeOctasYheightMaybe();
