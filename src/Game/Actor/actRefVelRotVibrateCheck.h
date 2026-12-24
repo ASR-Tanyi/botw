@@ -32,10 +32,17 @@ private:
 
 namespace uking::ai {
 
-class RefVelRotVibrateCheckerforAI : public SharedAITreeVariableBaseMaybe,
+/// Base class of the shared objects that are only used by AIs.
+class SharedAITreeVariableForAIBaseMaybe : public AITreeVariableBase {
+    SEAD_RTTI_OVERRIDE(SharedAITreeVariableForAIBaseMaybe, AITreeVariableBase)
+};
+
+class RefVelRotVibrateCheckerforAI : public SharedAITreeVariableForAIBaseMaybe,
                                      public act::RefVelRotVibrateCheck {
-    SEAD_RTTI_OVERRIDE(RefVelRotVibrateCheckerforAI, SharedAITreeVariableBaseMaybe)
+    SEAD_RTTI_OVERRIDE(RefVelRotVibrateCheckerforAI, SharedAITreeVariableForAIBaseMaybe)
 public:
+    using Value = act::RefVelRotVibrateCheck;
+
     s32 ref_count = 0;
 };
 

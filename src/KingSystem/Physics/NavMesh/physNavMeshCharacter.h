@@ -80,6 +80,11 @@ public:
         return PathStatus(mPathStatus);
     }
 
+    bool isStoppedMaybe() {
+        auto lock = sead::makeScopedLock(mCS);
+        return mPathStatus == PathStatus::_4 || mPathStatus == PathStatus::_5;
+    }
+
     PathStatus get296() {
         auto lock = sead::makeScopedLock(mCS);
         return PathStatus(_296);
@@ -90,9 +95,14 @@ public:
         return mRemainingDistance;
     }
 
-    sead::Vector3f getMoveVelocity() {
+    void getMoveVelocity(sead::Vector3f* velocity) {
         auto lock = sead::makeScopedLock(mCS);
-        return mMoveVelocity;
+        velocity->set(mMoveVelocity);
+    }
+
+    void getMoveDirMaybe(sead::Vector3f* dir) {
+        auto lock = sead::makeScopedLock(mCS);
+        dir->set(_248);
     }
 
     void clearPath() {

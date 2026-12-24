@@ -32,6 +32,11 @@ struct NavSearchControl {
             character->clearPath();
     }
 
+    void useCharacterRadius() {
+        if (character)
+            character->setPathRadius(character->getRadius());
+    }
+
     void setPathRadius(f32 radius) {
         if (character)
             character->setPathRadius(radius);

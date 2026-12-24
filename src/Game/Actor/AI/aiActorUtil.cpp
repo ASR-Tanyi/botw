@@ -1226,4 +1226,15 @@ bool isEnemyForceTiredLOD(ksys::act::Actor* actor) {
     return time >= param->mEnemyForceTiredLODCount.ref();
 }
 
+act::NavSearchControl* getEnemyNavSearchControl(ksys::act::Actor* actor) {
+    if (auto* enemy = sead::DynamicCast<act::Enemy>(actor))
+        return enemy->getNavSearchControl();
+    return nullptr;
+}
+
+void requestEnemyNavSearchControl(ksys::act::Actor* actor) {
+    if (auto* enemy = sead::DynamicCast<act::Enemy>(actor))
+        enemy->requestNavSearchControl();
+}
+
 }  // namespace uking::ai

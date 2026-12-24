@@ -55,6 +55,7 @@ target_sources(uking PRIVATE
   actGiantGuardWeakPointPart.h
   actHitInfo.cpp
   actHitInfo.h
+  actGravityUtil.h
   actGuardian.h
   actListenerNode.h
   actMessage3DText.h

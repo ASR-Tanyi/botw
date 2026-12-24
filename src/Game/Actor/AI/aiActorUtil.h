@@ -32,6 +32,7 @@ struct ASEventInfo;
 namespace uking::act {
 class MessageSender;
 class DamageManagerBase;
+struct NavSearchControl;
 struct NoticedActorLinks;
 class Weapon;
 struct WeaponActionRequest;
@@ -308,5 +309,10 @@ bool checkASAttackEventActiveAny(ksys::act::Actor* actor, ksys::as::ASEventInfo*
 bool getFirstCommaToken(sead::BufferedSafeString* token, const sead::SafeString& string);
 /// @return false if the string has less than two parts.
 bool getSecondCommaToken(sead::BufferedSafeString* token, const sead::SafeString& string);
+
+/// Returns null if the actor is not an enemy.
+act::NavSearchControl* getEnemyNavSearchControl(ksys::act::Actor* actor);
+/// The control is only created for enemies that have requested it.
+void requestEnemyNavSearchControl(ksys::act::Actor* actor);
 
 }  // namespace uking::ai

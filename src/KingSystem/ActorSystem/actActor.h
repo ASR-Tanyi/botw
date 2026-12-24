@@ -196,6 +196,8 @@ public:
     /// group.)
     void getHomeMtx(sead::Matrix34f* mtx) const;
     const sead::Matrix34f& getHomeMtxLocal() const { return mHomeMtx; }
+    // 0x00000071011db30c
+    bool sub_71011DB30C() const;
     void setModelDrawDisabled(bool disabled);
     void setWarpEffectValueMaybe(f32 value);
     gsys::Model* getModel() const { return mModel; }

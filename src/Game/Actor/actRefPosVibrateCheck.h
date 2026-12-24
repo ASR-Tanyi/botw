@@ -31,7 +31,8 @@ public:
 
     void update(const sead::Vector3f& pos);
 
-    bool isStuck(f32 size) const { return mTimer <= 0 || isHistoryWithinSize(size); }
+    bool hasStuckTimerEnded() const { return mTimer <= 0; }
+    bool isStuck(f32 size) const { return hasStuckTimerEnded() || isHistoryWithinSize(size); }
 
 private:
     void updateStuckTimer(f32 delta, const sead::Vector3f& pos);
@@ -55,6 +56,8 @@ namespace uking::action {
 class RefPosVibrateChecker : public SharedAITreeVariableBaseMaybe, public act::RefPosVibrateCheck {
     SEAD_RTTI_OVERRIDE(RefPosVibrateChecker, SharedAITreeVariableBaseMaybe)
 public:
+    using Value = act::RefPosVibrateCheck;
+
     s32 ref_count = 0;
 };
 

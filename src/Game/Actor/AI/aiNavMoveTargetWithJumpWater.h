@@ -17,6 +17,14 @@ public:
     void loadParams_() override;
 
 protected:
+    void calc_() override;
+    bool isTargetReachable() override;
+
+    bool shouldJump(const sead::Vector3f& pos);
+    /// Calculates the position that will be reached after moving for a certain distance.
+    void calcLookAheadPos(sead::Vector3f* pos, f32 distance);
+    bool calcWaterDepth(f32* depth, const sead::Vector3f& pos);
+
     // static_param at offset 0x380
     const float* mJumpDist_s{};
     // static_param at offset 0x388

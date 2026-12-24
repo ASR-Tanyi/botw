@@ -21,6 +21,7 @@ class SharedAITreeVariableBaseMaybe : public AITreeVariableBase {
 
 /// A reference to an object that several actions of an AI tree share. The first user creates the
 /// object, the last one deletes it.
+/// T::Value is the part of T that is used by the actions.
 template <typename T>
 class SharedAITreeVariable {
 public:
@@ -37,7 +38,14 @@ public:
     }
 
     T* get() const { return sead::DynamicCast<T>(*mVariable); }
-    T* operator->() const { return get(); }
+    typename T::Value* operator->() const {
+        auto* object = *mVariable;
+        auto* type_info = T::getRuntimeTypeInfoStatic();
+        typename T::Value* value = nullptr;
+        if (object && object->checkDerivedRuntimeTypeInfo(type_info))
+            value = static_cast<T*>(object);
+        return value;
+    }
 
 private:
     AITreeVariableBase** mVariable = nullptr;

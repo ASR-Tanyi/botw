@@ -17,8 +17,11 @@ public:
     void loadParams_() override;
 
 protected:
+    void calc_() override;
+
     // static_param at offset 0x380
     const int* mWallHitTime_s{};
+    act::RefPosVibrateCheck mVibrateCheck;
 };
 
 }  // namespace uking::ai

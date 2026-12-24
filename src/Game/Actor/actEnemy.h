@@ -16,6 +16,8 @@ class BaseProcAccessor;
 
 namespace uking::act {
 
+struct NavSearchControl;
+
 // TODO: incomplete
 struct EnemyTargetInfo {
     explicit EnemyTargetInfo(ksys::act::Actor* actor);
@@ -84,6 +86,9 @@ public:
     ksys::act::BaseProcLink& getPlayerLinkMaybe() { return mPlayerLinkMaybe; }
     const sead::BitFlag32& getFlags() const { return mFlags; }
 
+    NavSearchControl* getNavSearchControl() const { return mNavSearchControl; }
+    void requestNavSearchControl() { _e82.set(0x40); }
+
     f32 getForceTiredLODCountMaybe() const { return mForceTiredLODCountMaybe; }
     void setNoDoubleNoticeTimer(f32 time) { mNoDoubleNoticeTimer = time; }
 
@@ -100,13 +105,16 @@ protected:
     /* 0x0e08 */ ksys::act::BaseProcLink mPlayerLinkMaybe;
     /* 0x0e18 */ u8 _e18[0xe74 - 0xe18];
     /* 0x0e74 */ f32 mNoDoubleNoticeTimer;
-    /* 0x0e78 */ u8 _e78[0xe84 - 0xe78];
+    /* 0x0e78 */ u8 _e78[0xe82 - 0xe78];
+    /* 0x0e82 */ sead::BitFlag16 _e82;
     /* 0x0e84 */ sead::BitFlag32 mFlags;
     /* 0x0e88 */ u8 _e88[0xf4c - 0xe88];
     /* 0x0f4c */ f32 mForceTiredLODCountMaybe = 0;
     /* 0x0f50 */ u8 _f50[0x1128 - 0xf50];
     /* 0x1128 */ ksys::act::PartsActorList mPartsActorList;
-    /* 0x1148 */ u8 _1148[0x14c8 - 0x1148];
+    /* 0x1148 */ u8 _1148[0x12d0 - 0x1148];
+    /* 0x12d0 */ NavSearchControl* mNavSearchControl;
+    /* 0x12d8 */ u8 _12d8[0x14c8 - 0x12d8];
 };
 KSYS_CHECK_SIZE_NX150(Enemy, 0x14c8);
 

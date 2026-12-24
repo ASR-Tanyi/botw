@@ -17,6 +17,8 @@ namespace uking {
 class ActorLink : public SharedAITreeVariableBaseMaybe {
     SEAD_RTTI_OVERRIDE(ActorLink, SharedAITreeVariableBaseMaybe)
 public:
+    using Value = ActorLink;
+
     ksys::act::BaseProcLink link;
     s32 ref_count = 0;
 };

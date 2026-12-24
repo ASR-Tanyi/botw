@@ -14,6 +14,8 @@ public:
     void loadParams_() override;
 
 protected:
+    bool getApproachDistance(f32* distance) override;
+
     // static_param at offset 0x3a0
     const float* mSearchRadius_s{};
 };
