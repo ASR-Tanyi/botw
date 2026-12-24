@@ -56,6 +56,10 @@ struct NoticedActorLinks {
     };
     KSYS_CHECK_SIZE_NX150(Entry, 0x18);
 
+    /// Checks whether an actor has been noticed and has one of the specified flags.
+    // 0x00000071002dc9e8
+    bool hasLinkWithFlags(ksys::act::BaseProcLink* link, u16 flags, bool a3);
+
     ksys::act::Actor* actor;
     Entry entries[6];
 };
@@ -69,7 +73,7 @@ struct LastAttackInfo {
     /* 0x40 */ sead::Vector3f velocity;
     /* 0x4c */ u8 _4c[0x5d - 0x4c];
     /* 0x5d */ bool _5d;
-    /* 0x5e */ u8 _5e[0x68 - 0x5e];
+    /* 0x60 */ f32 attack_interval;
 };
 KSYS_CHECK_SIZE_NX150(LastAttackInfo, 0x68);
 
@@ -81,6 +85,7 @@ public:
     ~Enemy() override;
 
     static bool testEnemyFlagsMaybe(const ksys::act::ActorLinkConstDataAccess& accessor, s32 flags);
+    static bool canEnemyStartBurnMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isEnemyTargetAccMaybe(const ksys::act::ActorLinkConstDataAccess& accessor,
                                       ksys::act::BaseProcAccessor* target);
 
@@ -113,6 +118,7 @@ public:
     NavSearchControl* getNavSearchControl() const { return mNavSearchControl; }
     void requestNavSearchControl() { _e82.set(0x40); }
 
+    f32 getAttackIntervalMaybe() const { return mLastAttackInfo.attack_interval; }
     f32 getForceTiredLODCountMaybe() const { return mForceTiredLODCountMaybe; }
     void setNoDoubleNoticeTimer(f32 time) { mNoDoubleNoticeTimer = time; }
 

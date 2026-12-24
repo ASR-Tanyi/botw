@@ -36,6 +36,8 @@ target_sources(uking PRIVATE
   actAttackHitList.h
   actAttentionBinder.cpp
   actAttentionBinder.h
+  actAwarenessFilters.cpp
+  actAwarenessFilters.h
   actBeamHelper.cpp
   actBeamHelper.h
   actBodyHitList.cpp

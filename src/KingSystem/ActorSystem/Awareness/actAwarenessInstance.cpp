@@ -1,5 +1,6 @@
 #include "KingSystem/ActorSystem/Awareness/actAwarenessInstance.h"
 #include "KingSystem/ActorSystem/Awareness/actAwareness.h"
+#include "KingSystem/ActorSystem/Awareness/actAwarenessFilter.h"
 #include "KingSystem/ActorSystem/Awareness/actAwarenessSensor.h"
 
 namespace ksys::act {
@@ -93,6 +94,37 @@ void AwarenessInstance::setSensorScale(AwarenessSensorType type, f32 scale) {
     if (auto* sensor = mSensors[s32(type)])
         sensor->setScale(scale);
     updateMaxRangeMaybe();
+}
+
+// NON_MATCHING: the ends of both branches are merged in the original
+void AwarenessInstance::removeFilter(AwarenessFilter* filter) {
+    if (!mFirstFilter)
+        return;
+
+    if (mFirstFilter == filter) {
+        mFirstFilter = filter->mNext;
+        if (mFirstFilter)
+            mFirstFilter->mPrev = nullptr;
+        filter->mNext = nullptr;
+        filter->mInstance = nullptr;
+        filter->mPrev = nullptr;
+        return;
+    }
+
+    AwarenessFilter* prev = nullptr;
+    for (auto* it = mFirstFilter; it; it = it->mNext) {
+        if (it == filter) {
+            if (prev)
+                prev->mNext = filter->mNext;
+            if (filter->mNext)
+                filter->mNext->mPrev = prev;
+            filter->mNext = nullptr;
+            filter->mInstance = nullptr;
+            filter->mPrev = nullptr;
+            return;
+        }
+        prev = it;
+    }
 }
 
 f32 AwarenessInstance::getSensorScale(AwarenessSensorType type) const {

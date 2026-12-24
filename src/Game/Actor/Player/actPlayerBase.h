@@ -26,6 +26,9 @@ public:
     static bool isDamageOrDeathActionActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isClimbingMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isOnLadderMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
+    /// @return the enemy that is being attacked with a special attack.
+    static const ksys::act::BaseProcLink&
+    getSpAttackTarget(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isLargeDamageActive(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isSlowTimeActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool setPlayerStateToUnequipAndWait(const ksys::act::ActorLinkConstDataAccess& accessor);

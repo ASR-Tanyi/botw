@@ -204,6 +204,8 @@ class Weapon : public ksys::act::WeaponBase {
     SEAD_RTTI_OVERRIDE(Weapon, ksys::act::WeaponBase)
 public:
     static WeaponType getWeaponType(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool hasParentActor(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool checkForbidAttentionSignal(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool hasChemicalEnergyForUseMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
 
     WeaponType getType() const { return mType; }

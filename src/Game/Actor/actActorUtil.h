@@ -261,6 +261,21 @@ f32 getWeaponAttackRange(ksys::act::Actor* actor, s32 weapon_idx);
 /// @param a2 Whether state 3 counts as well.
 bool isEnemyFightingMaybe(ksys::act::Actor* actor, bool a2);
 
+// 0x0000007100739e24
+bool isEatTarget(ksys::act::Actor* actor, ksys::act::BaseProcLink* link, s32 a3);
+// 0x000000710073697c
+bool getLinkActorAIBool(ksys::act::BaseProcLink* link, const sead::SafeString& name);
+// 0x00000071007369d0
+bool getLinkActorBoolParam(ksys::act::BaseProcLink* link, const sead::SafeString& name);
+// 0x000000710073d584
+bool isActorInEnemyTeamOfLink(ksys::act::Actor* actor, ksys::act::BaseProcLink* link);
+/// Checks whether enemies of the same race attack actors with the specified profile.
+// 0x0000007100739a10
+bool isInEnemyRaceTargetActorType(ksys::act::Actor* actor, const sead::SafeString& profile);
+// 0x00000071007399b4
+bool isEnemyRaceTargetByTag(ksys::act::Actor* actor,
+                            const ksys::act::ActorLinkConstDataAccess& accessor);
+
 /// Ignores the vertical axis.
 inline f32 getHorizontalDistance(const sead::Vector3f& a, const sead::Vector3f& b) {
     return (sead::Vector2f(a.x, a.z) - sead::Vector2f(b.x, b.z)).length();

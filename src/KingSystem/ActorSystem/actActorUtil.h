@@ -174,6 +174,10 @@ bool isTreeOrScaffoldOrSignboard(Actor* actor);
 
 bool isAlive(BaseProcLink* link);
 
+/// Checks whether a position is visible to the camera (ignoring any obstacles).
+// 0x0000007100d8c4f8
+bool isPosInCameraFrustum(const sead::Vector3f& pos);
+
 bool isAirOctaPlatform(const sead::SafeString& name);
 bool isAirOctaWoodPlatformDlc(const sead::SafeString& name);
 

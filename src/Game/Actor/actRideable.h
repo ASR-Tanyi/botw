@@ -29,7 +29,19 @@ protected:
 class Rideable : public RideableBase {
     SEAD_RTTI_OVERRIDE(Rideable, RideableBase)
 public:
+    enum class RiderType : u8 {
+        Player = 1,
+        Enemy = 2,
+        NPC = 3,
+    };
+
     ~Rideable() override;
+
+    RiderType getRiderType() const { return RiderType(mRiderType & 0xff); }
+
+private:
+    /* 0x00c */ u8 _c[0x188 - 0xc];
+    /* 0x188 */ sead::Atomic<u32> mRiderType;
 };
 
 }  // namespace uking::act

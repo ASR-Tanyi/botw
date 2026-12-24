@@ -69,6 +69,9 @@ const sead::Matrix34f& getEnemyTargetMtx(ksys::act::Actor* actor);
 s32 getEnemyTargetStateMaybe(ksys::act::Actor* actor);
 bool enemyHasTargetNotInState2To4(ksys::act::Actor* actor);
 const sead::Vector3f& getEnemyNoticePos(ksys::act::Actor* actor);
+/// Checks whether an actor only glows at night and whether it is dark enough.
+// 0x00000071005da304
+bool isNightGlowActive(ksys::act::BaseProcLink* link);
 /// Finds something that the actor is aware of and that is moving towards it.
 // 0x00000071005de7f4
 const ksys::act::BaseProcLink& findNearbyAwareTarget(ksys::act::Actor* actor, f32 max_distance,

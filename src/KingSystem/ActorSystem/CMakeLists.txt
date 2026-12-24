@@ -15,6 +15,8 @@ target_sources(uking PRIVATE
     Awareness/actAwareness.h
     Awareness/actAwarenessDefs.cpp
     Awareness/actAwarenessDefs.h
+    Awareness/actAwarenessFilter.cpp
+    Awareness/actAwarenessFilter.h
     Awareness/actAwarenessInstance.cpp
     Awareness/actAwarenessInstance.h
     Awareness/actAwarenessMiscUtils.cpp

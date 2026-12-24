@@ -10,6 +10,7 @@
 
 namespace ksys::act {
 
+class AwarenessFilter;
 class AwarenessSensorParamMaybe;
 
 enum class AwarenessSensorType : s32 {
@@ -33,6 +34,9 @@ class DetectedAwarenessSources : public sead::ObjArray<DetectedAwarenessSource> 
 public:
     /// @return nullptr if the index is invalid.
     DetectedAwarenessSource* get(s32 index) const;
+    /// Finds the next source that matches the filter.
+    /// @return nullptr if there are no more matching sources.
+    DetectedAwarenessSource* findNext(AwarenessFilter* filter) const;
 };
 
 /// Detects awareness sources.

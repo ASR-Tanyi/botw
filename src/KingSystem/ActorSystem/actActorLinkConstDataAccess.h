@@ -143,6 +143,10 @@ public:
     f32 getChemicalVoltage() const;
     // 0x0000007100d13448
     bool isChemicalObjectBurningMaybe(s32 idx) const;
+    // 0x0000007100d13654
+    bool sub_7100D13654(s32 idx) const;
+    // 0x0000007100d12fcc
+    bool sub_7100D12FCC(Chemical* chemical) const;
     bool isRidingMaybe() const;
 
     void setThisActorAsParent(BaseProc* child, bool delete_parent_on_delete);
@@ -154,6 +158,9 @@ public:
     u32 getBalloonHungActorBaseProcID() const;
 
     bool checkFlag25() const;
+    /// @param bit Index of an ActorFlag2 bit
+    bool checkFlagBit(s32 bit) const;
+    bool hasMainBodyOrController() const;
 
     phys::SystemGroupHandler* getGroupHandler(phys::ContactLayerType type) const;
 

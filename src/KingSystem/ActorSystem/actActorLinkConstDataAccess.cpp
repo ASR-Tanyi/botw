@@ -504,6 +504,17 @@ f32 ActorLinkConstDataAccess::getWaterDepthMaybe() const {
     return actor->get6f0() - y;
 }
 
+bool ActorLinkConstDataAccess::checkFlagBit(s32 bit) const {
+    auto* actor = getActor();
+    return actor && actor->getActorFlags2Prev().isOn(Actor::ActorFlag2(1 << bit));
+}
+
+// NON_MATCHING: the original uses a branch for the last condition
+bool ActorLinkConstDataAccess::hasMainBodyOrController() const {
+    auto* actor = getActor();
+    return actor && (actor->getMainBody() || actor->getCharacterController());
+}
+
 f32 ActorLinkConstDataAccess::getChemicalVoltage() const {
     auto* actor = getActor();
     if (!actor)

@@ -40,6 +40,8 @@ public:
     void requestEquippedWeaponAction(s32 idx, const WeaponActionRequest& request);
     void setEquippedWeaponAttackRequest(s32 idx, const WeaponAttackRequest& request);
 
+    // 0x0000007100022ed8
+    static bool isConfrontAIMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isFlagBit2000Set(const ksys::act::ActorLinkConstDataAccess& accessor);
 
     ksys::act::ActorWeapons* getWeapons() override { return &mWeapons; }

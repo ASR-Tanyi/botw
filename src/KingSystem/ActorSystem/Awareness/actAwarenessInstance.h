@@ -8,6 +8,7 @@
 
 namespace ksys::act {
 
+class AwarenessFilter;
 class AwarenessSensorParamMaybe;
 enum class AwarenessSensorType : s32;
 
@@ -40,6 +41,8 @@ public:
     void setSensorScale(AwarenessSensorType type, f32 scale);
     f32 getSensorScale(AwarenessSensorType type) const;
 
+    void removeFilter(AwarenessFilter* filter);
+
     AwarenessSensor* getSensor(AwarenessSensorType type) const { return mSensors[s32(type)]; }
     /// @return the sources that have been detected by any sensor.
     const DetectedAwarenessSources& getSources() const { return mSources; }
@@ -58,7 +61,9 @@ private:
     /* 0x260 */ sead::SafeArray<AwarenessSensor*, 4> mSensors;
     /* 0x280 */ u8 _280[0x2c8 - 0x280];
     /* 0x2c8 */ sead::Vector3f mEyePosMaybe;
-    /* 0x2d4 */ u8 _2d4[0x334 - 0x2d4];
+    /* 0x2d4 */ u8 _2d4[0x2e8 - 0x2d4];
+    /* 0x2e8 */ AwarenessFilter* mFirstFilter;
+    /* 0x2f0 */ u8 _2f0[0x334 - 0x2f0];
     /* 0x334 */ sead::TypedBitFlag<Flag> mFlags;
     /* 0x335 */ bool _335;
     /* 0x336 */ bool _336;
