@@ -12,6 +12,8 @@ public:
     ~ThrowWeaponRight() override;
 
 protected:
+protected:
+    void playThrowAS() override;
 };
 
 }  // namespace uking::action

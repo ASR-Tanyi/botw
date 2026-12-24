@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    void changeToDieState(s32 attack_type, s32 damage_type, bool a3, bool is_sneak_attack) override;
 };
 
 }  // namespace uking::ai

@@ -19,6 +19,9 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual bool isCurrentChildChangeable() { return getCurrentChild()->isChangeable(); }
+    virtual void getTargetPos(sead::Vector3f* pos) = 0;
+
     // static_param at offset 0x38
     const bool* mOnEnterOnly_s{};
 };

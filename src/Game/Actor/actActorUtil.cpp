@@ -816,6 +816,36 @@ bool requestRayCastGround(ksys::phys::RayCastForRequest* ray_cast, const sead::V
     return true;
 }
 
+bool GravityDisabler::disable(ksys::act::Actor* actor) {
+    if (cc_accessor.changeMotionType(cc_accessor.getCharacterController(actor),
+                                     ksys::act::MotionType::Hover)) {
+        state = State::MotionTypeChanged;
+        return true;
+    }
+
+    if (auto* body = actor->getMainBody()) {
+        gravity_factor = body->getGravityFactor();
+        body->setGravityFactor(0.0f);
+        state = State::GravityFactorChanged;
+        return true;
+    }
+
+    state = State::None;
+    return false;
+}
+
+void GravityDisabler::restore(ksys::act::Actor* actor) {
+    if (state == State::MotionTypeChanged) {
+        cc_accessor.resetMotionType(cc_accessor.getCharacterController(actor));
+    } else if (state == State::GravityFactorChanged) {
+        if (auto* body = actor->getMainBody()) {
+            body->setGravityFactor(gravity_factor);
+            body->setMotionFlag(ksys::phys::RigidBody::MotionFlag::_20000);
+        }
+    }
+    state = State::None;
+}
+
 // NON_MATCHING: regalloc and block order (the result is copied like in the function below)
 bool checkNavMeshLineOfSight(const sead::Vector3f& from, const sead::Vector3f& to,
                              sead::Vector3f* start_pos, f32 tolerance, f32 height_tolerance) {

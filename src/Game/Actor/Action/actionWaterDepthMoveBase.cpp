@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionWaterDepthMoveBase.h"
+#include <prim/seadStringUtil.h>
+#include "KingSystem/ActorSystem/AS/ASList.h"
 #include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
@@ -17,6 +19,12 @@ void WaterDepthMoveBase::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void WaterDepthMoveBase::leave_() {
     mCCAccessor.resetMotionType(mActor->getCharacterController());
+}
+
+void WaterDepthMoveBase::startUpDownMove(const ksys::as::ASEventInfo& event) {
+    f32 depth = 0;
+    sead::StringUtil::tryParseF32(&depth, event.value);
+    calcUpDownMoveProfile(depth, event.duration);
 }
 
 void WaterDepthMoveBase::loadParams_() {

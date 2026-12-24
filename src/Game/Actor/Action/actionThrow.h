@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual void playThrowAS();
 };
 
 }  // namespace uking::action

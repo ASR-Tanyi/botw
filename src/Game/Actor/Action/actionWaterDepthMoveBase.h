@@ -4,6 +4,10 @@
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/ActorSystem/actCCAccessor.h"
 
+namespace ksys::as {
+struct ASEventInfo;
+}
+
 namespace uking::action {
 
 class WaterDepthMoveBase : public ksys::act::ai::Action {
@@ -19,6 +23,9 @@ public:
 
 protected:
     void calc_() override;
+    // 0x00000071002b390c
+    void calcUpDownMoveProfile(f32 target_depth, f32 frames);
+    virtual void startUpDownMove(const ksys::as::ASEventInfo& event);
 
     // static_param at offset 0x20
     const float* mInWaterDepth_s{};

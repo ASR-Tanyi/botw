@@ -18,6 +18,11 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    /// @param attack_type,damage_type -1 if the actor has no damage manager.
+    virtual void changeToDieState(s32 attack_type, s32 damage_type, bool a3, bool is_sneak_attack);
+    virtual void prepareDrop() {}
+    bool isWetDeath(s32 attack_type, s32 damage_type) const;
 };
 
 }  // namespace uking::ai

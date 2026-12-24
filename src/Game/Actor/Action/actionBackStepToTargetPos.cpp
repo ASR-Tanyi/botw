@@ -14,6 +14,7 @@ bool BackStepToTargetPos::init_(sead::Heap* heap) {
 }
 
 void BackStepToTargetPos::enter_(ksys::act::ai::InlineParamPack* params) {
+    mActor->getMtx().getTranslation(mStartPos);
     BackStepToTarget::enter_(params);
 }
 

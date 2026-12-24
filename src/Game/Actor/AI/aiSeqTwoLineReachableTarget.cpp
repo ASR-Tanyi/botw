@@ -11,7 +11,7 @@ bool SeqTwoLineReachableTarget::init_(sead::Heap* heap) {
 }
 
 void SeqTwoLineReachableTarget::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeToFirstAction(params);
 }
 
 void SeqTwoLineReachableTarget::calc_() {
@@ -20,6 +20,14 @@ void SeqTwoLineReachableTarget::calc_() {
 
 void SeqTwoLineReachableTarget::leave_() {
     ksys::act::ai::Ai::leave_();
+}
+
+void SeqTwoLineReachableTarget::changeToFirstAction(ksys::act::ai::InlineParamPack* params) {
+    changeChild("先行動", params);
+}
+
+void SeqTwoLineReachableTarget::changeToSecondAction() {
+    changeChild("後行動");
 }
 
 void SeqTwoLineReachableTarget::loadParams_() {

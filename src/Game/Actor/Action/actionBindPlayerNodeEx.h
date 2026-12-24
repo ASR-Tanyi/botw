@@ -11,6 +11,8 @@ public:
     explicit BindPlayerNodeEx(const InitArg& arg);
 
 protected:
+protected:
+    void playOpenAS() override;
 };
 
 }  // namespace uking::action

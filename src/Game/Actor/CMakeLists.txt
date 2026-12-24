@@ -57,6 +57,7 @@ target_sources(uking PRIVATE
   actHitInfo.h
   actGravityUtil.h
   actGuardian.h
+  actHorseMgr.h
   actListenerNode.h
   actMessage3DText.h
   actMessagePayload.h

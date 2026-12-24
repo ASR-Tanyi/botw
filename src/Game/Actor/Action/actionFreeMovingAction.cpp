@@ -11,11 +11,11 @@ bool FreeMovingAction::init_(sead::Heap* heap) {
 }
 
 void FreeMovingAction::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    mGravityDisabler.disable(mActor);
 }
 
 void FreeMovingAction::leave_() {
-    ksys::act::ai::Action::leave_();
+    mGravityDisabler.restore(mActor);
 }
 
 void FreeMovingAction::loadParams_() {}

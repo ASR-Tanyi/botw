@@ -1,3 +1,4 @@
+#include "Game/Actor/Damage/actDamageMgr.h"
 #include "Game/Actor/Damage/actStruct20.h"
 
 namespace uking::act {
@@ -25,6 +26,10 @@ void Struct20_2::combineMaybe(ksys::act::Struct20Base* other) {
         mField_28 = otherStruct->mField_28;
         mField_2C = otherStruct->mField_2C;
     }
+}
+
+bool DamageMgr::checkDamageFlags(s32 flag) {
+    return mDamageFlags.isOnBit(flag);
 }
 
 }  // namespace uking::act

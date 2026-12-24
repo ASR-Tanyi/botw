@@ -25,7 +25,9 @@ public:
 
     /// Saves the current motion type so that it can be restored with resetMotionType.
     bool saveMotionType(phys::CharacterController* cc);
-    void changeMotionType(phys::CharacterController* cc, MotionType motion_type);
+    /// Also saves the current motion type.
+    /// @return false if there is no character controller.
+    bool changeMotionType(phys::CharacterController* cc, MotionType motion_type);
     void resetRigidBodyMotion(Actor* actor);
     void resetMotionType(phys::CharacterController* cc);
     void saveFlags(phys::CharacterController* cc);

@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    const sead::Vector3f* getTargetPos() override;
 };
 
 }  // namespace uking::ai

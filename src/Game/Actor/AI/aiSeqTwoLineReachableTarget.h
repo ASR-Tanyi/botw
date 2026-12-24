@@ -17,6 +17,10 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void changeToFirstAction(ksys::act::ai::InlineParamPack* params);
+    virtual void changeToSecondAction();
+    virtual const sead::Vector3f* getTargetPos() = 0;
+
     // static_param at offset 0x38
     const int* mReachableCheckType1_s{};
     // static_param at offset 0x40

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionStartupTelescope.h"
+#include "Game/RuneMgr.h"
 
 namespace uking::action {
 
@@ -11,7 +12,8 @@ bool StartupTelescope::init_(sead::Heap* heap) {
 }
 
 void StartupTelescope::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    if (auto* mgr = RuneMgr::instance())
+        mgr->requestScopeMaybe2();
 }
 
 void StartupTelescope::loadParams_() {}

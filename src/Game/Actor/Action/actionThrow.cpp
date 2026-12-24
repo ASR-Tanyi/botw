@@ -16,6 +16,10 @@ void Throw::leave_() {
     StopBase::leave_();
 }
 
+void Throw::playThrowAS() {
+    playAS("Throw", false, 0, 0, -1.0f);
+}
+
 void Throw::loadParams_() {
     StopBase::loadParams_();
 }

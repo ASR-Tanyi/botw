@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionWaterUpDownMove.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
 
 namespace uking::action {
 
@@ -17,6 +18,10 @@ void WaterUpDownMove::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void WaterUpDownMove::leave_() {
     WaterDepthMoveBase::leave_();
+}
+
+void WaterUpDownMove::startUpDownMove(const ksys::as::ASEventInfo& event) {
+    calcUpDownMoveProfile(*mTargetDepth_s, event.duration);
 }
 
 void WaterUpDownMove::loadParams_() {

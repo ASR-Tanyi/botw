@@ -17,6 +17,14 @@ public:
     void loadParams_() override;
 
 protected:
+    /// @param pos [out] Optional.
+    virtual void getCenterPos(sead::Vector3f* pos) const = 0;
+    virtual void changeToMoveChild(const sead::Vector3f& pos);
+    virtual void updateChildTargetPos(const sead::Vector3f& pos);
+    virtual f32 getCircleRadius() const { return *mRadius_s; }
+    /// @param pos [out] Optional.
+    virtual void calcCirclePos(sead::Vector3f* pos, f32 angle, f32 radius) const;
+
     // static_param at offset 0x38
     const int* mDirection_s{};
     // static_param at offset 0x40

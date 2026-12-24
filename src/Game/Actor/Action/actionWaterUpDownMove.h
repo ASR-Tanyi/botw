@@ -3,6 +3,10 @@
 #include "Game/Actor/Action/actionWaterDepthMoveBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
+namespace ksys::as {
+struct ASEventInfo;
+}
+
 namespace uking::action {
 
 class WaterUpDownMove : public WaterDepthMoveBase {
@@ -18,6 +22,7 @@ public:
 
 protected:
     void calc_() override;
+    void startUpDownMove(const ksys::as::ASEventInfo& event) override;
 
     // static_param at offset 0x88
     const float* mStartDepth_s{};

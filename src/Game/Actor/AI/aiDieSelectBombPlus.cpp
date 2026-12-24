@@ -22,6 +22,14 @@ void DieSelectBombPlus::leave_() {
     DieSelect::leave_();
 }
 
+void DieSelectBombPlus::changeToDieState(s32 attack_type, s32 damage_type, bool a3,
+                                         bool is_sneak_attack) {
+    if (attack_type == 4)
+        changeChild("爆死");
+    else
+        DieSelect::changeToDieState(attack_type, damage_type, a3, is_sneak_attack);
+}
+
 void DieSelectBombPlus::loadParams_() {
     DieSelect::loadParams_();
 }

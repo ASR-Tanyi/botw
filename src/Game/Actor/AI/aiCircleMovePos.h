@@ -18,6 +18,11 @@ public:
     void loadParams_() override;
 
 protected:
+    void getCenterPos(sead::Vector3f* pos) const override {
+        if (pos)
+            pos->set(*mCentralPos_d);
+    }
+
     // dynamic_param at offset 0x60
     sead::Vector3f* mCentralPos_d{};
 };

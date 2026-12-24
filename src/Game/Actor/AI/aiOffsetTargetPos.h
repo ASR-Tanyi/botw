@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void getBasePos(sead::Vector3f* pos) const {}
+
     // static_param at offset 0x40
     const int* mDir_s{};
     // static_param at offset 0x48

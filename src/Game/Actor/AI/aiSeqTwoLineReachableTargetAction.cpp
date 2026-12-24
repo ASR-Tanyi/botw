@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiSeqTwoLineReachableTargetAction.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -21,6 +22,10 @@ void SeqTwoLineReachableTargetAction::calc_() {
 
 void SeqTwoLineReachableTargetAction::leave_() {
     SeqTwoLineReachableTarget::leave_();
+}
+
+const sead::Vector3f* SeqTwoLineReachableTargetAction::getTargetPos() {
+    return &getEnemyTargetPos(mActor);
 }
 
 void SeqTwoLineReachableTargetAction::loadParams_() {

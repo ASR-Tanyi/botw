@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual void playThrowAS();
 
     // static_param at offset 0x30
     const int* mWeaponIdx_s{};

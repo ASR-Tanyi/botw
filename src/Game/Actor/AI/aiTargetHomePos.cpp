@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiTargetHomePos.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,10 @@ void TargetHomePos::calc_() {
 
 void TargetHomePos::leave_() {
     TargetActorPos::leave_();
+}
+
+void TargetHomePos::getTargetPos(sead::Vector3f* pos) {
+    mActor->getHomePos(pos);
 }
 
 void TargetHomePos::loadParams_() {

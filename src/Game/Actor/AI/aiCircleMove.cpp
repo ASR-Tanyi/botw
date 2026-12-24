@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiCircleMove.h"
+#include <cmath>
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -20,6 +22,18 @@ void CircleMove::calc_() {
 
 void CircleMove::leave_() {
     ksys::act::ai::Ai::leave_();
+}
+
+void CircleMove::updateChildTargetPos(const sead::Vector3f& pos) {
+    getCurrentChild()->setDynamicParam(pos, "TargetPos");
+}
+
+void CircleMove::calcCirclePos(sead::Vector3f* pos, f32 angle, f32 radius) const {
+    if (!pos)
+        return;
+    getCenterPos(pos);
+    pos->x += std::sin(angle) * radius;
+    pos->z += std::cos(angle) * radius;
 }
 
 void CircleMove::loadParams_() {

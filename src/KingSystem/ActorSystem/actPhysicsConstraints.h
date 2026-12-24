@@ -20,6 +20,8 @@ public:
     void finalize();
     void calc();
 
+    bool isEmpty() const { return mConstraints.size() == 0; }
+
 private:
     sead::Buffer<phys::Constraint*> mConstraints;
     bool _10 = false;

@@ -4,6 +4,7 @@
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
+#include "KingSystem/ActorSystem/actCCAccessor.h"
 #include "KingSystem/Physics/System/physRayCast.h"
 
 namespace ksys::act {
@@ -442,5 +443,21 @@ bool isFavoriteEatTarget(ksys::act::Actor* actor, ksys::act::BaseProcLink* targe
 
 void enableAllChemicalPowers(ksys::act::Actor* actor);
 void disableAllChemicalPowers(ksys::act::Actor* actor);
+
+/// Temporarily disables the gravity for an actor.
+struct GravityDisabler {
+    enum class State : s32 {
+        None = 0,
+        MotionTypeChanged = 1,
+        GravityFactorChanged = 2,
+    };
+
+    bool disable(ksys::act::Actor* actor);
+    void restore(ksys::act::Actor* actor);
+
+    ksys::act::CCAccessor cc_accessor;
+    f32 gravity_factor = 1.0f;
+    State state = State::None;
+};
 
 }  // namespace uking::act

@@ -13,8 +13,12 @@ target_sources(uking PRIVATE
   gamePlayReport.h
   E3Mgr.cpp
   E3Mgr.h
+  HorseColorInfoMgr.h
+  IceMakerMgr.h
+  MagneMgr.h
   NXArgs.cpp
   NXArgs.h
+  RuneMgr.h
   SystemPauseMgr.cpp
   SystemPauseMgr.h
 )

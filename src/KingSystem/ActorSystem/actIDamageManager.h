@@ -45,7 +45,7 @@ public:
     virtual s32 getMinDmg() = 0;
     virtual s32 getField50() = 0;
     virtual s32 getField54() = 0;
-    virtual bool checkDamageFlags() = 0;
+    virtual bool checkDamageFlags(s32 flag) = 0;
     virtual sead::BitFlag32 getFlags2() = 0;
     virtual void addDamageCallback(s32 eventId, DamageCallback* callback);
     virtual void removeDamageCallback(DamageCallback* callback);

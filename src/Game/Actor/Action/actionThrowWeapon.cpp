@@ -14,6 +14,10 @@ void ThrowWeapon::leave_() {
     ActionWithAS::leave_();
 }
 
+void ThrowWeapon::playThrowAS() {
+    playAS("Throw", false, 0, 0, -1.0f);
+}
+
 void ThrowWeapon::loadParams_() {
     StopBase::loadParams_();
     getStaticParam(&mWeaponIdx_s, "WeaponIdx");

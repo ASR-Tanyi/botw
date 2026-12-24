@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actActorUtil.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -17,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    act::GravityDisabler mGravityDisabler;
 };
 
 }  // namespace uking::action

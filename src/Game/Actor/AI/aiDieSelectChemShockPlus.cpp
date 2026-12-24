@@ -22,6 +22,14 @@ void DieSelectChemShockPlus::leave_() {
     DieSelectChemicalPlus::leave_();
 }
 
+void DieSelectChemShockPlus::changeToDieState(s32 attack_type, s32 damage_type, bool a3,
+                                              bool is_sneak_attack) {
+    if (damage_type >= 6 && damage_type <= 8)
+        changeChild("ショック死");
+    else
+        DieSelectChemicalPlus::changeToDieState(attack_type, damage_type, a3, is_sneak_attack);
+}
+
 void DieSelectChemShockPlus::loadParams_() {
     DieSelectChemicalPlus::loadParams_();
 }

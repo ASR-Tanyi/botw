@@ -11,6 +11,8 @@ public:
     explicit ThrowRight(const InitArg& arg);
 
 protected:
+protected:
+    void playThrowAS() override;
 };
 
 }  // namespace uking::action

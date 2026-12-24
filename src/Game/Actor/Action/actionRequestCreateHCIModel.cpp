@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionRequestCreateHCIModel.h"
+#include "Game/HorseColorInfoMgr.h"
 
 namespace uking::action {
 
@@ -8,6 +9,12 @@ RequestCreateHCIModel::~RequestCreateHCIModel() = default;
 
 bool RequestCreateHCIModel::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
+}
+
+bool RequestCreateHCIModel::oneShot_() {
+    if (auto* mgr = HorseColorInfoMgr::instance())
+        mgr->requestCreateModel();
+    return true;
 }
 
 void RequestCreateHCIModel::loadParams_() {}

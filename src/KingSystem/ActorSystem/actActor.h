@@ -394,13 +394,14 @@ public:
     void fadeOutSleep(bool a1);
     void becomePreActor(bool a1, bool a2);
     void emitDeadUpLifeZeroAndSetRevival();
-    const sead::Vector3f& getHomePos();
+    void getHomePos(sead::Vector3f* pos);
     BoneControlSpine* getBoneControlSpine() const;
     xlink::XLink* getXLink() const { return mXLink; }
     bool checkBasicSig() const;
 
     void nullsub_4649();  // Some kind of logging which has been excluded from the build?
 
+    const PhysicsConstraints& getConstraints() const { return mConstraints; }
     sead::TypedBitFlag<ActorFlag2>& getActorFlags2() { return mActorFlags2; }
     const sead::TypedBitFlag<ActorFlag2>& getActorFlags2() const { return mActorFlags2; }
 
