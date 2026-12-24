@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    bool isMoveDirClear(const sead::Vector3f& dir, f32 speed) override { return true; }
 };
 
 }  // namespace uking::action

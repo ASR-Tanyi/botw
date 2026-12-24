@@ -24,6 +24,9 @@ public:
     void applyParams() override;
 
 protected:
+    virtual f32 getSpeedScale() const { return *mSpeedScale_s; }
+    virtual f32 getInitPosByRailRatio() const { return *mInitPosByRailRatio_s; }
+
     // static_param at offset 0x38
     const float* mReactivateTime_s{};
     // static_param at offset 0x40

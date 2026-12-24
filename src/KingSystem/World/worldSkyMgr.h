@@ -128,6 +128,11 @@ public:
     SkyMgr();
     ~SkyMgr() override;
 
+    void setPalette(int palette) {
+        _3fa8 = 2;
+        _3fa4 = palette;
+    }
+
     void init_(sead::Heap* heap) override;
     void calcType2_() override;
     JobType getType() const override { return JobType::Sky; }

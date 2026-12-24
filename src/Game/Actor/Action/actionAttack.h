@@ -16,6 +16,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual s32 getAttackType() const { return 1; }
 
     // static_param at offset 0x30
     sead::SafeString mASName_s{};

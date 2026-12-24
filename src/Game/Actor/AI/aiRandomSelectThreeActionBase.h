@@ -19,6 +19,10 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual f32 getRateActionA() const { return 1.0f; }
+    virtual f32 getRateActionB() const { return 1.0f; }
+    virtual f32 getRateActionC() const { return 1.0f; }
+
     // static_param at offset 0x38
     const float* mCorrectRatioA_s{};
     // static_param at offset 0x40

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionEventSetGameDataFloatAction.h"
+#include "KingSystem/GameData/gdtManager.h"
 
 namespace uking::action {
 
@@ -9,6 +10,12 @@ EventSetGameDataFloatAction::~EventSetGameDataFloatAction() = default;
 
 bool EventSetGameDataFloatAction::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
+}
+
+bool EventSetGameDataFloatAction::oneShot_() {
+    if (auto* gdm = ksys::gdt::Manager::instance())
+        return gdm->setF32NoCheck(*mValue_d, mGameDataFloatName_d);
+    return false;
 }
 
 void EventSetGameDataFloatAction::loadParams_() {

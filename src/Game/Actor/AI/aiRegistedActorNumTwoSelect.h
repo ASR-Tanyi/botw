@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToActionByNum(s32 num, ksys::act::ai::InlineParamPack* params) override;
+
     // static_param at offset 0x40
     const int* mNum_s{};
 };

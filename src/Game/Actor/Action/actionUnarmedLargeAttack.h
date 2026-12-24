@@ -12,6 +12,8 @@ public:
     ~UnarmedLargeAttack() override;
 
 protected:
+protected:
+    s32 getAttackType() const override { return 0x4002; }
 };
 
 }  // namespace uking::action

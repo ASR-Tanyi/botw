@@ -14,6 +14,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual bool shouldSkipFirstAction() const { return false; }
+
     // static_param at offset 0x38
     const bool* mIsFinishedByFailAction_s{};
     // static_param at offset 0x40

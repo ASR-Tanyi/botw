@@ -41,6 +41,7 @@ public:
     f32 getMasterSwordSearchEvilDist() const { return mMasterSwordSearchEvilDist; }
     bool isMasterSwordDetectedEvil() const { return mMasterSwordDetectedEvil; }
     bool isMasterSwordDisableTrueForm() const { return mMasterSwordDisableTrueForm; }
+    void setMasterSwordDisableTrueForm(bool disable) { mMasterSwordDisableTrueForm = disable; }
     bool isOneHitObliteratorActive() const { return mOneHitObliteratorActive; }
 
 private:

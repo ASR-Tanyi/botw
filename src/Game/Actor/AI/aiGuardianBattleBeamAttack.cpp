@@ -12,6 +12,7 @@ bool GuardianBattleBeamAttack::init_(sead::Heap* heap) {
 
 void GuardianBattleBeamAttack::enter_(ksys::act::ai::InlineParamPack* params) {
     GuardianAI::enter_(params);
+    setFailed();
 }
 
 void GuardianBattleBeamAttack::calc_() {

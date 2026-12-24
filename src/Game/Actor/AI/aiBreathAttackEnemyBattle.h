@@ -19,7 +19,7 @@ public:
     void loadParams_() override;
 
 protected:
-    virtual ksys::act::BaseProcLink* getTargetLink();
+    virtual ksys::act::BaseProcLink& getTargetLink();
     virtual const sead::Vector3f& getTargetPos();
     virtual const sead::SafeString& getBreathName();
     virtual void changeToAttack();

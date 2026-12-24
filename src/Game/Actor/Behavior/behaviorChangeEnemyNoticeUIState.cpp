@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorChangeEnemyNoticeUIState.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -12,7 +13,12 @@ bool ChangeEnemyNoticeUIState::init_(sead::Heap* heap) {
 }
 
 // FIXME: implement
-void ChangeEnemyNoticeUIState::enter() {}
+void ChangeEnemyNoticeUIState::enter() {
+    s32 state = *mKey_s;
+    if (state == 4)
+        state = 5;
+    mActor->m93(state, 0.0f);
+}
 
 void ChangeEnemyNoticeUIState::calc() {}
 

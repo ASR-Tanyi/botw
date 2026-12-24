@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool isMoveDirClear(const sead::Vector3f& dir, f32 speed);
 
     // static_param at offset 0x20
     const int* mMinUseGear_s{};

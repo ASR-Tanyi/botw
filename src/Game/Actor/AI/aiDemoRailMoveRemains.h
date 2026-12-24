@@ -18,6 +18,9 @@ public:
     void loadParams_() override;
 
 protected:
+    f32 getSpeedScale() const override { return *mDynSpeedScale_d; }
+    f32 getInitPosByRailRatio() const override { return *mDynInitPosByRailRatio_d; }
+
     // dynamic_param at offset 0x80
     float* mDynSpeedScale_d{};
     // dynamic_param at offset 0x88

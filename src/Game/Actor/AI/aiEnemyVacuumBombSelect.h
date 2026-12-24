@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    bool isVacuumTarget(ksys::act::BaseProcLink* link) override;
 };
 
 }  // namespace uking::ai

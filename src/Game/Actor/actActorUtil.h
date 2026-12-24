@@ -438,4 +438,9 @@ void copySensorGroupHandler(ksys::act::Actor* actor, ksys::act::BaseProcLink* ot
 void restoreEntityGroupHandler(ksys::act::Actor* actor);
 void restoreSensorGroupHandler(ksys::act::Actor* actor);
 
+bool isFavoriteEatTarget(ksys::act::Actor* actor, ksys::act::BaseProcLink* target);
+
+void enableAllChemicalPowers(ksys::act::Actor* actor);
+void disableAllChemicalPowers(ksys::act::Actor* actor);
+
 }  // namespace uking::act

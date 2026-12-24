@@ -1,5 +1,6 @@
 #include "Game/Actor/AI/aiBreathAttackEnemyBattle.h"
 #include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
 
 namespace uking::ai {
 
@@ -25,6 +26,12 @@ void BreathAttackEnemyBattle::leave_() {
 
 const sead::Vector3f& BreathAttackEnemyBattle::getTargetPos() {
     return getEnemyTargetPos(mActor);
+}
+
+ksys::act::BaseProcLink& BreathAttackEnemyBattle::getTargetLink() {
+    if (auto* link = getEnemyTargetLink(mActor))
+        return *link;
+    return ksys::act::getDummyBaseProcLink();
 }
 
 void BreathAttackEnemyBattle::loadParams_() {

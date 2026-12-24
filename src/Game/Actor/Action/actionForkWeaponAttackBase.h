@@ -24,6 +24,7 @@ protected:
     void calc_() override;
     virtual bool checkAttackEventStart(ksys::as::ASEventInfo* info);
     virtual bool checkAttackEventEnd();
+    virtual s32 getWeaponIdx() const { return 0; }
 
     // static_param at offset 0x50
     const int* mSeqBank_s{};

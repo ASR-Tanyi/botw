@@ -391,6 +391,10 @@ public:
     /// @param scale Optional
     void setMatrix(const sead::Matrix34f& mtx, const sead::Vector3f* scale);
     void clearFadeInCreate();
+    void fadeOutSleep(bool a1);
+    void becomePreActor(bool a1, bool a2);
+    void emitDeadUpLifeZeroAndSetRevival();
+    const sead::Vector3f& getHomePos();
     BoneControlSpine* getBoneControlSpine() const;
     xlink::XLink* getXLink() const { return mXLink; }
     bool checkBasicSig() const;

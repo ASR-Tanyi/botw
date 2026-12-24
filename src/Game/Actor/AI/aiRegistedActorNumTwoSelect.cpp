@@ -22,6 +22,14 @@ void RegistedActorNumTwoSelect::leave_() {
     RegistedActor::leave_();
 }
 
+void RegistedActorNumTwoSelect::changeToActionByNum(s32 num,
+                                                    ksys::act::ai::InlineParamPack* params) {
+    if (*mNum_s < num)
+        changeChild("より多い", params);
+    else
+        changeChild("以下", params);
+}
+
 void RegistedActorNumTwoSelect::loadParams_() {
     RegistedActor::loadParams_();
     getStaticParam(&mNum_s, "Num");

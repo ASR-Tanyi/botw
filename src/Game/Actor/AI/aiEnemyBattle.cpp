@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiEnemyBattle.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
 
 namespace uking::ai {
 
@@ -14,6 +16,12 @@ void EnemyBattle::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void EnemyBattle::leave_() {
     ksys::act::ai::Ai::leave_();
+}
+
+ksys::act::BaseProcLink& EnemyBattle::getTargetLink() {
+    if (auto* link = getEnemyTargetLink(mActor))
+        return *link;
+    return ksys::act::getDummyBaseProcLink();
 }
 
 void EnemyBattle::loadParams_() {

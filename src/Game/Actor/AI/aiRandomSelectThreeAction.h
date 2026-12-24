@@ -18,6 +18,10 @@ public:
     void loadParams_() override;
 
 protected:
+    f32 getRateActionA() const override { return *mRateActionA_s; }
+    f32 getRateActionB() const override { return *mRateActionB_s; }
+    f32 getRateActionC() const override { return *mRateActionC_s; }
+
     // static_param at offset 0x60
     const float* mRateActionA_s{};
     // static_param at offset 0x68

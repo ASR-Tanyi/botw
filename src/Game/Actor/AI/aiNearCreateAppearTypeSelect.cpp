@@ -11,8 +11,12 @@ bool NearCreateAppearTypeSelect::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }
 
+// NON_MATCHING: the condition is inverted
 void NearCreateAppearTypeSelect::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    if (*mNearCreateAppearType_m != 1)
+        changeChild("通常", params);
+    else
+        changeChild("空中", params);
 }
 
 void NearCreateAppearTypeSelect::calc_() {}

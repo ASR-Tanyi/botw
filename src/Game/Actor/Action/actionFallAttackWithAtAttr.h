@@ -18,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+    s32 getAtAttr() const override { return *mAtAttr_s; }
+    s32 getAtAttrNoWeapon() const override { return *mAtAttrNoWeapon_s; }
 
     // static_param at offset 0x88
     const int* mAtAttr_s{};

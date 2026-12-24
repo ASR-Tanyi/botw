@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    void getKeepDir(sead::Vector3f* dir) const override { *dir = -sead::Vector3f::ez; }
 };
 
 }  // namespace uking::ai

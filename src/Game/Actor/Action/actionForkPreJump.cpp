@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionForkPreJump.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -16,6 +18,11 @@ void ForkPreJump::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void ForkPreJump::leave_() {
     ksys::act::ai::Action::leave_();
+}
+
+bool ForkPreJump::isFinished() const {
+    return mActor->getASList()->checkEvent(0x44, nullptr, 0, 0,
+                                           &ksys::as::ASPlayer::checkTriggerEvent, true);
 }
 
 void ForkPreJump::loadParams_() {}

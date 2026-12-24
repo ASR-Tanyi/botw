@@ -12,6 +12,10 @@ void KnockBackHitImpactForce::enter_(ksys::act::ai::InlineParamPack* params) {
     ActionEx::enter_(params);
 }
 
+bool KnockBackHitImpactForce::isImpactFinished() {
+    return isFinishedAS(0, 0);
+}
+
 void KnockBackHitImpactForce::loadParams_() {
     getStaticParam(&mHitImpactForceSmallSwordS_s, "HitImpactForceSmallSwordS");
     getStaticParam(&mHitImpactForceSmallSwordL_s, "HitImpactForceSmallSwordL");

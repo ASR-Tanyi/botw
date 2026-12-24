@@ -20,6 +20,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual s32 getAttackAttr() const { return 1; }
 
     // static_param at offset 0x20
     const int* mWeaponIdx_s{};

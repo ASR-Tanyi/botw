@@ -18,6 +18,7 @@ public:
 protected:
     void calc_() override;
     bool isChangeable() const override;
+    virtual const char* getASName() const { return nullptr; }
 
     // static_param at offset 0x20
     const int* mEndState_s{};

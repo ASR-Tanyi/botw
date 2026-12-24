@@ -20,6 +20,11 @@ public:
 protected:
     void calc_() override;
     void deactivateAttack();
+    virtual s32 getAttackImpulse() const;
+    virtual s32 getAttackDamage() const;
+    virtual s32 getGuardBreakPower() const;
+    virtual s32 getMinDamage() const { return 1; }
+    void activateAttack(const sead::SafeString& at_dir);
 
     // static_param at offset 0x50
     const int* mAttackType_s{};

@@ -19,6 +19,7 @@ public:
 protected:
     void calc_() override;
     const char* getASName() const override;
+    void playTalkAS(const sead::SafeString& as_name) override;
 
     // dynamic_param at offset 0x78
     sead::SafeString mASName_d{};

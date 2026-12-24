@@ -12,6 +12,10 @@ void GetItemIntoBag::leave_() {
     GetItem::leave_();
 }
 
+void GetItemIntoBag::deleteOnGet() {
+    GetItem::deleteOnGet();
+}
+
 void GetItemIntoBag::loadParams_() {
     GetItem::loadParams_();
 }

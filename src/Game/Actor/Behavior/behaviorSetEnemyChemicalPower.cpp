@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorSetEnemyChemicalPower.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::behavior {
 
@@ -26,7 +27,11 @@ void SetEnemyChemicalPower::loadParams() {
     SetChemicalPowerBase::loadParams();
 }
 
-// FIXME: implement
-void SetEnemyChemicalPower::setChemicalPowerEnabled(bool enabled) {}
+void SetEnemyChemicalPower::setChemicalPowerEnabled(bool enabled) {
+    if (enabled)
+        act::enableAllChemicalPowers(mActor);
+    else
+        act::disableAllChemicalPowers(mActor);
+}
 
 }  // namespace uking::behavior

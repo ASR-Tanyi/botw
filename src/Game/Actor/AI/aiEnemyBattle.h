@@ -16,6 +16,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual ksys::act::BaseProcLink& getTargetLink();
+
     // static_param at offset 0x38
     const int* mRetFrmGrdAtkTimer_s{};
     // static_param at offset 0x40

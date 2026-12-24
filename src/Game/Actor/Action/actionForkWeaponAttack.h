@@ -14,6 +14,8 @@ public:
     void loadParams_() override;
 
 protected:
+    s32 getWeaponIdx() const override { return *mWeaponIdx_s; }
+
     // static_param at offset 0x70
     const int* mWeaponIdx_s{};
 };

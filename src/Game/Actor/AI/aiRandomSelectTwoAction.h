@@ -14,6 +14,8 @@ public:
     void loadParams_() override;
 
 protected:
+    s32 getActionARate() const override { return *mTransitionRateToA_s; }
+
     // static_param at offset 0x50
     const int* mTransitionRateToA_s{};
 };

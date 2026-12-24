@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    ksys::act::BaseProcLink& getTargetLink() override { return *mTargetActor_d; }
+
     // dynamic_param at offset 0xb0
     ksys::act::BaseProcLink* mTargetActor_d{};
 };

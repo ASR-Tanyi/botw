@@ -11,6 +11,8 @@ public:
     explicit StepDoubleLargeAttack(const InitArg& arg);
 
 protected:
+protected:
+    s32 getAttackAttr() const override { return 2; }
 };
 
 }  // namespace uking::action

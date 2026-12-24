@@ -19,6 +19,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual s32 getActionARate() const { return 0; }
+
     // static_param at offset 0x38
     const int* mCorrectRateToA_s{};
     // static_param at offset 0x40

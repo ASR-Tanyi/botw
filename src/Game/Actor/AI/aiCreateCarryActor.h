@@ -18,6 +18,10 @@ public:
     void loadParams_() override;
 
 protected:
+    const sead::SafeString& getActorName() override {
+        return mCarryActorName_m.isEmpty() ? mActorName_s : mCarryActorName_m;
+    }
+
     // map_unit_param at offset 0x68
     sead::SafeString mCarryActorName_m{};
 };

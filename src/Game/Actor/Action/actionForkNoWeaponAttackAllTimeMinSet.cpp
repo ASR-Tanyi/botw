@@ -19,6 +19,12 @@ void ForkNoWeaponAttackAllTimeMinSet::leave_() {
     ForkNoWeaponAttackAllTime::leave_();
 }
 
+s32 ForkNoWeaponAttackAllTimeMinSet::getMinDamage() const {
+    if (*mMinDamage_s > 0)
+        return *mMinDamage_s;
+    return getAttackDamage();
+}
+
 void ForkNoWeaponAttackAllTimeMinSet::loadParams_() {
     ForkNoWeaponAttackAllTime::loadParams_();
     getStaticParam(&mMinDamage_s, "MinDamage");

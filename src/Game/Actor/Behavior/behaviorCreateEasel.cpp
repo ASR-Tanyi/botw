@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorCreateEasel.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -28,7 +30,8 @@ void CreateEasel::loadParams() {
 
 // FIXME: implement
 bool CreateEasel::shouldWakeCreatedActor() const {
-    return true;
+    return mActor->getASList()->checkEvent(0x46, nullptr, 0, 0,
+                                           &ksys::as::ASPlayer::checkTriggerEvent, true);
 }
 
 }  // namespace uking::behavior

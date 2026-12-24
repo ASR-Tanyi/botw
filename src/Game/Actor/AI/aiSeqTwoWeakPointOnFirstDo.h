@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    bool shouldSkipFirstAction() const override { return !*mIsWeakPointAppearMode_a; }
+
     // aitree_variable at offset 0x50
     bool* mIsWeakPointAppearMode_a{};
 };

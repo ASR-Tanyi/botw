@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    bool isFavoriteTarget(ksys::act::BaseProcLink* target) override;
 };
 
 }  // namespace uking::ai

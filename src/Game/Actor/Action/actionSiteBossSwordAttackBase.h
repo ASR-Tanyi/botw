@@ -22,6 +22,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual s32 getAttackAttr() const { return 0x42; }
 
     // static_param at offset 0x20
     const int* mAtMinDamage_s{};

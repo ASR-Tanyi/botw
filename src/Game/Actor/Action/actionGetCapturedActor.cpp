@@ -22,6 +22,10 @@ void GetCapturedActor::leave_() {
     GetItem::leave_();
 }
 
+void GetCapturedActor::deleteOnGet() {
+    mActor->deleteAndEmit(1);
+}
+
 void GetCapturedActor::loadParams_() {
     GetItem::loadParams_();
 }

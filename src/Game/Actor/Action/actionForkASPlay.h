@@ -14,6 +14,8 @@ public:
     void loadParams_() override;
 
 protected:
+    const char* getASName() const override { return mASName_s.cstr(); }
+
     // static_param at offset 0x50
     sead::SafeString mASName_s{};
 };

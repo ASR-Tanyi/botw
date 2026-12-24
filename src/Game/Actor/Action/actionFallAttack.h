@@ -19,6 +19,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual s32 getAtAttr() const { return 12; }
+    virtual s32 getAtAttrNoWeapon() const { return 4; }
 
     // static_param at offset 0x20
     const int* mWeaponIdx_s{};

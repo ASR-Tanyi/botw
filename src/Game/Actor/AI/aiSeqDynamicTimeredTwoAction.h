@@ -14,6 +14,10 @@ public:
     void loadParams_() override;
 
 protected:
+    s32 getFirstActionTime() const override { return *mDynFirstActionTime_d; }
+    s32 getSecondActionTime() const override { return *mDynSecondActionTime_d; }
+    s32 getAllActionTime() const override { return *mDynAllActionTime_d; }
+
     // dynamic_param at offset 0x70
     int* mDynFirstActionTime_d{};
     // dynamic_param at offset 0x78

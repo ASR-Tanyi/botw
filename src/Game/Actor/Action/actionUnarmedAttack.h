@@ -20,6 +20,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual s32 getAttackType() const { return 0x4000; }
 
     // static_param at offset 0x20
     const char* mASName_s{};

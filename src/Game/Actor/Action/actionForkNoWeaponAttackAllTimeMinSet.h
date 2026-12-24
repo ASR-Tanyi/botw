@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    s32 getMinDamage() const override;
 
     // static_param at offset 0xc0
     const int* mMinDamage_s{};

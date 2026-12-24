@@ -16,6 +16,10 @@ void GetRupee::leave_() {
     GetItem::leave_();
 }
 
+void GetRupee::deleteOnGet() {
+    GetItem::deleteOnGet();
+}
+
 void GetRupee::loadParams_() {
     GetItem::loadParams_();
 }

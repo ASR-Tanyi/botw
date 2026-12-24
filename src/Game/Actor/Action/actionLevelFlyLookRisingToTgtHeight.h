@@ -19,6 +19,7 @@ public:
 protected:
     void calc_() override;
     bool isTargetHeightReached(f32 height) const override;
+    f32 getTargetHeight() const override { return mTargetPos_d->y + *mHeight_s; }
 };
 
 }  // namespace uking::action

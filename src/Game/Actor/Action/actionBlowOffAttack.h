@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    s32 getAttackType() const override { return 4; }
 };
 
 }  // namespace uking::action

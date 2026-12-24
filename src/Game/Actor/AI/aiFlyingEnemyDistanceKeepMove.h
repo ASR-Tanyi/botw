@@ -17,6 +17,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void getKeepDir(sead::Vector3f* dir) const {}
+
     // static_param at offset 0x38
     const float* mLostDistance_s{};
     // static_param at offset 0x40

@@ -19,7 +19,7 @@ public:
     void loadParams_() override;
 
 protected:
-    virtual bool isFavoriteTarget() { return false; }
+    virtual bool isFavoriteTarget(ksys::act::BaseProcLink* target) { return false; }
 
     // static_param at offset 0x38
     const bool* mIsNoChildForceEnd_s{};

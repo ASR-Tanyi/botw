@@ -1,4 +1,9 @@
 #include "Game/Actor/Action/actionForkNoWeaponAttackBase.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/actActorParam.h"
+#include "KingSystem/Resource/Actor/resResourceGParamList.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectAttack.h"
 
 namespace uking::action {
 
@@ -18,6 +23,24 @@ void ForkNoWeaponAttackBase::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void ForkNoWeaponAttackBase::leave_() {
     ForkAttackWithWeaponOrWithout::leave_();
+}
+
+// NON_MATCHING: the condition is inverted
+s32 ForkNoWeaponAttackBase::getAttackImpulse() const {
+    if (!*mIsImpulseLarge_s)
+        return mActor->getParam()->getRes().mGParamList->getAttack()->mImpulse.ref();
+    return mActor->getParam()->getRes().mGParamList->getAttack()->mImpulseLarge.ref();
+}
+
+s32 ForkNoWeaponAttackBase::getAttackDamage() const {
+    const s32 power = *mIsUseAttackParam_s ?
+                          mActor->getParam()->getRes().mGParamList->getAttack()->mPower.ref() :
+                          sead::Mathi::max(act::getEnemyPower(mActor), 1);
+    return power * *mAttackPowerScale_s;
+}
+
+s32 ForkNoWeaponAttackBase::getGuardBreakPower() const {
+    return mActor->getParam()->getRes().mGParamList->getAttack()->mGuardBreakPower.ref();
 }
 
 void ForkNoWeaponAttackBase::loadParams_() {

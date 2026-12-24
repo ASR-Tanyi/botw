@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiChildFavoriteSelector.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,10 @@ void ChildFavoriteSelector::calc_() {
 
 void ChildFavoriteSelector::leave_() {
     ChildSelector::leave_();
+}
+
+bool ChildFavoriteSelector::isFavoriteTarget(ksys::act::BaseProcLink* target) {
+    return act::isFavoriteEatTarget(mActor, target);
 }
 
 void ChildFavoriteSelector::loadParams_() {

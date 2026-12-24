@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorClearFadeInCreate.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -11,7 +12,9 @@ bool ClearFadeInCreate::init_(sead::Heap* heap) {
 }
 
 // FIXME: implement
-void ClearFadeInCreate::enter() {}
+void ClearFadeInCreate::enter() {
+    mActor->clearFadeInCreate();
+}
 
 void ClearFadeInCreate::leave() {}
 

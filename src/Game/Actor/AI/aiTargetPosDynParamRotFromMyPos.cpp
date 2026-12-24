@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiTargetPosDynParamRotFromMyPos.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -21,6 +22,10 @@ void TargetPosDynParamRotFromMyPos::calc_() {
 
 void TargetPosDynParamRotFromMyPos::leave_() {
     TargetActorPos::leave_();
+}
+
+void TargetPosDynParamRotFromMyPos::getBasePos(sead::Vector3f* pos) const {
+    mActor->getMtx().getTranslation(*pos);
 }
 
 void TargetPosDynParamRotFromMyPos::loadParams_() {

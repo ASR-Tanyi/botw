@@ -1,5 +1,6 @@
 #include "Game/Actor/Action/actionForkAlwaysOneColTgOff.h"
 #include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/actSensorUtil.h"
 
 namespace uking::action {
 
@@ -12,7 +13,8 @@ bool ForkAlwaysOneColTgOff::init_(sead::Heap* heap) {
 }
 
 void ForkAlwaysOneColTgOff::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    act::setTgtRigidBodyQueryOnlyByName(mActor, mRigidBodyName_s);
+    mFlags.set(Flag::Changeable);
 }
 
 void ForkAlwaysOneColTgOff::leave_() {

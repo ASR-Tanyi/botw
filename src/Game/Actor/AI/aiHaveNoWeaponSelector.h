@@ -12,6 +12,8 @@ public:
     ~HaveNoWeaponSelector() override;
 
 protected:
+protected:
+    bool hasNoEquipment() override;
 };
 
 }  // namespace uking::ai
