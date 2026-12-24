@@ -19,4 +19,10 @@ void PlayerWallJump::calc_() {
     PlayerAction::calc_();
 }
 
+bool PlayerWallJump::isFinished() const {
+    if (getPlayer()->isSurfingOnGround())
+        return true;
+    return getPlayer()->mPos.y < getPlayer()->_2158 + -0.5f;
+}
+
 }  // namespace uking::action

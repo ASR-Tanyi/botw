@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerWaterDivingJump.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -9,7 +10,8 @@ void PlayerWaterDivingJump::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerWaterDivingJump::leave_() {
-    PlayerAction::leave_();
+    if (auto* controller = getPlayer()->getCharacterController())
+        controller->setMaxImpulse(getPlayer()->_1800);
 }
 
 void PlayerWaterDivingJump::loadParams_() {
@@ -20,6 +22,10 @@ void PlayerWaterDivingJump::loadParams_() {
 
 void PlayerWaterDivingJump::calc_() {
     PlayerAction::calc_();
+}
+
+bool PlayerWaterDivingJump::isFinished() const {
+    return getPlayer()->isSurfingOnGround();
 }
 
 }  // namespace uking::action

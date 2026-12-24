@@ -4,6 +4,10 @@
 #include "Game/Actor/Player/Action/actionPlayerLookAtObject.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
+namespace ksys::phys {
+class CharacterController;
+}
+
 namespace uking::action {
 
 class PlayerTurnAndLookToObject : public PlayerLookAtObject {
@@ -20,6 +24,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual void startTurn();
+    virtual void updateTurn(ksys::phys::CharacterController* controller);
 
     // dynamic_param at offset 0xc8
     bool* mIsUseSlowTurn_d{};

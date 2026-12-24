@@ -23,6 +23,8 @@ public:
     bool isOnFire() const { return _b8 & 4; }
     f32 getVoltage() const { return mVoltage; }
 
+    void set14c(f32 value) { _14c = value; }
+
     void setPowerEnabledMaybe(bool enabled);
     void setVoltage(f32 voltage);
 
@@ -41,7 +43,9 @@ private:
     s32 mNumExtraObjects;
     /* 0x084 */ u8 _84[0xb8 - 0x84];
     /* 0x0b8 */ u32 _b8;
-    /* 0x0bc */ u8 _bc[0x1b8 - 0xbc];
+    /* 0x0bc */ u8 _bc[0x14c - 0xbc];
+    /* 0x14c */ f32 _14c;
+    /* 0x150 */ u8 _150[0x1b8 - 0x150];
     /* 0x1b8 */ f32 mVoltage;
 };
 

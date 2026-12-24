@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerWallSlip.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
 
 namespace uking::action {
 
@@ -16,6 +17,12 @@ void PlayerWallSlip::loadParams_() {
 
 void PlayerWallSlip::calc_() {
     PlayerAction::calc_();
+}
+
+bool PlayerWallSlip::isFinished() const {
+    if (getPlayer()->isSurfingOnGround())
+        return true;
+    return getPlayer()->getASList()->isFinishedMaybe(0, 0);
 }
 
 }  // namespace uking::action

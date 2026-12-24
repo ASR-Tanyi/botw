@@ -9,7 +9,10 @@ void PlayerSubjectWait::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerSubjectWait::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_c44.reset(0x8000);
+    getPlayer()->_1c68 = getPlayer()->getFacingYawIdx();
+    if (!getPlayer()->_d11)
+        getPlayer()->stopUpperBodyAS(true);
 }
 
 void PlayerSubjectWait::calc_() {

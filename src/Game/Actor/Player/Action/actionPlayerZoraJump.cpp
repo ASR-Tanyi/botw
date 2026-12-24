@@ -17,7 +17,9 @@ void PlayerZoraJump::loadParams_() {
 }
 
 void PlayerZoraJump::calc_() {
-    PlayerAction::calc_();
+    getPlayer()->actionCommon();
+    if (getPlayer()->getVelocity().y <= 0.01f)
+        setFinished();
 }
 
 }  // namespace uking::action

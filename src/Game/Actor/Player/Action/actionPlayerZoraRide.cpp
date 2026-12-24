@@ -1,4 +1,7 @@
 #include "Game/Actor/Player/Action/actionPlayerZoraRide.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/actWeapon.h"
 
 namespace uking::action {
 
@@ -13,7 +16,13 @@ void PlayerZoraRide::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerZoraRide::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_14c0 = false;
+    getPlayer()->_c48.reset(0x100);
+    auto* player = getPlayer();
+    const s32 weapon_idx = act::getPlayerSwordSlotIndex(player);
+    act::WeaponAttackRequest request;
+    request.type = 1;
+    ai::setEquippedWeaponAttackRequest(player, weapon_idx, request);
 }
 
 void PlayerZoraRide::loadParams_() {

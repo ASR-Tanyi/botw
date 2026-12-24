@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerTurnAndLookToObject.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -16,7 +17,10 @@ void PlayerTurnAndLookToObject::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerTurnAndLookToObject::leave_() {
-    PlayerLookAtObject::leave_();
+    if (auto* controller = getPlayer()->getCharacterController()) {
+        controller->sub_7100F5EDD8(1.0f);
+        controller->sub_7100F5FB24(sead::Vector3f::zero);
+    }
 }
 
 void PlayerTurnAndLookToObject::loadParams_() {
@@ -25,8 +29,22 @@ void PlayerTurnAndLookToObject::loadParams_() {
     getDynamicParam(&mIsTurnToLookAtPos_d, "IsTurnToLookAtPos");
 }
 
+// NON_MATCHING: regalloc
 void PlayerTurnAndLookToObject::calc_() {
-    PlayerLookAtObject::calc_();
+    TurnAndLookToObjBase::calc_();
+    auto* controller = getPlayer()->getCharacterController();
+    if (isFinished()) {
+        if (controller)
+            controller->sub_7100F5FB24(sead::Vector3f::zero);
+        return;
+    }
+    if (isFailed()) {
+        if (controller)
+            controller->sub_7100F5FB24(sead::Vector3f::zero);
+        return;
+    }
+    if (controller)
+        updateTurn(controller);
 }
 
 }  // namespace uking::action

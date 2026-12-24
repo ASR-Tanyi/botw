@@ -28,4 +28,8 @@ void PlayerSideStep::calc_() {
     PlayerAction::calc_();
 }
 
+bool PlayerSideStep::isFinished() const {
+    return getPlayer()->isSurfingOnGround() && getPlayer()->_17f1;
+}
+
 }  // namespace uking::action

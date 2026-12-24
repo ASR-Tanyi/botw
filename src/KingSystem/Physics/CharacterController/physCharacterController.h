@@ -77,6 +77,8 @@ public:
     void getPosition(sead::Vector3f* pos) const;
     // 0x0000007100f61a34
     RigidBody* getRigidBody() const;
+    // 0x0000007100f60458
+    void sub_7100F60458();
     // 0x0000007100f62bb0
     bool sub_7100F62BB0();
     // 0x0000007100f62bb8
@@ -85,6 +87,8 @@ public:
     void setMaxImpulse(f32 max);
     // 0x0000007100f62ca8
     void clearEntityMotionFlag4(bool clear);
+    // 0x0000007100f631e0
+    void sub_7100F631E0(bool on);
     // 0x0000007100f63388
     void sub_7100F63388(bool a1, s32 a2);
     // 0x0000007100f63554

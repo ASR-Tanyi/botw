@@ -16,7 +16,9 @@ void PlayerRemainsBlow::loadParams_() {
 }
 
 void PlayerRemainsBlow::calc_() {
-    PlayerAction::calc_();
+    if (getPlayer()->isSurfingOnGround())
+        setFinished();
+    getPlayer()->actionCommon();
 }
 
 }  // namespace uking::action

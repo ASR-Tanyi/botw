@@ -16,6 +16,9 @@ public:
 
 protected:
     void calc_() override;
+    bool handleMessage_(const ksys::Message& message) override;
+
+    bool mReceivedMessage = false;
 };
 
 }  // namespace uking::action

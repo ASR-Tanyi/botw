@@ -31,6 +31,7 @@ public:
     static bool reserveParashawlStart(const ksys::act::ActorLinkConstDataAccess& accessor);
 
     static const sead::SafeString& getEquipmentTypeName(s32 type);
+    void addPendingStaminaDeltaPerFrame(f32 delta, bool x);
 
     bool isRidingMotorcycle();
 

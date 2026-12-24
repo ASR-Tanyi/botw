@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerLaunch.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
 
 namespace uking::action {
 
@@ -21,7 +22,16 @@ void PlayerLaunch::loadParams_() {
 }
 
 void PlayerLaunch::calc_() {
-    PlayerAction::calc_();
+    if (!getPlayer()->stillAliveImpl())
+        event::callPlayerGameOverDemo(getPlayer());
+
+    if (!(getPlayer()->_1844.value <= sead::Mathf::epsilon())) {
+        getPlayer()->_1844.update();
+    } else if (getPlayer()->getASList()->checkEvent(0x23, nullptr, 0, 0,
+                                                    &ksys::as::ASPlayer::checkHoldEvent, true)) {
+        setFinished();
+    }
+    getPlayer()->actionCommon();
 }
 
 }  // namespace uking::action

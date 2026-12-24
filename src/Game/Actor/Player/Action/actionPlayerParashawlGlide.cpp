@@ -22,4 +22,10 @@ void PlayerParashawlGlide::calc_() {
     PlayerParashawlGlideBase::calc_();
 }
 
+bool PlayerParashawlGlide::isFinished() const {
+    if (getPlayer()->isSurfingOnGround())
+        return true;
+    return _a0;
+}
+
 }  // namespace uking::action

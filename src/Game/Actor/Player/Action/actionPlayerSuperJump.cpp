@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerSuperJump.h"
+#include "KingSystem/ActorSystem/actChemical.h"
 
 namespace uking::action {
 
@@ -9,7 +10,11 @@ void PlayerSuperJump::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerSuperJump::leave_() {
-    PlayerAction::leave_();
+    auto* paraglider = sead::DynamicCast<ksys::act::Actor>(
+        getPlayer()->mParagliderLinkMaybe.getProc(nullptr, nullptr));
+    if (paraglider)
+        paraglider->sleep(ksys::act::BaseProc::SleepWakeReason::_0);
+    getPlayer()->getChemicalStuff()->set14c(1.0f);
 }
 
 void PlayerSuperJump::loadParams_() {

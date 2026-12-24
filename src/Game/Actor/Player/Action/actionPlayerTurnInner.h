@@ -4,6 +4,10 @@
 #include "Game/Actor/Player/Action/actionPlayerAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
+namespace ksys::phys {
+class CharacterController;
+}
+
 namespace uking::action {
 
 class PlayerTurnInner : public PlayerAction {
@@ -20,6 +24,9 @@ public:
 
 protected:
     void calc_() override;
+    virtual void initTurnTarget();
+    virtual void startTurn();
+    virtual void updateTurn(ksys::phys::CharacterController* controller);
 
     sead::Vector3f _20 = sead::Vector3f::zero;
 };

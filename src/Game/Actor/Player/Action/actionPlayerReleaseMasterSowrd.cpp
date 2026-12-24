@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerReleaseMasterSowrd.h"
+#include "Game/Actor/actCombatActor.h"
 
 namespace uking::action {
 
@@ -12,5 +13,11 @@ bool PlayerReleaseMasterSowrd::init_(sead::Heap* heap) {
 }
 
 void PlayerReleaseMasterSowrd::loadParams_() {}
+
+bool PlayerReleaseMasterSowrd::oneShot_() {
+    if (auto* actor = sead::DynamicCast<act::CombatActor>(mActor))
+        actor->releaseWeapon(0);
+    return true;
+}
 
 }  // namespace uking::action

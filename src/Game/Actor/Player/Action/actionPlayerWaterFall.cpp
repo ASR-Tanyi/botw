@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerWaterFall.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -11,7 +12,10 @@ void PlayerWaterFall::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerWaterFall::leave_() {
-    PlayerAction::leave_();
+    if (auto* controller = getPlayer()->getCharacterController()) {
+        controller->sub_7100F5F458(ksys::phys::CharacterState::Jumping);
+        controller->getFlags118().reset(0x20000);
+    }
 }
 
 void PlayerWaterFall::loadParams_() {

@@ -4,6 +4,10 @@
 #include "Game/Actor/Action/actionPlayerLookAtObjectNow.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
+namespace ksys::phys {
+class CharacterController;
+}
+
 namespace uking::action {
 
 class PlayerTurnAndLookToObjectNow : public PlayerLookAtObjectNow {
@@ -19,6 +23,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual void startTurn();
+    virtual void updateTurn(ksys::phys::CharacterController* controller);
 
     bool _c8 = false;
     sead::FixedSafeString<64> _d0{""};

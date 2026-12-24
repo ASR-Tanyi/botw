@@ -1,4 +1,6 @@
 #include "Game/Actor/Player/Action/actionPlayerSitStart.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -9,11 +11,14 @@ void PlayerSitStart::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerSitStart::leave_() {
-    PlayerAction::leave_();
+    if (auto* controller = getPlayer()->getCharacterController())
+        controller->setGravityFactor(1.0f);
 }
 
 void PlayerSitStart::calc_() {
-    PlayerAction::calc_();
+    getPlayer()->applyAnimDrivenVelocityToCharController(sead::Vector3f::zero);
+    if (getPlayer()->getASList()->isFinishedMaybe(0, 0))
+        setFinished();
 }
 
 }  // namespace uking::action

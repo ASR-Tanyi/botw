@@ -20,8 +20,20 @@ public:
 protected:
     void calc_() override;
 
-    // TODO: add the other virtual functions
     virtual void initLookAtParams();
+    /// Looks for the actor with the specified names and acquires it.
+    virtual bool findLookAtTarget(ksys::act::BaseProcLink* link, sead::Vector3f* pos,
+                                  const sead::SafeString& actor_name,
+                                  const sead::SafeString& unique_name);
+    /// Looks for an actor or an object that is linked to this actor.
+    virtual bool findLinkedLookAtTarget(ksys::act::BaseProcLink* link, sead::Vector3f* pos,
+                                        const sead::SafeString& unique_name);
+    /// @param link Optional
+    virtual void calcLookAtTargetDir(ksys::act::BaseProcLink* link, const sead::Vector3f& pos);
+    /// @param link Optional
+    virtual void applyLookAt(ksys::act::BaseProcLink* link, const sead::Vector3f& offset);
+    virtual void applyLookAtToLinkedProc() {}
+    virtual sead::Vector3f* getTurnTargetPos() { return mTurnPosition_d; }
 
     f32 _20 = 0;
     f32 _24 = 1.5f;

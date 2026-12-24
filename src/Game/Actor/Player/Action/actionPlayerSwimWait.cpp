@@ -19,4 +19,8 @@ void PlayerSwimWait::calc_() {
     PlayerAction::calc_();
 }
 
+bool PlayerSwimWait::isFinished() const {
+    return getPlayer()->_209c > 0.05f;
+}
+
 }  // namespace uking::action

@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerLargeDamageUp.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -9,11 +10,15 @@ void PlayerLargeDamageUp::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerLargeDamageUp::leave_() {
-    PlayerAction::leave_();
+    if (auto* controller = getPlayer()->getCharacterController())
+        controller->changeFormMaybe(getPlayer()->_1cd4);
+    getPlayer()->_c50.reset(0x40000000);
 }
 
 void PlayerLargeDamageUp::calc_() {
-    PlayerAction::calc_();
+    getPlayer()->stopMoving();
+    checkASFinishedOrHoldEvent();
+    getPlayer()->actionCommon();
 }
 
 }  // namespace uking::action

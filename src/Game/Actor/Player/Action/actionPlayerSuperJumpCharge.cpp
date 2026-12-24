@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerSuperJumpCharge.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -9,7 +10,9 @@ void PlayerSuperJumpCharge::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerSuperJumpCharge::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_1cbe = false;
+    if (auto* controller = getPlayer()->getCharacterController())
+        controller->changeFormMaybe(getPlayer()->_1cd4);
 }
 
 void PlayerSuperJumpCharge::loadParams_() {

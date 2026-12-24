@@ -148,4 +148,7 @@ act::CreateEquipmentSlot getCreateEquipmentSlot(ui::PouchItemType type);
 ui::EquipmentSlot getEquipmentSlot(act::CreateEquipmentSlot slot);
 bool createEquipmentFromItem(const ui::PouchItem* item, const sead::SafeString& caller);
 
+// 0x0000007100a95f5c
+void sub_7100A95F5C(s32 value);
+
 }  // namespace uking::ui

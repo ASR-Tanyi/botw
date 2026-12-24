@@ -15,7 +15,10 @@ void PlayerTalk::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerTalk::leave_() {
-    PlayerAction::leave_();
+    if (!getPlayer()->isRidingHorse())
+        getPlayer()->stopUpperBodyAS(true);
+    if (getPlayer()->isRidingHorse())
+        getPlayer()->sub_710086FAB0();
 }
 
 void PlayerTalk::loadParams_() {

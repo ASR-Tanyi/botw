@@ -30,7 +30,11 @@ void PlayerMiddleDamage::loadParams_() {
 }
 
 void PlayerMiddleDamage::calc_() {
-    PlayerAction::calc_();
+    if (!getPlayer()->stillAliveImpl())
+        event::callPlayerGameOverDemo(getPlayer());
+    getPlayer()->mMoveSpeed.chase(0, getPlayer()->_1800);
+    checkASFinishedOrHoldEvent();
+    getPlayer()->actionCommon();
 }
 
 }  // namespace uking::action

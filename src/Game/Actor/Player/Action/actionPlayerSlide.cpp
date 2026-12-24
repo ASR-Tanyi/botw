@@ -29,4 +29,10 @@ void PlayerSlide::calc_() {
     PlayerAction::calc_();
 }
 
+bool PlayerSlide::isChangeable() const {
+    if (mIsChangeable)
+        return true;
+    return isPlayerActionButtonTrig(getPlayer()->mInputMaybe, 2);
+}
+
 }  // namespace uking::action

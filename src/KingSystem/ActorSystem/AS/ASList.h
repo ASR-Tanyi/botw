@@ -80,6 +80,8 @@ public:
     bool goLimpFromHeadShotMaybe(u32 a1, const sead::SafeString& a2, u32 a3);  // x_8
     void x_6(f32 value, s32 type, u32 slot);
     s64 x_2(u32 a1, int a2, bool m, u32 a4);
+    // 0x000000710115bc28
+    void sub_710115BC28(const sead::SafeString& animation, f32 a2);
     // 0x000000710115d2d4
     const sead::Vector3f& getAnimDrivenVelocityMaybe();
     // 0x000000710115d3b8

@@ -18,7 +18,12 @@ void PlayerSuperBlow::loadParams_() {
 }
 
 void PlayerSuperBlow::calc_() {
-    PlayerAction::calc_();
+    if (!(getPlayer()->_1844.value <= sead::Mathf::epsilon()))
+        getPlayer()->_1844.update();
+    else
+        setFinished();
+    getPlayer()->mMoveSpeed.chase(0, *mDecSpeed_s);
+    getPlayer()->actionCommon();
 }
 
 }  // namespace uking::action

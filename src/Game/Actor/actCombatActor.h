@@ -34,6 +34,7 @@ public:
     // FIXME: figure out the difference
     bool dropAllWeaponsAtPos(const sead::Vector3f& velocity, const sead::Vector3f& a2, bool a3,
                              bool a4, ksys::act::WeaponDropOption* option, bool a6);
+    void releaseWeapon(s32 idx);
     bool dropWatchmanEquipWeapons(const sead::Vector3f& velocity);
     void requestEquippedWeaponAction(s32 idx, const WeaponActionRequest& request);
     void setEquippedWeaponAttackRequest(s32 idx, const WeaponAttackRequest& request);

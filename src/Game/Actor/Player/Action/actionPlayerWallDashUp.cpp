@@ -9,7 +9,7 @@ void PlayerWallDashUp::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerWallDashUp::leave_() {
-    PlayerAction::leave_();
+    getPlayer()->_c44.reset(0x80000);
 }
 
 void PlayerWallDashUp::loadParams_() {

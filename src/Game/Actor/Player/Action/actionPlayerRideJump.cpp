@@ -19,7 +19,11 @@ void PlayerRideJump::loadParams_() {
 }
 
 void PlayerRideJump::calc_() {
-    PlayerAction::calc_();
+    applyJumpVelocity();
+    if (!(getPlayer()->_1844.value <= sead::Mathf::epsilon()))
+        getPlayer()->_1844.update();
+    else
+        setFinished();
 }
 
 }  // namespace uking::action

@@ -1,4 +1,6 @@
 #include "Game/Actor/Player/Action/actionPlayerLargeDamage.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -9,7 +11,8 @@ void PlayerLargeDamage::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void PlayerLargeDamage::leave_() {
-    PlayerAction::leave_();
+    if (auto* controller = getPlayer()->getCharacterController())
+        controller->changeFormMaybe(getPlayer()->_1cd4);
 }
 
 void PlayerLargeDamage::loadParams_() {
@@ -88,7 +91,16 @@ void PlayerLargeDamage::loadParams_() {
 }
 
 void PlayerLargeDamage::calc_() {
-    PlayerAction::calc_();
+    if (!getPlayer()->stillAliveImpl())
+        event::callPlayerGameOverDemo(getPlayer());
+
+    if (!(getPlayer()->_1844.value <= sead::Mathf::epsilon())) {
+        getPlayer()->_1844.update();
+    } else if (getPlayer()->getASList()->checkEvent(0x23, nullptr, 0, 0,
+                                                    &ksys::as::ASPlayer::checkHoldEvent, true)) {
+        setFinished();
+    }
+    getPlayer()->actionCommon();
 }
 
 }  // namespace uking::action

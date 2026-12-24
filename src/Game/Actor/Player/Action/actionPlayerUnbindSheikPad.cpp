@@ -12,4 +12,9 @@ bool PlayerUnbindSheikPad::init_(sead::Heap* heap) {
 
 void PlayerUnbindSheikPad::loadParams_() {}
 
+bool PlayerUnbindSheikPad::oneShot_() {
+    getPlayer()->_c44.reset(0x8000);
+    return true;
+}
+
 }  // namespace uking::action

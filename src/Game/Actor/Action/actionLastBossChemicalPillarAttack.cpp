@@ -16,9 +16,9 @@ void LastBossChemicalPillarAttack::enter_(ksys::act::ai::InlineParamPack* params
     _40 = 0;
     mCreateTimer.reset(*mCreateInterval_s);
     playAS("Chemical_Attack", true, 0, 0, -1.0f);
-    _48 = -1;
     _4c = false;
     _4e = false;
+    _48 = -1;
     mEndTimerMaybe.reset(300.0f);
 }
 

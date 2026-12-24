@@ -19,7 +19,17 @@ void PlayerUnequip::leave_() {
 }
 
 void PlayerUnequip::calc_() {
-    PlayerAction::calc_();
+    getPlayer()->stopMoving();
+    getPlayer()->actionCommon();
+    if (!getPlayer()->isPlayingWeaponOrItemEquipAS()) {
+        if (getPlayer()->_c40.isOn(0x80)) {
+            getPlayer()->_c40.reset(0x80);
+            getPlayer()->resetPartialAnimSlotBonesMaybe();
+        }
+        setFinished();
+    }
+    if (getPlayer()->isRidingHorse())
+        getPlayer()->sub_710086FAAC();
 }
 
 }  // namespace uking::action

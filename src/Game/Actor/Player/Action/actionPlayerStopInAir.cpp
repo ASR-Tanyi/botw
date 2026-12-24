@@ -1,4 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerStopInAir.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {
 
@@ -17,7 +18,11 @@ void PlayerStopInAir::loadParams_() {
 }
 
 void PlayerStopInAir::calc_() {
-    PlayerAction::calc_();
+    if (auto* controller = getPlayer()->getCharacterController())
+        controller->sub_7100F5F6FC(sead::Vector3f::zero);
+    if (getPlayer()->_c98.isOn(0x800000))
+        getPlayer()->_1810 = sead::Vector3f::zero;
+    setFinished();
 }
 
 }  // namespace uking::action
