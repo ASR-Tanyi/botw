@@ -3,6 +3,8 @@ target_sources(uking PRIVATE
     actDamageCallbacks.h
     actDamageInfoMgr.cpp
     actDamageInfoMgr.h
+    actEnemyNoticeLimitMgr.cpp
+    actEnemyNoticeLimitMgr.h
     actDamageManagerBase.cpp
     actDamageManagerBase.h
     actDamageMgr.cpp

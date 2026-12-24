@@ -101,6 +101,19 @@ protected:
     bool canSwiftAttack();
     void changeToSurpriseAttackChild();
 
+    /// @return whether the target was clinging to a wall recently.
+    static bool updateWallClingTimer(act::SimpleTimer* timer, bool is_clinging) {
+        if (is_clinging) {
+            timer->value = 15.0f;
+            return true;
+        }
+
+        timer->update();
+        if (timer->value < 0.0f)
+            timer->value = 0.0f;
+        return !(timer->value <= 0.0f);
+    }
+
     // static_param at offset 0x38
     const int* mSurpriseAttackPer_s{};
     // static_param at offset 0x40

@@ -20,8 +20,11 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool isAttackPermitted() const;
+
     // static_param at offset 0x38
     const bool* mIsIgnoreEnemyMgr_s{};
 };

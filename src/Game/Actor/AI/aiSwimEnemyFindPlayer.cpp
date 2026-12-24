@@ -162,19 +162,6 @@ bool SwimEnemyFindPlayer::tryChangeChildInThreaten() {
     return false;
 }
 
-/// @return whether the target was clinging to a wall recently.
-static bool updateWallClingTimer(act::SimpleTimer* timer, bool is_clinging) {
-    if (is_clinging) {
-        timer->value = 15.0f;
-        return true;
-    }
-
-    timer->update();
-    if (timer->value < 0.0f)
-        timer->value = 0.0f;
-    return !(timer->value <= 0.0f);
-}
-
 void SwimEnemyFindPlayer::calc_() {
     auto* child = getCurrentChild();
     if (isCurrentChild("対象見張り台")) {

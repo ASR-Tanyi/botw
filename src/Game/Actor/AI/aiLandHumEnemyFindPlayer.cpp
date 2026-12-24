@@ -1,8 +1,10 @@
 #include "Game/Actor/AI/aiLandHumEnemyFindPlayer.h"
 #include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/Damage/actDamageInfoMgr.h"
 #include "Game/Actor/Player/actPlayerBase.h"
 #include "Game/Actor/actActorUtil.h"
 #include "Game/Actor/actEnemy.h"
+#include "Game/Actor/actWeapon.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
@@ -22,9 +24,9 @@ LandHumEnemyFindPlayer::~LandHumEnemyFindPlayer() = default;
 void LandHumEnemyFindPlayer::enter_(ksys::act::ai::InlineParamPack* params) {
     _1e0 = false;
     if (mActor->get68f() || isEnemyTargetSwimming(mActor, *mNoBurnWaterDepth_s))
-        _1d8 = 1.0f;
+        mNoBurnTimer.value = 1.0f;
     else
-        _1d8 = 0.0f;
+        mNoBurnTimer.value = 0.0f;
     mIsWeaponBurning = isEquippedWeaponBurning(mActor, getWeaponIdx());
 
     if (findWeaponChemicalSource()) {
@@ -42,6 +44,7 @@ void LandHumEnemyFindPlayer::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void LandHumEnemyFindPlayer::leave_() {
     EnemyBaseFindPlayer::leave_();
+    act::DamageInfoMgr::instance()->getEnemyNoticeLimitMgr().releaseSlot(mActor);
 }
 
 void LandHumEnemyFindPlayer::getChemicalSourcePos(sead::Vector3f* pos) {
@@ -292,6 +295,173 @@ bool LandHumEnemyFindPlayer::canThrowWeapon() {
         }
     }
     return false;
+}
+
+// NON_MATCHING: a load is hoisted when checking the child, which changes the order of the branches
+void LandHumEnemyFindPlayer::calc_() {
+    const bool is_weapon_burning = isEquippedWeaponBurning(mActor, getWeaponIdx());
+    if (!is_weapon_burning && mIsWeaponBurning)
+        mNoBurnTimer.value = 60.0f;
+    mIsWeaponBurning = is_weapon_burning;
+
+    if (mNoBurnTimer.value >= 0.0f && !mActor->get68f() &&
+        !isEnemyTargetSwimming(mActor, *mNoBurnWaterDepth_s)) {
+        mNoBurnTimer.update();
+    }
+
+    auto* child = getCurrentChild();
+    if (isCurrentChild("対象見張り台")) {
+        if (child->isFinished() || child->isFailed()) {
+            if (isTargetLost()) {
+                setFailed();
+            } else if (canAttackTarget()) {
+                changeToBattle();
+            } else if (*mNearScaffoldDist_s <= 0.0f || getEnemyTargetStateMaybe(mActor) != 3) {
+                setFailed();
+            } else {
+                changeToNotice();
+            }
+        } else if (child->isChangeable()) {
+            updateChildTargetPos();
+            if (*mNearScaffoldDist_s <= 0.0f || getEnemyTargetStateMaybe(mActor) != 3) {
+                if (isTargetLost())
+                    setFailed();
+                else if (canAttackTarget())
+                    changeToBattle();
+                else
+                    changeToNotice();
+            }
+        }
+        return;
+    }
+
+    const bool is_clinging = isCurrentChild("対象壁つかまり");
+    const bool is_done = child->isFinished() || child->isFailed();
+    if (is_clinging) {
+        if (is_done) {
+            if (isTargetLost()) {
+                setFailed();
+            } else if (canAttackTarget()) {
+                changeToBattle();
+            } else if (updateWallClingTimer(&mWallClingTimer, isTargetPlayerClimbingInRange())) {
+                changeToNotice();
+            } else {
+                setFailed();
+            }
+        } else if (child->isChangeable()) {
+            updateChildTargetPos();
+            if (!updateWallClingTimer(&mWallClingTimer, isTargetPlayerClimbingInRange())) {
+                if (isTargetLost())
+                    setFailed();
+                else if (canAttackTarget())
+                    changeToBattle();
+                else
+                    changeToNotice();
+            }
+        }
+        return;
+    }
+
+    if (is_done && (isCurrentChild("危険回避") || isCurrentChild("武器投げ") ||
+                    isCurrentChild("ケミカル仲間招来") || isCurrentChild("武器ケミカル付与"))) {
+        if (child->isFailed() &&
+            (isCurrentChild("ケミカル仲間招来") || isCurrentChild("武器ケミカル付与"))) {
+            _1e0 = true;
+        }
+
+        if (isTargetLost())
+            setFailed();
+        else if (canAttackTarget())
+            changeToBattle();
+        else
+            changeToNotice();
+        act::DamageInfoMgr::instance()->getEnemyNoticeLimitMgr().releaseSlot(mActor);
+        return;
+    }
+
+    if ((child->isFinished() || child->isFailed()) && isCurrentChild("戦闘")) {
+        if (child->isFinished())
+            changeToBattle();
+        else if (!tryChangeChildInBattle())
+            setNoticeTimersAndChangeToNotice();
+        return;
+    }
+
+    if (child->isChangeable() && isCurrentChild("危険回避"))
+        return;
+
+    if (isCurrentChild("武器投げ")) {
+        child->setDynamicParam(getEnemyTargetPos(mActor), "TargetPos");
+        const sead::Vector3f attention_pos = getEnemyTargetAttentionPos(mActor);
+        setBoneControlLookAtPos(mActor, attention_pos);
+        return;
+    }
+
+    EnemyBaseFindPlayer::calc_();
+    if (getCurrentChild() != child || !child->isChangeable())
+        return;
+
+    if (isCurrentChild("戦闘") || isCurrentChild("威嚇")) {
+        if (changeToAvoidDangerChild())
+            return;
+        if (isTargetPlayerClimbingInRange()) {
+            changeToTargetWallCling();
+            return;
+        }
+    }
+
+    if (isCurrentChild("気づき") || isCurrentChild("戦闘")) {
+        if (findWeaponChemicalSource()) {
+            if (ksys::act::isEnemyProfile(&mChemicalSourceLink))
+                changeToChemicalCallAlly();
+            else
+                changeToWeaponChemicalAttach();
+        }
+    } else if (isCurrentChild("ケミカル仲間招来")) {
+        ksys::act::ActorLinkConstDataAccess accessor;
+        ksys::act::acquireActor(&mChemicalSourceLink, &accessor);
+        auto* weapon = getEquippedWeaponChecked(mActor, *mWeaponIdx_s);
+        if (weapon &&
+            (accessor.sub_7100D13654(-1) || accessor.sub_7100D12FCC(weapon->getChemicalStuff())) &&
+            mChemicalSourceLink.hasProc()) {
+            return;
+        }
+
+        if (findWeaponChemicalSource()) {
+            if (ksys::act::isEnemyProfile(&mChemicalSourceLink))
+                child->setDynamicParam(mChemicalSourceLink, "TargetActor");
+            else
+                changeToWeaponChemicalAttach();
+        } else {
+            changeToNotice();
+            act::DamageInfoMgr::instance()->getEnemyNoticeLimitMgr().releaseSlot(mActor);
+        }
+    } else if (isCurrentChild("武器ケミカル付与")) {
+        if (isLinkedActorBurningOrElectrified()) {
+            ksys::act::ActorLinkConstDataAccess accessor;
+            ksys::act::acquireActor(&mChemicalSourceLink, &accessor);
+            if (!accessor.checkFlagBit(0x1d) && !accessor.checkFlagBit(0x1e))
+                return;
+
+            if (findWeaponChemicalSource()) {
+                if (ksys::act::isEnemyProfile(&mChemicalSourceLink))
+                    changeToChemicalCallAlly();
+                else
+                    child->setDynamicParam(mChemicalSourceLink, "TargetActor");
+            } else {
+                changeToNotice();
+                act::DamageInfoMgr::instance()->getEnemyNoticeLimitMgr().releaseSlot(mActor);
+            }
+        } else if (findWeaponChemicalSource()) {
+            if (ksys::act::isEnemyProfile(&mChemicalSourceLink))
+                changeToChemicalCallAlly();
+            else
+                child->setDynamicParam(mChemicalSourceLink, "TargetActor");
+        } else {
+            changeToNotice();
+            act::DamageInfoMgr::instance()->getEnemyNoticeLimitMgr().releaseSlot(mActor);
+        }
+    }
 }
 
 // NON_MATCHING: the address of mThrowWeaponPer_s is computed too late

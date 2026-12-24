@@ -15,6 +15,7 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
     bool shouldEnd() override;
@@ -71,7 +72,7 @@ protected:
     const float* mClimbHmax_s{};
     ksys::act::BaseProcLink mDangerLink;
     ksys::act::BaseProcLink mChemicalSourceLink;
-    f32 _1d8 = 0.0f;
+    act::SimpleTimer mNoBurnTimer;
     act::SimpleTimer mWallClingTimer;
     bool _1e0 = false;
     bool mIsWeaponBurning = false;
