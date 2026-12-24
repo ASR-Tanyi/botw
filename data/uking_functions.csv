@@ -46413,7 +46413,7 @@ Address,Quality,Size,Name
 0x0000007100716408,O,000164,_ZN5uking3act18RefPosVibrateCheck6updateERKN4sead7Vector3IfEE
 0x00000071007164ac,U,000652,_ZN5uking3act18RefPosVibrateCheck16updateStuckTimerEfRKN4sead7Vector3IfEE
 0x0000007100716738,U,000660,_ZN5uking3act18RefPosVibrateCheck11pushHistoryEfRKN4sead7Vector3IfEE
-0x00000071007169cc,U,000076,uking::act::isRefPosHistoryWithinSize
+0x00000071007169cc,m,000076,_ZNK5uking3act18RefPosVibrateCheck19isHistoryWithinSizeEf
 0x0000007100716a18,U,000052,uking::act::PriestBossFanSearch::ctor
 0x0000007100716a4c,U,000004,uking::act::PriestBossFanSearch::dtor
 0x0000007100716a50,U,000036,uking::act::PriestBossFanSearch::dtorDelete
@@ -46551,9 +46551,9 @@ Address,Quality,Size,Name
 0x000000710071f154,U,000164,uking::act::ObjBoardWoodTriangleUserTag::onWaterContact
 0x000000710071f1f8,U,000288,uking::act::ObjBoardWoodTriangleUserTag::checkDerivedRuntimeTypeInfo
 0x000000710071f318,U,000092,uking::act::ObjBoardWoodTriangleUserTag::getRuntimeTypeInfo
-0x000000710071f374,U,000264,uking::act::updateRefVelRotVibrateCheckerMaybe
-0x000000710071f47c,U,000024,uking::act::resetVibrateChecker
-0x000000710071f494,U,000020,
+0x000000710071f374,O,000264,_ZN5uking3act21RefVelRotVibrateCheck6updateEPN4ksys3act5ActorE
+0x000000710071f47c,O,000024,_ZN5uking3act21RefVelRotVibrateCheck5resetEv
+0x000000710071f494,O,000020,_ZN5uking3act21RefVelRotVibrateCheck4initEfi
 0x000000710071f4a8,U,000564,uking::act::IsNearbyEatItemOrRemoteBombFilter::isMatch
 0x000000710071f6dc,U,000380,uking::act::initSandwormPartsVacuumHelpers
 0x000000710071f858,U,000088,uking::act::destroySandwormPartsVacuumHelpers

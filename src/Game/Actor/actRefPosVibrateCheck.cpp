@@ -10,4 +10,11 @@ void RefPosVibrateCheck::update(const sead::Vector3f& pos) {
     pushHistory(delta, pos);
 }
 
+// NON_MATCHING: the original has a single return block
+bool RefPosVibrateCheck::isHistoryWithinSize(f32 size) const {
+    return size > 0 && mIsFull &&
+           sead::Mathf::max(sead::Mathf::max(mBounds.getSizeX(), mBounds.getSizeY()),
+                            mBounds.getSizeZ()) < size;
+}
+
 }  // namespace uking::act

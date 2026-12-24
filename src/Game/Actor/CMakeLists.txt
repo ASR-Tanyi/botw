@@ -75,6 +75,8 @@ target_sources(uking PRIVATE
   actPlayerCreateUtils.h
   actRefPosVibrateCheck.cpp
   actRefPosVibrateCheck.h
+  actRefVelRotVibrateCheck.cpp
+  actRefVelRotVibrateCheck.h
   actRideInfo.h
   actRideable.h
   actSensorAttackHitList.cpp

@@ -29,7 +29,15 @@ public:
     bool acquire(sead::Heap* heap, void* variable_);
     void release();
 
+    bool isValid() const {
+        if (!mVariable)
+            return false;
+        auto* object = get();
+        return object && object->ref_count > 0;
+    }
+
     T* get() const { return sead::DynamicCast<T>(*mVariable); }
+    T* operator->() const { return get(); }
 
 private:
     AITreeVariableBase** mVariable = nullptr;

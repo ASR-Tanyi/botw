@@ -31,9 +31,12 @@ public:
 
     void update(const sead::Vector3f& pos);
 
+    bool isStuck(f32 size) const { return mTimer <= 0 || isHistoryWithinSize(size); }
+
 private:
     void updateStuckTimer(f32 delta, const sead::Vector3f& pos);
     void pushHistory(f32 delta, const sead::Vector3f& pos);
+    bool isHistoryWithinSize(f32 size) const;
 
     sead::SafeArray<sead::Vector3f, 10> mPositions;
     f32 mTimer = 10.0f;
