@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -14,8 +15,29 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    /// A timer that ignores the first update.
+    struct DelayTimer : act::RandomTimer {
+        void reset() {
+            RandomTimer::reset();
+            is_started = false;
+        }
+
+        void update() {
+            if (is_started)
+                RandomTimer::update();
+            else
+                is_started = true;
+        }
+
+        bool is_started = false;
+    };
+
+    bool isDemoActive() const;
+    bool isParticipatingInDemo() const;
+
     // static_param at offset 0x38
     const int* mDemoRetDelayMax_s{};
     // static_param at offset 0x40
@@ -26,10 +48,7 @@ protected:
     sead::SafeString mDemoFile_s{};
     // static_param at offset 0x60
     sead::SafeString mDemoEntryPoint_s{};
-    f32 mDemoRetDelayTimer = 0.0f;
-    s32 mDemoRetDelayTimerMin = 0;
-    s32 mDemoRetDelayTimerMax = 0;
-    bool _7c = false;
+    DelayTimer mDemoRetDelayTimer;
 };
 
 }  // namespace uking::ai

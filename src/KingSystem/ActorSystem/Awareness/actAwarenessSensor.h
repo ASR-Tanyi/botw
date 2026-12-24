@@ -46,7 +46,7 @@ class AwarenessSensor {
 public:
     // FIXME: figure out the names, the return types and the parameters
     virtual ~AwarenessSensor();
-    virtual bool m4(void* a1);
+    virtual bool m4(AwarenessSensorParamMaybe* param);
     virtual bool getParamMaybe(AwarenessSensorParamMaybe* param) const;
     virtual bool setParamMaybe(const AwarenessSensorParamMaybe& param);
     virtual void m7();

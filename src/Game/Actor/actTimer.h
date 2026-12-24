@@ -19,6 +19,7 @@ struct SimpleTimer {
     SimpleTimer& operator=(const SimpleTimer&) = default;
 
     void update(f32 rate = -1.0f) { ksys::Timer::update(&value, rate); }
+    bool hasEnded() const { return value <= 0; }
 
     f32 value{};
 };

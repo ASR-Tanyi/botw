@@ -38,6 +38,7 @@ public:
     ~RootAi() override;
 
     bool isChangeable() const override { return true; }
+    bool testFlag2(RootAiFlag2 flag) const { return _16e.isOnBit(int(flag)); }
     bool init_(sead::Heap* heap) override;
     void enter_(InlineParamPack* params) override;
     void leave_() override;

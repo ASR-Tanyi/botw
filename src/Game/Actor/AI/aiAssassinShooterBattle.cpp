@@ -75,7 +75,7 @@ inline bool AssassinShooterBattle::isTargetOnGround() {
 
 void AssassinShooterBattle::calc_() {
     auto* child = getCurrentChild();
-    mTiredTimer.resetOrUpdate(isTargetOnGround());
+    mTiredTimer.updateOrReset(!isTargetOnGround());
 
     auto* actor = mActor;
     if (!isEquippedWeaponFlag40Maybe(actor, *mWeaponIdx_s) &&

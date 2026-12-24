@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 #include "KingSystem/System/Timer.h"
 
@@ -47,9 +48,7 @@ protected:
     const float* mSpAttackServiceAngle_s{};
     // dynamic_param at offset 0xa8
     sead::Vector3f* mCentralPos_d{};
-    f32 mNoSpAttackMoveTimer = 0.0f;
-    s32 mNoSpAttackMoveTimerMin = 0;
-    s32 mNoSpAttackMoveTimerMax = 0;
+    act::RandomTimer mNoSpAttackMoveTimer;
     ksys::Timer mNoMoveTimer;
     ksys::Timer _c8;
     ksys::Timer mRepathTimer;

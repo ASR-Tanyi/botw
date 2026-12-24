@@ -156,6 +156,13 @@ inline bool isPosInConeAndUnobstructed(const sead::Vector3f& pos, const sead::Ma
                                       angle, min_distance, y_offset);
 }
 
+/// Checks whether the target of an enemy is too far away or behind something. This always returns
+/// false if the enemy can see its target.
+/// @param min_height Minimum height of the target, relative to the eyes of the enemy
+/// @param max_height Maximum height of the target, relative to the eyes of the enemy
+bool cannotSeeEnemyTarget(ksys::act::Actor* actor, f32 max_distance, f32 min_height,
+                          f32 max_height);
+
 // Ray casts. All output parameters are optional, and y_offset is added to both ends of the ray.
 // These return true if something was hit.
 bool rayCastGroundAlongDir(sead::Vector3f* hit_pos, const sead::Vector3f& from,

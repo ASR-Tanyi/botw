@@ -102,6 +102,18 @@ public:
     bool isMatch(ksys::act::AwarenessSourceBase* source) override;
 };
 
+/// Noise sources that an enemy should pay attention to.
+// TODO: implement
+class EnemyNoiseTargetFilter : public EnemyRaceTargetFilter {
+public:
+    using EnemyRaceTargetFilter::EnemyRaceTargetFilter;
+    // 0x00000071007456fc
+    bool isMatch(ksys::act::AwarenessSourceBase* source) override;
+
+private:
+    /* 0x38 */ const ksys::act::BaseProcLink* mTarget = nullptr;
+};
+
 class ExplosivesFilter : public ksys::act::AwarenessFilter {
 public:
     bool isMatch(ksys::act::AwarenessSourceBase* source) override;

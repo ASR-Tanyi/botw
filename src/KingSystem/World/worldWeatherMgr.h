@@ -33,6 +33,11 @@ public:
     WeatherType getWeather() const;
     WeatherType getWeather2() const { return mWeather2; }
 
+    /// Overrides the time until the next lightning strike.
+    void setLightningTimer(s32 time);
+    /// Returns the time until the next lightning strike, or 0 if there is no lightning.
+    s32 getLightningTimer() const;
+
     u8 _20[0x24 - 0x20];
     float _24;
 
@@ -47,7 +52,12 @@ public:
     u8 _284[0x318 - 0x284];
     float mTimeBlock;  // 0x318
     u32 mWeekDay;      // 0x31c
-    u8 _31c[0x398 - 0x320];
+    s32 mLightningState;     // 0x320
+    s32 mLightningTimer;     // 0x324
+    s32 mLightningTimerMax;  // 0x328
+    u8 _32c[0x391 - 0x32c];
+    bool mLightningEnabled;  // 0x391
+    u8 _392[0x398 - 0x392];
 };
 KSYS_CHECK_SIZE_NX150(WeatherMgr, 0x398);
 

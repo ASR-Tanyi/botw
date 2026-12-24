@@ -15,11 +15,15 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool isFinished() const override;
+    void calc_() override;
 
 protected:
+    void onSoundDetected() override;
+
     // static_param at offset 0x70
     const int* mTimer_s{};
-    f32 _78 = 0.0f;
+    act::SimpleTimer mActionTimer;
 };
 
 }  // namespace uking::ai

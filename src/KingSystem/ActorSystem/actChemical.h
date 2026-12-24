@@ -32,6 +32,7 @@ public:
     bool isBurntOutMaybe();
     void sub_7100D91098(bool on);
 
+    bool isLightningStrikeTarget() const;
     bool isOnFire() const { return _b8 & 4; }
     HeatSource* getHeatSource() const { return mHeatSource->source; }
     f32 getVoltage() const { return mVoltage; }
@@ -44,7 +45,11 @@ public:
 private:
     // TODO: chm::Object
     struct Object {
-        u8 _0[0x2d8];
+        u8 _0[0x198];
+        bool mLightningStrikeEnabled;
+        u8 _199[0x1b0 - 0x199];
+        Chemical* mLightningStrikeTarget;
+        u8 _1b8[0x2d8 - 0x1b8];
     };
     KSYS_CHECK_SIZE_NX150(Object, 0x2d8);
 

@@ -24,4 +24,6 @@ target_sources(uking PRIVATE
   evtResourceFlowchart.h
   evtResourceTimeline.cpp
   evtResourceTimeline.h
+  evtUtil.cpp
+  evtUtil.h
 )

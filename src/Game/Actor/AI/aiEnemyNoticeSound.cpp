@@ -62,8 +62,9 @@ void EnemyNoticeSound::changeToActionChild() {
 
 void EnemyNoticeSound::updateLookAt() {
     if (isCurrentChild("気づき")) {
-        const sead::Vector3f pos = *mTargetPos_d;
-        setBoneControlLookAtPosWithOffset(mActor, pos);
+        sead::Vector3f target_pos;
+        target_pos.set(*mTargetPos_d);
+        setBoneControlLookAtPosWithOffset(mActor, target_pos);
     } else {
         clearBoneControlLookAt(mActor);
     }

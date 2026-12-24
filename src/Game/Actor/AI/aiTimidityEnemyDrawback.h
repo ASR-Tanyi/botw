@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -28,9 +29,7 @@ protected:
     const float* mLostVMax_s{};
     // dynamic_param at offset 0x60
     sead::Vector3f* mTargetPos_d{};
-    f32 mTimer = 0.0f;
-    s32 mTimerMin = 0;
-    s32 mTimerMax = 0;
+    act::RandomTimer mTimer;
     bool _74 = false;
 };
 

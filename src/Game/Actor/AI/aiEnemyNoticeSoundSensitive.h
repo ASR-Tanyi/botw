@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/AI/aiEnemyNoticeSoundWithUI.h"
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -15,11 +16,13 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
-    f32 mTimer = 0.0f;
-    s32 mTimerMin = 0;
-    s32 mTimerMax = 0;
+    virtual void onSoundDetected();
+    bool isSilent() const;
+
+    act::RandomTimer mTimer;
 };
 
 }  // namespace uking::ai

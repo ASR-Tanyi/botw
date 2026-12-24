@@ -1,6 +1,7 @@
 #pragma once
 
 #include <math/seadVector.h>
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 
@@ -43,9 +44,7 @@ protected:
     const float* mUnReachableToRepathDist_s{};
     // static_param at offset 0x98
     const float* mTooFarPathDist_s{};
-    f32 mLostTimer = 0.0f;
-    s32 mLostTimerMin = 0;
-    s32 mLostTimerMax = 0;
+    act::RandomTimer mLostTimer;
     sead::Vector3f mNoisePos;
     s32 _b8 = 0;
     sead::Vector3f mUnreachablePos;

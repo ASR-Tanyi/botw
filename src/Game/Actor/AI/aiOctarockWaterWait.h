@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -34,12 +35,8 @@ protected:
     // aitree_variable at offset 0x68
     void* mOctarockFormChangeUnit_a{};
     f32 mNoRiseTimer = 0.0f;
-    f32 mRiseDelayTimer = 0.0f;
-    s32 mRiseDelayTimerMin = 0;
-    s32 mRiseDelayTimerMax = 0;
-    f32 mFinishFloatDelayTimer = 0.0f;
-    s32 mFinishFloatDelayTimerMin = 0;
-    s32 mFinishFloatDelayTimerMax = 0;
+    act::RandomTimer mRiseDelayTimer;
+    act::RandomTimer mFinishFloatDelayTimer;
     f32 _8c = -1.0f;
 };
 

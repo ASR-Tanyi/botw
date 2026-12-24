@@ -31,6 +31,13 @@ public:
     act::BaseProcLink* getBaseProcLinkFromActiveEvent(const sead::SafeString& actor_name,
                                                       const sead::SafeString& unique_name);
 
+    /// Returns the link that is used for an actor in an event, or the link of the active event.
+    // 0x0000007100db12d8
+    act::BaseProcLink* getBaseProcLinkForActorOrActiveLink(act::Actor* actor);
+    /// @param entry_point Ignored if it is empty.
+    // 0x0000007100db2910
+    bool isActiveEvent(const sead::SafeString& name, const sead::SafeString& entry_point) const;
+
     sead::Heap* getEventHeap() const { return mEventHeap; }
 
     bool callEvent(const Metadata& metadata, act::Actor* actor = nullptr, void* x = nullptr);

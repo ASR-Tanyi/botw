@@ -1,6 +1,7 @@
 #pragma once
 
 #include <math/seadVector.h>
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 
@@ -35,9 +36,7 @@ protected:
     ksys::act::BaseProcLink mPrevSourceActor;
     sead::Vector3f mPrevSourcePos;
     bool _9c = false;
-    f32 mWaitTimer = 0.0f;
-    s32 mWaitTimerMin = 0;
-    s32 mWaitTimerMax = 0;
+    act::RandomTimer mWaitTimer;
 };
 
 }  // namespace uking::ai

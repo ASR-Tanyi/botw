@@ -1,6 +1,7 @@
 #pragma once
 
 #include <math/seadVector.h>
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -37,9 +38,7 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     sead::Vector3f mStartPos;
     sead::Vector3f mDestPos;
-    f32 mCliffFailTimer = 0.0f;
-    s32 mCliffFailTimerMin = 0;
-    s32 mCliffFailTimerMax = 0;
+    act::RandomTimer mCliffFailTimer;
 };
 
 }  // namespace uking::ai

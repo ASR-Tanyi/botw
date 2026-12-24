@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -18,6 +19,10 @@ public:
 
 protected:
     virtual void addChildParams(ksys::act::ai::InlineParamPack* params) {}
+    void changeToStandby();
+    void changeToHoming();
+    f32 calcOffsetY() const;
+    bool isCloseToTarget() const;
 
     // static_param at offset 0x38
     const int* mImmidiateLightningTime_s{};
@@ -36,9 +41,7 @@ protected:
     // dynamic_param at offset 0x70
     sead::Vector3f* mCenterPos_d{};
     f32 mCycleTimer = 0.0f;
-    f32 mDelayTimer = 0.0f;
-    s32 mDelayTimerMin = 0;
-    s32 mDelayTimerMax = 0;
+    act::RandomTimer mDelayTimer;
     bool _88 = false;
 };
 

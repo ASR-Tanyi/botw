@@ -40,4 +40,20 @@ WeatherType WeatherMgr::rollNewWeather(Climate climate) {
 WeatherType WeatherMgr::getWeather() const {
     return mWeather;
 }
+
+void WeatherMgr::setLightningTimer(s32 time) {
+    if (mLightningEnabled && mLightningState == 3) {
+        mLightningTimerMax = time;
+        mLightningTimer = time;
+    }
+}
+
+s32 WeatherMgr::getLightningTimer() const {
+    if (!mLightningEnabled)
+        return 0;
+    if (mLightningState == 3)
+        return mLightningTimer;
+    return 0;
+}
+
 }  // namespace ksys::world

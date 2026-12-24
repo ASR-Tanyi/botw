@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -14,8 +15,13 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool isBlockedAwayFromTarget() const;
+    void changeToKeepDistance();
+    void changeToTurn();
+
     // static_param at offset 0x38
     const int* mForceEndTime_s{};
     // static_param at offset 0x40
@@ -24,9 +30,7 @@ protected:
     const float* mBackCliffCheckLength_s{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mTargetPos_d{};
-    f32 mForceEndTimer = 0.0f;
-    s32 mForceEndTimerMin = 0;
-    s32 mForceEndTimerMax = 0;
+    act::RandomTimer mForceEndTimer;
 };
 
 }  // namespace uking::ai

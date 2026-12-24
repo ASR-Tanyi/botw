@@ -13,10 +13,26 @@ bool EnemyNoticeSoundSensitiveTimer::init_(sead::Heap* heap) {
 
 void EnemyNoticeSoundSensitiveTimer::enter_(ksys::act::ai::InlineParamPack* params) {
     EnemyNoticeSoundSensitive::enter_(params);
+    mActionTimer.value = *mTimer_s;
 }
 
 void EnemyNoticeSoundSensitiveTimer::leave_() {
     EnemyNoticeSoundSensitive::leave_();
+}
+
+void EnemyNoticeSoundSensitiveTimer::calc_() {
+    EnemyNoticeSoundSensitive::calc_();
+    if (isCurrentChild("行動"))
+        mActionTimer.update();
+}
+
+bool EnemyNoticeSoundSensitiveTimer::isFinished() const {
+    return EnemyNoticeSoundSensitive::isFinished() ||
+           (getCurrentChild()->isChangeable() && mActionTimer.hasEnded());
+}
+
+void EnemyNoticeSoundSensitiveTimer::onSoundDetected() {
+    mActionTimer.value = *mTimer_s;
 }
 
 void EnemyNoticeSoundSensitiveTimer::loadParams_() {

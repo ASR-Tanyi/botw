@@ -24,4 +24,11 @@ public:
 };
 KSYS_CHECK_SIZE_NX150(AwarenessHearingParamMaybe, 0x20);
 
+class AwarenessWorryParamMaybe : public AwarenessSensorParamMaybe {
+    SEAD_RTTI_OVERRIDE(AwarenessWorryParamMaybe, AwarenessSensorParamMaybe)
+public:
+    f32 range = 0.0f;
+};
+KSYS_CHECK_SIZE_NX150(AwarenessWorryParamMaybe, 0x10);
+
 }  // namespace ksys::act

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -14,9 +15,15 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool isChangeable() const override;
+    void calc_() override;
 
 protected:
     void changeToNoticeChild();
+    void changeToApproach();
+    bool isTargetFarAndHidden();
+    bool isInCameraView() const;
+    bool isTargetLost() const;
 
     // static_param at offset 0x38
     const int* mWeaponIdx_s{};
@@ -30,12 +37,8 @@ protected:
     const float* mLostDistOffset_s{};
     // static_param at offset 0x60
     const float* mNoticeDelayTime_s{};
-    f32 mLostTimer = 0.0f;
-    s32 mLostTimerMin = 0;
-    s32 mLostTimerMax = 0;
-    f32 mNoticeDelayTimer = 0.0f;
-    s32 mNoticeDelayTimerMin = 0;
-    s32 mNoticeDelayTimerMax = 0;
+    act::RandomTimer mLostTimer;
+    act::RandomTimer mNoticeDelayTimer;
 };
 
 }  // namespace uking::ai

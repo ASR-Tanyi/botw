@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -14,8 +15,19 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    virtual bool onEscapeDestNotFound();
+    virtual void finishWithResult(bool success);
+    virtual void calcEscapeDir(sead::Vector3f* dir);
+    virtual void updateEscapeTargetPos();
+    virtual void rotateEscapeDir(sead::Vector3f* dir, s32 idx);
+    virtual bool isEscapeDirReachable(const sead::Vector3f& dir);
+    void changeToBackwardMove();
+    bool isFarFromTargetPosXZ() const;
+    bool calcEscapeDestPos(sead::Vector3f* pos);
+
     // static_param at offset 0x38
     const int* mKeepTime_s{};
     // static_param at offset 0x40
@@ -24,9 +36,7 @@ protected:
     const float* mSpaceDist_s{};
     // dynamic_param at offset 0x50
     sead::Vector3f* mTargetPos_d{};
-    f32 mKeepTimer = 0.0f;
-    s32 mKeepTimerMin = 0;
-    s32 mKeepTimerMax = 0;
+    act::RandomTimer mKeepTimer;
 };
 
 }  // namespace uking::ai

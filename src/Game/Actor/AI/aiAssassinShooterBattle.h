@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Game/Actor/actRandomTimer.h"
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {

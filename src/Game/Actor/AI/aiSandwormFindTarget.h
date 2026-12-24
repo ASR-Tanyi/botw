@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -14,8 +15,16 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    void changeToMove();
+    void changeToThreaten();
+    void changeToBattle();
+    bool isTargetInAttackRange(ksys::act::Actor* actor) const;
+    bool isTargetLost() const;
+    bool isTargetReachable() const;
+
     // static_param at offset 0x38
     const int* mLostTimer_s{};
     // static_param at offset 0x40
@@ -26,9 +35,7 @@ protected:
     const float* mLostRange_s{};
     // static_param at offset 0x58
     const float* mAttackRange_s{};
-    f32 mLostTimer = 0.0f;
-    s32 mLostTimerMin = 0;
-    s32 mLostTimerMax = 0;
+    act::RandomTimer mLostTimer;
 };
 
 }  // namespace uking::ai

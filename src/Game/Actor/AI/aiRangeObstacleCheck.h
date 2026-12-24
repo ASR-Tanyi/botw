@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -21,8 +22,13 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool isTargetOutOfRange() const;
+    void changeToInRange();
+    void changeToOutOfRange();
+
     // static_param at offset 0x38
     const int* mWeaponIdx_s{};
     // static_param at offset 0x40
@@ -33,9 +39,7 @@ protected:
     const float* mHeightMax_s{};
     // dynamic_param at offset 0x58
     sead::Vector3f* mTargetPos_d{};
-    f32 mTimer = 0.0f;
-    s32 mTimerMin = 0;
-    s32 mTimerMax = 0;
+    act::RandomTimer mTimer;
 };
 
 }  // namespace uking::ai

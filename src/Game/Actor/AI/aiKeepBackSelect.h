@@ -1,6 +1,7 @@
 #pragma once
 
 #include <gsys/gsysModelAccessKey.h>
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -15,8 +16,11 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool isTargetOutsideFrontCone();
+
     // static_param at offset 0x38
     const int* mKeepTime_s{};
     // static_param at offset 0x40
@@ -30,9 +34,7 @@ protected:
     // static_param at offset 0x68
     const sead::Vector3f* mLocalOffset_s{};
     gsys::BoneAccessKeyEx mBoneKey;
-    f32 mKeepTimer = 0.0f;
-    s32 mKeepTimerMin = 0;
-    s32 mKeepTimerMax = 0;
+    act::RandomTimer mKeepTimer;
 };
 
 }  // namespace uking::ai

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 #include "KingSystem/System/Timer.h"
 
@@ -46,9 +47,7 @@ protected:
     const float* mTurnCheckDist_s{};
     // static_param at offset 0xb0
     const float* mTurnCheckHeight_s{};
-    f32 mSpAttackServiceTimer = 0.0f;
-    s32 mSpAttackServiceTimerMin = 0;
-    s32 mSpAttackServiceTimerMax = 0;
+    act::RandomTimer mSpAttackServiceTimer;
     ksys::Timer _c4;
     ksys::Timer _d0;
     bool _dc = false;

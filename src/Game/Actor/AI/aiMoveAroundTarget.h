@@ -1,6 +1,7 @@
 #pragma once
 
 #include <math/seadVector.h>
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 #include "KingSystem/System/Timer.h"
 
@@ -16,8 +17,15 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool isChangeable() const override;
+    void calc_() override;
 
 protected:
+    void changeToCirclingMove();
+    sead::Vector3f calcNextCirclingTargetPos();
+    sead::Vector3f calcCirclingPos(f32 angle, const sead::Vector3f& pos,
+                                   const sead::Vector3f& target_pos);
+
     // static_param at offset 0x38
     const int* mTurnTimeBase_s{};
     // static_param at offset 0x40
@@ -32,12 +40,8 @@ protected:
     sead::Vector3f* mTargetPos_d{};
     ksys::Timer _68;
     sead::Vector3f mMovePos;
-    f32 mRange = 0.0f;
-    f32 _84 = 0.0f;
-    f32 mChangeRangeRate = 0.0f;
-    f32 mTurnTimer = 0.0f;
-    s32 mTurnTimerMin = 0;
-    s32 mTurnTimerMax = 0;
+    ksys::Timer mRange{0, 0, 0};
+    act::RandomTimer mTurnTimer;
 };
 
 }  // namespace uking::ai

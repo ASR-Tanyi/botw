@@ -2,6 +2,8 @@
 
 #include <basis/seadTypes.h>
 #include <container/seadSafeArray.h>
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include <prim/seadTypedBitFlag.h>
 #include "KingSystem/ActorSystem/Awareness/actAwarenessSensor.h"
 #include "KingSystem/Utils/Types.h"
@@ -44,6 +46,11 @@ public:
     void removeFilter(AwarenessFilter* filter);
 
     AwarenessSensor* getSensor(AwarenessSensorType type) const { return mSensors[s32(type)]; }
+    /// Finds the next source that has been detected by a sensor.
+    DetectedAwarenessSource* findNext(AwarenessSensorType type, AwarenessFilter* filter) const {
+        auto* sensor = getSensor(type);
+        return sensor ? sensor->getSources().findNext(filter) : nullptr;
+    }
     /// @return the sources that have been detected by any sensor.
     const DetectedAwarenessSources& getSources() const { return mSources; }
 
@@ -51,13 +58,15 @@ public:
     void setFlag(Flag flag) { mFlags.set(flag); }
     void resetFlag(Flag flag) { mFlags.reset(flag); }
 
+    const sead::Matrix34f& getEyeMtxMaybe() const { return mEyeMtxMaybe; }
     const sead::Vector3f& getEyePosMaybe() const { return mEyePosMaybe; }
 
 private:
     void updateMaxRangeMaybe();
 
     /* 0x008 */ DetectedAwarenessSources mSources;
-    /* 0x028 */ u8 _28[0x260 - 0x28];
+    /* 0x028 */ u8 _28[0x230 - 0x28];
+    /* 0x230 */ sead::Matrix34f mEyeMtxMaybe;
     /* 0x260 */ sead::SafeArray<AwarenessSensor*, 4> mSensors;
     /* 0x280 */ u8 _280[0x2c8 - 0x280];
     /* 0x2c8 */ sead::Vector3f mEyePosMaybe;

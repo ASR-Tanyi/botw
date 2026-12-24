@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -42,12 +43,8 @@ protected:
     const float* mAttackTargetSpeed_s{};
     // static_param at offset 0x98
     const float* mReChaseDist_s{};
-    f32 mLostTimer = 0.0f;
-    s32 mLostTimerMin = 0;
-    s32 mLostTimerMax = 0;
-    f32 mChaseTimer = 0.0f;
-    s32 mChaseTimerMin = 0;
-    s32 mChaseTimerMax = 0;
+    act::RandomTimer mLostTimer;
+    act::RandomTimer mChaseTimer;
 };
 
 }  // namespace uking::ai

@@ -6,9 +6,11 @@
 #include "Game/Actor/Player/actPlayerBase.h"
 #include "Game/Actor/Player/actPlayerInfo.h"
 #include "Game/Actor/Query/queryCheckDeadlyQuestEscapeTiming.h"
+#include "Game/Actor/actAwarenessFilters.h"
 #include "Game/Actor/actEnemy.h"
 #include "Game/Actor/actWeapon.h"
 #include "Game/gameRayCastUtil.h"
+#include "KingSystem/ActorSystem/Awareness/actAwarenessInstance.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
@@ -1184,6 +1186,29 @@ bool isPlayerInActorFrontConeAndUnobstructed(ksys::act::Actor* actor, f32 min_he
     player.getActorMtx().getTranslation(pos);
     return isPosInActorFrontConeAndUnobstructed(actor, pos, min_height, max_height, max_distance,
                                                 angle, y_offset);
+}
+
+bool cannotSeeEnemyTarget(ksys::act::Actor* actor, f32 max_distance, f32 min_height,
+                          f32 max_height) {
+    sead::Vector3f dir;
+    sead::Vector3f pos;
+    if (auto* awareness = actor->getAwareness()) {
+        auto* link = ai::getEnemyTargetLink(actor);
+        if (!link)
+            return true;
+
+        SameActorFilter filter(*link);
+        if (awareness->findNext(ksys::act::AwarenessSensorType::Sight, &filter))
+            return false;
+        awareness->getEyeMtxMaybe().getBase(dir, 2);
+        pos = awareness->getEyePosMaybe();
+    } else {
+        actor->getMtx().getBase(dir, 2);
+        actor->getMtx().getTranslation(pos);
+    }
+    return !isPosInConeAndUnobstructed(ai::getEnemyTargetAttentionPos(actor), pos, dir,
+                                       max_distance, min_height, max_height, sead::Mathf::pi(),
+                                       sead::Mathf::maxNumber(), 0);
 }
 
 const s32& getItemBuyingPrice(const ksys::act::ActorLinkConstDataAccess& accessor) {

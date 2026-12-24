@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/AI/aiNavMove.h"
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/System/Timer.h"
@@ -31,9 +32,7 @@ protected:
     bool* mIsNotice_d{};
     ksys::Timer mRepathTimer{0, 0};
     ksys::act::BaseProcLink mBait;
-    f32 mAngerTimer = 0.0f;
-    s32 mAngerTimerMin = 0;
-    s32 mAngerTimerMax = 0;
+    act::RandomTimer mAngerTimer;
     f32 mLookAngleX = 0.0f;
     f32 mLookAngleY = 0.0f;
 };
