@@ -2,6 +2,7 @@
 
 #include <basis/seadTypes.h>
 #include <limits>
+#include <math/seadMatrix.h>
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
 #include <prim/seadEnum.h>
@@ -9,13 +10,13 @@
 #include <prim/seadScopedLock.h>
 #include <thread/seadAtomic.h>
 #include <thread/seadCriticalSection.h>
+#include "KingSystem/Physics/NavMesh/physHavokAI.h"
 #include "KingSystem/Physics/NavMesh/physNavMeshCost.h"
 #include "KingSystem/Physics/NavMesh/physNavMeshFace.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::phys {
 
-class HavokAI;
 class NavMeshCharacter;
 
 /// Decides which parts of the nav mesh an actor can use.
@@ -53,6 +54,10 @@ public:
     bool sub_7100F76168(f32 distance, bool a2, sead::Vector3f* out);
     bool sub_7100F761C8(const sead::Vector3f& pos, f32 distance, bool a3, sead::Vector3f* out);
 
+    bool checkLineOfSight(const NavMeshLineOfSightQuery& query, NavMeshLineOfSightResult* result) {
+        return getHavokAI()->checkLineOfSight(this, query, result);
+    }
+
     /// Moves without following a path.
     void sub_7100F76260(const sead::Vector3f& velocity);
     void sub_7100F76314();
@@ -88,6 +93,17 @@ public:
     PathStatus get296() {
         auto lock = sead::makeScopedLock(mCS);
         return PathStatus(_296);
+    }
+
+    /// @return the position on the nav mesh plus the rotated offset.
+    sead::Vector3f getPosition() {
+        auto lock = sead::makeScopedLock(mCS);
+        if (_284.x == 0 && _284.y == 0 && _284.z == 0)
+            return mPosition;
+        sead::Matrix33f mtx{_278.z, 0, _278.x, 0, 1, 0, -_278.x, 0, _278.z};
+        sead::Vector3f offset;
+        offset.setMul(mtx, _284);
+        return mPosition + offset;
     }
 
     f32 getRemainingDistance() {
@@ -142,7 +158,7 @@ private:
         sead::BitFlag16 avoidance_flags;
     };
 
-    HavokAI* getHavokAI() const;
+    HavokAI* getHavokAI() const { return mHavokAI ? mHavokAI : HavokAI::instance(); }
 
     void setFlags(u32 flags) {
         sead::detail::atomicReadModifyWrite(&mFlags, [=](u32 x) { return x | flags; });

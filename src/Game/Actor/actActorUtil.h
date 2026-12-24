@@ -164,6 +164,46 @@ bool rayCastGround(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_o
 bool requestRayCastGround(ksys::phys::RayCastForRequest* ray_cast, const sead::Vector3f& from,
                           const sead::Vector3f& to, ksys::phys::RayCast::NormalCheckingMode mode);
 
+/// @param tolerance Maximum horizontal distance between the start on the nav mesh and `to`.
+/// @param start_pos [out] Optional. The start position on the nav mesh.
+bool checkNavMeshLineOfSight(const sead::Vector3f& from, const sead::Vector3f& to,
+                             sead::Vector3f* start_pos, f32 tolerance, f32 height_tolerance);
+/// Checks whether it is possible to move along the nav mesh from a position in a direction.
+/// @param from The position of the actor is used if this is NaN.
+/// @param start_pos [out] Optional. The start position on the nav mesh.
+/// @param hit_pos [out] Optional. The last position that can be reached.
+/// @param tolerance Positions that are closer to the end than this distance count as the end.
+// 0x000000710072edfc
+bool checkNavMeshLineOfSightAlongDir(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                     const sead::Vector3f& dir, sead::Vector3f* start_pos,
+                                     sead::Vector3f* hit_pos, f32 distance, s32 a10, f32 tolerance,
+                                     f32 a8, f32 radius, bool a11);
+bool checkNavMeshLineOfSightAlongDir(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                     const sead::Vector3f& dir, sead::Vector3f* hit_pos,
+                                     f32 distance, f32 tolerance, f32 a7, f32 radius, s32 a9);
+bool checkNavMeshLineOfSightAlongDir(ksys::act::Actor* actor, const sead::Vector3f& dir,
+                                     sead::Vector3f* hit_pos, f32 distance, f32 tolerance, f32 a6,
+                                     f32 radius, s32 a8);
+/// @param start_distance The start position is moved by this distance. The radius of the actor is
+/// used if this is negative.
+bool checkNavMeshLineOfSightAlongDir(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                     const sead::Vector3f& dir, sead::Vector3f* hit_pos,
+                                     f32 distance, f32 tolerance, f32 a7, f32 start_distance);
+// These check the direction from one position to another.
+bool checkNavMeshLineOfSightInDir(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                  const sead::Vector3f& to, sead::Vector3f* hit_pos, f32 tolerance,
+                                  f32 a6, s32 a7);
+/// Starts from the position of the actor.
+bool checkNavMeshLineOfSightInDir(ksys::act::Actor* actor, const sead::Vector3f& to,
+                                  sead::Vector3f* hit_pos, f32 tolerance, f32 a5, s32 a6);
+/// @param extra_tolerance Added to the radius of the actor.
+bool checkNavMeshLineOfSightInDirForActor(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                          const sead::Vector3f& to, sead::Vector3f* hit_pos,
+                                          f32 extra_tolerance, f32 a6, s32 a7);
+/// Checks whether something on the nav mesh prevents the actor from moving in a direction.
+bool isNavMeshPathBlocked(ksys::act::Actor* actor, const sead::Vector3f& dir, f32 distance,
+                          sead::Vector3f* start_pos, bool a5, bool* a6);
+
 /// Checks whether there is a direct way along the nav mesh from one position to another.
 /// @param from The position of the actor is used if this is NaN.
 /// @param radius The radius of the actor is used if this is negative.
@@ -171,7 +211,7 @@ bool requestRayCastGround(ksys::phys::RayCastForRequest* ray_cast, const sead::V
 // 0x000000710072f28c
 bool checkNavMeshLineOfSight(ksys::act::Actor* actor, const sead::Vector3f& from,
                              const sead::Vector3f& to, sead::Vector3f* a7, sead::Vector3f* hit_pos,
-                             f32 radius, f32 a5, f32 a6, s32 a9, bool a10);
+                             f32 radius, f32 a5, s32 a9, bool a10, f32 a6);
 bool checkNavMeshLineOfSight(ksys::act::Actor* actor, const sead::Vector3f& from,
                              const sead::Vector3f& to, sead::Vector3f* hit_pos);
 bool checkNavMeshLineOfSight(ksys::act::Actor* actor, const sead::Vector3f& from,

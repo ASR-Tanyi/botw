@@ -5,10 +5,6 @@ namespace ksys::phys {
 
 sead::Atomic<u32> NavMeshCharacter::sNextRequestId;
 
-inline HavokAI* NavMeshCharacter::getHavokAI() const {
-    return mHavokAI ? mHavokAI : HavokAI::instance();
-}
-
 void NavMeshCharacter::cancelQuery() {
     if (!mQuery)
         return;

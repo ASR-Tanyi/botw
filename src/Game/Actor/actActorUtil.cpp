@@ -218,8 +218,8 @@ static sead::Vector3f getNaNVector() {
 
 bool checkNavMeshLineOfSightTo(ksys::act::Actor* actor, const sead::Vector3f& to,
                                sead::Vector3f* hit_pos, f32 radius, s32 a5) {
-    return checkNavMeshLineOfSight(actor, getNaNVector(), to, nullptr, hit_pos, radius, -1.0f,
-                                   -1.0f, a5, true);
+    return checkNavMeshLineOfSight(actor, getNaNVector(), to, nullptr, hit_pos, radius, -1.0f, a5,
+                                   true, -1.0f);
 }
 
 void removeMtx34Scale(sead::Matrix34f* out, const sead::Matrix34f& mtx) {
@@ -582,14 +582,14 @@ bool isPosInConeAndReachable(ksys::act::Actor* actor, const sead::Vector3f& pos,
     return actor &&
            isPosInMtxFrontConeAndUnobstructed(pos, mtx, max_distance, min_height, max_height, angle,
                                               min_distance, y_offset) &&
-           checkNavMeshLineOfSight(actor, getNaNVector(), pos, nullptr, nullptr, -1.0f, -1.0f,
-                                   -1.0f, -1, true);
+           checkNavMeshLineOfSight(actor, getNaNVector(), pos, nullptr, nullptr, -1.0f, -1.0f, -1,
+                                   true, -1.0f);
 }
 
 bool checkNavMeshLineOfSightTo(ksys::act::Actor* actor, const sead::Vector3f& to,
                                sead::Vector3f* hit_pos, s32 a4) {
-    return checkNavMeshLineOfSight(actor, getNaNVector(), to, nullptr, hit_pos, -1.0f, -1.0f, -1.0f,
-                                   a4, true);
+    return checkNavMeshLineOfSight(actor, getNaNVector(), to, nullptr, hit_pos, -1.0f, -1.0f, a4,
+                                   true, -1.0f);
 }
 
 bool isEnemyFightingMaybe(ksys::act::Actor* actor, bool a2) {
@@ -816,23 +816,190 @@ bool requestRayCastGround(ksys::phys::RayCastForRequest* ray_cast, const sead::V
     return true;
 }
 
+// NON_MATCHING: regalloc and block order (the result is copied like in the function below)
+bool checkNavMeshLineOfSight(const sead::Vector3f& from, const sead::Vector3f& to,
+                             sead::Vector3f* start_pos, f32 tolerance, f32 height_tolerance) {
+    ksys::phys::NavMeshLineOfSightResult result;
+    auto* havok_ai = ksys::phys::HavokAI::instance();
+    if (!havok_ai)
+        return false;
+
+    const bool reached = havok_ai->checkLineOfSight(from, to, &result, height_tolerance);
+    sead::Vector3f actual_start;
+    actual_start = result.start_pos.isNan() ? from : result.start_pos;
+    if (start_pos)
+        *start_pos = actual_start;
+    if (reached)
+        return true;
+
+    const sead::Vector2f diff{to.x - result.start_pos.x, to.z - result.start_pos.z};
+    return diff.length() <= tolerance && sead::Mathf::abs(to.y - actual_start.y) < height_tolerance;
+}
+
+// NON_MATCHING: one instruction is scheduled differently
+bool checkNavMeshLineOfSightAlongDir(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                     const sead::Vector3f& dir, sead::Vector3f* start_pos,
+                                     sead::Vector3f* hit_pos, f32 distance, s32 a10, f32 tolerance,
+                                     f32 a8, f32 radius, bool a11) {
+    const bool has_no_dir = dir == sead::Vector3f(0, 0, 0);
+    const bool can_move = distance <= tolerance ? false : !has_no_dir;
+    if (!can_move) {
+        if (start_pos)
+            start_pos->set(0, 0, 0);
+        if (hit_pos) {
+            if (from.isNan())
+                actor->getMtx().getTranslation(*hit_pos);
+            else
+                hit_pos->set(from);
+        }
+        return true;
+    }
+
+    auto* character = actor->getNavMeshCharacter();
+    if (!character) {
+        if (start_pos)
+            start_pos->set(0, 0, 0);
+        if (hit_pos) {
+            if (from.isNan())
+                actor->getMtx().getTranslation(*hit_pos);
+            else
+                hit_pos->set(from);
+        }
+        return false;
+    }
+
+    ksys::phys::NavMeshLineOfSightResult result;
+    ksys::phys::NavMeshLineOfSightQuery query;
+    query.start = from;
+    query._30 = a10;
+    if (tolerance > 0)
+        query.max_start_distance = tolerance;
+    if (radius >= 0)
+        query.radius = radius;
+
+    sead::Vector3f start = from;
+    if (start.isNan())
+        actor->getMtx().getTranslation(start);
+
+    query.dir = dir;
+    query.distance = distance;
+    const bool ok = character->checkLineOfSight(query, &result);
+    sead::Vector3f actual_start;
+    actual_start = result.start_pos.isNan() ? start : result.start_pos;
+
+    bool reached = ok;
+    const bool has_tolerance = tolerance > 0;
+    if (!ok && has_tolerance) {
+        sead::Vector3f end{dir.x, 0, dir.z};
+        end.normalize();
+        end *= distance;
+        end += start;
+        const sead::Vector2f diff{result.end_pos.x - end.x, result.end_pos.z - end.z};
+        reached = !(diff.squaredLength() > tolerance * tolerance);
+    }
+
+    if (start_pos)
+        *start_pos = actual_start;
+    if (hit_pos) {
+        if (ok)
+            hit_pos->set(result.end_pos);
+        else if (result.end_pos.isNan())
+            hit_pos->set(start);
+        else
+            hit_pos->set(result.end_pos);
+    }
+    return reached;
+}
+
+// NON_MATCHING: one instruction is scheduled differently
+bool checkNavMeshLineOfSight(ksys::act::Actor* actor, const sead::Vector3f& from,
+                             const sead::Vector3f& to, sead::Vector3f* start_pos,
+                             sead::Vector3f* hit_pos, f32 tolerance, f32 a7, s32 a9, bool a10,
+                             f32 radius) {
+    auto* character = actor->getNavMeshCharacter();
+    if (!character) {
+        if (start_pos)
+            start_pos->set(0, 0, 0);
+        if (hit_pos) {
+            if (from.isNan())
+                actor->getMtx().getTranslation(*hit_pos);
+            else
+                hit_pos->set(from);
+        }
+        return false;
+    }
+
+    ksys::phys::NavMeshLineOfSightResult result;
+    ksys::phys::NavMeshLineOfSightQuery query;
+    query.start = from;
+    query._30 = a9;
+    if (a7 > 0)
+        query.max_start_distance = a7;
+    if (radius >= 0)
+        query.radius = radius;
+
+    sead::Vector3f start = from;
+    if (start.isNan())
+        actor->getMtx().getTranslation(start);
+
+    query.goal = to;
+    const bool ok = character->checkLineOfSight(query, &result);
+    sead::Vector3f actual_start;
+    actual_start = result.start_pos.isNan() ? start : result.start_pos;
+
+    sead::Vector3f end;
+    bool reached;
+    if (ok) {
+        end = result.end_pos;
+        reached = true;
+    } else {
+        if (result.hit_pos.isNan()) {
+            end = start;
+        } else if (result.end_pos.isNan()) {
+            end = result.hit_pos;
+            sead::Vector3f dir = to - start;
+            dir.y = 0;
+            const f32 distance = dir.normalize();
+            checkNavMeshLineOfSightAlongDir(actor, from, dir, nullptr, &end, distance, a9, 0, a7,
+                                            radius, false);
+        } else if (result.start_pos.isNan()) {
+            end = result.hit_pos;
+        } else {
+            end = result._18;
+        }
+
+        reached = false;
+        if (tolerance > 0) {
+            const sead::Vector2f diff{end.x - to.x, end.z - to.z};
+            reached = !(diff.squaredLength() > tolerance * tolerance) &&
+                      (!a10 || sead::Mathf::abs(to.y - end.y) < 2.0f);
+        }
+    }
+
+    if (start_pos)
+        *start_pos = actual_start;
+    if (hit_pos)
+        hit_pos->set(end);
+    return reached;
+}
+
 bool checkNavMeshLineOfSight(ksys::act::Actor* actor, const sead::Vector3f& from,
                              const sead::Vector3f& to, sead::Vector3f* hit_pos) {
-    return checkNavMeshLineOfSight(actor, from, to, nullptr, hit_pos, -1.0f, -1.0f, -1.0f, -1,
-                                   true);
+    return checkNavMeshLineOfSight(actor, from, to, nullptr, hit_pos, -1.0f, -1.0f, -1, true,
+                                   -1.0f);
 }
 
 bool checkNavMeshLineOfSight(ksys::act::Actor* actor, const sead::Vector3f& from,
                              const sead::Vector3f& to, sead::Vector3f* hit_pos, f32 radius,
                              s32 a6) {
-    return checkNavMeshLineOfSight(actor, from, to, nullptr, hit_pos, radius, -1.0f, -1.0f, a6,
-                                   true);
+    return checkNavMeshLineOfSight(actor, from, to, nullptr, hit_pos, radius, -1.0f, a6, true,
+                                   -1.0f);
 }
 
 bool checkNavMeshLineOfSightForActor(ksys::act::Actor* actor, const sead::Vector3f& from,
                                      const sead::Vector3f& to, sead::Vector3f* hit_pos, s32 a5) {
     return checkNavMeshLineOfSight(actor, from, to, nullptr, hit_pos, getNavMeshRadius(actor),
-                                   -1.0f, -1.0f, a5, true);
+                                   -1.0f, a5, true, -1.0f);
 }
 
 bool checkNavMeshLineOfSightForActor(ksys::act::Actor* actor, const sead::Vector3f& from,
@@ -840,25 +1007,88 @@ bool checkNavMeshLineOfSightForActor(ksys::act::Actor* actor, const sead::Vector
                                      f32 extra_radius, s32 a6) {
     if (auto* character = actor->getNavMeshCharacter())
         extra_radius += character->getRadius();
-    return checkNavMeshLineOfSight(actor, from, to, nullptr, hit_pos, extra_radius, -1.0f, -1.0f,
-                                   a6, true);
+    return checkNavMeshLineOfSight(actor, from, to, nullptr, hit_pos, extra_radius, -1.0f, a6, true,
+                                   -1.0f);
 }
 
 bool checkNavMeshLineOfSightFromActor(ksys::act::Actor* actor, const sead::Vector3f& to,
                                       sead::Vector3f* hit_pos, f32 a3) {
     return checkNavMeshLineOfSight(actor, actor->getMtx().getTranslation(), to, nullptr, hit_pos,
-                                   -1.0f, a3, -1.0f, -1, true);
+                                   -1.0f, a3, -1, true, -1.0f);
 }
 
 bool checkNavMeshLineOfSightFromActor(ksys::act::Actor* actor, const sead::Vector3f& to,
                                       sead::Vector3f* hit_pos, f32 radius, f32 a4) {
     return checkNavMeshLineOfSight(actor, actor->getMtx().getTranslation(), to, nullptr, hit_pos,
-                                   radius, a4, -1.0f, -1, true);
+                                   radius, a4, -1, true, -1.0f);
 }
 
 f32 getNavMeshRadius(ksys::act::Actor* actor) {
     auto* character = actor->getNavMeshCharacter();
     return character ? character->getRadius() : 0.0f;
+}
+
+bool checkNavMeshLineOfSightInDir(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                  const sead::Vector3f& to, sead::Vector3f* hit_pos, f32 tolerance,
+                                  f32 a6, s32 a7) {
+    sead::Vector3f dir = to - from;
+    const f32 distance = sead::Vector2f(dir.x, dir.z).length();
+    dir.normalize();
+    return checkNavMeshLineOfSightAlongDir(actor, from, dir, nullptr, hit_pos, distance, a7,
+                                           tolerance, a6, -1.0f, false);
+}
+
+bool checkNavMeshLineOfSightInDir(ksys::act::Actor* actor, const sead::Vector3f& to,
+                                  sead::Vector3f* hit_pos, f32 tolerance, f32 a5, s32 a6) {
+    sead::Vector3f dir = to - actor->getMtx().getTranslation();
+    const f32 distance = sead::Vector2f(dir.x, dir.z).length();
+    dir.normalize();
+    return checkNavMeshLineOfSightAlongDir(actor, getNaNVector(), dir, nullptr, hit_pos, distance,
+                                           a6, tolerance, a5, -1.0f, false);
+}
+
+bool checkNavMeshLineOfSightInDirForActor(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                          const sead::Vector3f& to, sead::Vector3f* hit_pos,
+                                          f32 extra_tolerance, f32 a6, s32 a7) {
+    sead::Vector3f dir = to - from;
+    const f32 distance = sead::Vector2f(dir.x, dir.z).length();
+    dir.normalize();
+    if (auto* character = actor->getNavMeshCharacter())
+        extra_tolerance += character->getRadius();
+    return checkNavMeshLineOfSightAlongDir(actor, from, dir, nullptr, hit_pos, distance, a7,
+                                           extra_tolerance, a6, -1.0f, false);
+}
+
+bool checkNavMeshLineOfSightAlongDir(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                     const sead::Vector3f& dir, sead::Vector3f* hit_pos,
+                                     f32 distance, f32 tolerance, f32 a7, f32 radius, s32 a9) {
+    return checkNavMeshLineOfSightAlongDir(actor, from, dir, nullptr, hit_pos, distance, a9,
+                                           tolerance, a7, radius, false);
+}
+
+bool checkNavMeshLineOfSightAlongDir(ksys::act::Actor* actor, const sead::Vector3f& dir,
+                                     sead::Vector3f* hit_pos, f32 distance, f32 tolerance, f32 a6,
+                                     f32 radius, s32 a8) {
+    return checkNavMeshLineOfSightAlongDir(actor, getNaNVector(), dir, nullptr, hit_pos, distance,
+                                           a8, tolerance, a6, radius, false);
+}
+
+bool checkNavMeshLineOfSightAlongDir(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                     const sead::Vector3f& dir, sead::Vector3f* hit_pos,
+                                     f32 distance, f32 tolerance, f32 a7, f32 start_distance) {
+    if (start_distance < 0)
+        start_distance = getNavMeshRadius(actor);
+
+    if (start_distance >= distance) {
+        if (hit_pos)
+            *hit_pos = from;
+        return false;
+    }
+
+    const sead::Vector3f start = dir * start_distance + from;
+    return checkNavMeshLineOfSightAlongDir(actor, start, dir, nullptr, hit_pos,
+                                           distance - start_distance, -1, tolerance, a7,
+                                           start_distance, false);
 }
 
 bool isActorWithinDistance(ksys::act::Actor* actor, ksys::act::Actor* other, f32 distance) {
