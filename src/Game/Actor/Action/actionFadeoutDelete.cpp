@@ -27,8 +27,15 @@ void FadeoutDelete::loadParams_() {
     getStaticParam(&mDeleteType_s, "DeleteType");
 }
 
+// NON_MATCHING: mActor is loaded separately in both branches
 void FadeoutDelete::calc_() {
-    ksys::act::ai::Action::calc_();
+    mTimer.update();
+    if (!(mTimer.value <= sead::Mathf::epsilon()))
+        return;
+    if (*mDeleteType_s != 1)
+        mActor->deleteEx(ksys::act::Actor::DeleteType::_1, ksys::act::BaseProc::DeleteReason::_0);
+    else
+        mActor->deleteEx(ksys::act::Actor::DeleteType::_4, ksys::act::BaseProc::DeleteReason::_0);
 }
 
 }  // namespace uking::action

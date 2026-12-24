@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionLynelDrawWeapon.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -24,6 +26,11 @@ void LynelDrawWeapon::loadParams_() {
 
 void LynelDrawWeapon::calc_() {
     ForkLynelDrawWeaponASPlay::calc_();
+    auto* as_list = mActor->getASList();
+    auto* controller = mActor->getCharacterController();
+    auto* motion = mActor->getRideableUnchecked();
+    if (as_list && controller && motion)
+        act::updateAnimalMotionFromAS(motion, as_list, controller);
 }
 
 }  // namespace uking::action

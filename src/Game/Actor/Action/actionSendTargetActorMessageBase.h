@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionSendMessage.h"
+#include "Game/Actor/actMessageSender.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -18,6 +19,9 @@ public:
 
 protected:
     void calc_() override;
+    void doSendMessage() override;
+    virtual void prepareMessageUserData() {}
+    virtual act::MessageSender* getMessageSender() { return nullptr; }
 
     // dynamic_param at offset 0x28
     ksys::act::BaseProcLink* mTargetActor_d{};

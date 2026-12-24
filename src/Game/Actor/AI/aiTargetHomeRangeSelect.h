@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    f32 getDistance() override;
 };
 
 }  // namespace uking::ai

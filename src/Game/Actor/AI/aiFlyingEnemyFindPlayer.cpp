@@ -82,7 +82,8 @@ bool FlyingEnemyFindPlayer::isLineOfSightClear(const sead::Vector3f& pos) {
 }
 
 bool FlyingEnemyFindPlayer::isNoticePosReachableMaybe() {
-    sead::Vector3f pos = getEnemyNoticePos(mActor);
+    sead::Vector3f pos;
+    pos.set(getEnemyNoticePos(mActor));
     pos.y += 0.8f;
     return isLineOfSightClear(pos);
 }

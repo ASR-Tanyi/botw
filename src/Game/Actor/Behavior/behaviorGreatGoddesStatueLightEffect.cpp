@@ -17,9 +17,11 @@ void GreatGoddesStatueLightEffect::enter() {}
 
 void GreatGoddesStatueLightEffect::calc() {
     auto* gdm = ksys::gdt::Manager::instance();
-    bool value = false;
-    if (gdm && gdm->getParamBypassPerm().get().getBool(&value, mFlagName_s) && value)
-        mActor->xlinkEventOn(25, 1, false);
+    if (!gdm)
+        return;
+    bool flag = false;
+    if (gdm->getParamBypassPerm().get().getBool(&flag, mFlagName_s) && flag)
+        mActor->xlinkEventOn(0x19, 1, false);
 }
 
 void GreatGoddesStatueLightEffect::leave() {}

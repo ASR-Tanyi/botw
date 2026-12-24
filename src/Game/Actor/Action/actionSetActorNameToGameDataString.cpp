@@ -17,7 +17,6 @@ void SetActorNameToGameDataString::loadParams_() {
     getDynamicParam(&mActorName_d, "ActorName");
 }
 
-// NON_MATCHING: the game data manager instance is loaded before the parameters
 bool SetActorNameToGameDataString::oneShot_() {
     auto* gdm = ksys::gdt::Manager::instance();
     const auto& flag_name = mGameDataStringName_d;

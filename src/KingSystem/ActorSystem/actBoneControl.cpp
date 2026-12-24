@@ -4,6 +4,11 @@ namespace ksys::act {
 
 BoneControl::BoneControl(Actor* actor) : mActor(actor), mSpine(actor), mEyeball(actor) {}
 
+void BoneControl::reset() {
+    mSpine.reset();
+    mEyeball.reset();
+}
+
 void BoneControl::setLookAtPos(const sead::Vector3f& pos) {
     mSpine.setLookAtPos(pos);
     mEyeball.setLookAtPos(pos);

@@ -3,6 +3,8 @@
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actBaseProcMgr.h"
 #include "KingSystem/ActorSystem/aiRootAi.h"
+#include "KingSystem/Map/mapObject.h"
+#include "KingSystem/Map/mapObjectLink.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodySet.h"
 #include "KingSystem/Physics/System/physInstanceSet.h"
 
@@ -105,6 +107,40 @@ phys::RigidBodySet* Actor::getRigidBody(const char* name) const {
     if (!physics)
         return nullptr;
     return physics->findRigidBodySet(name);
+}
+
+bool Actor::checkSignal(map::MapLinkDefType type) const {
+    if (!mMapObject)
+        return false;
+    auto* links = mMapObject->getLinkData();
+    return links && links->mLinksToSelf.checkLink(type, false);
+}
+
+bool Actor::hasForbidAttentionLink() const {
+    if (!mMapObject)
+        return false;
+    auto* links = mMapObject->getLinkData();
+    if (!links)
+        return false;
+    if (!links->mLinksToSelf.findLinkWithType(map::MapLinkDefType::ForbidAttention))
+        return false;
+    return mUniqueName && mUniqueName->change_attention_type.isEmpty();
+}
+
+map::ObjectLink* Actor::findPlacementLinkWithType(map::MapLinkDefType type) const {
+    if (!mMapObject)
+        return nullptr;
+    auto* links = mMapObject->getLinkData();
+    if (!links)
+        return nullptr;
+    return links->mLinksToSelf.findLinkWithType(type);
+}
+
+bool Actor::checkLinkSignal(map::MapLinkDefType type) const {
+    if (!mMapObject)
+        return false;
+    auto* links = mMapObject->getLinkData();
+    return links && links->mLinksOther.checkLink(type, true);
 }
 
 }  // namespace ksys::act

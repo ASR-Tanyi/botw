@@ -2,8 +2,13 @@
 
 #include <basis/seadTypes.h>
 #include <prim/seadRuntimeTypeInfo.h>
+#include <prim/seadSafeString.h>
 #include <prim/seadTypedBitFlag.h>
 #include <thread/seadAtomic.h>
+
+namespace ksys::as {
+class ASList;
+}
 
 namespace uking::act {
 
@@ -12,6 +17,16 @@ namespace uking::act {
 class RideableBase {
     SEAD_RTTI_BASE(RideableBase)
 public:
+    /// Plays the animations of a rideable.
+    // TODO: incomplete
+    class ASController {
+    private:
+        /* 0x00 */ ksys::as::ASList* mASList;
+        /* 0x08 */ u8 _8[0x24 - 0x8];
+        /* 0x24 */ f32 _24;
+        /* 0x28 */ u8 _28[0x58 - 0x28];
+    };
+
     enum class Flag : u32 {
         IgnoreStickXLimitMaybe = 1 << 8,
     };
@@ -37,11 +52,32 @@ public:
 
     ~Rideable() override;
 
+    ASController& getASController() { return mASController; }
     RiderType getRiderType() const { return RiderType(mRiderType & 0xff); }
 
 private:
-    /* 0x00c */ u8 _c[0x188 - 0xc];
+    /* 0x00c */ u8 _c[0x18 - 0xc];
+    /* 0x018 */ ASController mASController;
+    /* 0x070 */ u8 _70[0x188 - 0x70];
     /* 0x188 */ sead::Atomic<u32> mRiderType;
 };
+
+/// The gait of an animal, for instance.
+struct Gear {
+    explicit Gear(s32 value_) : value(value_) {}
+    s32 value;
+};
+
+/// Determines which animations are used for a gear.
+struct GearType {
+    explicit GearType(s32 value_) : value(1 <= value_ && value_ <= 5 ? value_ : 0) {}
+    s32 value;
+};
+
+// 0x0000007100e786f0
+void playASByName(RideableBase::ASController* controller, const sead::SafeString& name);
+/// @param gear Clamped to the highest available gear
+// 0x0000007100e63224
+void setAnimalGear(Rideable* rideable, GearType type, Gear gear);
 
 }  // namespace uking::act

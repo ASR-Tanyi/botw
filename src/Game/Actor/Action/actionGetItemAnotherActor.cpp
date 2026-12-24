@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionGetItemAnotherActor.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -11,11 +12,17 @@ bool GetItemAnotherActor::init_(sead::Heap* heap) {
 }
 
 void GetItemAnotherActor::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    startGetItemDemo(mGetActorName_d);
+    mFlags.set(Flag::Changeable);
 }
 
 void GetItemAnotherActor::leave_() {
     ksys::act::ai::Action::leave_();
+}
+
+void GetItemAnotherActor::startGetItemDemo(const sead::SafeString& name) {
+    const bool can_get_pouch = act::actorHasTagCanGetPouch(name);
+    act::triggerGetAnotherItemDemo(mActor, name, can_get_pouch, false, nullptr);
 }
 
 void GetItemAnotherActor::loadParams_() {

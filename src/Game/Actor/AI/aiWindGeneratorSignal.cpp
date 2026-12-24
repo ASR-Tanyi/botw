@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiWindGeneratorSignal.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,18 @@ void WindGeneratorSignal::calc_() {
 
 void WindGeneratorSignal::leave_() {
     WindGenerator::leave_();
+}
+
+void WindGeneratorSignal::changeToWait() {
+    WindGenerator::changeToWait();
+    mActor->emitBasicSigOff();
+}
+
+void WindGeneratorSignal::changeToWindControl() {
+    WindGenerator::changeToWindControl();
+    auto* actor = mActor;
+    if (!actor->hasPlacementLinkForBasicSig() || actor->checkBasicSig())
+        actor->emitBasicSigOn();
 }
 
 void WindGeneratorSignal::loadParams_() {

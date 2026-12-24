@@ -14,6 +14,7 @@ public:
 
     void reset();
     void setInstantTemperature();
+    void x();
 
 protected:
     JobType getType() const override { return JobType::Temp; }
@@ -23,7 +24,6 @@ protected:
     void init_(sead::Heap* heap) override;
 
     void m8_null();
-    void x();
 
     float getStepValue() const;
     float calcTemperature();

@@ -35,6 +35,8 @@ class ASList;
 
 namespace map {
 class Object;
+struct ObjectLink;
+enum class MapLinkDefType;
 }  // namespace map
 
 namespace mii {
@@ -146,6 +148,7 @@ public:
         _1 = 1,
         _2 = 2,
         _3 = 3,
+        _4 = 4,
         _5 = 5,
     };
 
@@ -376,12 +379,44 @@ public:
     bool get690() const { return _690; }
     float get6f0() const { return _6f0; }
 
+    /// Finds a link that has this actor as its destination.
+    map::ObjectLink* findPlacementLinkWithType(map::MapLinkDefType type) const;
+    bool hasPlacementLinkForBasicSig() const;
+    bool hasPlacementLinkWithTypeRemains() const;
+    bool hasPlacementLinkWithTypeAxisY() const;
+    bool hasPlacementLinkWithTypeNAxisY() const;
+    bool hasPlacementLinkWithTypeFreeze() const;
+    bool hasForbidAttentionLink() const;
+    bool hasForbidAttentionLink_0() const;
+
+    /// Checks whether an actor that is linked to this actor is emitting a signal.
+    bool checkSignal(map::MapLinkDefType type) const;
+    /// Checks whether an actor that this actor is linked to is emitting a signal.
+    bool checkLinkSignal(map::MapLinkDefType type) const;
+    void emitSignal(map::MapLinkDefType type, bool on);
+
     void emitBasicSigOn();
     void emitBasicSigOff();
     void emitSignalAxisYOn();
     void emitSignalAxisYOff();
     void emitSignalNAxisYOn();
     void emitSignalNAxisYOff();
+    void emitGimmickSuccessSignalOn();
+    void emitGimmickSuccessSignalOff();
+    bool checkBasicSig() const;
+    bool checkLinkBasicSig() const;
+    bool checkRemainsSignal() const;
+    bool checkAxisXSignal() const;
+    bool checkAxisYSignal() const;
+    bool checkAxisZSignal() const;
+    bool checkNAxisXSignal() const;
+    bool checkNAxisYSignal() const;
+    bool checkNAxisZSignal() const;
+    bool checkGimmickSuccessSignal() const;
+    bool checkLinkGimmickSuccessSignal() const;
+    bool checkVelocityControlSignal() const;
+    bool checkFreezeSignal() const;
+    bool checkForbidAttentionSignal() const;
 
     void setModelBindInfo(ModelBindInfo* info);
     void resetModelBindInfo(ModelBindInfo* info);
@@ -401,7 +436,6 @@ public:
     void getHomePos(sead::Vector3f* pos);
     BoneControlSpine* getBoneControlSpine() const;
     xlink::XLink* getXLink() const { return mXLink; }
-    bool checkBasicSig() const;
 
     void nullsub_4649();  // Some kind of logging which has been excluded from the build?
 

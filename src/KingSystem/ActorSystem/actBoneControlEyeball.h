@@ -13,6 +13,10 @@ class BoneControlEyeball {
 public:
     explicit BoneControlEyeball(Actor* actor);
 
+    /// Resets all angles.
+    // 0x0000007100d839a8
+    void reset();
+
     void setLookAtPos(const sead::Vector3f& pos) {
         mLookAtPos.x = pos.x;
         mLookAtPos.y = pos.y;

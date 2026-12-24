@@ -1,5 +1,6 @@
 #include "Game/Actor/Action/actionKeepStandingPosture.h"
 #include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -21,8 +22,19 @@ void KeepStandingPosture::leave_() {
 
 void KeepStandingPosture::loadParams_() {}
 
+// NON_MATCHING: the original code uses a store pair for the last two matrix elements
 void KeepStandingPosture::calc_() {
-    ksys::act::ai::Action::calc_();
+    auto* body = mActor->getMainBody();
+    sead::Matrix34f mtx;
+    body->getTransform(&mtx);
+    mtx(2, 1) = 0.0f;
+    mtx(1, 0) = 0.0f;
+    mtx(0, 1) = 0.0f;
+    mtx(1, 1) = 1.0f;
+    mtx(1, 2) = 0.0f;
+    sead::Vector3f velocity;
+    body->computeAngularVelocity(&velocity, mtx);
+    body->setAngularVelocity(velocity);
 }
 
 }  // namespace uking::action

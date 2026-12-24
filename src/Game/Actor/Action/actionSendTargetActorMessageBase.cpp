@@ -18,6 +18,14 @@ void SendTargetActorMessageBase::leave_() {
     SendMessage::leave_();
 }
 
+void SendTargetActorMessageBase::doSendMessage() {
+    auto* sender = getMessageSender();
+    if (!sender)
+        return;
+    prepareMessageUserData();
+    sender->sendMessageToProcLink(mTargetActor_d, true);
+}
+
 void SendTargetActorMessageBase::loadParams_() {
     SendMessage::loadParams_();
     getDynamicParam(&mTargetActor_d, "TargetActor");

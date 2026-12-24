@@ -86,6 +86,8 @@ bool isRemainsMapDownloadDoneMaybe();
 void initPouchForQuest();
 
 bool isHeartGaugeDemoPlaying();
+// 0x0000007100a94e08
+bool isMainScreen3DGaugeUpDemoPlaying();
 void startHeartGaugeLifeUpDemo();
 void setHeartGaugeDisplayed(bool displayed);
 void setDispHeartGauge(bool displayed, bool displayed_ex, bool is_get_demo);

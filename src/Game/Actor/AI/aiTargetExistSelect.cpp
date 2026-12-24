@@ -1,4 +1,7 @@
 #include "Game/Actor/AI/aiTargetExistSelect.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/actActorUtil.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -11,7 +14,16 @@ bool TargetExistSelect::init_(sead::Heap* heap) {
 }
 
 void TargetExistSelect::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    auto* target = getEnemyTargetLink(mActor);
+    bool exists = target && target->hasProc();
+    if (!exists) {
+        auto* links = getEnemyOrNpcNoticedActorLinks(mActor);
+        exists = links && !act::noNoticedActorLinkHasFlags(links, 0x10);
+    }
+    if (exists)
+        changeChild("いる", params);
+    else
+        changeChild("いない", params);
 }
 
 void TargetExistSelect::calc_() {}

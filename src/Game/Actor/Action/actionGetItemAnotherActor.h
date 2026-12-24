@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual void startGetItemDemo(const sead::SafeString& name);
 
     // dynamic_param at offset 0x20
     sead::SafeString mGetActorName_d{};

@@ -18,6 +18,9 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    void changeToWait() override;
+    void changeToWindControl() override;
 };
 
 }  // namespace uking::ai

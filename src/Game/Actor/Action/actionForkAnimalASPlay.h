@@ -18,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+    virtual void updateChangeableTimer();
+    void updateAnimalGear();
 
     // static_param at offset 0x20
     const int* mAllowChangeableFrame_s{};

@@ -62,6 +62,7 @@ target_sources(uking PRIVATE
     actActorTemplate.cpp
     actActorTemplate.h
     actActorTimer.h
+    actActorSignal.cpp
     actActorUtil.cpp
     actActorUtil.h
     actActorWeapons.h

@@ -30,7 +30,9 @@ class RigidBody;
 namespace uking::act {
 
 class DamageManagerBase;
+struct NoticedActorLinks;
 class PlayerBase;
+class Rideable;
 enum class WeaponType;
 
 bool isPlayerDead();
@@ -101,6 +103,16 @@ const sead::SafeString& getGiantArmorSlotDefaultActorName(ksys::act::Actor* acto
 const sead::SafeString& getNpcEquipName(ksys::act::Actor* actor, s32 slot);
 
 f32 getEnemyRaceWeaponScaleByType(ksys::act::Actor* actor, const WeaponType& type);
+/// Checks whether none of the noticed actors have any of the specified flags.
+// 0x00000071002dccbc
+bool noNoticedActorLinkHasFlags(NoticedActorLinks* links, u16 flags);
+
+// 0x000000710073bb88
+bool actorHasTagCanGetPouch(const sead::SafeString& name);
+// 0x000000710073b7b4
+bool triggerGetAnotherItemDemo(ksys::act::Actor* actor, const sead::SafeString& item_name,
+                               bool can_get_pouch, bool a4, void* a5);
+
 /// Returns an empty string if the actor is not a weapon.
 const sead::SafeString& getWeaponSubType(ksys::act::Actor* actor);
 const sead::SafeString& getWeaponSubType(ksys::act::BaseProcLink* link);
@@ -447,6 +459,11 @@ void dampLinearVelocity(ksys::act::Actor* actor, f32 ratio);
 /// @param gravity Unused
 void dampHorizontalLinearVelocity(ksys::act::Actor* actor, const sead::Vector3f& gravity,
                                   f32 ratio);
+/// Uses the speed of the rideable to scale the motion.
+/// @param rideable Optional
+// 0x0000007100e7f698
+void updateAnimalMotionFromAS(const Rideable* rideable, ksys::as::ASList* as_list,
+                              ksys::phys::CharacterController* controller);
 void applyAnimDrivenSpeedToCharacterController(ksys::as::ASList* as_list,
                                                ksys::phys::CharacterController* controller,
                                                f32 rate);

@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiOnNavFaceSelect.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/NavMesh/physNavMeshCharacter.h"
 
 namespace uking::ai {
 
@@ -11,7 +13,11 @@ bool OnNavFaceSelect::init_(sead::Heap* heap) {
 }
 
 void OnNavFaceSelect::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    auto* character = mActor->getNavMeshCharacter();
+    if (!character || character->getMaterial() == 0x17)
+        changeChild("ナビメッシュ無し", params);
+    else
+        changeChild("ナビメッシュ有り", params);
 }
 
 void OnNavFaceSelect::calc_() {}

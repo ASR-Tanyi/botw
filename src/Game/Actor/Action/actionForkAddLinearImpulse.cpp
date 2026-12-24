@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionForkAddLinearImpulse.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -11,7 +13,9 @@ bool ForkAddLinearImpulse::init_(sead::Heap* heap) {
 }
 
 void ForkAddLinearImpulse::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    if (auto* body = mActor->getMainBody())
+        body->applyLinearImpulse(*mPower_s * *mDirection_s);
+    mFlags.set(Flag::Changeable);
 }
 
 void ForkAddLinearImpulse::leave_() {

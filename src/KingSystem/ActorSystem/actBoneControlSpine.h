@@ -77,6 +77,10 @@ public:
 
     explicit BoneControlSpine(Actor* actor);
 
+    /// Resets all angles.
+    // 0x0000007100d86bd8
+    void reset();
+
     bool isBattleMode() const { return mFlags & Flag_Battle; }
     void setBattleMode() { mFlags |= Flag_Battle; }
     void resetBattleMode() { mFlags &= ~Flag_Battle; }

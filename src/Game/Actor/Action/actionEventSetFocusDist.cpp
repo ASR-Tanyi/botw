@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionEventSetFocusDist.h"
+#include "KingSystem/World/worldManager.h"
 
 namespace uking::action {
 
@@ -23,7 +24,15 @@ void EventSetFocusDist::loadParams_() {
 }
 
 void EventSetFocusDist::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (isFailed())
+        return;
+    if (auto* world = ksys::world::Manager::instance()) {
+        world->setFocusDist(*mFocusDist_d);
+        setFinished();
+        return;
+    }
+    setFailed();
+    mFlags.set(Flag::Changeable);
 }
 
 }  // namespace uking::action

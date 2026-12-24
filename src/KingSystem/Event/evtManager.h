@@ -2,9 +2,11 @@
 
 #include <heap/seadDisposer.h>
 #include <prim/seadBitFlag.h>
+#include <prim/seadSafeString.h>
 
 namespace ksys::act {
 class Actor;
+class BaseProcLink;
 }
 
 namespace ksys::evt {
@@ -23,6 +25,11 @@ public:
 
     Event* getActiveEvent() const;
     bool hasActiveEvent() const;
+    /// Finds an actor that takes part in the current event.
+    /// @return nullptr if there is no such actor
+    // 0x0000007100db2278
+    act::BaseProcLink* getBaseProcLinkFromActiveEvent(const sead::SafeString& actor_name,
+                                                      const sead::SafeString& unique_name);
 
     sead::Heap* getEventHeap() const { return mEventHeap; }
 

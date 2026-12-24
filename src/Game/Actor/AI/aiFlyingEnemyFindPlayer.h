@@ -18,7 +18,6 @@ public:
     void loadParams_() override;
 
 protected:
-protected:
     bool canAttackTarget() override;
     bool isTargetReachable(bool use_weapon_range) override;
     bool isNoticePosReachableMaybe() override;

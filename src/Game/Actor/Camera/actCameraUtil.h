@@ -30,6 +30,9 @@ private:
 
 namespace uking::act {
 
+// 0x000000710092db0c
+void acquireCameraActor_0(ksys::act::BaseProcAccessor* accessor);
+
 f32 normalizeAngleDeg(f32 angle);
 f32 clampLatitudeDeg(f32 lat);
 f32 clampMinDistanceMaybe(f32 distance);

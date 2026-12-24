@@ -23,6 +23,13 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual f32 getRangeThreshold();
+    virtual bool shouldForceNear() { return false; }
+    virtual void onSelectNearMaybe() {}
+    virtual void onSelectFarMaybe() {}
+    virtual f32 getDistance() { return 0.0f; }
+    void selectRangeChild(ksys::act::ai::InlineParamPack* params);
+
     // static_param at offset 0x38
     const int* mWeaponIdx_s{};
     // static_param at offset 0x40

@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionEventCancelSleepTargetActor.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
+#include "KingSystem/Event/evtManager.h"
 
 namespace uking::action {
 
@@ -9,6 +11,18 @@ EventCancelSleepTargetActor::~EventCancelSleepTargetActor() = default;
 
 bool EventCancelSleepTargetActor::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
+}
+
+bool EventCancelSleepTargetActor::oneShot_() {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    auto* link = ksys::evt::Manager::instance()->getBaseProcLinkFromActiveEvent(mActorName_d,
+                                                                                mInstanceName_d);
+    if (link) {
+        ksys::act::acquireActor(link, &accessor);
+        if (accessor.hasProc())
+            accessor.wakeUp(ksys::act::BaseProc::SleepWakeReason::_0);
+    }
+    return true;
 }
 
 void EventCancelSleepTargetActor::loadParams_() {
