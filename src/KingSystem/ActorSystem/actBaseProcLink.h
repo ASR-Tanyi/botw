@@ -28,6 +28,8 @@ public:
     bool hasProc() const;
     bool hasProcInCalcState() const;
     bool hasProcById(BaseProc* proc) const;
+    /// Returns the ID of the BaseProc, or -1 if the link is empty.
+    u32 getId() const { return mId; }
 
     BaseProc* getProc(BaseProcAccessor* accessor, BaseProc* other_proc) const;
     BaseProc* getProc(BaseProcAccessor* accessor) const;

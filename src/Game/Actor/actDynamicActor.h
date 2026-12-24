@@ -2,6 +2,10 @@
 
 #include "KingSystem/ActorSystem/actActor.h"
 
+namespace ksys::act {
+class ActorLinkConstDataAccess;
+}
+
 namespace uking::act {
 
 // TODO: incomplete
@@ -10,6 +14,9 @@ class DynamicActor : public ksys::act::Actor {
 public:
     explicit DynamicActor(const CreateArg& arg);
     ~DynamicActor() override;
+
+    // 0x00000071006e3fb4
+    static bool isFlagA69Set(const ksys::act::ActorLinkConstDataAccess& accessor);
 
     // FIXME: figure out the remaining return types and parameters
     // 0x00000071006dd92c
@@ -32,7 +39,9 @@ public:
     virtual bool isForceSmallRagdoll();
 
 private:
-    /* 0x83c */ u8 _83c[0xb90 - 0x83c];
+    /* 0x83c */ u8 _83c[0xa69 - 0x83c];
+    /* 0xa69 */ sead::Atomic<bool> _a69;
+    /* 0xa6a */ u8 _a6a[0xb90 - 0xa6a];
 };
 KSYS_CHECK_SIZE_NX150(DynamicActor, 0xb90);
 

@@ -88,6 +88,16 @@ act::NoticedActorLinks* getEnemyOrNpcNoticedActorLinks(ksys::act::Actor* actor);
 /// Same as getEnemyOrNpcNoticedActorLinks.
 // 0x00000071005d9e64
 act::NoticedActorLinks* getEnemyOrNpcNoticedActorLinks2(ksys::act::Actor* actor);
+/// Finds explosives that are close to an actor or that move towards it.
+/// @param distance Maximum distance
+/// @param speed The actor escapes from explosives that move faster than this
+/// @param angle Maximum angle between the velocity of the explosives and the direction to the actor
+// 0x00000071005de7f4
+ksys::act::BaseProcLink* findNearbyExplosives(ksys::act::Actor* actor, bool a2, f32 distance,
+                                              f32 speed, f32 angle);
+// 0x00000071005dec08
+bool isCatchTargetUncatchable(ksys::act::BaseProcLink* target, ksys::act::Actor* actor, f32 a3,
+                              f32 a4, f32 angle);
 bool hasEnemyPendingDamageHitMaybe(ksys::act::Actor* actor);
 /// Tells the player that an attack can be dodged with good timing.
 void notifyPlayerJustAvoidOnAttackAS(ksys::act::Actor* actor, f32 side_dist, f32 back_dist,

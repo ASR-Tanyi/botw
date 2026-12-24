@@ -49,6 +49,9 @@ protected:
         ActiveAlly = 6,
         UnwellAlly = 7,
         Attack = 8,
+        Explosives = 9,
+        FloatingObject = 10,
+        Bait = 11,
     };
 
     /// Specifies which targets are looked for.
@@ -77,6 +80,7 @@ protected:
         enum class Flag : u8 {
             ForceNotice = 1,
             _2 = 2,
+            NoNotice = 4,
         };
 
         void set(ksys::act::DetectedAwarenessSource* source);

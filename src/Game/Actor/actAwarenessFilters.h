@@ -242,6 +242,17 @@ private:
     /* 0x28 */ ksys::act::BaseProcLink mLink;
 };
 
+/// An actor with a specific BaseProc ID.
+class ActorIdFilter : public ksys::act::AwarenessFilter {
+public:
+    explicit ActorIdFilter(u32 id) : mId(id) {}
+    // 0x00000071007472ec
+    bool isMatch(ksys::act::AwarenessSourceBase* source) override;
+
+private:
+    /* 0x28 */ u32 mId;
+};
+
 class CanPullOutGiantObjectFilter : public ksys::act::AwarenessFilter {
 public:
     CanPullOutGiantObjectFilter();

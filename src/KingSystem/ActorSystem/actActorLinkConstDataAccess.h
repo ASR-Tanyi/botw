@@ -178,12 +178,22 @@ public:
     f32 getHorseAvoidOffset() const;
     bool horseTargetedIsCircularMoveAlways() const;
 
-private:
     Actor* getActor() const;
 
+private:
     u8 _10 = 0;
 };
 KSYS_CHECK_SIZE_NX150(ActorLinkConstDataAccess, 0x18);
+
+inline BaseProc* getProcIfActor(BaseProc* proc) {
+    if (proc && sead::IsDerivedFrom<Actor>(proc))
+        return proc;
+    return nullptr;
+}
+
+inline Actor* ActorLinkConstDataAccess::getActor() const {
+    return static_cast<Actor*>(getProcIfActor(mProc));
+}
 
 inline bool acquireActor(BaseProcLink* link, ActorLinkConstDataAccess* accessor) {
     return link->getProcInContext([accessor](BaseProc* proc, bool valid) {

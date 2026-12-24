@@ -1711,42 +1711,49 @@ bool EnemyNormal::findPlayer(TargetInfo* info, const NoticeResponse& response) {
     return false;
 }
 
-// NON_MATCHING: the filter is destroyed separately for each return in the original
+// NON_MATCHING: order of the operands of two orr instructions
 bool EnemyNormal::findNoticeableSound(TargetInfo* info, const NoticeResponse& response) {
     auto* awareness = mActor->getAwareness();
     if (!awareness)
         return false;
+
     auto* sensor = awareness->getSensor(ksys::act::AwarenessSensorType::Hearing);
-    if (!sensor || sensor->getSources().size() == 0)
-        return false;
+    if (sensor && sensor->getSources().size() != 0) {
+        act::EnemyNoiseTargetFilter filter(mActor);
+        filter.setTarget(&mNoticedSoundSource);
+        u8 player_flag = 0;
+        if (*mPlayerSoundSealRefCount_a > 0 || mIgnorePlayerSoundTimer > 0)
+            player_flag = 1;
+        filter.getFlags() = player_flag;
+        filter.getFlags().change(8, response.flags.isOn(0x80));
+        filter.getFlags().change(0x20, response.flags.isOn(0x100));
+        filter.getFlags().change(4, response.flags.isOn(0x200));
+        filter.getFlags().change(0x10, response.flags.isOn(0x400));
 
-    act::EnemyNoiseTargetFilter filter(mActor);
-    filter.setTarget(&mNoticedSoundSource);
-    filter.getFlags().change(1, *mPlayerSoundSealRefCount_a > 0 || mIgnorePlayerSoundTimer > 0);
-    filter.getFlags().change(8, response.flags.isOn(0x80));
-    filter.getFlags().change(0x20, response.flags.isOn(0x100));
-    filter.getFlags().change(4, response.flags.isOn(0x200));
-    filter.getFlags().change(0x10, response.flags.isOn(0x400));
-
-    auto* source = awareness->findNext(ksys::act::AwarenessSensorType::Hearing, &filter);
-    if (!source)
-        return false;
-
-    auto* target = getEnemyTargetLink(mActor);
-    if (target && target->hasProc() && *target == source->source.mActorLink)
-        return false;
-    if (isOutsideTerritory(source->_88, &source->source.mActorLink, false))
-        return false;
-    if (!isValidSoundPos(source->_88))
-        return false;
-
-    auto* links = getEnemyOrNpcNoticedActorLinks(mActor);
-    if (!source->source.checkFlag(1) && links && !response.flags.isOn(0x800) &&
-        links->hasLinkWithFlags(source->source.mActorLink, 4, false)) {
-        return false;
+        auto* source = awareness->findNext(ksys::act::AwarenessSensorType::Hearing, &filter);
+        if (source) {
+            auto* target = getEnemyTargetLink(mActor);
+            if (!(target && target->hasProc() && *target == source->source.mActorLink) &&
+                !isOutsideTerritory(source->_88, &source->source.mActorLink, false) &&
+                isValidSoundPos(source->_88)) {
+                auto* links = getEnemyOrNpcNoticedActorLinks(mActor);
+                const auto is_known = [&] {
+                    if (source->source.checkFlag(1))
+                        return false;
+                    if (!links)
+                        return false;
+                    if (response.flags.isOn(0x800))
+                        return false;
+                    return links->hasLinkWithFlags(source->source.mActorLink, 4, false);
+                };
+                if (!is_known()) {
+                    info->set(source);
+                    return true;
+                }
+            }
+        }
     }
-    info->set(source);
-    return true;
+    return false;
 }
 
 bool EnemyNormal::findTerrorSource(TargetInfo* info, const NoticeResponse& response) {

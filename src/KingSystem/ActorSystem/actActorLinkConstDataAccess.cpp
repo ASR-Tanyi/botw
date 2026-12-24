@@ -17,18 +17,8 @@
 
 namespace ksys::act {
 
-static BaseProc* getProcIfActor(BaseProc* proc) {
-    if (proc && sead::IsDerivedFrom<Actor>(proc))
-        return proc;
-    return nullptr;
-}
-
 static Actor* getActorFromProc(BaseProc* proc) {
     return proc ? sead::DynamicCast<Actor>(proc) : nullptr;
-}
-
-inline Actor* ActorLinkConstDataAccess::getActor() const {
-    return static_cast<Actor*>(getProcIfActor(mProc));
 }
 
 bool ActorLinkConstDataAccess::acquireActor(const BaseProcAccessor& other) {

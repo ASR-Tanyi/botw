@@ -51,6 +51,7 @@ target_sources(uking PRIVATE
   actCameraUtil.h
   actDragon.cpp
   actDragon.h
+  actDynamicActor.cpp
   actDynamicActor.h
   actEnemy.cpp
   actEnemy.h

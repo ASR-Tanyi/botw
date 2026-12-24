@@ -316,6 +316,14 @@ bool TagFilter::isMatch(ksys::act::AwarenessSourceBase* source_) {
     return accessor.hasTag(mTag.cstr());
 }
 
+bool ActorIdFilter::isMatch(ksys::act::AwarenessSourceBase* source_) {
+    auto* source = sead::DynamicCast<AwarenessSource>(source_);
+    if (!source)
+        return false;
+    ksys::act::ActorLinkConstDataAccess accessor;
+    return source->mActorLink.getId() == mId;
+}
+
 bool SameActorFilter::isMatch(ksys::act::AwarenessSourceBase* source_) {
     auto* source = sead::DynamicCast<AwarenessSource>(source_);
     if (!source)
