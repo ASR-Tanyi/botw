@@ -2,20 +2,27 @@
 
 namespace uking::ai {
 
-CameraAI::CameraAI(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
+CameraAI::CameraAI(const InitArg& arg) : ksys::act::ai::Ai(arg), act::CameraAccessor(this) {}
 
 bool CameraAI::init_(sead::Heap* heap) {
-    return ksys::act::ai::Ai::init_(heap);
+    mFlags.set(Flag::Changeable);
+    return initImpl_(heap);
 }
 
 void CameraAI::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    enterImpl_(params);
+}
+
+void CameraAI::calc_() {
+    calcImpl_();
 }
 
 void CameraAI::leave_() {
-    ksys::act::ai::Ai::leave_();
+    leaveImpl_();
 }
 
-void CameraAI::loadParams_() {}
+void CameraAI::loadParams_() {
+    loadParamsImpl_();
+}
 
 }  // namespace uking::ai

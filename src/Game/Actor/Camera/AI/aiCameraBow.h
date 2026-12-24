@@ -11,6 +11,7 @@ public:
     explicit CameraBow(const InitArg& arg);
 
 protected:
+    bool initImpl_(sead::Heap* heap) override;
 };
 
 }  // namespace uking::ai

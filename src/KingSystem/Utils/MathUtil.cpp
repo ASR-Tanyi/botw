@@ -58,4 +58,27 @@ f32 normalizeAngle(f32 angle) {
     return angle - s32((offset + angle) / sead::Mathf::pi2()) * sead::Mathf::pi2();
 }
 
+bool isNanOrInf(const f32& value) {
+    return std::isnan(value) || sead::Mathf::abs(value) > sead::Mathf::maxNumber();
+}
+
+bool isNanOrInf(const sead::Vector2f& value) {
+    sead::Vector2f v;
+    v.set(value);
+    if (std::isnan(v.x) || std::isnan(v.y))
+        return true;
+    return sead::Mathf::abs(v.x) > sead::Mathf::maxNumber() ||
+           sead::Mathf::abs(v.y) > sead::Mathf::maxNumber();
+}
+
+bool isNanOrInf(const sead::Vector3f& value) {
+    sead::Vector3f v;
+    v.set(value);
+    if (std::isnan(v.x) || std::isnan(v.y) || std::isnan(v.z))
+        return true;
+    return sead::Mathf::abs(v.x) > sead::Mathf::maxNumber() ||
+           sead::Mathf::abs(v.y) > sead::Mathf::maxNumber() ||
+           sead::Mathf::abs(v.z) > sead::Mathf::maxNumber();
+}
+
 }  // namespace ksys::util

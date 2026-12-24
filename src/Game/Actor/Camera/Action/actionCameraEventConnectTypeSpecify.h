@@ -8,9 +8,9 @@ class CameraEventConnectTypeSpecify : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(CameraEventConnectTypeSpecify, ksys::act::ai::Action)
 public:
     explicit CameraEventConnectTypeSpecify(const InitArg& arg);
+    bool oneShot_() override;
 
 protected:
-    bool oneShot_() override;
 };
 
 }  // namespace uking::action

@@ -8,9 +8,9 @@ class CameraEventPlayerHideOn : public ksys::act::ai::Action {
     SEAD_RTTI_OVERRIDE(CameraEventPlayerHideOn, ksys::act::ai::Action)
 public:
     explicit CameraEventPlayerHideOn(const InitArg& arg);
+    bool oneShot_() override;
 
 protected:
-    bool oneShot_() override;
 };
 
 }  // namespace uking::action

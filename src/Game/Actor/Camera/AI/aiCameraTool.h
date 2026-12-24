@@ -11,6 +11,7 @@ public:
     explicit CameraTool(const InitArg& arg);
 
 protected:
+    bool initImpl_(sead::Heap* heap) override;
 };
 
 }  // namespace uking::ai

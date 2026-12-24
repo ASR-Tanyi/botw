@@ -32,6 +32,10 @@ void rotateZ(sead::Vector3f* vec, f32 angle);
 /// Wraps an angle to [-π, π].
 f32 normalizeAngle(f32 angle);
 
+bool isNanOrInf(const f32& value);
+bool isNanOrInf(const sead::Vector2f& value);
+bool isNanOrInf(const sead::Vector3f& value);
+
 /// Clamp `value` to [low, high] and then remap the value to the range [new_low, new_high].
 inline float clampAndRemapRange(float value, float low, float high, float new_low, float new_high) {
     value = sead::Mathf::clamp(value, low, high);

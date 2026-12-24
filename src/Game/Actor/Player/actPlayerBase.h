@@ -22,6 +22,7 @@ public:
 
     static bool isSlowStartInterval(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isGroundForEvent(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool isRidingHorse(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isDead(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isDamageOrDeathActionActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isClimbingMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);

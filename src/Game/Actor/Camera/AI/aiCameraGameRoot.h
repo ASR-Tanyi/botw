@@ -11,6 +11,7 @@ public:
     explicit CameraGameRoot(const InitArg& arg);
 
 protected:
+    void calcImpl_() override;
 };
 
 }  // namespace uking::ai
