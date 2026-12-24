@@ -19,6 +19,8 @@ public:
     bool handleMessage_(const ksys::Message& message) override;
 
 protected:
+protected:
+    virtual void equipBossWeapons() {}
 };
 
 }  // namespace uking::ai

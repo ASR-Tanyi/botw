@@ -18,6 +18,10 @@ void EquipedASPlay::leave_() {
     EquipedAction::leave_();
 }
 
+void EquipedASPlay::playEquipedAS() {
+    playAS(mAS_s.cstr(), true, 0, 0, -1.0f);
+}
+
 void EquipedASPlay::loadParams_() {
     EquipedAction::loadParams_();
     getStaticParam(&mAS_s, "AS");

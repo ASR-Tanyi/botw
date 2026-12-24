@@ -1237,4 +1237,26 @@ void requestEnemyNavSearchControl(ksys::act::Actor* actor) {
         enemy->requestNavSearchControl();
 }
 
+void getDamageImpactDir(sead::Vector3f* dir, ksys::act::Actor* actor,
+                        act::DamageManagerBase* damage_mgr) {
+    sead::Vector3f impact_dir = sead::Vector3f::zero;
+    if (!damage_mgr || !damage_mgr->getDamageDirection(&impact_dir)) {
+        actor->getMtx().getBase(impact_dir, 2);
+        impact_dir.normalize();
+        impact_dir = -impact_dir;
+    }
+    *dir = impact_dir;
+}
+
+void getDamageImpactDirOrBackwardMaybe(sead::Vector3f* dir, ksys::act::Actor* actor,
+                                       act::DamageManagerBase* damage_mgr) {
+    sead::Vector3f impact_dir = sead::Vector3f::zero;
+    if (!damage_mgr || !damage_mgr->getDamageDirNormalized(&impact_dir)) {
+        actor->getMtx().getBase(impact_dir, 2);
+        impact_dir.normalize();
+        impact_dir = -impact_dir;
+    }
+    *dir = impact_dir;
+}
+
 }  // namespace uking::ai

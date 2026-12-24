@@ -18,6 +18,7 @@ public:
 protected:
     void calc_() override;
     virtual void applyForbid() {}
+    virtual void releaseForbid() {}
 };
 
 }  // namespace uking::action

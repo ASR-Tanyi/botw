@@ -11,7 +11,13 @@ bool InitFromInCarryBoxSelect::init_(sead::Heap* heap) {
 }
 
 void InitFromInCarryBoxSelect::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    if (*mIsInitFromCarryBox_a) {
+        if (*mIsResetInCarryBoxFlag_s)
+            *mIsInitFromCarryBox_a = false;
+        changeChild("抱持あり");
+    } else {
+        changeChild("抱持なし");
+    }
 }
 
 void InitFromInCarryBoxSelect::calc_() {}

@@ -216,4 +216,22 @@ void Struct20::combineMaybe(ksys::act::Struct20Base* other) {
     }
 }
 
+bool DamageManagerBase::getDamageDirNormalized(sead::Vector3f* dir) {
+    auto* attacker = getAttacker();
+    if (attacker->hasProc()) {
+        ksys::act::ActorLinkConstDataAccess accessor;
+        ksys::act::acquireActor(attacker, &accessor);
+        sead::Vector3f attacker_pos = accessor.getActorMtx().getTranslation();
+        attacker_pos -= accessor.getVelocity();
+        sead::Vector3f pos = mActor->getMtx().getTranslation();
+        pos -= mActor->getVelocity();
+        dir->x = pos.x - attacker_pos.x;
+        dir->z = pos.z - attacker_pos.z;
+        dir->y = 0;
+        if (dir->normalize() != 0)
+            return true;
+    }
+    return getDamageDir(dir);
+}
+
 }  // namespace uking::act

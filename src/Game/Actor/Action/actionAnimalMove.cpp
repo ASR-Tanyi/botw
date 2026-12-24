@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionAnimalMove.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::action {
 
@@ -16,6 +17,10 @@ void AnimalMove::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void AnimalMove::leave_() {
     AnimalMoveBase::leave_();
+}
+
+bool AnimalMove::isGoalReached(f32 distance) {
+    return *mFinRadius_s + act::getWeaponAttackRange(mActor, *mWeaponIdx_s) >= distance;
 }
 
 void AnimalMove::loadParams_() {

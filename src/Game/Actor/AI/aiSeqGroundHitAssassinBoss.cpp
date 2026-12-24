@@ -12,10 +12,18 @@ bool SeqGroundHitAssassinBoss::init_(sead::Heap* heap) {
 
 void SeqGroundHitAssassinBoss::enter_(ksys::act::ai::InlineParamPack* params) {
     SeqGroundHit::enter_(params);
+    mCount = 0;
 }
 
 void SeqGroundHitAssassinBoss::leave_() {
     SeqGroundHit::leave_();
+}
+
+void SeqGroundHitAssassinBoss::calc_() {
+    if (mCount >= 3)
+        SeqGroundHit::calc_();
+    else
+        ++mCount;
 }
 
 void SeqGroundHitAssassinBoss::loadParams_() {

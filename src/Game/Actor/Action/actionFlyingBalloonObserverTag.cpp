@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionFlyingBalloonObserverTag.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 
 namespace uking::action {
 
@@ -21,6 +22,11 @@ void FlyingBalloonObserverTag::leave_() {
 
 void FlyingBalloonObserverTag::calc_() {
     AreaObserveActorAction::calc_();
+}
+
+bool FlyingBalloonObserverTag::isObserveTarget(
+    const ksys::act::ActorLinkConstDataAccess& accessor) {
+    return AreaObserveActorAction::isObserveTarget(accessor) && accessor.isFlyingBalloon();
 }
 
 }  // namespace uking::action

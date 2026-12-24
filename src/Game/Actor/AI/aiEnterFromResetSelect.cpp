@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiEnterFromResetSelect.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/aiRootAi.h"
 
 namespace uking::ai {
 
@@ -11,7 +13,10 @@ bool EnterFromResetSelect::init_(sead::Heap* heap) {
 }
 
 void EnterFromResetSelect::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    if (mActor->getRootAi()->getI() != 5)
+        changeChild("初期状態", params);
+    else
+        changeChild("通常", params);
 }
 
 void EnterFromResetSelect::calc_() {}

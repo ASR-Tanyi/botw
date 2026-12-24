@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionBasicSignalForbidTag.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -21,7 +22,10 @@ void BasicSignalForbidTag::leave_() {
 void BasicSignalForbidTag::loadParams_() {}
 
 void BasicSignalForbidTag::calc_() {
-    ksys::act::ai::Action::calc_();
+    if (mActor->checkBasicSig())
+        applyForbid();
+    else
+        releaseForbid();
 }
 
 }  // namespace uking::action

@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiDistanceLostCheck.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -15,11 +17,28 @@ void DistanceLostCheck::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void DistanceLostCheck::calc_() {
-    ksys::act::ai::Ai::calc_();
+    mLostTimer.updateOrReset(isTargetLost());
+
+    auto* child = getCurrentChild();
+    if (child->isChangeable() && mLostTimer.value <= 0)
+        setFailed();
+    child->setDynamicParam(*mTargetPos_d, "TargetPos");
 }
 
 void DistanceLostCheck::leave_() {
     ksys::act::ai::Ai::leave_();
+}
+
+// NON_MATCHING: regalloc
+bool DistanceLostCheck::isBeyondLostDistance() const {
+    const f32& range = *mLostRange_s;
+    const sead::Vector3f diff = mActor->getMtx().getTranslation() - *mTargetPos_d;
+    return diff.squaredLength() > sead::Mathf::square(range + mLostRangeOffset);
+}
+
+// NON_MATCHING: regalloc
+bool DistanceLostCheck::isTargetLost() {
+    return isBeyondLostDistance();
 }
 
 void DistanceLostCheck::loadParams_() {

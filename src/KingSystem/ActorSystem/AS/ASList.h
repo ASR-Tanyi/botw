@@ -86,6 +86,11 @@ public:
     const sead::Vector3f& getAnimDrivenVelocityMaybe();
     // 0x000000710115d3b8
     const sead::Vector3f& getAnimDrivenAngularVelocityMaybe();
+    /// Sets the name of the bone that moves the actor.
+    // 0x000000710115baf8
+    void setTransBone(const sead::SafeString& bone_name);
+    // 0x000000710115cd0c
+    void resetTransBone();
     // 0x000000710115ce44
     void startAnimDrivenMotionMaybe(const sead::SafeString& bone_name);
     // 0x000000710115d0ac

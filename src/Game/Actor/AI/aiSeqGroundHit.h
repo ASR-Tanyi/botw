@@ -30,6 +30,9 @@ public:
     void loadParams_() override;
 
 protected:
+    void calc_() override;
+    bool isGroundHit();
+
     // static_param at offset 0x38
     const int* mCheckType_s{};
     // static_param at offset 0x40

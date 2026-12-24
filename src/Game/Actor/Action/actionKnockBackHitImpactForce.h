@@ -4,6 +4,10 @@
 #include "KingSystem/ActorSystem/actAiAction.h"
 #include "KingSystem/System/VFRValue.h"
 
+namespace uking::act {
+class DamageManagerBase;
+}
+
 namespace uking::action {
 
 class KnockBackHitImpactForce : public ActionEx {
@@ -18,6 +22,10 @@ public:
 protected:
     void calc_() override;
     virtual bool isImpactFinished();
+    /// @param damage_mgr The damage manager of the actor
+    virtual void calcImpactDir(sead::Vector3f* dir, ksys::act::Actor* actor,
+                               act::DamageManagerBase* damage_mgr);
+    virtual bool updateImpactDirOnHitMaybe(sead::Vector3f* dir, act::DamageManagerBase* damage_mgr);
 
     // static_param at offset 0x20
     const float* mVelReduce_s{};

@@ -25,6 +25,8 @@ void OneTimeStopASPlayerNoEnd::loadParams_() {
 
 void OneTimeStopASPlayerNoEnd::calc_() {
     StopASPlay::calc_();
+    if (isFinishedAS(0, 0))
+        mFlags.set(Flag::Changeable);
 }
 
 }  // namespace uking::action

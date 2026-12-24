@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    bool isGoalReached(f32 distance) override;
 
     // static_param at offset 0x70
     const int* mWeaponIdx_s{};

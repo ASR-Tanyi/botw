@@ -128,6 +128,10 @@ public:
     SkyMgr();
     ~SkyMgr() override;
 
+    void setCloudShadowPos(f32 x, f32 y);
+    void setCloudShadowSpeed(f32 x, f32 y);
+    void showCloudShadow() { _3f9c = 1; }
+
     void setPalette(int palette) {
         _3fa8 = 2;
         _3fa4 = palette;

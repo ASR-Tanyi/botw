@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    bool isTargetLost() override;
+
     // aitree_variable at offset 0x68
     int* mLynelAIFlags_a{};
 };

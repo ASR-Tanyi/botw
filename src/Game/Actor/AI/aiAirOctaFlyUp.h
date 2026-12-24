@@ -32,9 +32,9 @@ protected:
     // aitree_variable at offset 0x48
     void* mAirOctaDataMgr_a{};
     float AirOctaY{};
-    float mElapsedTime;
-    u32 mUserData;
-    bool mIsEnded;
+    float mElapsedTime{};
+    u32 mUserData{};
+    bool mIsEnded{};
 };
 
 }  // namespace ai

@@ -63,11 +63,10 @@ public:
     virtual s32 getPosition() { return 0; }
     virtual bool getDamageDir(sead::Vector3f* dir) { return false; }
 
-    //(FIXME: incomplete)
-    virtual s64 m29(s64 a2);
-
-    // qword pointer? (FIXME: incomplete)
-    virtual s64 m30(u64 a2);
+    /// Gets the horizontal direction from the attacker to the actor.
+    virtual bool getDamageDirNormalized(sead::Vector3f* dir);
+    // 0x00000071006e029c
+    virtual bool getDamageDirection(sead::Vector3f* dir);
 
     virtual bool getHitDirection(sead::Vector3f* dir) { return false; }
     virtual s32 getDamageImpulse() { return 0; }

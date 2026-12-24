@@ -395,4 +395,15 @@ SkyMgr::~SkyMgr() = default;
 
 void SkyMgr::init_(sead::Heap* heap) {}
 
+void SkyMgr::setCloudShadowPos(f32 x, f32 y) {
+    _3f20.x = x;
+    _3f20.y = y;
+}
+
+void SkyMgr::setCloudShadowSpeed(f32 x, f32 y) {
+    _3fa0 = 2;
+    _3f28.x = x;
+    _3f28.y = y;
+}
+
 }  // namespace ksys::world

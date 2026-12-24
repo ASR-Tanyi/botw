@@ -25,15 +25,13 @@ void SignalControl::enter() {
 void SignalControl::calc() {}
 
 void SignalControl::leave() {
-    if (!*mIsReverseOnLeave_s)
-        return;
-    if (*mSignalType_s != 0)
-        return;
-
-    if (*mIsOnOnEnter_s)
-        mActor->emitBasicSigOff();
-    else
-        mActor->emitBasicSigOn();
+    if (*mIsReverseOnLeave_s && *mSignalType_s == 0) {
+        auto* actor = mActor;
+        if (*mIsOnOnEnter_s)
+            actor->emitBasicSigOff();
+        else
+            actor->emitBasicSigOn();
+    }
 }
 
 void SignalControl::loadParams() {

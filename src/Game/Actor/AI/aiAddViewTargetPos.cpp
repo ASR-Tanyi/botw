@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiAddViewTargetPos.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,10 @@ void AddViewTargetPos::calc_() {
 
 void AddViewTargetPos::leave_() {
     AddViewTarget::leave_();
+}
+
+void AddViewTargetPos::getViewTargetPos(sead::Vector3f* pos) {
+    *pos = getEnemyTargetAttentionPos(mActor);
 }
 
 void AddViewTargetPos::loadParams_() {

@@ -17,6 +17,7 @@ public:
 
 protected:
     void calc_() override;
+    bool isObserveTarget(const ksys::act::ActorLinkConstDataAccess& accessor) override;
 };
 
 }  // namespace uking::action

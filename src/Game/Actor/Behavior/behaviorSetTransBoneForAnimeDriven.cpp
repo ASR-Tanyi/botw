@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorSetTransBoneForAnimeDriven.h"
+#include "KingSystem/ActorSystem/AS/ASList.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -12,12 +14,21 @@ bool SetTransBoneForAnimeDriven::init_(sead::Heap* heap) {
 }
 
 // FIXME: implement
-void SetTransBoneForAnimeDriven::enter() {}
+void SetTransBoneForAnimeDriven::enter() {
+    auto* actor = mActor;
+    if (!actor->getModel())
+        return;
+    if (auto* as_list = actor->getASList())
+        as_list->setTransBone(mTransBoneName_s);
+}
 
 void SetTransBoneForAnimeDriven::calc() {}
 
 // FIXME: implement
-void SetTransBoneForAnimeDriven::leave() {}
+void SetTransBoneForAnimeDriven::leave() {
+    if (auto* as_list = mActor->getASList())
+        as_list->resetTransBone();
+}
 
 void SetTransBoneForAnimeDriven::loadParams() {
     getStaticParam(&mTransBoneName_s, "TransBoneName");

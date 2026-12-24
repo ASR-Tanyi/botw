@@ -22,6 +22,10 @@ void LynelDistanceLostCheck::leave_() {
     DistanceLostCheck::leave_();
 }
 
+bool LynelDistanceLostCheck::isTargetLost() {
+    return DistanceLostCheck::isBeyondLostDistance() && (*mLynelAIFlags_a & 0x10) == 0;
+}
+
 void LynelDistanceLostCheck::loadParams_() {
     DistanceLostCheck::loadParams_();
     getAITreeVariable(&mLynelAIFlags_a, "LynelAIFlags");
