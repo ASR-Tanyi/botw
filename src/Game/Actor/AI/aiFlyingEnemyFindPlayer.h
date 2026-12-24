@@ -18,6 +18,12 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    bool canAttackTarget() override;
+    bool isTargetReachable(bool use_weapon_range) override;
+    bool isNoticePosReachableMaybe() override;
+    bool isOnImpassableGround() override { return false; }
+    bool isLineOfSightClear(const sead::Vector3f& pos);
 };
 
 }  // namespace uking::ai

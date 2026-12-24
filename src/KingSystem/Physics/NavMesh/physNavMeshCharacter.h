@@ -118,6 +118,21 @@ public:
         return mPosition + offset;
     }
 
+    sead::Vector3f getGoalLocked() {
+        auto lock = sead::makeScopedLock(mCS);
+        return mGoal;
+    }
+
+    sead::Vector3f get1a0() {
+        auto lock = sead::makeScopedLock(mCS);
+        return _1a0;
+    }
+
+    sead::Vector3f get1ac() {
+        auto lock = sead::makeScopedLock(mCS);
+        return _1ac;
+    }
+
     f32 getRemainingDistance() {
         auto lock = sead::makeScopedLock(mCS);
         return mRemainingDistance;

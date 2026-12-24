@@ -69,6 +69,10 @@ const sead::Matrix34f& getEnemyTargetMtx(ksys::act::Actor* actor);
 s32 getEnemyTargetStateMaybe(ksys::act::Actor* actor);
 bool enemyHasTargetNotInState2To4(ksys::act::Actor* actor);
 const sead::Vector3f& getEnemyNoticePos(ksys::act::Actor* actor);
+/// Finds something that the actor is aware of and that is moving towards it.
+// 0x00000071005de7f4
+const ksys::act::BaseProcLink& findNearbyAwareTarget(ksys::act::Actor* actor, f32 max_distance,
+                                                     f32 max_speed, f32 angle, bool a5);
 void setEnemyFlagD68(ksys::act::Actor* actor, u8 flag, bool on);
 /// Returns null if the actor is neither an enemy nor an NPC.
 act::NoticedActorLinks* getEnemyOrNpcNoticedActorLinks(ksys::act::Actor* actor);
@@ -233,6 +237,9 @@ void setBoneControlNeckPosOffset(ksys::act::Actor* actor, const sead::Vector3f& 
 // Actors that are thrown or carried by other actors
 
 /// Gets the direction in which an actor was hit, or its backward direction if there is none.
+void getDamageImpactDir(sead::Vector3f* dir, ksys::act::Actor* actor,
+                        act::DamageManagerBase* damage_mgr);
+/// Like getDamageImpactDir, but uses the direction from the attacker.
 void getDamageImpactDirOrBackwardMaybe(sead::Vector3f* dir, ksys::act::Actor* actor,
                                        act::DamageManagerBase* damage_mgr);
 /// Calculates the vertical speed (per frame) of an actor that floats in water.

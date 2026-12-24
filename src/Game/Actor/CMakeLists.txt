@@ -93,6 +93,7 @@ target_sources(uking PRIVATE
   actSensorUtil.h
   actSwarm.h
   actSwarmDeadActor.h
+  actTimer.cpp
   actTimer.h
   actWaterExitReactionState.h
   actWeapon.cpp

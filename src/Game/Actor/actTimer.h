@@ -1,6 +1,7 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <math/seadMathCalcCommon.h>
 #include <random/seadGlobalRandom.h>
 #include "KingSystem/System/Timer.h"
 
@@ -25,8 +26,8 @@ struct SimpleTimer {
 /// A timer with a random start value.
 struct RandomTimer : SimpleTimer {
     void setRange(s32 min_, s32 max_) {
-        min = min_;
-        max = max_;
+        min = sead::Mathi::min(min_, max_);
+        max = sead::Mathi::max(min_, max_);
     }
 
     void reset() {
@@ -48,6 +49,8 @@ struct RandomTimer : SimpleTimer {
 struct SimpleActorTimer {
     explicit SimpleActorTimer(ksys::act::Actor* actor_) : actor(actor_) {}
 
+    void update(f32 rate = -1.0f);
+
     ksys::act::Actor* actor;
     f32 value{};
 };
@@ -57,12 +60,19 @@ struct RandomActorTimer {
     explicit RandomActorTimer(ksys::act::Actor* actor) : timer(actor) {}
 
     void setRange(s32 min_, s32 max_) {
-        min = min_;
-        max = max_;
+        min = sead::Mathi::min(min_, max_);
+        max = sead::Mathi::max(min_, max_);
     }
 
     void reset() {
         timer.value = min == max ? min : sead::GlobalRandom::instance()->getS32Range(min, max);
+    }
+
+    void updateOrReset(bool should_update) {
+        if (should_update)
+            timer.update();
+        else
+            reset();
     }
 
     SimpleActorTimer timer;

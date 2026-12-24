@@ -2,6 +2,8 @@
 
 namespace uking::act {
 
+void NavSearchControl::sub_7100710F04() {}
+
 void NavSearchControl::reset() {
     state = State::None;
     _c = 0;

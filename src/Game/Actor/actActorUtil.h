@@ -131,6 +131,16 @@ bool isPosInMtxFrontConeHorizontal(const sead::Vector3f& pos, const sead::Matrix
 bool isPosInConeAndUnobstructed(const sead::Vector3f& pos, const sead::Vector3f& eye_pos,
                                 const sead::Vector3f& dir, f32 max_distance, f32 min_height,
                                 f32 max_height, f32 angle, f32 min_distance, f32 y_offset);
+/// @param mtx The matrix of the eye.
+inline bool isPosInConeAndUnobstructed(const sead::Vector3f& pos, const sead::Matrix34f& mtx,
+                                       f32 max_distance, f32 min_height, f32 max_height, f32 angle,
+                                       f32 min_distance, f32 y_offset) {
+    sead::Vector3f eye_pos;
+    mtx.getTranslation(eye_pos);
+    const sead::Vector3f dir = mtx.getBase(2);
+    return isPosInConeAndUnobstructed(pos, eye_pos, dir, max_distance, min_height, max_height,
+                                      angle, min_distance, y_offset);
+}
 
 // Ray casts. All output parameters are optional, and y_offset is added to both ends of the ray.
 // These return true if something was hit.
@@ -251,6 +261,10 @@ f32 getWeaponAttackRange(ksys::act::Actor* actor, s32 weapon_idx);
 /// @param a2 Whether state 3 counts as well.
 bool isEnemyFightingMaybe(ksys::act::Actor* actor, bool a2);
 
+/// Ignores the vertical axis.
+inline f32 getHorizontalDistance(const sead::Vector3f& a, const sead::Vector3f& b) {
+    return (sead::Vector2f(a.x, a.z) - sead::Vector2f(b.x, b.z)).length();
+}
 bool isActorWithinDistance(ksys::act::Actor* actor, ksys::act::Actor* other, f32 distance);
 bool isActorWithinDistance(ksys::act::Actor* actor, ksys::act::BaseProcLink* other, f32 distance);
 bool isActorWithinDistance(ksys::act::BaseProcLink* link, ksys::act::BaseProcLink* other,

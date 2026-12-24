@@ -15,8 +15,12 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+protected:
+    bool isOnImpassableGround() override;
+    bool canReachPos(const sead::Vector3f& pos, bool use_weapon_range) override;
 };
 
 }  // namespace uking::ai

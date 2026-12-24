@@ -19,8 +19,12 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool canAttackTarget() override;
+    void alignRotationToGravityUp();
+
     // static_param at offset 0x140
     const float* mPlayerForceFindDist_s{};
     // aitree_variable at offset 0x148

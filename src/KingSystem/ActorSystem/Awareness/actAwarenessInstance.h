@@ -48,13 +48,17 @@ public:
     void setFlag(Flag flag) { mFlags.set(flag); }
     void resetFlag(Flag flag) { mFlags.reset(flag); }
 
+    const sead::Vector3f& getEyePosMaybe() const { return mEyePosMaybe; }
+
 private:
     void updateMaxRangeMaybe();
 
     /* 0x008 */ DetectedAwarenessSources mSources;
     /* 0x028 */ u8 _28[0x260 - 0x28];
     /* 0x260 */ sead::SafeArray<AwarenessSensor*, 4> mSensors;
-    /* 0x280 */ u8 _280[0x334 - 0x280];
+    /* 0x280 */ u8 _280[0x2c8 - 0x280];
+    /* 0x2c8 */ sead::Vector3f mEyePosMaybe;
+    /* 0x2d4 */ u8 _2d4[0x334 - 0x2d4];
     /* 0x334 */ sead::TypedBitFlag<Flag> mFlags;
     /* 0x335 */ bool _335;
     /* 0x336 */ bool _336;

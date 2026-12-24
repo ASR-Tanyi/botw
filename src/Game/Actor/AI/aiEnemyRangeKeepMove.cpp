@@ -47,8 +47,7 @@ bool EnemyRangeKeepMove::init_(sead::Heap* heap) {
 void EnemyRangeKeepMove::enter_(ksys::act::ai::InlineParamPack* params) {
     mIsAvoidingHeatSource = false;
     mLeaveTimer.setRange(*mLeaveTimerMin_s, *mLeaveTimerMin_s);
-    mBackTimer.setRange(sead::Mathi::min(*mBackTimeMin_s, *mBackTimeMax_s),
-                        sead::Mathi::max(*mBackTimeMin_s, *mBackTimeMax_s));
+    mBackTimer.setRange(*mBackTimeMin_s, *mBackTimeMax_s);
     mStandbyTimer.setRange(10, 30);
     mLeaveTimer.reset();
     mBackTimer.reset();

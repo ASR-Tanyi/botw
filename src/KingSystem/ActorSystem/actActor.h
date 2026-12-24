@@ -158,6 +158,9 @@ public:
         s32 _1c;
         u8 _20[0x26 - 0x20];
         sead::BitFlag16 _26;
+        u8 _28[0x40 - 0x28];
+        /// Time that was skipped, in frames.
+        f32 _40;
     };
 
     explicit Actor(const CreateArg& arg);

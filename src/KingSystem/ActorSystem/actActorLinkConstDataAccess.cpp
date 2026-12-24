@@ -5,6 +5,7 @@
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
 #include "KingSystem/ActorSystem/actBaseProc.h"
+#include "KingSystem/ActorSystem/actChemical.h"
 #include "KingSystem/ActorSystem/aiRootAi.h"
 #include "KingSystem/Map/mapObject.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
@@ -501,6 +502,14 @@ f32 ActorLinkConstDataAccess::getWaterDepthMaybe() const {
         return 0;
     const f32 y = actor->getMtx().getTranslation().y;
     return actor->get6f0() - y;
+}
+
+f32 ActorLinkConstDataAccess::getChemicalVoltage() const {
+    auto* actor = getActor();
+    if (!actor)
+        return 0;
+    auto* chemical = actor->getChemicalStuff();
+    return chemical ? chemical->getVoltage() : 0;
 }
 
 bool ActorLinkConstDataAccess::isRidingMaybe() const {

@@ -1,6 +1,12 @@
 #pragma once
 
+#include <math/seadVector.h>
+#include <prim/seadTypedBitFlag.h>
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/actNavSearchControl.h"
 #include "Game/Actor/actTimer.h"
+#include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -17,8 +23,83 @@ public:
     void loadParams_() override;
 
 protected:
+    bool tryStartSurpriseAttack();
+
+    static f32 getEnemyTargetDistance(ksys::act::Actor* actor) {
+        const sead::Vector3f pos = actor->getMtx().getTranslation();
+        return act::getHorizontalDistance(pos, getEnemyTargetPos(actor));
+    }
+
+    bool isTargetInSurpriseAttackRange() {
+        return act::isPosInConeAndUnobstructed(
+            getEnemyTargetPos(mActor), mActor->getMtx(), *mSurpriseAttackRange_s, *mAttackVMin_s,
+            *mAttackVMax_s, sead::Mathf::pi(), sead::Mathf::maxNumber(), 0.8f);
+    }
+
+    bool tryForceFirstAttack() {
+        if (!(*mForceFirstAttackDist_s < 0.0f) && mFindFlags.isOff(FindFlag::ForceFirstAttack) &&
+            isTargetReachable(false) && getEnemyTargetDistance(mActor) < *mForceFirstAttackDist_s) {
+            mFindFlags.set(FindFlag::ForceFirstAttack);
+            changeToSwiftAttack();
+            return true;
+        }
+        return false;
+    }
+
+    void changeToSwiftAttackOrBattle() {
+        if (canSwiftAttack())
+            changeToSwiftAttack();
+        else
+            changeToBattle();
+    }
+
+    void changeToThreatenOrReturn() {
+        if (mFindFlags.isOn(FindFlag::Restraint) && mRestraintTimer.value < 0.0f)
+            changeToThreatenReturnChild();
+        else
+            changeToThreaten();
+    }
+
+    enum class FindFlag {
+        _1 = 1 << 0,
+        /// Whether the target was out of the attack range when the enemy started to threaten.
+        _2 = 1 << 1,
+        /// Whether the restraint timer has been started.
+        Restraint = 1 << 2,
+        ForceFirstAttack = 1 << 3,
+    };
+
+    virtual f32 getAttackRange();
+    virtual bool canAttackTarget();
+    virtual bool isTargetReachable(bool use_weapon_range);
+    virtual bool isNoticePosReachableMaybe();
+    virtual bool isOnImpassableGround();
+    virtual bool canReachPos(const sead::Vector3f& pos, bool use_weapon_range);
+    virtual void changeToBattle();
+    virtual void changeToSwiftAttack();
+    virtual bool isTargetStateLost(s32 state);
+    virtual bool shouldEnd();
+    virtual void updateChildTargetPos();
+    virtual bool isThreatening() { return isCurrentChild("威嚇"); }
+    virtual bool canThreaten() { return true; }
+    virtual void updateLookAtTarget();
+    virtual bool tryChangeChildInNotice() { return false; }
+    virtual bool tryChangeChildInNoticeFallback() { return false; }
+    virtual bool tryChangeChildInSurpriseAttack() { return false; }
+    virtual bool tryChangeChildInBattle();
+    virtual bool tryChangeChildInThreaten() { return false; }
+
+    void resetLostTimer();
+    bool isTargetLost();
     void changeToNoNavMesh();
     void changeToNotice();
+    void changeToThreaten();
+    void setNoticeTimersAndChangeToNotice();
+    bool isLostTimerOver();
+    void changeToThreatenReturnChild();
+    bool updateThreatenNavGoal();
+    bool canSwiftAttack();
+    void changeToSurpriseAttackChild();
 
     // static_param at offset 0x38
     const int* mSurpriseAttackPer_s{};
@@ -62,20 +143,15 @@ protected:
     const float* mNoSearchFromTiredDist_s{};
     // aitree_variable at offset 0xd8
     bool* mIsTryingReturnRestreint_a{};
-    act::SimpleTimer _e0;
+    act::SimpleTimer mSurpriseAttackTimer;
     act::SimpleTimer mThreatenTimer;
-    bool _e8 = false;
-    bool _e9 = false;
-    bool _ea = false;
-    bool _eb = false;
-    void* _f0 = nullptr;
+    sead::TypedBitFlag<FindFlag> mFindFlags;
+    act::NavSearchControl* mNavSearchControl = nullptr;
     act::RandomTimer mRerouteTimer;
     act::RandomActorTimer mLostTimer{mActor};
-    act::RandomTimer _120;
-    act::SimpleTimer _12c;
-    f32 _130 = -100000.0f;
-    f32 _134 = 0;
-    f32 _138 = 0;
+    act::RandomTimer mThreatenReturnTimer;
+    act::SimpleTimer mRestraintTimer;
+    sead::Vector3f mLastTargetPos{-100000.0f, 0.0f, 0.0f};
 };
 
 }  // namespace uking::ai

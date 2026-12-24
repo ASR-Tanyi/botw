@@ -136,6 +136,13 @@ public:
     bool isInWaterMaybe() const;
     /// Returns 0 if the actor is not in water.
     f32 getWaterDepthMaybe() const;
+    /// Outputs an identity matrix if the actor has no chemical.
+    // 0x0000007100d11188
+    bool getChemicalMtxMaybe(sead::Matrix34f* mtx) const;
+    /// Returns 0 if the actor has no chemical.
+    f32 getChemicalVoltage() const;
+    // 0x0000007100d13448
+    bool isChemicalObjectBurningMaybe(s32 idx) const;
     bool isRidingMaybe() const;
 
     void setThisActorAsParent(BaseProc* child, bool delete_parent_on_delete);

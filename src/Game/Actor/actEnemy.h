@@ -94,6 +94,7 @@ public:
     s32 getTargetState() const { return mTargetInfo.state; }
     NoticedActorLinks& getNoticedActorLinks() { return mNoticedActorLinks; }
     ksys::act::BaseProcLink& getPlayerLinkMaybe() { return mPlayerLinkMaybe; }
+    sead::BitFlag32& getFlags() { return mFlags; }
     const sead::BitFlag32& getFlags() const { return mFlags; }
 
     NavSearchControl* getNavSearchControl() const { return mNavSearchControl; }

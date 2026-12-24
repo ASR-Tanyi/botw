@@ -18,6 +18,9 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToBattle() override;
+    void updateLookAtTarget() override;
+
     // aitree_variable at offset 0x140
     int* mLynelAIFlags_a{};
 };

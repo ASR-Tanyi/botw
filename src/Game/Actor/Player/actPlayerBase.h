@@ -24,6 +24,9 @@ public:
     static bool isGroundForEvent(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isDead(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isDamageOrDeathActionActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool isClimbingMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool isOnLadderMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool isLargeDamageActive(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isSlowTimeActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool setPlayerStateToUnequipAndWait(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool setLinkedEnemyMaybe(const ksys::act::ActorLinkConstDataAccess& accessor,

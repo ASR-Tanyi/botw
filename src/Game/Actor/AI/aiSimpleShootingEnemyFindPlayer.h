@@ -18,6 +18,14 @@ public:
     void loadParams_() override;
 
 protected:
+    f32 getAttackRange() override;
+    bool canAttackTarget() override;
+    bool isTargetReachable(bool use_weapon_range) override;
+    bool isNoticePosReachableMaybe() override;
+    bool isTargetStateLost(s32 state) override;
+    bool shouldEnd() override;
+    bool hasLineOfSightToPos(const sead::Vector3f& pos);
+
     // static_param at offset 0x140
     const float* mShootBaseDist_s{};
     // static_param at offset 0x148

@@ -22,6 +22,16 @@ void LynelFindPlayer::leave_() {
     EnemyBaseFindPlayer::leave_();
 }
 
+void LynelFindPlayer::updateLookAtTarget() {
+    const auto& pos = getEnemyTargetField454(mActor);
+    setBoneControlLookAtPos(mActor, pos);
+}
+
+void LynelFindPlayer::changeToBattle() {
+    *mLynelAIFlags_a &= ~0x20;
+    EnemyBaseFindPlayer::changeToBattle();
+}
+
 void LynelFindPlayer::loadParams_() {
     EnemyBaseFindPlayer::loadParams_();
     getAITreeVariable(&mLynelAIFlags_a, "LynelAIFlags");

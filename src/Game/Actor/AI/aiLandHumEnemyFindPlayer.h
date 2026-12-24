@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiEnemyBaseFindPlayer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -16,6 +17,28 @@ public:
     void loadParams_() override;
 
 protected:
+    bool shouldEnd() override;
+    bool tryChangeChildInNotice() override;
+    bool tryChangeChildInNoticeFallback() override;
+    bool tryChangeChildInSurpriseAttack() override;
+    bool tryChangeChildInBattle() override;
+    bool tryChangeChildInThreaten() override;
+    void changeToBattle() override;
+    void updateChildTargetPos() override;
+    virtual s32 getWeaponIdx() { return *mWeaponIdx_s; }
+
+    bool findWeaponChemicalSource();
+    void getChemicalSourcePos(sead::Vector3f* pos);
+    void changeToChemicalCallAlly();
+    void changeToWeaponChemicalAttach();
+    bool changeToAvoidDangerChild();
+    bool isTargetNearScaffold();
+    bool isTargetPlayerClimbingInRange();
+    void changeToTargetScaffold();
+    void changeToTargetWallCling();
+    bool isLinkedActorBurningOrElectrified();
+    bool canThrowWeapon();
+
     // static_param at offset 0x140
     const int* mThrowWeaponPer_s{};
     // static_param at offset 0x148
@@ -46,6 +69,12 @@ protected:
     const float* mClimbVmax_s{};
     // static_param at offset 0x1b0
     const float* mClimbHmax_s{};
+    ksys::act::BaseProcLink mDangerLink;
+    ksys::act::BaseProcLink mChemicalSourceLink;
+    f32 _1d8 = 0.0f;
+    act::SimpleTimer mWallClingTimer;
+    bool _1e0 = false;
+    bool mIsWeaponBurning = false;
 };
 
 }  // namespace uking::ai

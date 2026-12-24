@@ -15,10 +15,25 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool canAttackTarget() override;
+    bool isTargetReachable(bool use_weapon_range) override;
+    bool isOnImpassableGround() override;
+    bool tryChangeChildInNotice() override;
+    bool tryChangeChildInNoticeFallback() override;
+    bool tryChangeChildInBattle() override;
+    bool tryChangeChildInThreaten() override;
+
+    bool isTargetNearScaffold();
+    bool isTargetPlayerClimbingInRange();
+    void changeToTargetScaffold();
+    void changeToTargetWallCling();
+
     // static_param at offset 0x140
     const bool* mIsAbleToLand_s{};
+    void* _148;
     // static_param at offset 0x150
     const float* mNearScaffoldDist_s{};
     // static_param at offset 0x158
@@ -27,6 +42,7 @@ protected:
     const float* mClimbVmax_s{};
     // static_param at offset 0x168
     const float* mClimbHmax_s{};
+    act::SimpleTimer mWallClingTimer;
 };
 
 }  // namespace uking::ai

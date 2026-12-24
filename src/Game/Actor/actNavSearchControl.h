@@ -17,6 +17,7 @@ struct NavSearchControl {
         Reached = 3,
     };
 
+    void sub_7100710F04();
     void reset();
     void update();
 
@@ -30,6 +31,27 @@ struct NavSearchControl {
     void clearPath() {
         if (character)
             character->clearPath();
+    }
+
+    bool get1a0(sead::Vector3f* pos) const {
+        if (!character || (state != State::Found && state != State::Reached))
+            return false;
+        *pos = character->get1a0();
+        return true;
+    }
+
+    bool get1ac(sead::Vector3f* pos) const {
+        if (!character || (state != State::Found && state != State::Reached))
+            return false;
+        *pos = character->get1ac();
+        return true;
+    }
+
+    bool getGoal(sead::Vector3f* goal) const {
+        if (!character || state == State::None)
+            return false;
+        *goal = character->getGoalLocked();
+        return true;
     }
 
     void useCharacterRadius() {
