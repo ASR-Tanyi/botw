@@ -34,6 +34,7 @@ public:
 
     bool isLightningStrikeTarget() const;
     bool isOnFire() const { return _b8 & 4; }
+    bool isFlag40Set() const { return _b8 & 0x40; }
     HeatSource* getHeatSource() const { return mHeatSource->source; }
     f32 getVoltage() const { return mVoltage; }
 

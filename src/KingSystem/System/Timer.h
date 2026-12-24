@@ -1,6 +1,7 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <math/seadMathCalcCommon.h>
 
 namespace ksys {
 
@@ -21,6 +22,7 @@ struct Timer {
     void update();
     static void update(f32* t, f32 rate);
     bool hasEnded(f32 end_time) const;
+    bool hasEnded() const { return value <= sead::Mathf::epsilon(); }
 
     f32 value{};
     f32 previous_value{};

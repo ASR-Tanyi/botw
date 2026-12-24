@@ -16,8 +16,28 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool isPlayerBehindWithinRange() const;
+    bool isFacingAwayFromHome() const;
+    bool findRandomPos(sead::Vector3f* pos) const;
+    bool findPosInDir(sead::Vector3f* pos, const sead::Vector3f& dir) const;
+    bool findPosTowardsHome(sead::Vector3f* pos) const;
+    void updatePath();
+    bool tryChangeToMove();
+    void changeToMove(const sead::Vector3f& pos);
+    bool findPosInFront(sead::Vector3f* pos) const;
+    bool findPosBehind(sead::Vector3f* pos) const;
+    void resetFreeTimer();
+    void changeToRotate();
+    void changeToRotate(const sead::Vector3f& pos);
+    void changeToRotateTowardsHome();
+    void changeToSearch();
+    bool isWaiting() const;
+    void changeToWaitOrSearch();
+    bool isBlockedAhead() const;
+
     // static_param at offset 0x38
     const int* mFreeIntervalMin_s{};
     // static_param at offset 0x40

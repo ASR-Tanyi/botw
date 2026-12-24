@@ -13,8 +13,30 @@ public:
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;
+    void calc_() override;
+    bool isChangeable() const override;
 
 protected:
+    enum class MoveResult {
+        Moved,
+        TooFarFromHome,
+        Blocked,
+    };
+    bool isPlayerBehindWithinRange() const;
+    bool isObstacleAhead() const;
+    bool isObstacleInFront() const;
+    bool shouldFleeFromFire() const;
+    void delayMove();
+    bool isCurrentChildDone() const;
+    void changeToIdlePastimeOrSearch();
+    MoveResult changeToMove(bool force);
+    void changeToSearch();
+    void updateMoveTimer();
+    void resetFreeTimer();
+    void changeToTurn();
+    void changeToRotate(bool towards_home);
+    void changeToIdlePastime();
+
     // static_param at offset 0x38
     const int* mFreeIntervalMin_s{};
     // static_param at offset 0x40
