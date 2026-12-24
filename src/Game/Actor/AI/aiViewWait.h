@@ -20,6 +20,13 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual const sead::Vector3f& getTargetPos() { return *mTargetPos_d; }
+    virtual bool handleStateTransition();
+    virtual void changeToWait();
+    virtual void changeToTurn();
+    virtual bool isFacingTarget();
+    virtual void addChildParams(ksys::act::ai::InlineParamPack* params) {}
+
     // static_param at offset 0x38
     const float* mTurnStartAngle_s{};
     // static_param at offset 0x40

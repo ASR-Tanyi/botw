@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    f32 getTimerRate() override;
 };
 
 }  // namespace uking::action

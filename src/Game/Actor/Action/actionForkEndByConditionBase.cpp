@@ -24,6 +24,8 @@ void ForkEndByConditionBase::loadParams_() {
 
 void ForkEndByConditionBase::calc_() {
     Fork::calc_();
+    if (shouldEnd())
+        setEndState();
 }
 
 }  // namespace uking::action

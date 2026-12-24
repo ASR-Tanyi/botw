@@ -11,12 +11,14 @@ void InWaterNoise::enter() {
     NoiseWithSensor::enter();
 }
 
+// NON_MATCHING: the two flags are checked with cmp + ccmp in the original code
 void InWaterNoise::calc() {
-    if (mActor->get690() || mActor->get68f())
-        startNoise();
-    else
+    const bool x = mActor->get690();
+    const bool y = mActor->get68f();
+    if (!x && !y)
         stopNoise();
-
+    else
+        startNoise();
     NoiseWithSensor::calc();
 }
 

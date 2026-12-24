@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void addChildParams(ksys::act::ai::InlineParamPack* params) override;
+
     // dynamic_param at offset 0x60
     ksys::act::BaseProcLink* mTargetActor_d{};
 };

@@ -8,14 +8,6 @@
 
 namespace uking::ai {
 
-static sead::Vector3f getUpDir(const ksys::phys::CharacterController* controller) {
-    sead::Vector3f up = -controller->getGravity();
-    const f32 length = up.normalize();
-    if (length < sead::Mathf::epsilon())
-        up = sead::Vector3f::ey;
-    return up;
-}
-
 MimicEnemyFindPlayer::MimicEnemyFindPlayer(const InitArg& arg) : EnemyBaseFindPlayer(arg) {}
 
 MimicEnemyFindPlayer::~MimicEnemyFindPlayer() = default;
@@ -40,7 +32,7 @@ void MimicEnemyFindPlayer::alignRotationToGravityUp() {
     sead::Vector3f front;
     mActor->getMtx().getBase(front, 2);
     front.normalize();
-    const sead::Vector3f up = getUpDir(controller);
+    const sead::Vector3f up = controller->getUpDir();
 
     sead::Matrix34f mtx;
     ksys::util::makeMtxFromFrontAndUpMaybe(&mtx, front, up, sead::Vector3f::zero, false);

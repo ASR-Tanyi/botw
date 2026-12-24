@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    virtual bool shouldEnd() { return true; }
 };
 
 }  // namespace uking::action

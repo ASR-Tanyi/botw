@@ -36,6 +36,8 @@ enum class WeaponType;
 bool isPlayerDead();
 bool isPlayerDamageOrDeathActionActiveMaybe();
 bool isSlowTimeMaybe();
+/// Time scale that is used while time is slowed down.
+extern const f32 cSlowTimeRate;
 bool isPlayerSlowTimeActive();
 const sead::Vector3f& getPlayerPosition();
 const sead::Matrix34f& getPlayerMtx();

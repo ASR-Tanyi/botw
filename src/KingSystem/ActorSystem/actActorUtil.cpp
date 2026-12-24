@@ -14,6 +14,7 @@
 #include "KingSystem/Ecosystem/ecoSystem.h"
 #include "KingSystem/GameData/gdtManager.h"
 #include "KingSystem/Map/mapObject.h"
+#include "KingSystem/Map/mapObjectLink.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
 #include "KingSystem/Physics/CharacterController/physCharacterController.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
@@ -829,6 +830,21 @@ void applyPhysicsLinearImpulse(Actor* actor, const sead::Vector3f& impulse) {
     }
     if (auto* body = actor->getMainBody())
         body->applyLinearImpulse(impulse);
+}
+
+bool itemIsForSale(Actor* actor) {
+    auto* object = actor->getMapObject();
+    if (!object)
+        return false;
+    auto* links = object->getLinkData();
+    return links && links->findLinkWithType(map::MapLinkDefType::ForSale) != nullptr;
+}
+
+bool hasForSaleLink(map::Object* object) {
+    if (!object)
+        return false;
+    auto* links = object->getLinkData();
+    return links && links->findLinkWithType(map::MapLinkDefType::ForSale) != nullptr;
 }
 
 void setPhysicsMtx(Actor* actor, const sead::Matrix34f& mtx) {

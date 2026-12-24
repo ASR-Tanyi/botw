@@ -12,7 +12,10 @@ bool ColGroundHitSelect::init_(sead::Heap* heap) {
 }
 
 void ColGroundHitSelect::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    if (act::isBgGroundHit(mActor, false))
+        changeChild("地上", params);
+    else
+        changeChild("空中", params);
 }
 
 void ColGroundHitSelect::calc_() {

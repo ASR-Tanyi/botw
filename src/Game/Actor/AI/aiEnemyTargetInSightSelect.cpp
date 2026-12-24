@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiEnemyTargetInSightSelect.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::ai {
 
@@ -7,7 +8,10 @@ EnemyTargetInSightSelect::EnemyTargetInSightSelect(const InitArg& arg) : ksys::a
 EnemyTargetInSightSelect::~EnemyTargetInSightSelect() = default;
 
 void EnemyTargetInSightSelect::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    if (act::isEnemyFightingMaybe(mActor, false))
+        changeChild("見えてる", params);
+    else
+        changeChild("見えてない", params);
 }
 
 void EnemyTargetInSightSelect::calc_() {

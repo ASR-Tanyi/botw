@@ -17,6 +17,9 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual s32 getEscapeSide();
+    void getTargetFrontDir(sead::Vector3f* dir) const;
+
     // static_param at offset 0x38
     const int* mMaxTime_s{};
     // static_param at offset 0x40

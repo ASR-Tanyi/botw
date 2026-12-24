@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    bool isFacingTarget() override;
+
     // map_unit_param at offset 0x60
     const bool* mOnCliffTurn_m{};
 };

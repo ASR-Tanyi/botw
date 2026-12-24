@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    s32 getEscapeSide() override;
+
     // static_param at offset 0x60
     const int* mInverseDirRatio_s{};
 };

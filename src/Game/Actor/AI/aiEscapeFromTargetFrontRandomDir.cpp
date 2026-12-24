@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiEscapeFromTargetFrontRandomDir.h"
+#include <random/seadGlobalRandom.h>
 
 namespace uking::ai {
 
@@ -21,6 +22,13 @@ void EscapeFromTargetFrontRandomDir::calc_() {
 
 void EscapeFromTargetFrontRandomDir::leave_() {
     EscapeFromTargetFront::leave_();
+}
+
+s32 EscapeFromTargetFrontRandomDir::getEscapeSide() {
+    const s32 side = EscapeFromTargetFront::getEscapeSide();
+    if (sead::GlobalRandom::instance()->getS32Range(0, 100) < *mInverseDirRatio_s)
+        return -side;
+    return side;
 }
 
 void EscapeFromTargetFrontRandomDir::loadParams_() {

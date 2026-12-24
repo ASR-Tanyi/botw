@@ -16,6 +16,11 @@ bool CapturedActElectricParalyisis::init_(sead::Heap* heap) {
 
 void CapturedActElectricParalyisis::enter_(ksys::act::ai::InlineParamPack* params) {
     ElectricParalysis::enter_(params);
+    const f32 delay = *mPauseDelayFrames_s;
+    if (delay < 0.0f)
+        mTimer.reset(1.0f, 0.0f);
+    else
+        mTimer.reset(delay);
 }
 
 void CapturedActElectricParalyisis::leave_() {

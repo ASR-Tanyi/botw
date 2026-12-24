@@ -174,6 +174,11 @@ bool isTreeOrScaffoldOrSignboard(Actor* actor);
 
 bool isAlive(BaseProcLink* link);
 
+/// Checks whether an actor has a "for sale" map link.
+bool itemIsForSale(Actor* actor);
+/// Checks whether a map object has a "for sale" link.
+bool hasForSaleLink(map::Object* object);
+
 /// Checks whether a position is visible to the camera (ignoring any obstacles).
 // 0x0000007100d8c4f8
 bool isPosInCameraFrustum(const sead::Vector3f& pos);

@@ -1,6 +1,7 @@
 #include "Game/Actor/Action/actionNeckSpin.h"
 #include "Game/Actor/AI/aiActorUtil.h"
 #include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Utils/MathUtil.h"
 
 namespace uking::action {
 
@@ -24,6 +25,12 @@ void NeckSpin::enter_(ksys::act::ai::InlineParamPack* params) {
 void NeckSpin::leave_() {
     ai::clearBoneControlLookAnglesMaybe(mActor);
     StopASPlay::leave_();
+}
+
+void NeckSpin::updateNeckSpin() {
+    _64 += getSpinSpeed();
+    _64 = ksys::util::normalizeAngle(_64);
+    ai::setBoneControlLookAnglesMaybe(mActor, _64, *mNeckUDAngle_s);
 }
 
 void NeckSpin::loadParams_() {

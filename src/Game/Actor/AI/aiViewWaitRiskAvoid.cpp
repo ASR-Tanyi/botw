@@ -22,6 +22,22 @@ void ViewWaitRiskAvoid::leave_() {
     ViewWait::leave_();
 }
 
+bool ViewWaitRiskAvoid::handleStateTransition() {
+    if (checkRiskAvoid()) {
+        mAvoidTimer.reset(*mAvoidFrame_s);
+        return true;
+    }
+
+    if (isCurrentChild("横移動回避") || isCurrentChild("後ずさり回避")) {
+        mAvoidTimer.update();
+        if (mAvoidTimer.value <= sead::Mathf::epsilon()) {
+            changeToWait();
+            return true;
+        }
+    }
+    return ViewWait::handleStateTransition();
+}
+
 void ViewWaitRiskAvoid::loadParams_() {
     ViewWait::loadParams_();
     getStaticParam(&mAvoidFrame_s, "AvoidFrame");

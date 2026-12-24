@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiViewWaitWithInstDynActor.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,10 @@ void ViewWaitWithInstDynActor::calc_() {
 
 void ViewWaitWithInstDynActor::leave_() {
     ViewWait::leave_();
+}
+
+void ViewWaitWithInstDynActor::addChildParams(ksys::act::ai::InlineParamPack* params) {
+    params->addActor(*mTargetActor_d, "TargetActor", -1);
 }
 
 void ViewWaitWithInstDynActor::loadParams_() {

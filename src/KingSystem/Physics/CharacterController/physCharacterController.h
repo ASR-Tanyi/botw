@@ -75,6 +75,14 @@ public:
     bool changeFormMaybe(s32 form);
     // 0x0000007100f5f6e0
     void getPosition(sead::Vector3f* pos) const;
+    /// @return the direction opposite to gravity.
+    sead::Vector3f getUpDir() const {
+        sead::Vector3f up = -getGravity();
+        if (up.normalize() < sead::Mathf::epsilon())
+            up = sead::Vector3f::ey;
+        return up;
+    }
+
     // 0x0000007100f61a34
     RigidBody* getRigidBody() const;
     // 0x0000007100f60458

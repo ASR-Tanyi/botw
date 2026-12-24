@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiAddViewTarget.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -15,11 +16,13 @@ void AddViewTarget::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void AddViewTarget::calc_() {
-    ksys::act::ai::Ai::calc_();
+    sead::Vector3f pos;
+    getViewTargetPos(&pos);
+    setBoneControlLookAtPos(mActor, pos);
 }
 
 void AddViewTarget::leave_() {
-    ksys::act::ai::Ai::leave_();
+    clearBoneControlLookAt(mActor);
 }
 
 void AddViewTarget::loadParams_() {}

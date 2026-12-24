@@ -17,6 +17,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void addChildParams(ksys::act::ai::InlineParamPack* params) {}
+
     // static_param at offset 0x38
     const int* mImmidiateLightningTime_s{};
     // static_param at offset 0x40

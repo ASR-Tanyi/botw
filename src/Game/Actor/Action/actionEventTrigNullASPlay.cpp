@@ -17,4 +17,9 @@ void EventTrigNullASPlay::loadParams_() {
     getDynamicParam(&mASName_d, "ASName");
 }
 
+bool EventTrigNullASPlay::oneShot_() {
+    playAS(mASName_d.cstr(), *mIsIgnoreSame_d, *mASSlot_d, *mSequenceBank_d, -1.0f);
+    return true;
+}
+
 }  // namespace uking::action

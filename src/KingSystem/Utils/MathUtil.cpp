@@ -21,13 +21,41 @@ f32 calcLengthOnPlane(const sead::Vector3f& vec, const sead::Vector3f& normal) {
     return (normal * vec.dot(normal) - vec).length();
 }
 
+void moveByAngle(sead::Vector3f* pos, f32 angle, f32 distance) {
+    pos->x += std::sin(angle) * distance;
+    pos->z += std::cos(angle) * distance;
+}
+
+void rotateX(sead::Vector3f* vec, f32 angle) {
+    const f32 cos = std::cos(angle);
+    const f32 sin = std::sin(angle);
+    const f32 y = vec->y;
+    const f32 z = vec->z;
+    vec->y = cos * y - sin * z;
+    vec->z = sin * y + cos * z;
+}
+
 void rotateY(sead::Vector3f* vec, f32 angle) {
     const f32 cos = std::cos(angle);
     const f32 sin = std::sin(angle);
     const f32 x = vec->x;
     const f32 z = vec->z;
     vec->x = cos * x + sin * z;
-    vec->z = cos * z - sin * x;
+    vec->z = -sin * x + cos * z;
+}
+
+void rotateZ(sead::Vector3f* vec, f32 angle) {
+    const f32 cos = std::cos(angle);
+    const f32 sin = std::sin(angle);
+    const f32 x = vec->x;
+    const f32 y = vec->y;
+    vec->x = cos * x - sin * y;
+    vec->y = sin * x + cos * y;
+}
+
+f32 normalizeAngle(f32 angle) {
+    const f32 offset = angle > sead::Mathf::pi() ? sead::Mathf::pi() : -sead::Mathf::pi();
+    return angle - s32((offset + angle) / sead::Mathf::pi2()) * sead::Mathf::pi2();
 }
 
 }  // namespace ksys::util

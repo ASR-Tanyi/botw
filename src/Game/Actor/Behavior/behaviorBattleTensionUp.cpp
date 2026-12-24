@@ -1,16 +1,26 @@
 #include "Game/Actor/Behavior/behaviorBattleTensionUp.h"
+#include "Game/Actor/Damage/actDamageInfoMgr.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
 BattleTensionUp::BattleTensionUp(const InitArg& arg) : ksys::act::ai::Behavior(arg) {}
 
 // FIXME: implement
-void BattleTensionUp::enter() {}
+void BattleTensionUp::enter() {
+    if (mActor->getActorFlags2().isOn(ksys::act::Actor::ActorFlag2::Alive))
+        return;
+    if (auto* mgr = act::DamageInfoMgr::instance())
+        mgr->getBattleTensionMgr().addActor(mActor);
+}
 
 void BattleTensionUp::calc() {}
 
 // FIXME: implement
-void BattleTensionUp::leave() {}
+void BattleTensionUp::leave() {
+    if (auto* mgr = act::DamageInfoMgr::instance())
+        mgr->getBattleTensionMgr().releaseActor(mActor);
+}
 
 void BattleTensionUp::loadParams() {}
 

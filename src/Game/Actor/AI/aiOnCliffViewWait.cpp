@@ -1,4 +1,7 @@
 #include "Game/Actor/AI/aiOnCliffViewWait.h"
+#include <cmath>
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Utils/MathUtil.h"
 
 namespace uking::ai {
 
@@ -20,6 +23,23 @@ void OnCliffViewWait::calc_() {
 
 void OnCliffViewWait::leave_() {
     ViewWait::leave_();
+}
+
+bool OnCliffViewWait::isFacingTarget() {
+    if (!*mOnCliffTurn_m)
+        return true;
+
+    auto* actor = mActor;
+    sead::Vector3f diff;
+    actor->getMtx().getTranslation(diff);
+    diff -= *mTargetPos_d;
+    diff = -diff;
+    diff.normalize();
+    sead::Vector3f up;
+    actor->getMtx().getBase(up, 1);
+    ksys::util::projectOnPlane(&diff, diff, up);
+    diff.normalize();
+    return actor->getMtx().getBase(2).dot(diff) >= std::cos(*mTurnStartAngle_s);
 }
 
 void OnCliffViewWait::loadParams_() {

@@ -19,6 +19,12 @@ public:
     void loadParams_() override;
 
 protected:
+    bool handleStateTransition() override;
+    virtual void changeToBackStepAvoid();
+    virtual void changeToSideMoveAvoid();
+    virtual bool checkRiskAvoid();
+    virtual bool getRiskSourcePos(sead::Vector3f* pos);
+
     // static_param at offset 0x60
     const int* mAvoidFrame_s{};
     // static_param at offset 0x68

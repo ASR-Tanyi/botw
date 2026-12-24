@@ -20,9 +20,17 @@ inline f32 wrapAngle(f32 angle) {
     return angle;
 }
 
-/// Rotates a vector around the Y axis.
-/// @param angle Angle in radians
+/// Moves a position horizontally.
+/// @param angle Yaw angle in radians
+void moveByAngle(sead::Vector3f* pos, f32 angle, f32 distance);
+
+// These rotate a vector around an axis. All angles are in radians.
+void rotateX(sead::Vector3f* vec, f32 angle);
 void rotateY(sead::Vector3f* vec, f32 angle);
+void rotateZ(sead::Vector3f* vec, f32 angle);
+
+/// Wraps an angle to [-π, π].
+f32 normalizeAngle(f32 angle);
 
 /// Clamp `value` to [low, high] and then remap the value to the range [new_low, new_high].
 inline float clampAndRemapRange(float value, float low, float high, float new_low, float new_high) {

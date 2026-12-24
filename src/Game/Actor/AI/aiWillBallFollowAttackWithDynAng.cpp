@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiWillBallFollowAttackWithDynAng.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -21,6 +22,10 @@ void WillBallFollowAttackWithDynAng::calc_() {
 
 void WillBallFollowAttackWithDynAng::leave_() {
     WillBallFollowAttack::leave_();
+}
+
+void WillBallFollowAttackWithDynAng::addChildParams(ksys::act::ai::InlineParamPack* params) {
+    params->addVec3(*mAngle_d, "Angle", -1);
 }
 
 void WillBallFollowAttackWithDynAng::loadParams_() {
