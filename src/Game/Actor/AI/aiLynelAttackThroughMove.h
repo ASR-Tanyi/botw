@@ -18,8 +18,14 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    void changeToDrawNear();
+    void calcDrawNearPos(sead::Vector3f* pos) const;
+    bool isBlockedTowards(const sead::Vector3f& pos) const;
+    void calcThroughPos(sead::Vector3f* pos) const;
+
     // static_param at offset 0x38
     const int* mSideOffsetDirType_s{};
     // static_param at offset 0x40

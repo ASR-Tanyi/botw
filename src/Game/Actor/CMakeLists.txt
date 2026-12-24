@@ -74,6 +74,8 @@ target_sources(uking PRIVATE
   actMotorcycle.h
   actNPC.h
   actNpcShopData.h
+  actNoticedActorLinks.cpp
+  actNoticedActorLinks.h
   actNavMeshUtil.cpp
   actNavMeshUtil.h
   actNavSearchControl.cpp

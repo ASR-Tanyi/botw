@@ -40,7 +40,7 @@ void EnemyNoticeSoundWithUI::calc_() {
 
     auto* links = getEnemyOrNpcNoticedActorLinks(mActor);
     if (getCurrentChild()->isChangeable() &&
-        (!links || !links->hasLinkWithFlags(mTargetActor_d, 4, true))) {
+        (!links || !links->hasLinkWithFlags(*mTargetActor_d, 4, true))) {
         changeToNoticeChildMaybe();
     }
     mPrevTargetActor = *mTargetActor_d;

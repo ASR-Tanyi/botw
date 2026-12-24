@@ -6,6 +6,7 @@
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
 #include "Game/Actor/actCombatActor.h"
+#include "Game/Actor/actNoticedActorLinks.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actPartsActorList.h"
 #include "KingSystem/System/Timer.h"
@@ -46,25 +47,6 @@ struct EnemyTargetInfo {
     /* 0x120 */ sead::BitFlag8 flags;
 };
 KSYS_CHECK_SIZE_NX150(EnemyTargetInfo, 0x128);
-
-/// Links to the actors that have been noticed by an enemy or an NPC.
-// TODO: incomplete
-struct NoticedActorLinks {
-    struct Entry {
-        ksys::act::BaseProcLink link;
-        u16 _10 = 0;
-        u8 _12 = 0;
-    };
-    KSYS_CHECK_SIZE_NX150(Entry, 0x18);
-
-    /// Checks whether an actor has been noticed and has one of the specified flags.
-    // 0x00000071002dc9e8
-    bool hasLinkWithFlags(ksys::act::BaseProcLink* link, u16 flags, bool a3);
-
-    ksys::act::Actor* actor;
-    Entry entries[6];
-};
-KSYS_CHECK_SIZE_NX150(NoticedActorLinks, 0x98);
 
 /// Information about the last attack that has hit an enemy.
 // TODO: incomplete

@@ -1,4 +1,8 @@
 #include "Game/Actor/AI/aiLynelNoticeTerror.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/actNoticedActorLinks.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
 
 namespace uking::ai {
 
@@ -20,6 +24,16 @@ void LynelNoticeTerror::calc_() {
 
 void LynelNoticeTerror::leave_() {
     EnemyNoticeTerror::leave_();
+}
+
+void LynelNoticeTerror::noticeTerrorSource() {
+    auto* links = getEnemyOrNpcNoticedActorLinks(mActor);
+    if (links && !links->hasLinkWithFlags(mSource.link, 2, false))
+        links->addFlags(mSource.link, 2);
+
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(&mSource.link, &accessor);
+    changeToEscape();
 }
 
 void LynelNoticeTerror::loadParams_() {

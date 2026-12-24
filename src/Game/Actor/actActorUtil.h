@@ -30,7 +30,7 @@ class RigidBody;
 namespace uking::act {
 
 class DamageManagerBase;
-struct NoticedActorLinks;
+class NoticedActorLinks;
 class PlayerBase;
 class Rideable;
 enum class WeaponType;
@@ -103,9 +103,6 @@ const sead::SafeString& getGiantArmorSlotDefaultActorName(ksys::act::Actor* acto
 const sead::SafeString& getNpcEquipName(ksys::act::Actor* actor, s32 slot);
 
 f32 getEnemyRaceWeaponScaleByType(ksys::act::Actor* actor, const WeaponType& type);
-/// Checks whether none of the noticed actors have any of the specified flags.
-// 0x00000071002dccbc
-bool noNoticedActorLinkHasFlags(NoticedActorLinks* links, u16 flags);
 
 // 0x000000710073bb88
 bool actorHasTagCanGetPouch(const sead::SafeString& name);

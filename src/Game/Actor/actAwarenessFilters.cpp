@@ -174,7 +174,7 @@ bool EnemyFilter::isMatch(ksys::act::AwarenessSourceBase* source_) {
     auto* link = source->getActorLink();
     if (!ksys::act::isEnemyProfile(link))
         return false;
-    if (mNoticedActorLinks && mNoticedActorLinks->hasLinkWithFlags(link, 0x20, false))
+    if (mNoticedActorLinks && mNoticedActorLinks->hasLinkWithFlags(*link, 0x20, false))
         return false;
 
     ksys::act::ActorLinkConstDataAccess accessor;

@@ -250,6 +250,16 @@ res::Shop* ActorLinkConstDataAccess::getShopData() const {
     return actor->getParam()->getRes().mShopData;
 }
 
+phys::NavMeshCharacter* ActorLinkConstDataAccess::getNavMeshCharacter() const {
+    auto* actor = getActor();
+    if (!actor)
+        return nullptr;
+    auto* ride_info = actor->getRideInfo();
+    if (ride_info && ride_info->mNavMeshCharacter)
+        return ride_info->mNavMeshCharacter;
+    return actor->getNavMeshCharacter();
+}
+
 const sead::SafeString& ActorLinkConstDataAccess::getAttackSpHitActor() const {
     auto* actor = getActor();
     if (!actor)

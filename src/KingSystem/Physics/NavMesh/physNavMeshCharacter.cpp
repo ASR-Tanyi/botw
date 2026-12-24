@@ -143,4 +143,13 @@ void NavMeshCharacter::resumeMaybe() {
     setFlags(0x8000);
 }
 
+void NavMeshCharacter::setIgnoredCharacterMaybe(NavMeshCharacter* other) {
+    mIgnoredCharacterMaybe = other->_8->_98;
+    _d0 = 1;
+}
+
+void NavMeshCharacter::clearIgnoredCharacterMaybe() {
+    _d0 = 0;
+}
+
 }  // namespace ksys::phys

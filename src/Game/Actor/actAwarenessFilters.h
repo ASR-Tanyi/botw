@@ -13,7 +13,7 @@ class Actor;
 
 namespace uking::act {
 
-struct NoticedActorLinks;
+class NoticedActorLinks;
 
 // TODO: figure out what the flag is.
 class ActorFlag40Filter : public ksys::act::AwarenessFilter {

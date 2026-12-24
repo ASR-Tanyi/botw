@@ -18,6 +18,7 @@ public:
     void loadParams_() override;
 
 protected:
+    void noticeTerrorSource() override;
 };
 
 }  // namespace uking::ai

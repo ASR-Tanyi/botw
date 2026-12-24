@@ -53,6 +53,9 @@ public:
     }
     /// @return the sources that have been detected by any sensor.
     const DetectedAwarenessSources& getSources() const { return mSources; }
+    DetectedAwarenessSource* getSource(s32 idx) const {
+        return mSources.size() > idx ? mSources.get(idx) : nullptr;
+    }
 
     bool checkFlag(Flag flag) const { return mFlags.isOn(flag); }
     void setFlag(Flag flag) { mFlags.set(flag); }

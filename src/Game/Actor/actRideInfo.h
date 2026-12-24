@@ -9,6 +9,10 @@ namespace ksys::act {
 class Actor;
 }
 
+namespace ksys::phys {
+class NavMeshCharacter;
+}
+
 namespace uking::act {
 
 /// Information about the animal or vehicle that an actor is riding.
@@ -24,7 +28,7 @@ public:
     /* 0x08 */ ksys::act::Actor* mActor;
     /* 0x10 */ void* _10;
     /* 0x18 */ ksys::act::BaseProcLink mMountLink;
-    /* 0x28 */ void* _28;
+    /* 0x28 */ ksys::phys::NavMeshCharacter* mNavMeshCharacter;
     /* 0x30 */ sead::BitFlag8 mFlags;
 };
 

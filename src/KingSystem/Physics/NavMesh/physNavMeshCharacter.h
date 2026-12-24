@@ -82,6 +82,10 @@ public:
     void stopMaybe();
     void resumeMaybe();
 
+    /// Lets the character ignore another character.
+    void setIgnoredCharacterMaybe(NavMeshCharacter* other);
+    void clearIgnoredCharacterMaybe();
+
     const sead::Vector3f& get248() const { return _248; }
     bool hasHavokAI() const { return mHavokAI != nullptr; }
     NavCostModifier* getCostModifier() const { return mCostModifier; }
@@ -185,6 +189,12 @@ private:
         sead::BitFlag16 avoidance_flags;
     };
 
+    // FIXME: figure out what this is
+    struct _8Object {
+        u8 _0[0x98];
+        u32 _98;
+    };
+
     HavokAI* getHavokAI() const { return mHavokAI ? mHavokAI : HavokAI::instance(); }
 
     void setFlags(u32 flags) {
@@ -201,14 +211,16 @@ private:
 
     static sead::Atomic<u32> sNextRequestId;
 
-    /* 0x008 */ void* _8;
+    /* 0x008 */ _8Object* _8;
     /* 0x010 */ HkCharacter* mHkCharacter;
     /* 0x018 */ HavokAI* mHavokAI;
     u8 _20[0x58 - 0x20];
     /* 0x058 */ NavCostModifier* mCostModifier;
     /* 0x060 */ void* _60;
     /* 0x068 */ sead::CriticalSection _68;
-    u8 _a8[0xd4 - 0xa8];
+    /* 0x0a8 */ u32 mIgnoredCharacterMaybe;
+    u8 _ac[0xd0 - 0xac];
+    /* 0x0d0 */ s32 _d0;
     /* 0x0d4 */ sead::Vector3f mRequestedGoal;
     u8 _e0[0x194 - 0xe0];
     /* 0x194 */ sead::Vector3f mGoal;

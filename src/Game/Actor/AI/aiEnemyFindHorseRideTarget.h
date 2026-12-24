@@ -1,5 +1,6 @@
 #pragma once
 
+#include <prim/seadBitFlag.h>
 #include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
@@ -15,8 +16,20 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool isTargetSlow() const;
+    bool isTargetSlowAndInAttackRange() const;
+    bool isTargetInSurpriseAttackRange() const;
+    bool shouldResumeChase() const;
+    bool tryStartSurpriseAttack();
+    void changeToSurpriseAttack();
+    void resetChaseTimer();
+    void changeToBattle();
+    void changeToChase();
+    void changeToGiveUp();
+
     // static_param at offset 0x38
     const int* mSurpriseAttackPer_s{};
     // static_param at offset 0x40
@@ -44,7 +57,9 @@ protected:
     // static_param at offset 0x98
     const float* mReChaseDist_s{};
     act::RandomTimer mLostTimer;
-    act::RandomTimer mChaseTimer;
+    act::SimpleTimer mChaseTimer;
+    act::SimpleTimer mSurpriseAttackTimer;
+    sead::BitFlag32 mFlags;
 };
 
 }  // namespace uking::ai

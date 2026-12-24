@@ -28,6 +28,7 @@ struct DetectedAwarenessSource {
     /* 0x88 */ sead::Vector3f _88;
     /* 0x94 */ u8 _94[0xa4 - 0x94];
     /* 0xa4 */ f32 _a4;
+    /* 0xa8 */ f32 mDistanceMaybe;
 };
 
 class DetectedAwarenessSources : public sead::ObjArray<DetectedAwarenessSource> {

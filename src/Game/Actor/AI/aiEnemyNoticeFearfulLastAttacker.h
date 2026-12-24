@@ -18,6 +18,7 @@ public:
     void loadParams_() override;
 
 protected:
+    bool findTerrorSource(TerrorSource* source) override;
 };
 
 }  // namespace uking::ai

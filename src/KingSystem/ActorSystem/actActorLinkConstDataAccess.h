@@ -19,6 +19,7 @@ class ObjectLinkData;
 }  // namespace ksys::map
 
 namespace ksys::phys {
+class NavMeshCharacter;
 class SystemGroupHandler;
 enum class ContactLayerType;
 }  // namespace ksys::phys
@@ -102,6 +103,8 @@ public:
     res::GParamList* getGParamList() const;
     res::Shop* getShopData() const;
 
+    /// If the actor is riding something, this returns the character of its mount.
+    phys::NavMeshCharacter* getNavMeshCharacter() const;
     const sead::SafeString& getAttackSpHitActor() const;
     const sead::SafeString& getAttackSpHitTag() const;
     const sead::SafeString& getAttackWeakHitTag() const;

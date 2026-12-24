@@ -33,7 +33,7 @@ namespace uking::act {
 class MessageSender;
 class DamageManagerBase;
 struct NavSearchControl;
-struct NoticedActorLinks;
+class NoticedActorLinks;
 class Weapon;
 struct WeaponActionRequest;
 struct WeaponAttackRequest;

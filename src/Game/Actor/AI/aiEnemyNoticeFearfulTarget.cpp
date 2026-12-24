@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiEnemyNoticeFearfulTarget.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,14 @@ void EnemyNoticeFearfulTarget::calc_() {
 
 void EnemyNoticeFearfulTarget::leave_() {
     EnemyNoticeTerror::leave_();
+}
+
+bool EnemyNoticeFearfulTarget::findTerrorSource(TerrorSource* source) {
+    auto& target = getEnemyTargetLinkOrEmpty(mActor);
+    if (!target.hasProcInCalcState())
+        return false;
+    source->link = target;
+    return true;
 }
 
 void EnemyNoticeFearfulTarget::loadParams_() {
