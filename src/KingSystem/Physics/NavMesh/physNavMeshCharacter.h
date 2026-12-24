@@ -54,8 +54,20 @@ public:
     bool sub_7100F76168(f32 distance, bool a2, sead::Vector3f* out);
     bool sub_7100F761C8(const sead::Vector3f& pos, f32 distance, bool a3, sead::Vector3f* out);
 
+    bool canTraverse(s32 material) {
+        if (mCostModifier)
+            return mCostModifier->isTraversable(this, material, false, nullptr);
+        return isNavMeshMaterialTraversable(NavMeshCharacterType(mType), material);
+    }
+
     bool checkLineOfSight(const NavMeshLineOfSightQuery& query, NavMeshLineOfSightResult* result) {
         return getHavokAI()->checkLineOfSight(this, query, result);
+    }
+
+    void checkLinesOfSight(const NavMeshLineOfSightQuery* queries, size_t num_queries,
+                           NavMeshLineOfSightResult* results) {
+        getHavokAI()->checkLinesOfSight(this, queries, nullptr, queries, num_queries, results,
+                                        nullptr);
     }
 
     /// Moves without following a path.
