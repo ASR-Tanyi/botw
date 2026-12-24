@@ -1,0 +1,66 @@
+#pragma once
+
+#include <basis/seadTypes.h>
+#include "KingSystem/Sound/sndBgm.h"
+
+namespace ksys::snd {
+
+class BgmGroup;
+class EnvBgmGroup;
+class GanonGrudgeBgmGroup;
+class ShrineBgmGroup;
+class TestOfStrengthBgmGroup;
+class TutorialDungeonBgmGroup;
+class BattleBgmGroup;
+class FinalTrialBgmGroup;
+
+class AssassinSeniorBgm;
+class CurseGanonBgm;
+class DragonBgm;
+class EnvBgm;
+class FinalTrialBossBattleBgm;
+class GanonBeastBgm;
+class GanonBgm;
+class GanonGrudgeBattleBgm;
+class HorseBgm;
+class MazeForestBgm;
+class SandwormBgm;
+class SpotBgmMgr;
+struct MusicMgrMaybe;
+
+/// @return null if the sound system isn't initialized.
+MusicMgrMaybe* getMusicMgr();
+void* getMusicMgrField8();
+void* getMusicMgrField10();
+void* getMusicMgrField18();
+void* getMusicMgrField78();
+
+// All of these return null if the current stage doesn't use that kind of group or music.
+
+BgmGroup* getBgmGroup();
+EnvBgmGroup* getEnvBgmGroup();
+GanonGrudgeBgmGroup* getGanonGrudgeBgmGroup();
+ShrineBgmGroup* getShrineBgmGroup();
+TestOfStrengthBgmGroup* getTestOfStrengthBgmGroup();
+TutorialDungeonBgmGroup* getTutorialDungeonBgmGroup();
+BattleBgmGroup* getBattleBgmGroup();
+FinalTrialBgmGroup* getFinalTrialBgmGroup();
+EnvBgm* getEnvBgm();
+HorseBgm* getHorseBgm();
+MazeForestBgm* getMazeForestBgm();
+AssassinSeniorBgm* getAssassinSeniorBgm();
+DragonBgm* getDragonBgm();
+SpotBgmMgr* getSpotBgmMgr();
+GanonBeastBgm* getGanonBeastBgm();
+GanonBgm* getGanonBgm();
+GanonGrudgeBattleBgm* getGanonGrudgeBattleBgm();
+FinalTrialBossBattleBgm* getFinalTrialBossBattleBgm();
+SandwormBgm* getSandwormBgm();
+CurseGanonBgm* getCurseGanonBgm(const CurseGanonType& type);
+/// Gets the first CurseGanonBgm that exists.
+CurseGanonBgm* getCurrentCurseGanonBgm();
+
+bool isBgmListField80Set();
+bool isBgmListField81Set();
+
+}  // namespace ksys::snd

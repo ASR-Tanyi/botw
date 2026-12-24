@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorAirWallCollisionSpecify.h"
+#include "Game/Actor/actAirWall.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Physics/System/physEntityGroupFilter.h"
 
@@ -34,11 +35,37 @@ void AirWallCollisionSpecify::setUpColBodyHitEntities(ksys::phys::RigidBody* bod
     body->enableContactLayer(ksys::phys::ContactLayer::EntityHitOnlyGround);
 }
 
-// FIXME: implement
-void AirWallCollisionSpecify::enter() {}
+inline void AirWallCollisionSpecify::updateCollisionType() {
+    if (mCollisionType == *mAirWallCollision_m)
+        return;
 
-// FIXME: implement
-void AirWallCollisionSpecify::calc() {}
+    bool override_setup = true;
+    switch (*mAirWallCollision_m) {
+    case 1:
+        mColBodySetup.setFunction(&AirWallCollisionSpecify::setUpColBodyHitEntities);
+        break;
+    case 2:
+        mColBodySetup.setFunction(&AirWallCollisionSpecify::setUpColBodyGroundHit2Only);
+        break;
+    default:
+        override_setup = false;
+        break;
+    }
+
+    if (auto* wall = act::AirWall::fromActor(mActor)) {
+        wall->setColBodySetupOverride(override_setup ? &mColBodySetup : nullptr);
+        mCollisionType = *mAirWallCollision_m;
+    }
+}
+
+void AirWallCollisionSpecify::enter() {
+    mCollisionType = 3;
+    updateCollisionType();
+}
+
+void AirWallCollisionSpecify::calc() {
+    updateCollisionType();
+}
 
 void AirWallCollisionSpecify::loadParams() {
     getMapUnitParam(&mAirWallCollision_m, "AirWallCollision");

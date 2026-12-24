@@ -12,6 +12,13 @@ namespace ksys::act {
 
 class BoneHandleBase {
 public:
+    // Bound handles are stored in a linked list that is sorted by the model unit and the bone.
+
+    static void applyAll(BoneHandleBase* list, gsys::Model* model);
+    /// @param sorted Whether to use the order of the bones
+    bool bind(BoneHandleBase** list, gsys::Model* model, bool sorted);
+    bool unbind(BoneHandleBase** list);
+
     BoneHandleBase();
     virtual ~BoneHandleBase() { ; }
 
@@ -21,7 +28,7 @@ public:
 
 protected:
     bool mIsBound = false;
-    bool _9 = false;
+    bool mIsSorted = false;
     BoneHandleBase* mPrev = nullptr;
     BoneHandleBase* mNext = nullptr;
 };

@@ -84,6 +84,8 @@ public:
     RigidBodySet* findRigidBodySet(const sead::SafeString& name);
     s32 findRigidBodySetIdx(const sead::SafeString& name) const;
     RigidBodySet* findRigidBodySet(const sead::SafeString& name) const;
+    void addNavMeshCutsMaybe(void* a1);
+    void removeNavMeshCutsMaybe();
     /// Resets the contact layer and the ground hit of a body.
     bool resetBodyFromParam(RigidBody* body);
     bool resetBodySetFromParam(RigidBodySet* bodies);

@@ -70,6 +70,8 @@ class LifeRecoverInfo;
 class Actor;
 class ActorAtkBase;
 class ActorBoneControl;
+class BoneHandleBase;
+class BoneControlSpine;
 class ActorContactCollectorBase;
 class ActorCreator;
 class ActorParam;
@@ -355,6 +357,15 @@ public:
     void setRevivalFlagForUsed(bool used);
     /// @param force Whether to set the value even if the property is not assigned
     void xlinkEventOn(u32 property_idx, s32 value, bool force);
+
+    void addBoneHandle(BoneHandleBase* handle, bool sorted);
+    void removeBoneHandle(BoneHandleBase* handle);
+
+    /// @param scale Optional
+    void setMatrix(const sead::Matrix34f& mtx, const sead::Vector3f* scale);
+    void clearFadeInCreate();
+    BoneControlSpine* getBoneControlSpine() const;
+    xlink::XLink* getXLink() const { return mXLink; }
     bool checkBasicSig() const;
 
     void nullsub_4649();  // Some kind of logging which has been excluded from the build?
@@ -441,7 +452,7 @@ protected:
     /* 0x4c0 */ sead::Vector3f mEnterCalcPos{0, 0, 0};
 
     /* 0x4d0 */ ModelBindInfo* mModelBindInfo = nullptr;
-    /* 0x4d8 */ void* _4d8 = nullptr;
+    /* 0x4d8 */ BoneHandleBase* mBoneHandles = nullptr;
     /* 0x4e0 */ gsys::Model* mModel = nullptr;
     /* 0x4e8 */ float _4e8 = 1.0;
     /* 0x4ec */ float mStartModelOpacity = 0.0;

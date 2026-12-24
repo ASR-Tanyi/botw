@@ -50,6 +50,13 @@ public:
         return mLayerMask2[int(type)].isOnBit(getContactLayerBaseRelativeValue(layer));
     }
 
+    void subscribeToLayer(ContactLayer layer) {
+        const u32 mask = makeContactLayerMask(layer);
+        const auto type = getContactLayerType(layer);
+        mSubscribedLayers[int(type)].set(mask);
+        mLayerMask2[int(type)].reset(mask);
+    }
+
     void setLayerMasks(const LayerMaskBuilder& builder) {
         for (int i = 0; i < NumContactLayerTypes; ++i) {
             mSubscribedLayers[i] = builder.getMasks()[i].layers;

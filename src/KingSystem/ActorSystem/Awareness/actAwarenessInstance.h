@@ -1,10 +1,15 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <container/seadSafeArray.h>
 #include <prim/seadTypedBitFlag.h>
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::act {
+
+class AwarenessSensor;
+class AwarenessSensorParamMaybe;
+enum class AwarenessSensorType : s32;
 
 // FIXME
 class AwarenessInstance {
@@ -22,13 +27,34 @@ public:
     void calc();
     void calc2();
 
+    bool enable();
+    void disable();
+
+    bool isEnabled() const;
+    bool enableSensor(AwarenessSensorType type);
+    void disableSensor(AwarenessSensorType type);
+    bool setSensorParam(const AwarenessSensorParamMaybe& param, AwarenessSensorType type);
+
+    // Used for scaling the range of the sensors.
+    void setAllSensorScales(f32 scale);
+    void setSensorScale(AwarenessSensorType type, f32 scale);
+    f32 getSensorScale(AwarenessSensorType type) const;
+
     bool checkFlag(Flag flag) const { return mFlags.isOn(flag); }
     void setFlag(Flag flag) { mFlags.set(flag); }
     void resetFlag(Flag flag) { mFlags.reset(flag); }
 
-    u8 _8[0x334 - 0x8];
-    sead::TypedBitFlag<Flag> mFlags;
-    u32 _338;
+private:
+    void updateMaxRangeMaybe();
+
+    /* 0x008 */ u8 _8[0x260 - 0x8];
+    /* 0x260 */ sead::SafeArray<AwarenessSensor*, 4> mSensors;
+    /* 0x280 */ u8 _280[0x334 - 0x280];
+    /* 0x334 */ sead::TypedBitFlag<Flag> mFlags;
+    /* 0x335 */ bool _335;
+    /* 0x336 */ bool _336;
+    /* 0x337 */ bool mIsRegistered;
+    /* 0x338 */ u32 _338;
 };
 KSYS_CHECK_SIZE_NX150(AwarenessInstance, 0x340);
 

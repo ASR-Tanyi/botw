@@ -19,7 +19,7 @@ public:
 protected:
     const bool* mEnableNavMeshCut_s{};
     sead::SafeString mRigidBodySetName_s{};
-    bool _40{};
+    bool mIsAddedToWorld{};
 };
 KSYS_CHECK_SIZE_NX150(AddRigidBodyToWorld, 0x48);
 

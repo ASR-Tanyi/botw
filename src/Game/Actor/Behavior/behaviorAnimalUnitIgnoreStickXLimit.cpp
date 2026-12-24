@@ -1,4 +1,6 @@
 #include "Game/Actor/Behavior/behaviorAnimalUnitIgnoreStickXLimit.h"
+#include "Game/Actor/actRideable.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::behavior {
 
@@ -11,13 +13,17 @@ bool AnimalUnitIgnoreStickXLimit::init_(sead::Heap* heap) {
     return true;
 }
 
-// FIXME: implement
-void AnimalUnitIgnoreStickXLimit::enter() {}
+void AnimalUnitIgnoreStickXLimit::enter() {
+    if (auto* rideable = mActor->getRideableUnchecked())
+        rideable->setIgnoreStickXLimitMaybe();
+}
 
 void AnimalUnitIgnoreStickXLimit::calc() {}
 
-// FIXME: implement
-void AnimalUnitIgnoreStickXLimit::leave() {}
+void AnimalUnitIgnoreStickXLimit::leave() {
+    if (auto* rideable = mActor->getRideableUnchecked())
+        rideable->resetIgnoreStickXLimitMaybe();
+}
 
 void AnimalUnitIgnoreStickXLimit::loadParams() {}
 

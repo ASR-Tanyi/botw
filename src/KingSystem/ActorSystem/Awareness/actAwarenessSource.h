@@ -46,7 +46,7 @@ class AwarenessSource : public AwarenessSourceBase {
     SEAD_RTTI_OVERRIDE(AwarenessSource, AwarenessSourceBase)
 public:
     explicit AwarenessSource(Actor* actor);
-    ~AwarenessSource() override;
+    ~AwarenessSource() final;
 
     f32 getScaledLevel(s32 type) override;
     bool checkFlag(s32 bit) override;

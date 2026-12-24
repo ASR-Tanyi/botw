@@ -1,0 +1,61 @@
+#pragma once
+
+#include <basis/seadTypes.h>
+#include <container/seadBuffer.h>
+#include <container/seadObjArray.h>
+#include <prim/seadRuntimeTypeInfo.h>
+#include "KingSystem/ActorSystem/Awareness/actAwarenessSource.h"
+
+namespace ksys::act {
+
+class AwarenessSensorParamMaybe;
+
+enum class AwarenessSensorType : s32 {
+    Sight = 0,
+    Hearing = 1,
+    Terror = 2,
+    Worry = 3,
+};
+
+/// Detects awareness sources.
+// TODO: incomplete
+class AwarenessSensor {
+    SEAD_RTTI_BASE(AwarenessSensor)
+public:
+    // FIXME: figure out the names, the return types and the parameters
+    virtual ~AwarenessSensor();
+    virtual bool m4(void* a1);
+    virtual bool getParamMaybe(AwarenessSensorParamMaybe* param) const;
+    virtual bool setParamMaybe(const AwarenessSensorParamMaybe& param);
+    virtual void m7();
+    virtual void m8();
+    virtual void m9();
+    virtual void m10();
+    virtual bool m11();
+    virtual void m12();
+    virtual void m13();
+    virtual f32 getRangeMaybe() const;
+
+    f32 getScale() const { return mScale; }
+    void setScale(f32 scale) { mScale = scale; }
+
+    bool isEnabled() const { return mEnabled; }
+    void enable() { mEnabled = true; }
+    void disable() { mEnabled = false; }
+
+    void clearSources() {
+        mSources.clear();
+        _3c = 0;
+    }
+
+private:
+    /* 0x08 */ sead::ObjArray<AwarenessSource> mSources;
+    /* 0x28 */ sead::Buffer<AwarenessSource> _28;
+    /* 0x38 */ u32 _38;
+    /* 0x3c */ u32 _3c;
+    /* 0x40 */ u8 _40[0x4c - 0x40];
+    /* 0x4c */ f32 mScale;
+    /* 0x50 */ bool mEnabled;
+};
+
+}  // namespace ksys::act

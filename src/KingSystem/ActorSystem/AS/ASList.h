@@ -73,6 +73,9 @@ public:
     /// @param info [out] Optional
     bool checkEvent(s32 event_id, ASEventInfo* info, s32 slot, s32 seq_bank, CheckEventFn fn,
                     bool check_speed) const;
+    /// @param info [out] Optional
+    bool checkEventOnAnySlot(s32 event_id, ASEventInfo* info, CheckEventFn fn,
+                             bool check_speed) const;
 
 private:
     void* _0;

@@ -5,6 +5,8 @@
 #include <container/seadSafeArray.h>
 #include <heap/seadDisposer.h>
 #include <thread/seadReadWriteLock.h>
+#include "Game/Sound/sndBattleTensionMgr.h"
+#include "Game/Sound/sndBossBgmMgr.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/Resource/resHandle.h"
 
@@ -32,6 +34,8 @@ public:
 
     bool isTrueFormMasterSword() const;
 
+    BattleTensionMgr& getBattleTensionMgr() { return mBattleTensionMgr; }
+    BossBgmMgr& getBossBgmMgr() { return mBossBgmMgr; }
     sead::Buffer<DamageItem>& getDamagesArray() { return mDamagesArray; }
     const sead::Buffer<DamageItem>& getDamagesArray() const { return mDamagesArray; }
     f32 getMasterSwordSearchEvilDist() const { return mMasterSwordSearchEvilDist; }
@@ -40,7 +44,9 @@ public:
     bool isOneHitObliteratorActive() const { return mOneHitObliteratorActive; }
 
 private:
-    /* 0x0028 */ u8 TEMP_8[0x5d0 - 0x28];
+    /* 0x0028 */ BattleTensionMgr mBattleTensionMgr;
+    /* 0x0450 */ BossBgmMgr mBossBgmMgr;
+    /* 0x04f8 */ u8 _4f8[0x5d0 - 0x4f8];
     /* 0x05d0 */ ksys::res::Handle mReactionTable;
     /* 0x0620 */ sead::Buffer<DamageItem> mDamagesArray;
     /* 0x0630 */ u8 TEMP_630[0xd00 - 0x630];

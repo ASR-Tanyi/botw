@@ -38,6 +38,7 @@ target_sources(uking PRIVATE
   Thread/MessageTransceiverRxOnly.h
   Thread/MessageTransceiverTxOnly.cpp
   Thread/MessageTransceiverTxOnly.h
+  Thread/SpinLock.h
   Thread/Task.cpp
   Thread/Task.h
   Thread/TaskData.h

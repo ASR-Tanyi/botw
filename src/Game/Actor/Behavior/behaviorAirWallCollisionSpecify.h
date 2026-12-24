@@ -21,6 +21,8 @@ public:
     void setUpColBodyGroundHit2Only(ksys::phys::RigidBody* body);
 
 protected:
+    void updateCollisionType();
+
     sead::Delegate1<AirWallCollisionSpecify, ksys::phys::RigidBody*> mColBodySetup{
         this, &AirWallCollisionSpecify::setUpColBodyHitEntities};
     s32 mCollisionType = 3;

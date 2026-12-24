@@ -1,4 +1,7 @@
 #include "Game/Actor/Behavior/behaviorAnimalNeckRotate.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/actBoneControlUtil.h"
+#include "KingSystem/ActorSystem/actBoneControlSpine.h"
 
 namespace uking::behavior {
 
@@ -16,8 +19,16 @@ void AnimalNeckRotate::enter() {}
 // FIXME: implement
 void AnimalNeckRotate::calc() {}
 
-// FIXME: implement
-void AnimalNeckRotate::leave() {}
+void AnimalNeckRotate::leave() {
+    auto* spine = uking::act::getBoneControlSpine(mActor);
+    if (!spine)
+        return;
+
+    uking::ai::clearBoneControlLookAt(mActor);
+    spine->setOffsetAngleLR(0.0, false);
+    spine->resetRotRate();
+    spine->resetRetRotRate();
+}
 
 void AnimalNeckRotate::loadParams() {
     getStaticParam(&mLimitAngleLR_s, "LimitAngleLR");

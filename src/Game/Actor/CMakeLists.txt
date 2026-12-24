@@ -28,10 +28,16 @@ target_sources(uking PRIVATE
   actActorFactory.h
   actActorUtil.cpp
   actActorUtil.h
+  actAirWall.cpp
+  actAirWall.h
+  actAreaActor.cpp
+  actAreaActor.h
   actAttackHitList.cpp
   actAttackHitList.h
   actBodyHitList.cpp
   actBodyHitList.h
+  actBoneControlUtil.cpp
+  actBoneControlUtil.h
   actCombatActor.h
   actDragon.cpp
   actDragon.h
@@ -57,6 +63,7 @@ target_sources(uking PRIVATE
   actRefPosVibrateCheck.cpp
   actRefPosVibrateCheck.h
   actRideInfo.h
+  actRideable.h
   actSensorAttackHitList.cpp
   actSensorAttackHitList.h
   actSensorUserTag.cpp

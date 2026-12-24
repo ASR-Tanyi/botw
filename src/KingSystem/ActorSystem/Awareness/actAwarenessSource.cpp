@@ -4,6 +4,7 @@
 
 namespace ksys::act {
 
+// NON_MATCHING: the stores to mLevels are not merged in the original
 void AwarenessSource::reset() {
     mLevels[0] = 1.0;
     mLevels[3] = 1.0;
