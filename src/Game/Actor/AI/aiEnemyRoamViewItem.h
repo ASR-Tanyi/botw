@@ -15,10 +15,13 @@ public:
     }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
+    void calc_() override;
     void leave_() override;
     void loadParams_() override;
 
 protected:
+    virtual bool isActionChildFailedMaybe();
+
     // dynamic_param at offset 0x38
     bool* mIsChanged_d{};
     // dynamic_param at offset 0x40

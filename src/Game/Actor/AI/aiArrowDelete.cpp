@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiArrowDelete.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -11,7 +12,17 @@ bool ArrowDelete::init_(sead::Heap* heap) {
 }
 
 void ArrowDelete::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    mActor->getChemicalStuff();
+    changeChild("ケミカル待機");
+}
+
+void ArrowDelete::calc_() {
+    auto* child = getCurrentChild();
+    if (child->isFinished() || child->isFailed()) {
+        changeChild("消滅");
+    } else {
+        child->isChangeable();
+    }
 }
 
 void ArrowDelete::leave_() {

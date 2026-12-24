@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiMoriblinSpearBattle.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -8,8 +10,32 @@ void MoriblinSpearBattle::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void MoriblinSpearBattle::changeToCloseRange() {
+    addDamageCallback(mActor, 4, &_90);
+    const sead::Vector3f pos = *mTargetPos_d;
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(pos, "TargetPos", -1);
+    changeChild("近距離", &params);
+}
+
+void MoriblinSpearBattle::changeToForcedSmallAttackChild() {
+    addDamageCallback(mActor, 4, &_90);
+    const sead::Vector3f pos = *mTargetPos_d;
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(pos, "TargetPos", -1);
+    changeChild("強制小攻撃", &params);
+}
+
+void MoriblinSpearBattle::changeToMidRangeChild() {
+    addDamageCallback(mActor, 4, &_90);
+    const sead::Vector3f pos = *mTargetPos_d;
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(pos, "TargetPos", -1);
+    changeChild("中距離", &params);
+}
+
 void MoriblinSpearBattle::leave_() {
-    ksys::act::ai::Ai::leave_();
+    removeDamageCallback(mActor, &_90);
 }
 
 void MoriblinSpearBattle::loadParams_() {

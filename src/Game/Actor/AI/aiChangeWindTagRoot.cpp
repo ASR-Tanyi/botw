@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiChangeWindTagRoot.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -11,7 +12,7 @@ bool ChangeWindTagRoot::init_(sead::Heap* heap) {
 }
 
 void ChangeWindTagRoot::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    mActor->m107();
 }
 
 void ChangeWindTagRoot::leave_() {

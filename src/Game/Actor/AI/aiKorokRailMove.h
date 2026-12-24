@@ -16,6 +16,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToStopChild();
+
     // static_param at offset 0x38
     const float* mOnRailDistance_s{};
     // static_param at offset 0x40

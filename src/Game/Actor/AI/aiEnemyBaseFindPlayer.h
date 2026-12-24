@@ -17,6 +17,9 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToNoNavMesh();
+    void changeToNotice();
+
     // static_param at offset 0x38
     const int* mSurpriseAttackPer_s{};
     // static_param at offset 0x40

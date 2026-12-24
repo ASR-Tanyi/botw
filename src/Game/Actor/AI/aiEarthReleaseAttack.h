@@ -17,6 +17,9 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToPriorAction();
+    void requestCreateEarthReleaseActor();
+
     // static_param at offset 0x38
     const int* mAttackPower_s{};
     // static_param at offset 0x40

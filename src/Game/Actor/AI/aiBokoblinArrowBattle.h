@@ -18,6 +18,9 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToBowReadyChild();
+    void changeToLeaveChild();
+
     // static_param at offset 0x38
     const int* mHoldInterval_s{};
     // static_param at offset 0x40

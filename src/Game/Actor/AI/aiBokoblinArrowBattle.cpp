@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiBokoblinArrowBattle.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -8,8 +10,24 @@ void BokoblinArrowBattle::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void BokoblinArrowBattle::changeToBowReadyChild() {
+    removeDamageCallback(mActor, &_c8);
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(mTargetPos, "TargetPos", -1);
+    changeChild("弓構え", &params);
+}
+
+void BokoblinArrowBattle::changeToLeaveChild() {
+    addDamageCallback(mActor, 4, &_c8);
+    _fc.reset(*mLeaveTime_s);
+    const sead::Vector3f pos = *mTargetPos_d;
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(pos, "TargetPos", -1);
+    changeChild("離脱", &params);
+}
+
 void BokoblinArrowBattle::leave_() {
-    ksys::act::ai::Ai::leave_();
+    removeDamageCallback(mActor, &_c8);
 }
 
 void BokoblinArrowBattle::loadParams_() {

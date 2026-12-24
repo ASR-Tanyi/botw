@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiColGroundHitSelect.h"
+#include "Game/Actor/actActorUtil.h"
 
 namespace uking::ai {
 
@@ -12,6 +13,17 @@ bool ColGroundHitSelect::init_(sead::Heap* heap) {
 
 void ColGroundHitSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
+}
+
+void ColGroundHitSelect::calc_() {
+    if (*mIsCheckEachFrame_s && getCurrentChild()->isChangeable()) {
+        if (act::isBgGroundHit(mActor, false)) {
+            if (isCurrentChild("空中"))
+                changeChild("地上");
+        } else if (isCurrentChild("地上")) {
+            changeChild("空中");
+        }
+    }
 }
 
 void ColGroundHitSelect::leave_() {

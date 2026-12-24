@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiGuardianMiniBeamAttackMove.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -8,11 +9,12 @@ GuardianMiniBeamAttackMove::GuardianMiniBeamAttackMove(const InitArg& arg)
 GuardianMiniBeamAttackMove::~GuardianMiniBeamAttackMove() = default;
 
 void GuardianMiniBeamAttackMove::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    initBeamAnglesAndChangeToMoveChild();
 }
 
 void GuardianMiniBeamAttackMove::leave_() {
-    ksys::act::ai::Ai::leave_();
+    mAttackActorHandle.deleteProc();
+    clearBoneControlLookAnglesMaybe(mActor);
 }
 
 void GuardianMiniBeamAttackMove::loadParams_() {

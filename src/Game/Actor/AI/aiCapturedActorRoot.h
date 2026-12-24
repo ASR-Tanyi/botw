@@ -16,6 +16,18 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual bool shouldFlee();
+    virtual bool shouldChangeToDeath();
+    virtual bool shouldDeleteAfterFlee() { return true; }
+    virtual void changeToLocatorSpawn();
+    virtual void changeToNormal();
+    virtual void changeToFlee();
+    virtual void changeToDeath();
+    virtual void changeToOnGround();
+    virtual void changeStateOnPlayerPut();
+    virtual void changeStateOnDrop();
+    virtual void changeToThawed();
+
     // FIXME: remove this
     u8 pad_0x38[0x30];
     // static_param at offset 0x68

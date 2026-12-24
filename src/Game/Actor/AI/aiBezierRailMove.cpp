@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiBezierRailMove.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -20,6 +22,16 @@ void BezierRailMove::leave_() {
 
 void BezierRailMove::loadParams_() {
     getStaticParam(&mIsIgnoreNoWaitStopPoint_s, "IsIgnoreNoWaitStopPoint");
+}
+
+void BezierRailMove::changeToStopAtCurrentPos() {
+    sead::Vector3f pos;
+    mActor->getMtx().getTranslation(pos);
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(pos, "DynStopPos", -1);
+    params.addFloat(9999.0f, "DynStopTime", -1);
+    changeChild("停止", &params);
+    setFailed();
 }
 
 }  // namespace uking::ai

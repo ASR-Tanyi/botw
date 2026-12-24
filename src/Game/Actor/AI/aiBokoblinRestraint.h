@@ -16,6 +16,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToThrowStone();
+
     // dynamic_param at offset 0x38
     sead::Vector3f* mTargetPos_d{};
     // static_param at offset 0x40

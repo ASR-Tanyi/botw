@@ -16,6 +16,9 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual bool shouldGetItem();
+    virtual bool shouldKeepActorAfterGetDemo() { return false; }
+
     bool _38 = true;
 };
 

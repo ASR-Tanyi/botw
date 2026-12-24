@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiEnemyBaseFindPlayer.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -10,6 +12,19 @@ bool EnemyBaseFindPlayer::init_(sead::Heap* heap) {
 
 void EnemyBaseFindPlayer::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
+}
+
+void EnemyBaseFindPlayer::changeToNoNavMesh() {
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(getEnemyTargetPos(mActor), "TargetPos", -1);
+    changeChild("ナビメッシュ無し", &params);
+}
+
+void EnemyBaseFindPlayer::changeToNotice() {
+    mLostTimer.reset();
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(getEnemyNoticePos(mActor), "TargetPos", -1);
+    changeChild("気づき", &params);
 }
 
 void EnemyBaseFindPlayer::leave_() {

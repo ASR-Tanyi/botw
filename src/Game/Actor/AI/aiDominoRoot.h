@@ -16,6 +16,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToFallOverChild(const sead::Vector3f& pos, const sead::Vector3f& pos2);
+
     // static_param at offset 0x38
     const float* mPointVelTh_s{};
     // static_param at offset 0x40

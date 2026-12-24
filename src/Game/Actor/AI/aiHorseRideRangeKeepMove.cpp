@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiHorseRideRangeKeepMove.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -11,7 +13,13 @@ bool HorseRideRangeKeepMove::init_(sead::Heap* heap) {
 }
 
 void HorseRideRangeKeepMove::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    if (!hasEnemyTarget(mActor)) {
+        setFailed();
+    } else {
+        ksys::act::ai::InlineParamPack params;
+        params.addVec3(getEnemyTargetPos(mActor), "TargetPos", -1);
+        changeChild("指令", &params);
+    }
 }
 
 void HorseRideRangeKeepMove::leave_() {

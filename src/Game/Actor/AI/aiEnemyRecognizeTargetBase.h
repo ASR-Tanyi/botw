@@ -18,6 +18,9 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual bool shouldSummon() { return false; }
+    virtual bool summon() { return true; }
+
     // static_param at offset 0x38
     const int* mLostTimer_s{};
     // static_param at offset 0x40

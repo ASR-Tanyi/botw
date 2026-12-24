@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual const sead::SafeString& getActorName();
+
     // static_param at offset 0x38
     const int* mCreatePriorityState_s{};
     // static_param at offset 0x40

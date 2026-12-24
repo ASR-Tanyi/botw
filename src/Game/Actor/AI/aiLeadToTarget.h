@@ -17,6 +17,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToStandbyChild();
+
     // static_param at offset 0x38
     const float* mSuccessRadius_s{};
     // static_param at offset 0x40

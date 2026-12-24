@@ -12,10 +12,16 @@ public:
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
+    void calc_() override;
     void leave_() override;
     void loadParams_() override;
 
 protected:
+    virtual void changeToPreWarp();
+    virtual void changeToWarp();
+    virtual void changeToPostWarp();
+    virtual void restoreAfterWarp();
+
     // static_param at offset 0x38
     const bool* mIsPartsActorTgOn_s{};
 };

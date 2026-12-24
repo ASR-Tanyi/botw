@@ -16,6 +16,9 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToInsideChild();
+    void changeToOutsideChild();
+
     // static_param at offset 0x38
     const float* mBoundaryDistance_s{};
     // static_param at offset 0x40

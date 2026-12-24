@@ -16,6 +16,9 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToConditionSuccessChild();
+    void changeToConditionFailureChild();
+
     // static_param at offset 0x38
     const bool* mCheckLineReachable_s{};
     // dynamic_param at offset 0x40

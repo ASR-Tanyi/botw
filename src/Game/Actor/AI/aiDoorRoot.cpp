@@ -5,7 +5,9 @@ namespace uking::ai {
 DoorRoot::DoorRoot(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
 bool DoorRoot::init_(sead::Heap* heap) {
-    return ksys::act::ai::Ai::init_(heap);
+    *mIsOpenDoor_a = false;
+    *mIsOpenToInside_a = false;
+    return true;
 }
 
 void DoorRoot::enter_(ksys::act::ai::InlineParamPack* params) {

@@ -17,6 +17,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void sleepOrChangeToExit();
+
     // static_param at offset 0x38
     const bool* mUseInitMtxForBasePos_s{};
     // static_param at offset 0x40

@@ -21,6 +21,15 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToGathering();
+    void changeToDejected();
+    void changeToGaze();
+    void changeToJeer();
+
+    virtual void m34() {}
+    virtual void m35() {}
+    virtual void m36() {}
+
     // dynamic_param at offset 0x38
     ksys::act::BaseProcLink* mTargetActor_d{};
 };

@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiHasPreActorSelect.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -11,7 +12,11 @@ bool HasPreActorSelect::init_(sead::Heap* heap) {
 }
 
 void HasPreActorSelect::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    if (mActor->getMapObject()) {
+        changeChild("存在する", params);
+    } else {
+        changeChild("存在しない", params);
+    }
 }
 
 void HasPreActorSelect::calc_() {}

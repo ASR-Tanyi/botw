@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiChildHaveSelect.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -12,6 +13,20 @@ bool ChildHaveSelect::init_(sead::Heap* heap) {
 
 void ChildHaveSelect::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
+}
+
+void ChildHaveSelect::calc_() {
+    if (*mIsCheckEveryFrame_s) {
+        auto* child = getCurrentChild();
+        if (child->isFinished() || child->isFailed() || child->isChangeable()) {
+            if (mActor->getConnectedCalcChild()) {
+                if (isCurrentChild("非子所持"))
+                    changeChild("子所持");
+            } else if (isCurrentChild("子所持")) {
+                changeChild("非子所持");
+            }
+        }
+    }
 }
 
 void ChildHaveSelect::leave_() {

@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    virtual bool isCurrentChildFailed();
 };
 
 }  // namespace uking::ai

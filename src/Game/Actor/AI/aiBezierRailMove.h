@@ -17,6 +17,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToStopAtCurrentPos();
+
     // static_param at offset 0x38
     const bool* mIsIgnoreNoWaitStopPoint_s{};
     ksys::map::RailMover mRailMover;

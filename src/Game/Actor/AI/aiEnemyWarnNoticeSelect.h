@@ -24,6 +24,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void finishWarn();
+
     // static_param at offset 0x38
     const int* mWarnNoticeTime_s{};
     // static_param at offset 0x40

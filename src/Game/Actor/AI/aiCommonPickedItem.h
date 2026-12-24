@@ -16,6 +16,12 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void updateAttClients();
+    virtual void disableAllAttClients();
+    virtual const sead::SafeString& getAttClientNameMaybe();
+    virtual void updateNoticeDoAttClient();
+    virtual void changeToNormalChild();
+
     // static_param at offset 0x38
     const bool* mCanGetOnBurning_s{};
     // static_param at offset 0x40

@@ -16,6 +16,10 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToLightningStrike();
+    void notifyIronPileParts();
+    void changeToThrowSpearChild();
+
     // static_param at offset 0x38
     const int* mPillarMax_s{};
     // dynamic_param at offset 0x40

@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiEnemyLiftShootItem.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -9,11 +10,12 @@ bool EnemyLiftShootItem::init_(sead::Heap* heap) {
 }
 
 void EnemyLiftShootItem::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    changeToLiftChild();
 }
 
 void EnemyLiftShootItem::leave_() {
-    ksys::act::ai::Ai::leave_();
+    if (mActor->getConnectedCalcChild())
+        mActor->resetConnectedCalcChild(false);
 }
 
 void EnemyLiftShootItem::loadParams_() {

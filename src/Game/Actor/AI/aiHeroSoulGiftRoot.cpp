@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiHeroSoulGiftRoot.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -12,6 +13,14 @@ bool HeroSoulGiftRoot::init_(sead::Heap* heap) {
 
 void HeroSoulGiftRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
+}
+
+void HeroSoulGiftRoot::sleepOrChangeToExit() {
+    if (!mActor->getActorFlags2().isOn(ksys::act::Actor::ActorFlag2::_20)) {
+        changeChild("退場");
+    } else {
+        mActor->sleep(ksys::act::BaseProc::SleepWakeReason(0));
+    }
 }
 
 void HeroSoulGiftRoot::leave_() {

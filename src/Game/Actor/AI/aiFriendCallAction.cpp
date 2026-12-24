@@ -16,6 +16,10 @@ void FriendCallAction::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+bool FriendCallAction::handleAck_(const ksys::MessageAck& message) {
+    return _60.handleAck(message);
+}
+
 void FriendCallAction::loadParams_() {
     getStaticParam(&mWeaponIdx_s, "WeaponIdx");
     getStaticParam(&mNearDistH_s, "NearDistH");

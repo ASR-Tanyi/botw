@@ -10,6 +10,7 @@ public:
     explicit ChildSelector(const InitArg& arg);
     ~ChildSelector() override;
 
+    bool isFailed() const override;
     bool isFinished() const override { return getCurrentChild()->isFinished(); }
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
@@ -18,6 +19,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual bool isFavoriteTarget() { return false; }
+
     // static_param at offset 0x38
     const bool* mIsNoChildForceEnd_s{};
     // static_param at offset 0x40

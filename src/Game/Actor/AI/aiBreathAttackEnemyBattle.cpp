@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiBreathAttackEnemyBattle.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -22,6 +23,10 @@ void BreathAttackEnemyBattle::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+const sead::Vector3f& BreathAttackEnemyBattle::getTargetPos() {
+    return getEnemyTargetPos(mActor);
+}
+
 void BreathAttackEnemyBattle::loadParams_() {
     getStaticParam(&mEnlargeTime_s, "EnlargeTime");
     getStaticParam(&mAttackAngle_s, "AttackAngle");
@@ -33,6 +38,14 @@ void BreathAttackEnemyBattle::loadParams_() {
     getStaticParam(&mIsDeleteBreath_s, "IsDeleteBreath");
     getStaticParam(&mBreathName_s, "BreathName");
     getStaticParam(&mIsUpdateNoticeState_s, "IsUpdateNoticeState");
+}
+
+const sead::SafeString& BreathAttackEnemyBattle::getBreathName() {
+    return mBreathName_s;
+}
+
+bool BreathAttackEnemyBattle::isBreathActorReady() {
+    return mBreathHandle.isProcReady();
 }
 
 }  // namespace uking::ai

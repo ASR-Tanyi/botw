@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiEquipHaveSelector.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,10 @@ void EquipHaveSelector::leave_() {
 
 void EquipHaveSelector::loadParams_() {
     getStaticParam(&mWeaponIdx_s, "WeaponIdx");
+}
+
+bool EquipHaveSelector::hasNoEquipment() {
+    return getEquippedWeaponTypeBySlot(mActor, *mWeaponIdx_s) == -1;
 }
 
 }  // namespace uking::ai

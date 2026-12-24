@@ -14,6 +14,30 @@ void InsectRoam::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void InsectRoam::calc_() {
+    auto* child = getCurrentChild();
+    if (child->isFinished() || child->isFailed()) {
+        if (isCurrentChild("徘徊歩行")) {
+            _60 = child->isFailed();
+            changeChild("徘徊待機");
+        } else {
+            isCurrentChild("徘徊待機");
+            changeToWanderWalkChild();
+        }
+    }
+    if (!isCurrentChild("徘徊歩行") || !(*mMoveSpeed_s > 0.0f)) {
+    } else {
+        _a4.update();
+        if (!(_a4.value <= 1.1920929e-07f) || !child->isChangeable()) {
+        } else {
+            _a0 = -1.0f;
+            _98 = nullptr;
+            _60 = true;
+            changeChild("徘徊待機");
+        }
+    }
+}
+
 void InsectRoam::leave_() {
     ksys::act::ai::Ai::leave_();
 }

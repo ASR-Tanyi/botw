@@ -49,6 +49,15 @@ struct SimpleActorTimer {
 struct RandomActorTimer {
     explicit RandomActorTimer(ksys::act::Actor* actor) : timer(actor) {}
 
+    void setRange(s32 min_, s32 max_) {
+        min = min_;
+        max = max_;
+    }
+
+    void reset() {
+        timer.value = min == max ? min : sead::GlobalRandom::instance()->getS32Range(min, max);
+    }
+
     SimpleActorTimer timer;
     s32 min{};
     s32 max{};

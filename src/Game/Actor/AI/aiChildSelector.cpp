@@ -1,6 +1,17 @@
 #include "Game/Actor/AI/aiChildSelector.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
+
+bool ChildSelector::isFailed() const {
+    if (isFinished())
+        return false;
+    if (getCurrentChild()->isFailed())
+        return true;
+    if (*mIsNoChildForceEnd_s)
+        return !mActor->getConnectedCalcChild();
+    return false;
+}
 
 ChildSelector::ChildSelector(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 

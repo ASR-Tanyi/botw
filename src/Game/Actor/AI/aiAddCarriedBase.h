@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual bool isBeyondFailDistance();
+
     // static_param at offset 0x38
     const float* mFailDistance_s{};
     // static_param at offset 0x40

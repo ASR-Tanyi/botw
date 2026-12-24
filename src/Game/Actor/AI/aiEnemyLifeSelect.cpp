@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiEnemyLifeSelect.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -11,7 +12,15 @@ bool EnemyLifeSelect::init_(sead::Heap* heap) {
 }
 
 void EnemyLifeSelect::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    if (mActor->getMapObject()) {
+        if (*mIsWatchKeeping_m) {
+            changeChild("見張り", params);
+        } else {
+            changeChild("一般", params);
+        }
+    } else {
+        changeChild("ハンター", params);
+    }
 }
 
 void EnemyLifeSelect::calc_() {}

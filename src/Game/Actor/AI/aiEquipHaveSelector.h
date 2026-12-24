@@ -17,6 +17,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual bool hasNoEquipment();
+
     // static_param at offset 0x38
     const int* mWeaponIdx_s{};
     s32 _40 = 0;

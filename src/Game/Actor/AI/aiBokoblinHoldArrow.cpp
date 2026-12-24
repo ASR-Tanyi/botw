@@ -1,11 +1,15 @@
 #include "Game/Actor/AI/aiBokoblinHoldArrow.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
 BokoblinHoldArrow::BokoblinHoldArrow(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
 void BokoblinHoldArrow::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    const sead::Vector3f pos = *mTargetPos_d;
+    ksys::act::ai::InlineParamPack child_params;
+    child_params.addVec3(pos, "TargetPos", -1);
+    changeChild("溜め", &child_params);
 }
 
 void BokoblinHoldArrow::loadParams_() {

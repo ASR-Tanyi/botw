@@ -16,6 +16,12 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void changeToReloadChild();
+    virtual void changeToAttackChild();
+    virtual void updateChildTargetPos();
+    void changeToPrepare();
+    virtual void updateExtraMaybe() {}
+
     // static_param at offset 0x38
     const int* mWeaponIdx_s{};
     // static_param at offset 0x40

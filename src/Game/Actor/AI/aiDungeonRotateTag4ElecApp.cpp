@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiDungeonRotateTag4ElecApp.h"
+#include "KingSystem/GameData/gdtSpecialFlags.h"
 
 namespace uking::ai {
 
@@ -11,7 +12,21 @@ bool DungeonRotateTag4ElecApp::init_(sead::Heap* heap) {
 }
 
 void DungeonRotateTag4ElecApp::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    mState = 0;
+    _48 = 0;
+    mPrevState = 0;
+    switch (*mCtrlDgnRemainsElectricBodyPart_m) {
+    case 0:
+        ksys::gdt::setBoolByKey(true, "RemainsElectric_Drum1Rotate0", false);
+        break;
+    case 1:
+        ksys::gdt::setBoolByKey(true, "RemainsElectric_Drum2Rotate0", false);
+        break;
+    case 2:
+        ksys::gdt::setBoolByKey(true, "RemainsElectric_Drum3Rotate0", false);
+        break;
+    }
+    changeChild("待機");
 }
 
 void DungeonRotateTag4ElecApp::leave_() {

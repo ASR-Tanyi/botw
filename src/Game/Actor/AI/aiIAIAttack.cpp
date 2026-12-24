@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiIAIAttack.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -16,6 +17,18 @@ void IAIAttack::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void IAIAttack::leave_() {
     ksys::act::ai::Ai::leave_();
+}
+
+void IAIAttack::changeToRunUp(const sead::Vector3f& pos) {
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(pos, "TargetPos", -1);
+    changeChild("駆け寄り", &params);
+}
+
+void IAIAttack::changeToSlashChild(const sead::Vector3f& pos) {
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(pos, "TargetPos", -1);
+    changeChild("斬り付け", &params);
 }
 
 void IAIAttack::loadParams_() {

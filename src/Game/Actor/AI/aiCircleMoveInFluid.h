@@ -19,6 +19,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void initCenterPos();
+
     // static_param at offset 0x38
     const float* mSpeed_s{};
     // static_param at offset 0x40

@@ -19,6 +19,18 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual ksys::act::BaseProcLink* getTargetLink();
+    virtual const sead::Vector3f& getTargetPos();
+    virtual const sead::SafeString& getBreathName();
+    virtual void changeToAttack();
+    virtual bool isNoAttackTimeOverMaybe();
+    virtual bool canStartAttack();
+    virtual bool isTargetInAttackAngle();
+    virtual void prepareAttack() {}
+    virtual void createBreathActor();
+    virtual void updateBreathActorCreation();
+    virtual bool isBreathActorReady();
+
     // static_param at offset 0x38
     const int* mEnlargeTime_s{};
     // static_param at offset 0x40

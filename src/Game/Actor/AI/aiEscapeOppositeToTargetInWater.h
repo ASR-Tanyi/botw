@@ -17,6 +17,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void calcEscapeTargetPos();
+
     // static_param at offset 0x38
     const float* mRunAwayDistanceMax_s{};
     // static_param at offset 0x40

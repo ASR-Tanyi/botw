@@ -1,5 +1,6 @@
 #pragma once
 
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -17,6 +18,11 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void changeToRunUp(const sead::Vector3f& pos);
+    virtual void changeToSlashChild(const sead::Vector3f& pos);
+    virtual bool isTargetWithinAttackRange();
+    virtual bool isTargetOutsideFrontAngle();
+
     // static_param at offset 0x38
     const int* mWeaponIdx_s{};
     // static_param at offset 0x40

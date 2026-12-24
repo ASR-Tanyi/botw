@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiEnemyCutRope.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
 
 namespace uking::ai {
 
@@ -15,7 +17,8 @@ void EnemyCutRope::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void EnemyCutRope::leave_() {
-    ksys::act::ai::Ai::leave_();
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(mTargetActor_d, &accessor);
 }
 
 void EnemyCutRope::loadParams_() {

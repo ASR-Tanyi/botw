@@ -7,7 +7,10 @@ GanonBattleOnWallRoot::GanonBattleOnWallRoot(const InitArg& arg) : ksys::act::ai
 GanonBattleOnWallRoot::~GanonBattleOnWallRoot() = default;
 
 bool GanonBattleOnWallRoot::init_(sead::Heap* heap) {
-    return ksys::act::ai::Ai::init_(heap);
+    _60.value = 900.0f;
+    _60.previous_value = 900.0f;
+    _60.rate = -1.0f;
+    return true;
 }
 
 void GanonBattleOnWallRoot::enter_(ksys::act::ai::InlineParamPack* params) {

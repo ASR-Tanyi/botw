@@ -16,6 +16,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToReturnChild(f32 value, f32 value2);
+
     // map_unit_param at offset 0x38
     const float* mMoveDis_m{};
     // map_unit_param at offset 0x40

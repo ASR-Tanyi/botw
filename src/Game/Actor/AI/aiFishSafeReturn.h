@@ -11,12 +11,15 @@ public:
     explicit FishSafeReturn(const InitArg& arg);
     ~FishSafeReturn() override;
 
+    bool isChangeable() const override;
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
 
 protected:
+    void changeToMove();
+
     // static_param at offset 0x38
     const float* mInWaterDepth_s{};
     // static_param at offset 0x40

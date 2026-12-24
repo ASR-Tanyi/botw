@@ -16,6 +16,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void changeToBeamAttack();
+
     // static_param at offset 0x38
     const float* mAttackWaitTime_s{};
     f32 mAttackWaitTimer = 0.0f;

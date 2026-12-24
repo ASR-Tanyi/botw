@@ -20,6 +20,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual bool isVacuumTarget(ksys::act::BaseProcLink* link) { return false; }
+
     sead::SafeString mPartsNames[5];
 };
 

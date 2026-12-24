@@ -1,8 +1,17 @@
 #include "Game/Actor/AI/aiEarthReleaseAttack.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
 EarthReleaseAttack::EarthReleaseAttack(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
+
+void EarthReleaseAttack::changeToPriorAction() {
+    ksys::act::ai::InlineParamPack params;
+    params.addPointer(&mEarthReleaseActorHandle, "IgniteHandle", ksys::AIDefParamType(10), -1);
+    params.addVec3(getEnemyTargetPos(mActor), "TargetPos", -1);
+    changeChild("先行動", &params);
+}
 
 EarthReleaseAttack::~EarthReleaseAttack() = default;
 
@@ -11,11 +20,12 @@ bool EarthReleaseAttack::init_(sead::Heap* heap) {
 }
 
 void EarthReleaseAttack::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    requestCreateEarthReleaseActor();
+    changeToPriorAction();
 }
 
 void EarthReleaseAttack::leave_() {
-    ksys::act::ai::Ai::leave_();
+    mEarthReleaseActorHandle.deleteProc();
 }
 
 void EarthReleaseAttack::loadParams_() {

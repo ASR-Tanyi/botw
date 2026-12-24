@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiDominoRoot.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -12,6 +13,13 @@ bool DominoRoot::init_(sead::Heap* heap) {
 
 void DominoRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
+}
+
+void DominoRoot::changeToFallOverChild(const sead::Vector3f& pos, const sead::Vector3f& pos2) {
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(pos, "DynVel", -1);
+    params.addVec3(pos2, "DynAngVel", -1);
+    changeChild("倒れる", &params);
 }
 
 void DominoRoot::leave_() {

@@ -17,6 +17,9 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    virtual void changeToAppear();
+    virtual bool isDemoPlaying() { return false; }
 };
 
 }  // namespace uking::ai

@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiConditionMoveActionSelect.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -11,7 +12,28 @@ bool ConditionMoveActionSelect::init_(sead::Heap* heap) {
 }
 
 void ConditionMoveActionSelect::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    _58 = false;
+    changeChild("条件成功", params);
+}
+
+void ConditionMoveActionSelect::changeToConditionSuccessChild() {
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(*mTargetPos_d, "TargetPos", -1);
+    if (mTargetActor_d)
+        params.addActor(*mTargetActor_d, "TargetActor", -1);
+    if (mDistanceKept_d)
+        params.addFloat(*mDistanceKept_d, "DistanceKept", -1);
+    changeChild("条件成功", &params);
+}
+
+void ConditionMoveActionSelect::changeToConditionFailureChild() {
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(*mTargetPos_d, "TargetPos", -1);
+    if (mTargetActor_d)
+        params.addActor(*mTargetActor_d, "TargetActor", -1);
+    if (mDistanceKept_d)
+        params.addFloat(*mDistanceKept_d, "DistanceKept", -1);
+    changeChild("条件失敗", &params);
 }
 
 void ConditionMoveActionSelect::leave_() {

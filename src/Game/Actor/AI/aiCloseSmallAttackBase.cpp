@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiCloseSmallAttackBase.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -9,7 +10,11 @@ void CloseSmallAttackBase::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void CloseSmallAttackBase::leave_() {
-    ksys::act::ai::Ai::leave_();
+    removeDamageCallback(mActor, &_58);
+}
+
+bool CloseSmallAttackBase::isChangeable() const {
+    return isFinished() || isFailed();
 }
 
 void CloseSmallAttackBase::loadParams_() {

@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiGanonStateChangeRoot.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -15,7 +16,7 @@ void GanonStateChangeRoot::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void GanonStateChangeRoot::leave_() {
-    ksys::act::ai::Ai::leave_();
+    resumeActorBoneControl(mActor);
 }
 
 void GanonStateChangeRoot::loadParams_() {

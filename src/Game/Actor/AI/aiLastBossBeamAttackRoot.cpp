@@ -38,4 +38,8 @@ void LastBossBeamAttackRoot::loadParams_() {
     getStaticParam(&mReflectOffset_s, "ReflectOffset");
 }
 
+bool LastBossBeamAttackRoot::isChangeable() const {
+    return *mIsChangeable_s;
+}
+
 }  // namespace uking::ai

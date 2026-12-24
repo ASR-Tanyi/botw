@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiLeadToTarget.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -12,6 +13,15 @@ bool LeadToTarget::init_(sead::Heap* heap) {
 
 void LeadToTarget::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
+}
+
+void LeadToTarget::changeToStandbyChild() {
+    if (isCurrentChild("待機")) {
+    } else {
+        ksys::act::ai::InlineParamPack params;
+        params.addActor(*mLeaderActor_d, "LeaderActor", -1);
+        changeChild("待機", &params);
+    }
 }
 
 void LeadToTarget::leave_() {

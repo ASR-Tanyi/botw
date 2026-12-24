@@ -19,6 +19,9 @@ public:
     void loadParams_() override;
 
 protected:
+    bool isTargetFacingAwayInFrontCone();
+    void changeToPursuitAttack();
+
     // static_param at offset 0x38
     const int* mPursuingAttackInterval_s{};
     // static_param at offset 0x40

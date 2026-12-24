@@ -28,4 +28,8 @@ void CreateActor::loadParams_() {
     getStaticParam(&mActorName_s, "ActorName");
 }
 
+const sead::SafeString& CreateActor::getActorName() {
+    return mActorName_s;
+}
+
 }  // namespace uking::ai

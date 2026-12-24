@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void m34() {}
+
     // static_param at offset 0x38
     const int* mIntSmashJudgeFrame_s{};
     // static_param at offset 0x40

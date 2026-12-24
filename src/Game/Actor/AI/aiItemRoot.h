@@ -16,6 +16,9 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void changeToInitialState();
+    virtual void changeToNormal();
+
     // static_param at offset 0x38
     const float* mAtHitImpulseRate_s{};
     // map_unit_param at offset 0x40

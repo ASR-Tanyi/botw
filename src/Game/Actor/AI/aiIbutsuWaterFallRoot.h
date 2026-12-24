@@ -21,6 +21,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void fadeWaterfallEffects();
+
     bool _38 = false;
     aal::Shape* mSoundShapes[3]{};
     xlink2::Handle _58;

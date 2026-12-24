@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiHangedLamp.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -12,6 +13,12 @@ bool HangedLamp::init_(sead::Heap* heap) {
 
 void HangedLamp::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
+}
+
+void HangedLamp::calc_() {
+    auto* life = mActor->getLife();
+    if (life && *life <= 0 && isCurrentChild("待機"))
+        changeChild("発火");
 }
 
 void HangedLamp::leave_() {

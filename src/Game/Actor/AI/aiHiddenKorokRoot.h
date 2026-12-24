@@ -16,6 +16,9 @@ public:
     void loadParams_() override;
 
 protected:
+    void invokedExamine();
+    void callHiddenKorokFoundDemo();
+
     // static_param at offset 0x38
     const float* mPainTalkHitSpeed_s{};
     // static_param at offset 0x40

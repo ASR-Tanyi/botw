@@ -16,6 +16,10 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToClockwiseChild(f32 value, f32 value2);
+    void changeToCounterClockwiseChild(f32 value, f32 value2);
+    void changeToDecelerateChild(f32 value, f32 value2);
+
     // static_param at offset 0x38
     const float* mSlowDownRotRadAccel_s{};
     // static_param at offset 0x40

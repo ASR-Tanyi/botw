@@ -20,6 +20,10 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void updateLookAt();
+    void changeToNoticeChild();
+    void changeToActChild();
+
     // dynamic_param at offset 0x38
     sead::Vector3f* mTargetPos_d{};
     // dynamic_param at offset 0x40

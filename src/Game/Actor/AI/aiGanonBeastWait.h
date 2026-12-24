@@ -16,6 +16,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual bool isWeakPointAppearMode();
+
     // aitree_variable at offset 0x38
     bool* mIsWeakPointAppearMode_a{};
     bool mIsWeakPointAppearMode = false;

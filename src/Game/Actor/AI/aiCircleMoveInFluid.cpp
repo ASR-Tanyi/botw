@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiCircleMoveInFluid.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -37,6 +38,12 @@ void CircleMoveInFluid::loadParams_() {
     getStaticParam(&mRandChangeInterval_s, "RandChangeInterval");
     getStaticParam(&mReverseMoveRate_s, "ReverseMoveRate");
     getStaticParam(&mIsSetSystemDeleteDistance_s, "IsSetSystemDeleteDistance");
+}
+
+void CircleMoveInFluid::initCenterPos() {
+    mCenterPos.x = mActor->getMtx()(0, 3);
+    mCenterPos.y = mActor->getMtx()(1, 3);
+    mCenterPos.z = mActor->getMtx()(2, 3);
 }
 
 }  // namespace uking::ai

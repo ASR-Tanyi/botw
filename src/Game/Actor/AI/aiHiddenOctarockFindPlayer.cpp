@@ -1,4 +1,7 @@
 #include "Game/Actor/AI/aiHiddenOctarockFindPlayer.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -14,8 +17,15 @@ void HiddenOctarockFindPlayer::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
+void HiddenOctarockFindPlayer::changeToNoticeChild() {
+    mActor->m93(4, 0.0f);
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(getEnemyTargetPos(mActor), "TargetPos", -1);
+    changeChild("気づき", &params);
+}
+
 void HiddenOctarockFindPlayer::leave_() {
-    ksys::act::ai::Ai::leave_();
+    mActor->m93(0, 0.0f);
 }
 
 void HiddenOctarockFindPlayer::loadParams_() {

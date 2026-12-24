@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void initBeamAnglesAndChangeToMoveChild();
+
     // static_param at offset 0x38
     const int* mMoveTime_s{};
     // static_param at offset 0x40

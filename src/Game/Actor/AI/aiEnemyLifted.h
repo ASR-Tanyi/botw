@@ -21,6 +21,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void onDroppedMaybe() {}
+
     sead::Vector3f mVelocityMaybe{0, 0, 0};
     uking::act::EnemyLiftedDamageCallback _48;
 };

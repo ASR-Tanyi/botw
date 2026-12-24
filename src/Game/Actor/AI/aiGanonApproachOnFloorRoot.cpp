@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiGanonApproachOnFloorRoot.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
 
@@ -12,6 +13,15 @@ bool GanonApproachOnFloorRoot::init_(sead::Heap* heap) {
 
 void GanonApproachOnFloorRoot::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
+}
+
+void GanonApproachOnFloorRoot::changeToMoveChild(const sead::Vector3f& pos,
+                                                 const sead::Vector3f& pos2) {
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(pos, "TargetPos", -1);
+    params.addVec3(pos2, "DstPos", -1);
+    params.addBool(*mIsChangeable_d, "IsChangeable", -1);
+    changeChild("移動", &params);
 }
 
 void GanonApproachOnFloorRoot::leave_() {

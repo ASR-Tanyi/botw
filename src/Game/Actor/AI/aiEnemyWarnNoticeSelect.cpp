@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiEnemyWarnNoticeSelect.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -15,7 +16,8 @@ void EnemyWarnNoticeSelect::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void EnemyWarnNoticeSelect::leave_() {
-    ksys::act::ai::Ai::leave_();
+    mActor->m93(0, 0.0f);
+    mActor->getActorFlags2().reset(ksys::act::Actor::ActorFlag2::_1000000);
 }
 
 void EnemyWarnNoticeSelect::loadParams_() {
@@ -32,6 +34,10 @@ void EnemyWarnNoticeSelect::loadParams_() {
     getStaticParam(&mPenalty_s, "Penalty");
     getStaticParam(&mNoPenaltyNum_s, "NoPenaltyNum");
     getAITreeVariable(&mIsTrgChangeUnderWaterState_a, "IsTrgChangeUnderWaterState");
+}
+
+void EnemyWarnNoticeSelect::finishWarn() {
+    setFinished();
 }
 
 }  // namespace uking::ai

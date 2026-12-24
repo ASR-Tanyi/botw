@@ -15,6 +15,8 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToLiftChild();
+
     // static_param at offset 0x38
     const float* mShootAngle_s{};
     // static_param at offset 0x40

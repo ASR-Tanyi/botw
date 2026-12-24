@@ -19,6 +19,9 @@ public:
     bool updateForPreDelete() override;
 
 protected:
+    virtual bool update() { return false; }
+    virtual void updateAfterWorldMatrix();
+
     ksys::act::ActorBind mActorBind;
     f32 _60 = 0.0f;
 };

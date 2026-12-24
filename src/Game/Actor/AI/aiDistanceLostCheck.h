@@ -22,6 +22,8 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual bool isTargetLost();
+
     // static_param at offset 0x38
     const int* mLostTimer_s{};
     // static_param at offset 0x40

@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiInvincibleHiddenOctarock.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -11,11 +13,16 @@ bool InvincibleHiddenOctarock::init_(sead::Heap* heap) {
 }
 
 void InvincibleHiddenOctarock::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    auto* damage_mgr = mActor->getDamageMgr();
+    if (damage_mgr)
+        damage_mgr->addDamageCallback(4, &_38);
+    changeChild("待機", params);
 }
 
 void InvincibleHiddenOctarock::leave_() {
-    ksys::act::ai::Ai::leave_();
+    auto* damage_mgr = mActor->getDamageMgr();
+    if (damage_mgr)
+        damage_mgr->removeDamageCallback(&_38);
 }
 
 void InvincibleHiddenOctarock::loadParams_() {}

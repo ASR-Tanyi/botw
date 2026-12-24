@@ -12,6 +12,12 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
 
 protected:
+protected:
+    virtual void resetLiftState();
+    virtual void changeToInitialChild();
+    virtual bool isNormalState();
+    void changeToNormalChild();
+    virtual void onGrabbed() {}
 };
 
 }  // namespace uking::ai

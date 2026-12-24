@@ -1,8 +1,14 @@
 #include "Game/Actor/AI/aiHiddenKorokRoot.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
 HiddenKorokRoot::HiddenKorokRoot(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
+
+void HiddenKorokRoot::invokedExamine() {
+    mActor->xlinkEventOn(26, 0, false);
+    callHiddenKorokFoundDemo();
+}
 
 HiddenKorokRoot::~HiddenKorokRoot() = default;
 

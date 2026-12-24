@@ -1,6 +1,11 @@
 #include "Game/Actor/AI/aiCommonPickedItem.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
 
 namespace uking::ai {
+
+const sead::SafeString& CommonPickedItem::getAttClientNameMaybe() {
+    return mGetAttKeyName_s;
+}
 
 CommonPickedItem::CommonPickedItem(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
@@ -15,7 +20,7 @@ void CommonPickedItem::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void CommonPickedItem::leave_() {
-    ksys::act::ai::Ai::leave_();
+    ksys::act::disableAllAttClients(mActor);
 }
 
 void CommonPickedItem::loadParams_() {
@@ -26,6 +31,10 @@ void CommonPickedItem::loadParams_() {
     getMapUnitParam(&mDropTable_m, "DropTable");
     getMapUnitParam(&mDropActor_m, "DropActor");
     getAITreeVariable(&mGetNumLeft_a, "GetNumLeft");
+}
+
+void CommonPickedItem::disableAllAttClients() {
+    ksys::act::disableAllAttClients(mActor);
 }
 
 }  // namespace uking::ai

@@ -17,6 +17,10 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void clearHorseBind();
+    virtual bool shouldClearModelBindInfo() { return true; }
+    virtual void changeToRide();
+
     // static_param at offset 0xe0
     const int* mUpperBodyASSlot_s{};
     // static_param at offset 0xe8
