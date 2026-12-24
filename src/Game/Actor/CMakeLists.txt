@@ -67,6 +67,8 @@ target_sources(uking PRIVATE
   actMotorcycle.h
   actNPC.h
   actNpcShopData.h
+  actNavSearchControl.cpp
+  actNavSearchControl.h
   actPlayerCreateMgr.cpp
   actPlayerCreateMgr.h
   actPlayerCreateTrace.cpp

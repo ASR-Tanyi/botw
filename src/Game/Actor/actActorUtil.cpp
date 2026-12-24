@@ -1,5 +1,7 @@
 #include "Game/Actor/actActorUtil.h"
+#include <limits>
 #include "Game/AOC/aocHardModeManager.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 #include "Game/Actor/Damage/actDamageMgr.h"
 #include "Game/Actor/Player/actPlayerBase.h"
 #include "Game/Actor/Player/actPlayerInfo.h"
@@ -19,6 +21,8 @@
 #include "KingSystem/Map/mapObject.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
 #include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/NavMesh/physHavokAI.h"
+#include "KingSystem/Physics/NavMesh/physNavMeshCharacter.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Physics/System/physInstanceSet.h"
 #include "KingSystem/Physics/System/physRayCastBodyQuery.h"
@@ -205,6 +209,17 @@ s32 getWaterHeight(f32* height, const sead::Vector3f& pos) {
         return 0;
 
     return ksys::tera::calcWaterHeight(height, {pos.x, pos.z}, scene);
+}
+
+static sead::Vector3f getNaNVector() {
+    constexpr f32 nan = std::numeric_limits<f32>::quiet_NaN();
+    return {nan, nan, nan};
+}
+
+bool checkNavMeshLineOfSightTo(ksys::act::Actor* actor, const sead::Vector3f& to,
+                               sead::Vector3f* hit_pos, f32 radius, s32 a5) {
+    return checkNavMeshLineOfSight(actor, getNaNVector(), to, nullptr, hit_pos, radius, -1.0f,
+                                   -1.0f, a5, true);
 }
 
 void removeMtx34Scale(sead::Matrix34f* out, const sead::Matrix34f& mtx) {
@@ -551,6 +566,89 @@ bool isPosInConeAndUnobstructed(const sead::Vector3f& pos, const sead::Vector3f&
     return !rayCastLineOfSight(eye_pos, pos, y_offset);
 }
 
+static bool isPosInMtxFrontConeAndUnobstructed(const sead::Vector3f& pos,
+                                               const sead::Matrix34f& mtx, f32 max_distance,
+                                               f32 min_height, f32 max_height, f32 angle,
+                                               f32 min_distance, f32 y_offset) {
+    sead::Vector3f mtx_pos;
+    mtx.getTranslation(mtx_pos);
+    return isPosInConeAndUnobstructed(pos, mtx_pos, mtx.getBase(2), max_distance, min_height,
+                                      max_height, angle, min_distance, y_offset);
+}
+
+bool isPosInConeAndReachable(ksys::act::Actor* actor, const sead::Vector3f& pos,
+                             const sead::Matrix34f& mtx, f32 max_distance, f32 min_height,
+                             f32 max_height, f32 angle, f32 min_distance, f32 y_offset) {
+    return actor &&
+           isPosInMtxFrontConeAndUnobstructed(pos, mtx, max_distance, min_height, max_height, angle,
+                                              min_distance, y_offset) &&
+           checkNavMeshLineOfSight(actor, getNaNVector(), pos, nullptr, nullptr, -1.0f, -1.0f,
+                                   -1.0f, -1, true);
+}
+
+bool checkNavMeshLineOfSightTo(ksys::act::Actor* actor, const sead::Vector3f& to,
+                               sead::Vector3f* hit_pos, s32 a4) {
+    return checkNavMeshLineOfSight(actor, getNaNVector(), to, nullptr, hit_pos, -1.0f, -1.0f, -1.0f,
+                                   a4, true);
+}
+
+bool isEnemyFightingMaybe(ksys::act::Actor* actor, bool a2) {
+    if (!sead::IsDerivedFrom<Enemy>(actor))
+        return false;
+
+    const s32 state = ai::getEnemyTargetStateMaybe(actor);
+    if (!ksys::act::isEnemyProfile(actor))
+        return false;
+    return state == 2 || state == 5 || (state == 3 && a2);
+}
+
+bool isPosOnNavMesh(const sead::Vector3f& pos, f32 max_distance) {
+    auto* havok_ai = ksys::phys::HavokAI::instance();
+    if (!havok_ai)
+        return false;
+
+    sead::Vector3f closest_pos;
+    return havok_ai->findClosestPos(&closest_pos, pos, max_distance).isValid();
+}
+
+static bool isTraversable(ksys::phys::NavMeshCharacter* character,
+                          ksys::phys::NavCostModifier* cost_modifier, u8 type, s32 material) {
+    if (cost_modifier)
+        return cost_modifier->isTraversable(character, material, false, nullptr);
+
+    const f32 cost = ksys::phys::getNavMeshCost(ksys::phys::NavMeshCharacterType(type), material);
+    const bool is_infinite = sead::Mathf::abs(cost) > std::numeric_limits<f32>::max();
+    return !is_infinite;
+}
+
+bool isActorOnTraversableNavMesh(ksys::act::Actor* actor) {
+    auto* character = actor->getNavMeshCharacter();
+    if (!character)
+        return false;
+    if (character->getMaterial() == 23)
+        return false;
+    return isTraversable(character, character->getCostModifier(), character->getType(),
+                         character->getMaterial());
+}
+
+bool isPosOnTraversableNavMesh(ksys::act::Actor* actor, const sead::Vector3f& pos,
+                               f32 max_distance) {
+    auto* havok_ai = ksys::phys::HavokAI::instance();
+    if (!havok_ai)
+        return false;
+
+    sead::Vector3f closest_pos;
+    const auto face = havok_ai->findClosestPos(&closest_pos, pos, max_distance);
+    if (!face.isValid())
+        return false;
+
+    auto* character = actor->getNavMeshCharacter();
+    if (!character)
+        return false;
+    return isTraversable(character, character->getCostModifier(), character->getType(),
+                         face.getMaterial());
+}
+
 static void getHitInfo(const ksys::phys::RayCast& ray_cast, sead::Vector3f* hit_pos,
                        sead::Vector3f* hit_normal, ksys::phys::MaterialMask* hit_material) {
     if (hit_pos)
@@ -716,6 +814,51 @@ bool requestRayCastGround(ksys::phys::RayCastForRequest* ray_cast, const sead::V
     ray_cast->setNormalCheckingMode(mode);
     ray_cast->submitRequest(ksys::phys::ContactLayerType::Entity);
     return true;
+}
+
+bool checkNavMeshLineOfSight(ksys::act::Actor* actor, const sead::Vector3f& from,
+                             const sead::Vector3f& to, sead::Vector3f* hit_pos) {
+    return checkNavMeshLineOfSight(actor, from, to, nullptr, hit_pos, -1.0f, -1.0f, -1.0f, -1,
+                                   true);
+}
+
+bool checkNavMeshLineOfSight(ksys::act::Actor* actor, const sead::Vector3f& from,
+                             const sead::Vector3f& to, sead::Vector3f* hit_pos, f32 radius,
+                             s32 a6) {
+    return checkNavMeshLineOfSight(actor, from, to, nullptr, hit_pos, radius, -1.0f, -1.0f, a6,
+                                   true);
+}
+
+bool checkNavMeshLineOfSightForActor(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                     const sead::Vector3f& to, sead::Vector3f* hit_pos, s32 a5) {
+    return checkNavMeshLineOfSight(actor, from, to, nullptr, hit_pos, getNavMeshRadius(actor),
+                                   -1.0f, -1.0f, a5, true);
+}
+
+bool checkNavMeshLineOfSightForActor(ksys::act::Actor* actor, const sead::Vector3f& from,
+                                     const sead::Vector3f& to, sead::Vector3f* hit_pos,
+                                     f32 extra_radius, s32 a6) {
+    if (auto* character = actor->getNavMeshCharacter())
+        extra_radius += character->getRadius();
+    return checkNavMeshLineOfSight(actor, from, to, nullptr, hit_pos, extra_radius, -1.0f, -1.0f,
+                                   a6, true);
+}
+
+bool checkNavMeshLineOfSightFromActor(ksys::act::Actor* actor, const sead::Vector3f& to,
+                                      sead::Vector3f* hit_pos, f32 a3) {
+    return checkNavMeshLineOfSight(actor, actor->getMtx().getTranslation(), to, nullptr, hit_pos,
+                                   -1.0f, a3, -1.0f, -1, true);
+}
+
+bool checkNavMeshLineOfSightFromActor(ksys::act::Actor* actor, const sead::Vector3f& to,
+                                      sead::Vector3f* hit_pos, f32 radius, f32 a4) {
+    return checkNavMeshLineOfSight(actor, actor->getMtx().getTranslation(), to, nullptr, hit_pos,
+                                   radius, a4, -1.0f, -1, true);
+}
+
+f32 getNavMeshRadius(ksys::act::Actor* actor) {
+    auto* character = actor->getNavMeshCharacter();
+    return character ? character->getRadius() : 0.0f;
 }
 
 bool isActorWithinDistance(ksys::act::Actor* actor, ksys::act::Actor* other, f32 distance) {
