@@ -38,7 +38,8 @@ public:
     }
 
     T* get() const { return sead::DynamicCast<T>(*mVariable); }
-    typename T::Value* operator->() const {
+    typename T::Value* operator->() const { return getValue(); }
+    typename T::Value* getValue() const {
         auto* object = *mVariable;
         auto* type_info = T::getRuntimeTypeInfoStatic();
         typename T::Value* value = nullptr;

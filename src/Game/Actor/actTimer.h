@@ -33,6 +33,13 @@ struct RandomTimer : SimpleTimer {
         value = min == max ? min : sead::GlobalRandom::instance()->getS32Range(min, max);
     }
 
+    void updateOrReset(bool should_update) {
+        if (should_update)
+            update();
+        else
+            reset();
+    }
+
     s32 min{};
     s32 max{};
 };

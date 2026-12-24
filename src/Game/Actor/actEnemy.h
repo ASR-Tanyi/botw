@@ -74,6 +74,16 @@ public:
 
     ksys::act::PartsActorList* getPartsActorList() override { return &mPartsActorList; }
     ksys::act::PartsActorList& getPartsActors() { return mPartsActorList; }
+    bool addPart(const sead::SafeString& key, sead::Heap* heap) {
+        return mPartsActorList.addPart(key, heap);
+    }
+    bool removePart(const sead::SafeString& key) { return mPartsActorList.removePart(key); }
+    bool setPartActor(const sead::SafeString& key, ksys::act::Actor* actor) {
+        return mPartsActorList.setPartActor(key, actor);
+    }
+    ksys::act::BaseProcLink& getPartLink(const sead::SafeString& key) const {
+        return mPartsActorList.getPartLink(key);
+    }
 
     EnemyTargetInfo& getTargetInfo() { return mTargetInfo; }
     ksys::act::BaseProcLink& getTargetLink() { return mTargetInfo.link; }

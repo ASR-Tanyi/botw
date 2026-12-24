@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiEnemyRangeKeepMove.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -16,7 +17,18 @@ public:
     void leave_() override;
     void loadParams_() override;
 
+    bool handleMessage_(const ksys::Message& message) override;
+
 protected:
+    void calc_() override;
+
+    bool createBreathActor(sead::Heap* heap);
+    // 0x00000071003401fc
+    void attachBreathActor();
+    void sleepBreathActor();
+    bool isBreathActorActive();
+    bool shouldEndBreath() const;
+
     // static_param at offset 0x110
     const int* mEnlargeTime_s{};
     // static_param at offset 0x118
@@ -33,6 +45,8 @@ protected:
     const float* mBreathEndDist_s{};
     // static_param at offset 0x158
     const int* mBreathMinTime_s{};
+    ksys::Timer mLoopTimer{0, 0};
+    bool mIsBreathInterrupted = false;
 };
 
 }  // namespace uking::ai

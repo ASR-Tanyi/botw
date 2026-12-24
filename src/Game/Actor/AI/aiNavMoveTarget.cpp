@@ -307,10 +307,12 @@ void NavMoveTarget::updateVibrateCheckers() {
         mRefVelRotVibrateChecker->update(mActor);
 }
 
-// NON_MATCHING: the original does not have a null check for mRefPosVibrateChecker
 bool NavMoveTarget::isVibrating() {
-    if (mRefPosVibrateChecker.isValid() && mRefPosVibrateChecker->isStuck(0.05f))
-        return true;
+    if (mRefPosVibrateChecker.isValid()) {
+        const auto* checker = mRefPosVibrateChecker.getValue();
+        if (checker->hasStuckTimerEnded() || checker->isHistoryWithinSize(0.05f))
+            return true;
+    }
     if (mRefVelRotVibrateChecker.isValid() && mRefVelRotVibrateChecker->isVibrating())
         return true;
     return false;

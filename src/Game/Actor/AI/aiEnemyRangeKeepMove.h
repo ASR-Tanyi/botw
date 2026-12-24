@@ -1,6 +1,10 @@
 #pragma once
 
+#include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include "Game/Actor/actRefPosVibrateCheck.h"
+#include "Game/Actor/actRefVelRotVibrateCheck.h"
+#include "Game/Actor/actTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -18,6 +22,44 @@ public:
     void loadParams_() override;
 
 protected:
+    void calc_() override;
+
+    virtual bool isTargetOutOfRange();
+    virtual s32 getWeaponIdx() { return *mWeaponIdx_s; }
+    virtual void onChangeToBattleStandby() {}
+    virtual void onChangeToBattleWalk() {}
+    virtual void onChangeToBattleBackAway() {}
+    virtual void onChangeToForcedRetreat() { onChangeToBattleBackAway(); }
+    virtual void onChangeToSideMove() {}
+
+    void changeToBattleStandby();
+    void changeToBattleWalk();
+    void changeToBattleBackAway();
+    void changeToForcedRetreat();
+    /// @param direction 1 or -1
+    void changeToSideMove(s8 direction);
+
+    void resetVibrateCheckers();
+    void updateVibrateCheckers();
+    bool isVibrating();
+
+    /// @return 0 to stay, 1 or -1 to move sideways, or cSideMoveDirRetreat.
+    s8 calcSideMoveDirection();
+    /// Changes the angle so that the actor moves away from another object.
+    /// @param dir Horizontal direction to the target
+    void updateSideMoveAngle(f32* angle, f32 weight, const sead::Vector3f& dir, f32 target_distance,
+                             const sead::Matrix34f& mtx, bool ignore_distance);
+
+    bool shouldBackAway();
+    bool isBackAwayBlocked();
+    bool canReachTarget();
+    bool isTargetWithinBaseDistance();
+    bool isTargetTooClose();
+    bool isTargetTooFar();
+    bool isBurning() const;
+
+    static constexpr s8 cSideMoveDirRetreat = -5;
+
     // aitree_variable at offset 0x38
     void* mRefPosVibrateCheckerForAI_a{};
     // aitree_variable at offset 0x40
@@ -54,20 +96,14 @@ protected:
     const bool* mIsCheckReachable_s{};
     // static_param at offset 0xc0
     const float* mNoMoveDist_s{};
-    f32 mBackTimer = 0.0f;
-    s32 mBackTimerMin = 0;
-    s32 mBackTimerMax = 0;
-    f32 mLeaveTimer = 0.0f;
-    s32 mLeaveTimerMin = 0;
-    s32 mLeaveTimerMax = 0;
-    f32 mStandbyTimer = 0.0f;
-    s32 mStandbyTimerMin = 0;
-    s32 mStandbyTimerMax = 0;
-    void* mRefPosVibrateChecker = nullptr;
-    void* mRefVelRotVibrateChecker = nullptr;
+    act::RandomTimer mBackTimer;
+    act::RandomTimer mLeaveTimer;
+    act::RandomTimer mStandbyTimer;
+    action::SharedRefPosVibrateChecker mRefPosVibrateChecker;
+    SharedRefVelRotVibrateChecker mRefVelRotVibrateChecker;
     sead::Vector3f mTargetPos = sead::Vector3f::zero;
-    bool _10c = false;
-    bool _10d = false;
+    bool mIsWaitingForTargetMove = false;
+    bool mIsAvoidingHeatSource = false;
 };
 
 }  // namespace uking::ai
