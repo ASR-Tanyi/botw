@@ -15,8 +15,14 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool isFinished() const override;
+    bool isFailed() const override;
+    void calc_() override;
 
 protected:
+    void changeToInitialState(ksys::act::ai::InlineParamPack* params) override;
+    bool isTargetBehind() const;
+
     // static_param at offset 0x90
     const int* mBackAngleAction_s{};
     // static_param at offset 0x98

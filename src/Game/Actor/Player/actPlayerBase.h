@@ -30,6 +30,8 @@ public:
     /// @return the enemy that is being attacked with a special attack.
     static const ksys::act::BaseProcLink&
     getSpAttackTarget(const ksys::act::ActorLinkConstDataAccess& accessor);
+    // FIXME: figure out what this is. Returns -1 while the player is not in this state.
+    static s32 x_9(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isLargeDamageActive(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isSlowTimeActiveMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool setPlayerStateToUnequipAndWait(const ksys::act::ActorLinkConstDataAccess& accessor);

@@ -14,8 +14,12 @@ public:
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool isTargetFacingAwayAndReachable();
+    void changeToPursuitAttack();
+
     // static_param at offset 0x90
     const int* mPursuingAttackInterval_s{};
     // static_param at offset 0x98

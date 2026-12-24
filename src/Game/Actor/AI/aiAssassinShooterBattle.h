@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actRandomTimer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -14,9 +15,19 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
     virtual bool shouldStartAttack();
+    bool isTargetOnGround();
+    bool isTargetOutOfLeashOrArea();
+    bool isTargetGroundedOutsideDistRange();
+    bool isWeaponReadyToShoot();
+    s32 calcAttackInterval();
+    void setAttackTimer(s32 time);
+    void changeToWait();
+    void changeToBattleAttack();
+    void changeToGiveUp();
 
     // static_param at offset 0x38
     const int* mWeaponIdx_s{};
@@ -32,9 +43,7 @@ protected:
     const float* mTiredGrHeight_s{};
     // static_param at offset 0x68
     const float* mIntervalIntensity_s{};
-    f32 mTiredTimer = 0.0f;
-    s32 mTiredTimerMin = 0;
-    s32 mTiredTimerMax = 0;
+    act::RandomTimer mTiredTimer;
 };
 
 }  // namespace uking::ai

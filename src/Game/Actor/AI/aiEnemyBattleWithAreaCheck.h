@@ -18,6 +18,8 @@ public:
     void loadParams_() override;
 
 protected:
+    bool isTargetInAttackAngle() override;
+
     // static_param at offset 0x90
     const int* mWeaponIdx_s{};
     // static_param at offset 0x98

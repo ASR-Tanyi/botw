@@ -55,6 +55,13 @@ public:
         mLock.unlock();
     }
 
+    template <typename... Args>
+    void setData(Args&&... args) {
+        mLock.lock();
+        mData.set(std::forward<Args>(args)...);
+        mLock.unlock();
+    }
+
     /// Access the data without locking.
     T& getData() { return mData; }
     const T& getData() const { return mData; }
@@ -159,6 +166,19 @@ struct MessageBallOperateDataMaybe {
         _38 = other._38;
         _4c = other._4c;
         return *this;
+    }
+
+    void set(ksys::act::BaseProc* sender, const ksys::act::BaseProcLink& target,
+             const sead::Vector3f& pos, const sead::Vector3f& a4, const sead::Vector3f& a5, s32 a6,
+             s32 a7, s32 a8) {
+        _0.acquire(sender, false);
+        _10 = target;
+        _44 = a6;
+        _20 = pos;
+        _2c = a4;
+        _38 = a5;
+        _48 = a7;
+        _4c = a8;
     }
 
     ksys::act::BaseProcLink _0;

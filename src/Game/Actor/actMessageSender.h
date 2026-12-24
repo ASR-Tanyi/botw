@@ -24,8 +24,12 @@ class MessageSender {
 public:
     MessageSender(ksys::act::Actor* actor, const ksys::MessageType& type)
         : mTransceiver(&actor->getMsgTransceiver()), mType(type) {}
+    /// The actor has to be set before a message is sent.
+    explicit MessageSender(const ksys::MessageType& type) : mTransceiver(nullptr), mType(type) {}
     virtual ~MessageSender() { ; }
     virtual void* getUserData() = 0;
+
+    void setActor(ksys::act::Actor* actor) { mTransceiver = &actor->getMsgTransceiver(); }
 
     bool sendMessage(const ksys::MesTransceiverId& dest, bool ack);
     bool sendMessageToActor(ksys::act::Actor* actor, bool ack);
@@ -145,6 +149,15 @@ public:
 
     MessagePayload<MessageAttackerNoticeData> mPayload;
 };
+
+class MessageSenderBallOperateMaybe : public MessageSender {
+public:
+    MessageSenderBallOperateMaybe() : MessageSender(ksys::MessageType(0x8000037)) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessagePayload<MessageBallOperateDataMaybe> mPayload;
+};
+KSYS_CHECK_SIZE_NX150(MessageSenderBallOperateMaybe, 0x70);
 
 class MessageSenderBossBattleRoomRotate : public MessageSender {
 public:

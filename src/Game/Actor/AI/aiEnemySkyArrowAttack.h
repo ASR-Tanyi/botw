@@ -18,6 +18,9 @@ public:
     void loadParams_() override;
 
 protected:
+protected:
+    void changeToReloadChild() override;
+    void changeToAttackChild() override;
 };
 
 }  // namespace uking::ai

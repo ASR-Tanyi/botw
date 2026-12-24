@@ -16,8 +16,13 @@ public:
     void calc_() override;
     void leave_() override;
     void loadParams_() override;
+    bool isFinished() const override;
 
 protected:
+    void changeToBattlePrepare() override;
+    void changeToBattleAttack() override;
+    bool isReadyToAttack() override;
+
     // static_param at offset 0x90
     const int* mWeaponIdx_s{};
     // static_param at offset 0x98

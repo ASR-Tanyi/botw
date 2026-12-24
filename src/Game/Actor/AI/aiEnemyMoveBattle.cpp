@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiEnemyMoveBattle.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -8,10 +9,12 @@ EnemyMoveBattle::~EnemyMoveBattle() = default;
 
 void EnemyMoveBattle::enter_(ksys::act::ai::InlineParamPack* params) {
     EnemyBattle::enter_(params);
+    changeToBattlePrepare();
 }
 
 void EnemyMoveBattle::leave_() {
     EnemyBattle::leave_();
+    clearBoneControlLookAt(mActor);
 }
 
 void EnemyMoveBattle::loadParams_() {

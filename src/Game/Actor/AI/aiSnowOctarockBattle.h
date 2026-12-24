@@ -15,8 +15,13 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    void changeToBattleAttack() override;
+    bool isReadyToAttack() override;
+    void setAttackParams(ksys::act::ai::InlineParamPack* params) override;
+
     // static_param at offset 0x90
     sead::SafeString mVacuumPartsKey_s{};
     // static_param at offset 0xa0

@@ -15,8 +15,19 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    void decideAttackOrStandby();
+    void changeToAttack();
+    void changeToStandby();
+    void changeToPursuitAttack();
+    void updateLostTimer();
+    bool isTargetFacingAwayAndReachable();
+    bool tryTakeAttackPermit();
+    f32 getHorizontalDistanceToTarget() const;
+    bool isTargetPosInAttackAngle() const;
+
     // static_param at offset 0x38
     const float* mFarDist_s{};
     // static_param at offset 0x40

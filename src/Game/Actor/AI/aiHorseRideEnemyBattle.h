@@ -15,8 +15,12 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool isTargetInAttackAngle() override;
+    void changeToAttackWait();
+
     // static_param at offset 0x90
     const int* mWeaponIdx_s{};
     // static_param at offset 0x98

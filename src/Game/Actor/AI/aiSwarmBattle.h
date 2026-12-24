@@ -15,8 +15,16 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    void resetAttackTimer();
+    void changeToBattlePrepare();
+    void changeToBattleAttack();
+    void changeToRapidAscend();
+    void changeToAscendFailed();
+    bool canStartAttackOnTarget();
+
     // static_param at offset 0x38
     const float* mFailedRiseHeight_s{};
     // static_param at offset 0x40

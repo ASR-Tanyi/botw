@@ -11,6 +11,10 @@ target_sources(uking PRIVATE
   gameItemUtils.h
   gamePlayReport.cpp
   gamePlayReport.h
+  gameRayCastHelper.cpp
+  gameRayCastHelper.h
+  gameRayCastUtil.cpp
+  gameRayCastUtil.h
   E3Mgr.cpp
   E3Mgr.h
   HorseColorInfoMgr.h

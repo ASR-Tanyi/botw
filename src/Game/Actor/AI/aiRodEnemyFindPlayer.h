@@ -15,8 +15,12 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    s32 getWeaponIdx() override { return *mRodWeaponIdx_s; }
+    virtual bool canStartMagicAttack();
+
     // static_param at offset 0x1e8
     const int* mMagicPer_s{};
     // static_param at offset 0x1f0
@@ -27,6 +31,7 @@ protected:
     const float* mMagicAttackDir_s{};
     // static_param at offset 0x208
     const float* mMagicIntervalIntensity_s{};
+    f32 mMagicCheckTimer = 0;
 };
 
 }  // namespace uking::ai

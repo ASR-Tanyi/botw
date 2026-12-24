@@ -158,6 +158,8 @@ inline bool isPosInConeAndUnobstructed(const sead::Vector3f& pos, const sead::Ma
 
 // Ray casts. All output parameters are optional, and y_offset is added to both ends of the ray.
 // These return true if something was hit.
+bool rayCastGroundAlongDir(sead::Vector3f* hit_pos, const sead::Vector3f& from,
+                           const sead::Vector3f& dir, f32 distance);
 bool rayCastGroundAndWater(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,
                            sead::Vector3f* hit_pos, sead::Vector3f* hit_normal,
                            ksys::phys::MaterialMask* hit_material);

@@ -15,8 +15,15 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool isChangeable() const override;
+    void calc_() override;
 
 protected:
+    bool tryChangeToScapeGoat();
+    void changeToScapeGoat();
+    void changeToService();
+    bool isTargetFarEnoughForService() const;
+
     // static_param at offset 0x90
     const int* mScapeGoatCheckInterval_s{};
     // static_param at offset 0x98
@@ -27,8 +34,8 @@ protected:
     const float* mScapeGoatPer_s{};
     // static_param at offset 0xb0
     const float* mServiceDist_s{};
-    f32 _b8 = 0.0f;
-    f32 _bc = 0.0f;
+    f32 mScapeGoatTimer = 0.0f;
+    f32 mServiceTimer = 0.0f;
     bool _c0 = false;
 };
 

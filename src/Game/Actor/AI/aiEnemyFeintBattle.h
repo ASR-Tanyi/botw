@@ -12,8 +12,13 @@ public:
     ~EnemyFeintBattle() override;
 
     void loadParams_() override;
+    bool isFinished() const override;
+    bool isFailed() const override;
+    void calc_() override;
 
 protected:
+    void changeToFeint();
+
     // static_param at offset 0x90
     const bool* mIsAttackEnd_s{};
 };

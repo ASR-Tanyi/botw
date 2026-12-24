@@ -68,6 +68,8 @@ const sead::Vector3f& getEnemyTargetAttentionPos(ksys::act::Actor* actor);
 const sead::Matrix34f& getEnemyTargetMtx(ksys::act::Actor* actor);
 s32 getEnemyTargetStateMaybe(ksys::act::Actor* actor);
 bool enemyHasTargetNotInState2To4(ksys::act::Actor* actor);
+/// Uses the direction of the camera if the target is the player.
+void calcEnemyTargetFacingDirXZMaybe(sead::Vector3f* dir, ksys::act::Actor* actor);
 const sead::Vector3f& getEnemyNoticePos(ksys::act::Actor* actor);
 /// Checks whether an actor only glows at night and whether it is dark enough.
 // 0x00000071005da304

@@ -12,6 +12,14 @@ inline void requestWeaponAction(ksys::act::Actor* actor, s32 weapon_idx, s32 typ
     ai::requestEquippedWeaponAction(actor, weapon_idx, request);
 }
 
+/// Makes an actor get an equipped weapon ready (e.g. nock an arrow).
+inline void requestWeaponPrepare(ksys::act::Actor* actor, s32 weapon_idx, void* a3 = nullptr) {
+    act::WeaponActionRequest request;
+    request.type = 2;
+    request._40 = a3;
+    ai::requestEquippedWeaponAction(actor, weapon_idx, request);
+}
+
 /// Makes an equipped weapon stop attacking.
 inline void requestWeaponAttackEnd(ksys::act::Actor* actor, s32 weapon_idx) {
     act::WeaponAttackRequest request;

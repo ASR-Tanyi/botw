@@ -2,6 +2,7 @@
 
 #include "Game/Actor/AI/aiEnemyBattle.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcHandle.h"
 
 namespace uking::ai {
 
@@ -15,8 +16,15 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    virtual void setupMagicCreateParams(sead::BufferedSafeString* name,
+                                        ksys::act::InstParamPack* params);
+    virtual bool canChangeToMagicAttack();
+    void requestCreateMagic();
+    void changeToMagicAttack();
+
     // static_param at offset 0x90
     const int* mEnlargeTime_s{};
     // static_param at offset 0x98
@@ -29,6 +37,8 @@ protected:
     const float* mBreathSize_s{};
     // static_param at offset 0xb8
     sead::SafeString mMagicName_s{};
+    ksys::act::BaseProcHandle mMagicHandle;
+    bool mCanUseMagic = false;
 };
 
 }  // namespace uking::ai

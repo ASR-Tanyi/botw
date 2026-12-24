@@ -73,7 +73,7 @@ bool isNanOrInf(const sead::Vector2f& value) {
 
 bool isNanOrInf(const sead::Vector3f& value) {
     sead::Vector3f v;
-    v.set(value);
+    v = value;
     if (std::isnan(v.x) || std::isnan(v.y) || std::isnan(v.z))
         return true;
     return sead::Mathf::abs(v.x) > sead::Mathf::maxNumber() ||

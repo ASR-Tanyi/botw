@@ -15,8 +15,13 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool isReadyToAttack() override;
+    void requestCreateShootActor(ksys::act::BaseProcHandle* handle,
+                                 ksys::act::InstParamPack* params) override;
+
     // static_param at offset 0xb0
     const int* mShootItemRate1_s{};
     // static_param at offset 0xb8

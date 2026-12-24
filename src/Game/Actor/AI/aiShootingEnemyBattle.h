@@ -19,6 +19,13 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToBattleAttack() override;
+    bool canAttack() override;
+    bool isTargetInAttackAngle() override;
+    virtual bool isOutOfCameraView();
+    void changeToOffScreenAttack();
+    void calcOffScreenAttackOffset(sead::Vector3f* offset);
+
     // static_param at offset 0x90
     const int* mOutScreenAttackNum_s{};
     // static_param at offset 0x98
@@ -28,7 +35,7 @@ protected:
     // static_param at offset 0xa8
     const float* mOutScrnAtkOffsetY_s{};
     s32 mOutScreenAttackCount = 0;
-    bool _b4 = false;
+    bool mIsInCameraView = false;
     sead::Vector3f mOutScreenAttackOffset;
 };
 

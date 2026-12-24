@@ -1,4 +1,7 @@
 #include "Game/Actor/AI/aiEnemyBaseArrowAttack.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/Action/actionWeaponRequest.h"
+#include "Game/Actor/actEnemy.h"
 #include "KingSystem/ActorSystem/actAiInlineParam.h"
 
 namespace uking::ai {
@@ -9,6 +12,25 @@ void EnemyBaseArrowAttack::enter_(ksys::act::ai::InlineParamPack* params) {
     changeToPrepare();
 }
 
+void EnemyBaseArrowAttack::changeToPrepare() {
+    action::requestWeaponPrepare(mActor, *mWeaponIdx_s);
+    sead::Vector3f target_pos;
+    target_pos.set(*mTargetPos_d);
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(target_pos, "TargetPos", -1);
+    changeChild("準備", &params);
+}
+
+void EnemyBaseArrowAttack::changeToAttackChild() {
+    if (auto* enemy = sead::DynamicCast<act::Enemy>(mActor))
+        enemy->resetAttackTimer(*mIntervalIntensity_s);
+    sead::Vector3f target_pos;
+    target_pos.set(*mTargetPos_d);
+    ksys::act::ai::InlineParamPack params;
+    params.addVec3(target_pos, "TargetPos", -1);
+    changeChild("攻撃", &params);
+}
+
 void EnemyBaseArrowAttack::loadParams_() {
     getStaticParam(&mWeaponIdx_s, "WeaponIdx");
     getStaticParam(&mIntervalIntensity_s, "IntervalIntensity");
@@ -16,7 +38,25 @@ void EnemyBaseArrowAttack::loadParams_() {
 }
 
 void EnemyBaseArrowAttack::calc_() {
-    ksys::act::ai::Ai::calc_();
+    updateChildTargetPos();
+    updateExtraMaybe();
+
+    auto* child = getCurrentChild();
+    if (child->isFinished() || child->isFailed()) {
+        if (isCurrentChild("リロード")) {
+            changeToAttackChild();
+            return;
+        }
+        if (isCurrentChild("攻撃")) {
+            setFinished();
+            return;
+        }
+    }
+
+    if (isCurrentChild("準備") && getCurrentChild()->isChangeable() &&
+        isEquippedWeaponPreparedMaybe(mActor, *mWeaponIdx_s)) {
+        changeToReloadChild();
+    }
 }
 
 bool EnemyBaseArrowAttack::isChangeable() const {
@@ -29,9 +69,10 @@ bool EnemyBaseArrowAttack::isFinished() const {
 }
 
 void EnemyBaseArrowAttack::changeToReloadChild() {
-    const sead::Vector3f pos = *mTargetPos_d;
+    sead::Vector3f target_pos;
+    target_pos.set(*mTargetPos_d);
     ksys::act::ai::InlineParamPack params;
-    params.addVec3(pos, "TargetPos", -1);
+    params.addVec3(target_pos, "TargetPos", -1);
     changeChild("リロード", &params);
 }
 

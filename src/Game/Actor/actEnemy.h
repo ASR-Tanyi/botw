@@ -137,6 +137,7 @@ public:
     void requestNavSearchControl() { _e82.set(0x40); }
 
     f32 getAttackIntervalMaybe() const { return mAttackTimer.value; }
+    RandomAttackInterval& getAttackInterval() { return mAttackInterval; }
     ksys::Timer& getAttackTimer() { return mAttackTimer; }
     void resetAttackTimer(f32 intensity) { mAttackTimer.reset(mAttackInterval.next(intensity)); }
     f32 getForceTiredLODCountMaybe() const { return mForceTiredLODCountMaybe; }

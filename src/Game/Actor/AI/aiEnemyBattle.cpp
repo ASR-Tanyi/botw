@@ -18,13 +18,6 @@
 
 namespace uking::ai {
 
-inline void EnemyBattle::setAttackTimer(s32 time) {
-    if (time < 0)
-        return;
-    if (auto* enemy = static_cast<act::Enemy*>(mActor))
-        enemy->getAttackTimer().reset(time);
-}
-
 inline bool EnemyBattle::isTargetLineReachable() const {
     sead::Vector3f target_pos;
     target_pos.set(getEnemyTargetPos(mActor));
@@ -213,6 +206,13 @@ bool EnemyBattle::isSelfOrTargetAttacking() {
         return true;
     ksys::act::acquireActor(&getTargetLink(), &accessor);
     return accessor.sub_7100D1463C();
+}
+
+void EnemyBattle::setAttackTimer(s32 time) {
+    if (time < 0)
+        return;
+    if (auto* enemy = static_cast<act::Enemy*>(mActor))
+        enemy->getAttackTimer().reset(time);
 }
 
 bool EnemyBattle::isTargetInLargeDamage() {

@@ -15,8 +15,12 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool canAttack() override;
+    bool isOutOfCameraView() override;
+
     // static_param at offset 0xc8
     const float* mActorDisplayRadius_s{};
     // static_param at offset 0xd0

@@ -19,6 +19,12 @@ public:
     void loadParams_() override;
 
 protected:
+    void setAttackParams(ksys::act::ai::InlineParamPack* params) override;
+    bool isReadyToAttack() override;
+    virtual void requestCreateShootActor(ksys::act::BaseProcHandle* handle,
+                                         ksys::act::InstParamPack* params);
+    void createShootActor();
+
     // static_param at offset 0x90
     sead::SafeString mShootItemName_s{};
     ksys::act::BaseProcHandle mStoneHandle;

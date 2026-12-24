@@ -60,6 +60,7 @@ public:
     void setGroupHandler(SystemGroupHandler* handler) { mGroupHandler = handler; }
     void setNormalCheckingMode(NormalCheckingMode mode) { mNormalCheckingMode = mode; }
     // TODO: rename
+    void set99(bool value) { _99 = value; }
     void set9A(bool value);
 
     void setStart(const sead::Vector3f& start);
@@ -81,6 +82,7 @@ public:
     bool shapeRayCast(RigidBody* rigid_body);
     bool phantomRayCast(Phantom* phantom);
 
+    bool hasHit() const { return mHasHit; }
     const MaterialMask& getHitMaterialMask() const { return mMaterialMask; }
     void getHitPosition(sead::Vector3f* position) const;
     bool getHitTriangleNormal(sead::Vector3f* normal, const hkpShape* hit_shape,

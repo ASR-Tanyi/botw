@@ -8,6 +8,7 @@
 #include "Game/Actor/Query/queryCheckDeadlyQuestEscapeTiming.h"
 #include "Game/Actor/actEnemy.h"
 #include "Game/Actor/actWeapon.h"
+#include "Game/gameRayCastUtil.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
@@ -657,6 +658,14 @@ static void getHitInfo(const ksys::phys::RayCast& ray_cast, sead::Vector3f* hit_
         ray_cast.getHitNormal(hit_normal);
     if (hit_material)
         *hit_material = ray_cast.getHitMaterialMask();
+}
+
+bool rayCastGroundAlongDir(sead::Vector3f* hit_pos, const sead::Vector3f& from,
+                           const sead::Vector3f& dir, f32 distance) {
+    sead::Vector3f to;
+    to.set(from);
+    to += dir * distance;
+    return uking::rayCastGround(from, to, hit_pos, nullptr, nullptr);
 }
 
 bool rayCastGroundAndWater(const sead::Vector3f& from, const sead::Vector3f& to, f32 y_offset,

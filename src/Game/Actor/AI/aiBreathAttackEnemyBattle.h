@@ -30,6 +30,11 @@ protected:
     virtual void createBreathActor();
     virtual void updateBreathActorCreation();
     virtual bool isBreathActorReady();
+    void changeToBattlePrepare();
+    void resetAttackTimer();
+    void setAttackTimer(s32 time);
+    void getTargetActorPos(sead::Vector3f* pos);
+    void deleteBreathActor();
 
     // static_param at offset 0x38
     const int* mEnlargeTime_s{};

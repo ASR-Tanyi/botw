@@ -16,8 +16,14 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    void changeToBattlePrepare() override;
+    bool isTargetInAttackAngle() override;
+    virtual void changeToAfterDamage();
+    virtual void changeToCounterAttack();
+
     // static_param at offset 0x90
     const int* mForceAttackTimer_s{};
     // static_param at offset 0x98

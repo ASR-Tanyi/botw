@@ -15,8 +15,13 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
+    bool isBackAttackAllowed();
+    bool isBehindTarget();
+    void changeToBackAttack();
+
     // static_param at offset 0x90
     const float* mBackAttackAngle_s{};
     uking::act::IgnoreSmallHitDamageCallback _98;

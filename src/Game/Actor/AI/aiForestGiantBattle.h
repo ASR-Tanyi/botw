@@ -18,6 +18,10 @@ public:
     void loadParams_() override;
 
 protected:
+    bool canAttack() override;
+    bool isTargetInAttackAngle() override;
+    void setAttackParams(ksys::act::ai::InlineParamPack* params) override;
+
     // static_param at offset 0x90
     const float* mForceAttackArea_s{};
 };

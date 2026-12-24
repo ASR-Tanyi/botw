@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiLynelArrowBattle.h"
+#include "Game/Actor/Action/actionWeaponRequest.h"
 
 namespace uking::ai {
 
@@ -11,6 +12,7 @@ bool LynelArrowBattle::init_(sead::Heap* heap) {
 }
 
 void LynelArrowBattle::enter_(ksys::act::ai::InlineParamPack* params) {
+    mRemainingAttackCount = *mAttackCount_s;
     EnemyBattle::enter_(params);
 }
 
@@ -19,7 +21,26 @@ void LynelArrowBattle::calc_() {
 }
 
 void LynelArrowBattle::leave_() {
+    action::requestWeaponAction(mActor, *mWeaponIdx_s, 5);
     EnemyBattle::leave_();
+}
+
+void LynelArrowBattle::changeToBattlePrepare() {
+    EnemyBattle::changeToBattlePrepare();
+}
+
+bool LynelArrowBattle::isReadyToAttack() {
+    return true;
+}
+
+void LynelArrowBattle::changeToBattleAttack() {
+    --mRemainingAttackCount;
+    EnemyBattle::changeToBattleAttack();
+}
+
+bool LynelArrowBattle::isFinished() const {
+    return mFlags.isOn(Flag::Finished) ||
+           (getCurrentChild()->isFinished() && *mAttackCount_s > 0 && mRemainingAttackCount < 1);
 }
 
 void LynelArrowBattle::loadParams_() {
