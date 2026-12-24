@@ -19,6 +19,9 @@ public:
 
 protected:
     void calc_() override;
+    void applyRootOffsetVelocity(ksys::phys::CharacterController* controller) override;
+    bool checkGetUpStart() override;
+    bool rotateToUpright() override;
 
     // static_param at offset 0x148
     const sead::Vector3f* mRotCenterPos_s{};

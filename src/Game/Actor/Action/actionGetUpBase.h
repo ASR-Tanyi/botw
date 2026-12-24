@@ -6,6 +6,10 @@
 #include "KingSystem/System/Timer.h"
 #include "KingSystem/System/VFRValue.h"
 
+namespace ksys::phys {
+class CharacterController;
+}
+
 namespace uking::action {
 
 class GetUpBase : public ksys::act::ai::Action {
@@ -23,7 +27,10 @@ public:
 
 protected:
     void calc_() override;
+    virtual void applyRootOffsetVelocity(ksys::phys::CharacterController* controller);
     virtual bool checkGetUpStart();
+    /// @return whether the actor is upright
+    virtual bool rotateToUpright() = 0;
     virtual f32 getRotRatio();
 
     s32 _1c{};
