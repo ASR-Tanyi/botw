@@ -1,10 +1,10 @@
 #pragma once
 
 #include <container/seadBuffer.h>
-#include <prim/seadEnum.h>
 #include <utility/aglParameter.h>
 #include <utility/aglParameterList.h>
 #include <utility/aglParameterObj.h>
+#include "KingSystem/Physics/NavMesh/physNavMeshCost.h"
 
 namespace ksys::phys {
 
@@ -13,10 +13,6 @@ class CharacterController;
 class NavMeshCharacter;
 class Shape;
 struct ShapeParamObj;
-
-SEAD_ENUM(NavMeshCharacterType, Player, Horse, Enemy, Guardian, NPC, NPCGoron, NPCSwimmer,
-          NPCGerudoPassable, Fish, Animal, SmallAnimal, DomesticAnimal, PoorSwimmer, GoodSwimmer,
-          IceSwimmer, FireEnemy, WolfLink, GiantEnemy, GiantSwimmer, TallEnemy, Lynel)
 
 bool navMeshCharacterTypeFromText(NavMeshCharacterType& value, const sead::SafeString& text);
 

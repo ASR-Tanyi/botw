@@ -1,34 +1,196 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <limits>
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
+#include <prim/seadEnum.h>
+#include <prim/seadRuntimeTypeInfo.h>
+#include <prim/seadScopedLock.h>
 #include <thread/seadAtomic.h>
 #include <thread/seadCriticalSection.h>
+#include "KingSystem/Physics/NavMesh/physNavMeshCost.h"
+#include "KingSystem/Physics/NavMesh/physNavMeshFace.h"
+#include "KingSystem/Utils/Types.h"
 
 namespace ksys::phys {
+
+class HavokAI;
+class NavMeshCharacter;
+
+/// Decides which parts of the nav mesh an actor can use.
+class NavCostModifier {
+    SEAD_RTTI_BASE(NavCostModifier)
+public:
+    virtual ~NavCostModifier();
+    virtual bool isTraversable(NavMeshCharacter* character, s32 material, bool a3, void* a4);
+};
 
 /// Moves an actor along a path on the nav mesh.
 // TODO: incomplete
 class NavMeshCharacter {
 public:
-    // 0x0000007100f76260
+    // clang-format off
+    SEAD_ENUM(PathStatus, None, Found, Reached, PartiallyFound, _4, _5)
+    // clang-format on
+
+    NavMeshCharacter();
+    virtual ~NavMeshCharacter();
+
+    void cancelQuery();
+    void sub_7100F75AF0();
+    void sub_7100F75F3C(u8 value);
+
+    void requestPath(const sead::Vector3f& goal);
+    void setPathRadius(f32 radius);
+    void sub_7100F7605C(f32 value);
+    void sub_7100F7606C(s32 value);
+    /// Finds the position on the nav mesh that is the closest to the specified position.
+    NavMeshFace findClosestPos(sead::Vector3f* closest_pos, const sead::Vector3f& pos,
+                               f32 max_distance);
+    NavMeshFace sub_7100F760F0(sead::Vector3f* closest_pos, const sead::Vector3f& pos,
+                               f32 max_distance);
+    bool sub_7100F76168(f32 distance, bool a2, sead::Vector3f* out);
+    bool sub_7100F761C8(const sead::Vector3f& pos, f32 distance, bool a3, sead::Vector3f* out);
+
+    /// Moves without following a path.
     void sub_7100F76260(const sead::Vector3f& velocity);
-    // 0x0000007100f76314
     void sub_7100F76314();
-    // 0x0000007100f76778
+    void setAvoidCharacters(bool avoid);
+    /// All parameters are ignored if they are NaN.
+    void sub_7100F76380(const sead::Vector3f& pos, const sead::Vector3f& front_dir,
+                        const sead::Vector3f& pos2, const sead::Vector3f& front_dir2);
+    void setPosition(const sead::Vector3f& pos);
+    void setFrontDir(const sead::Vector3f& dir);
     void stopMaybe();
-    // 0x0000007100f76790
     void resumeMaybe();
 
     const sead::Vector3f& get248() const { return _248; }
+    bool hasHavokAI() const { return mHavokAI != nullptr; }
+    NavCostModifier* getCostModifier() const { return mCostModifier; }
+    u8 getType() const { return mType; }
+    u16 getMaterial() const { return mMaterial.load(); }
+    f32 getRadius() const { return mRadius * mScale; }
+    const sead::Vector3f& getGoal() const { return mGoal; }
+
+    bool isPathRequested() const { return mFlags & 0x41000; }
+
+    PathStatus getPathStatus() {
+        auto lock = sead::makeScopedLock(mCS);
+        return PathStatus(mPathStatus);
+    }
+
+    PathStatus get296() {
+        auto lock = sead::makeScopedLock(mCS);
+        return PathStatus(_296);
+    }
+
+    f32 getRemainingDistance() {
+        auto lock = sead::makeScopedLock(mCS);
+        return mRemainingDistance;
+    }
+
+    sead::Vector3f getMoveVelocity() {
+        auto lock = sead::makeScopedLock(mCS);
+        return mMoveVelocity;
+    }
+
+    void clearPath() {
+        auto lock = sead::makeScopedLock(mCS);
+        changeFlags(0x10000, 0x10000);
+        resetFlags(0x201000);
+        mPathStatus = 0;
+        mGoal = sead::Vector3f(std::numeric_limits<f32>::quiet_NaN(),
+                               std::numeric_limits<f32>::quiet_NaN(),
+                               std::numeric_limits<f32>::quiet_NaN());
+        _1a0 = sead::Vector3f(std::numeric_limits<f32>::quiet_NaN(),
+                              std::numeric_limits<f32>::quiet_NaN(),
+                              std::numeric_limits<f32>::quiet_NaN());
+        mMoveVelocity = {0, 0, 0};
+        mRemainingDistance = 0;
+        _1db = false;
+    }
 
 private:
-    u8 _0[0x1e0];
+    /// See hkaiCharacter::AvoidanceEnabledMaskBits.
+    // clang-format off
+    SEAD_ENUM(AvoidanceBit, Boundaries, Characters, Obstacles)
+    // clang-format on
+
+    /// Part of hkaiCharacter.
+    struct HkCharacter {
+        struct AvoidanceProperties {
+            u8 _0[0x18];
+            f32 _18;
+            f32 _1c;
+        };
+
+        u8 _0[0x78];
+        AvoidanceProperties* avoidance_properties;
+        u8 _80[0x16c - 0x80];
+        s32 _16c;
+        sead::BitFlag16 avoidance_flags;
+    };
+
+    HavokAI* getHavokAI() const;
+
+    void setFlags(u32 flags) {
+        sead::detail::atomicReadModifyWrite(&mFlags, [=](u32 x) { return x | flags; });
+    }
+
+    void resetFlags(u32 flags) {
+        sead::detail::atomicReadModifyWrite(&mFlags, [=](u32 x) { return x & ~flags; });
+    }
+
+    void changeFlags(u32 mask, u32 value) {
+        sead::detail::atomicReadModifyWrite(&mFlags, [=](u32 x) { return (x & ~mask) | value; });
+    }
+
+    static sead::Atomic<u32> sNextRequestId;
+
+    /* 0x008 */ void* _8;
+    /* 0x010 */ HkCharacter* mHkCharacter;
+    /* 0x018 */ HavokAI* mHavokAI;
+    u8 _20[0x58 - 0x20];
+    /* 0x058 */ NavCostModifier* mCostModifier;
+    /* 0x060 */ void* _60;
+    /* 0x068 */ sead::CriticalSection _68;
+    u8 _a8[0xd4 - 0xa8];
+    /* 0x0d4 */ sead::Vector3f mRequestedGoal;
+    u8 _e0[0x194 - 0xe0];
+    /* 0x194 */ sead::Vector3f mGoal;
+    /* 0x1a0 */ sead::Vector3f _1a0;
+    /* 0x1ac */ sead::Vector3f _1ac;
+    /* 0x1b8 */ sead::Vector3f mManualVelocity;
+    u8 _1c4[0x1d8 - 0x1c4];
+    /* 0x1d8 */ u8 mType;
+    /* 0x1d9 */ u8 _1d9;
+    /* 0x1da */ bool _1da;
+    /* 0x1db */ bool _1db;
     /* 0x1e0 */ sead::CriticalSection mCS;
-    /* 0x220 */ sead::Atomic<u32> mFlags;
-    u8 _224[0x248 - 0x224];
+    /* 0x220 */ volatile u32 mFlags;
+    /* 0x224 */ sead::Vector3f _224;
+    /* 0x230 */ sead::Vector3f _230;
+    /* 0x23c */ sead::Vector3f mMoveVelocity;
     /* 0x248 */ sead::Vector3f _248;
+    /* 0x254 */ sead::Vector3f mPosition;
+    /* 0x260 */ sead::Vector3f mFrontDir;
+    /* 0x26c */ sead::Vector3f _26c;
+    /* 0x278 */ sead::Vector3f _278;
+    /* 0x284 */ sead::Vector3f _284;
+    /* 0x290 */ u32 mRequestId;
+    /* 0x294 */ u8 mPathStatus;
+    /* 0x295 */ u8 _295;
+    /* 0x296 */ u8 _296;
+    /* 0x298 */ sead::Vector3f _298;
+    /* 0x2a4 */ sead::Atomic<u32> mMaterial;
+    /* 0x2a8 */ f32 mRadius;
+    /* 0x2ac */ f32 mScale;
+    u8 _2b0[0x2cc - 0x2b0];
+    /* 0x2cc */ f32 mRemainingDistance;
+    u8 _2d0[0x2e0 - 0x2d0];
+    /* 0x2e0 */ void* mQuery;
 };
+KSYS_CHECK_SIZE_NX150(NavMeshCharacter, 0x2e8);
 
 }  // namespace ksys::phys

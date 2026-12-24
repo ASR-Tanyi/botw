@@ -9,7 +9,13 @@ target_sources(uking PRIVATE
     Constraint/physConstraint.cpp
     Constraint/physConstraint.h
 
+    NavMesh/physHavokAI.h
+    NavMesh/physNavMeshCharacter.cpp
     NavMesh/physNavMeshCharacter.h
+    NavMesh/physNavMeshCost.cpp
+    NavMesh/physNavMeshCost.h
+    NavMesh/physNavMeshFace.cpp
+    NavMesh/physNavMeshFace.h
 
     Ragdoll/physRagdollConfig.cpp
     Ragdoll/physRagdollConfig.h
