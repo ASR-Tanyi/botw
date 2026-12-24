@@ -5,6 +5,7 @@
 #include <container/seadObjArray.h>
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include <prim/seadBitFlag.h>
 #include <prim/seadRuntimeTypeInfo.h>
 #include "KingSystem/ActorSystem/Awareness/actAwarenessSource.h"
 
@@ -26,7 +27,8 @@ struct DetectedAwarenessSource {
     /* 0x00 */ AwarenessSource source;
     /* 0x58 */ sead::Matrix34f mtx;
     /* 0x88 */ sead::Vector3f _88;
-    /* 0x94 */ u8 _94[0xa4 - 0x94];
+    /* 0x94 */ u8 _94[0xa0 - 0x94];
+    /* 0xa0 */ s32 _a0;
     /* 0xa4 */ f32 _a4;
     /* 0xa8 */ f32 mDistanceMaybe;
 };
@@ -58,6 +60,8 @@ public:
     virtual void m12();
     virtual void m13();
     virtual f32 getRangeMaybe() const;
+    virtual void m15();
+    virtual sead::BitFlag8* getFlagsMaybe();
 
     f32 getScale() const { return mScale; }
     void setScale(f32 scale) { mScale = scale; }

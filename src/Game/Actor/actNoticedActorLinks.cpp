@@ -142,4 +142,25 @@ void NoticedActorLinks::update() {
     }
 }
 
+ksys::act::BaseProcLink* NoticedActorLinks::findNearestLink(u16 flags, const sead::Vector3f& pos) {
+    ksys::act::BaseProcLink* nearest = nullptr;
+    f32 min_distance_sq = sead::Mathf::maxNumber();
+    for (auto it = mEntries.begin(), end = mEntries.end(); it != end; ++it) {
+        auto& link = it->link;
+        if (!link.hasProcInCalcState() || !it->hasFlags(flags))
+            continue;
+
+        ksys::act::ActorLinkConstDataAccess accessor;
+        ksys::act::acquireActor(&link, &accessor);
+        const auto link_pos = accessor.getActorMtx().getTranslation();
+        const f32 distance_sq =
+            sead::Mathf::square(pos.x - link_pos.x) + sead::Mathf::square(pos.z - link_pos.z);
+        if (distance_sq < min_distance_sq) {
+            min_distance_sq = distance_sq;
+            nearest = &link;
+        }
+    }
+    return nearest ? nearest : &ksys::act::getDummyBaseProcLink();
+}
+
 }  // namespace uking::act

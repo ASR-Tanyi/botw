@@ -51,11 +51,17 @@ KSYS_CHECK_SIZE_NX150(EnemyTargetInfo, 0x128);
 /// Information about the last attack that has hit an enemy.
 // TODO: incomplete
 struct LastAttackInfo {
+    /// The position is moved back by one frame if the attacker is an arrow.
+    // 0x00000071006e4478
+    void set(ksys::act::BaseProcLink& link, const sead::Matrix34f& attack_mtx);
+
     /* 0x00 */ ksys::act::BaseProcLink attacker;
     /* 0x10 */ sead::Matrix34f mtx;
     /* 0x40 */ sead::Vector3f velocity;
-    /* 0x4c */ u8 _4c[0x5d - 0x4c];
-    /* 0x5d */ bool _5d;
+    /* 0x4c */ sead::Vector3f previous_pos;
+    /* 0x58 */ u32 _58;
+    /* 0x5c */ bool _5c;
+    /* 0x5d */ bool is_arrow;
 };
 KSYS_CHECK_SIZE_NX150(LastAttackInfo, 0x60);
 

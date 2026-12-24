@@ -2,6 +2,7 @@
 
 #include <basis/seadTypes.h>
 #include <container/seadSafeArray.h>
+#include <math/seadVector.h>
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/Utils/Types.h"
 
@@ -14,6 +15,36 @@ namespace uking::act {
 /// Links to the actors that have been noticed by an enemy or an NPC.
 class NoticedActorLinks {
 public:
+    /// Iterates over the actors that have one of the specified flags.
+    class Iterator {
+    public:
+        Iterator(NoticedActorLinks* links, u16 flags) : mLinks(links), mFlags(flags) { findNext(); }
+
+        bool isEnd() const { return mIndex == -1; }
+        ksys::act::BaseProcLink& operator*() const { return mLinks->mEntries[mIndex].link; }
+        Iterator& operator++() {
+            ++mIndex;
+            findNext();
+            return *this;
+        }
+
+    private:
+        void findNext() {
+            for (; mIndex < mLinks->mEntries.size(); ++mIndex) {
+                const auto& entry = mLinks->mEntries(mIndex);
+                if (entry.link.hasProcInCalcState() && entry.hasFlags(mFlags))
+                    return;
+            }
+            mIndex = -1;
+        }
+
+        NoticedActorLinks* mLinks;
+        u32 mFlags;
+        s32 mIndex = 0;
+    };
+
+    Iterator iterate(u16 flags) { return {this, flags}; }
+
     void clear();
     /// Must be called every frame. Removes actors that are too far away.
     void update();
@@ -31,6 +62,8 @@ public:
     /// @param ignore_new Ignore flags that have been added since the last update.
     bool hasLinkWithFlags(const ksys::act::BaseProcLink& link, u16 flags, bool ignore_new);
     bool hasNoLinkWithFlags(u16 flags);
+    /// Finds the actor with one of the specified flags that is the closest to a position.
+    ksys::act::BaseProcLink* findNearestLink(u16 flags, const sead::Vector3f& pos);
 
 private:
     struct Entry {

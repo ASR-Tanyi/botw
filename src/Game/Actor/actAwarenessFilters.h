@@ -102,6 +102,21 @@ public:
     bool isMatch(ksys::act::AwarenessSourceBase* source) override;
 };
 
+/// Actors that are targeted by the player (or by Wolf Link) and that are attacked by the race of an
+/// enemy.
+// TODO: implement
+class PlayerOrWolfLinkTargetFilter : public ksys::act::AwarenessFilter {
+public:
+    // 0x0000007100745bfc
+    explicit PlayerOrWolfLinkTargetFilter(ksys::act::Actor* actor);
+    // 0x0000007100746070
+    bool isMatch(ksys::act::AwarenessSourceBase* source) override;
+
+private:
+    /* 0x28 */ ksys::act::Actor* mActor;
+    /* 0x30 */ sead::BitFlag16 mFlags;
+};
+
 /// Noise sources that an enemy should pay attention to.
 // TODO: implement
 class EnemyNoiseTargetFilter : public EnemyRaceTargetFilter {
@@ -109,6 +124,8 @@ public:
     using EnemyRaceTargetFilter::EnemyRaceTargetFilter;
     // 0x00000071007456fc
     bool isMatch(ksys::act::AwarenessSourceBase* source) override;
+
+    void setTarget(const ksys::act::BaseProcLink* target) { mTarget = target; }
 
 private:
     /* 0x38 */ const ksys::act::BaseProcLink* mTarget = nullptr;
@@ -123,6 +140,8 @@ class EnemyFilter : public ksys::act::AwarenessFilter {
 public:
     explicit EnemyFilter(NoticedActorLinks* links) : mNoticedActorLinks(links) {}
     bool isMatch(ksys::act::AwarenessSourceBase* source) override;
+
+    void setLinks(NoticedActorLinks* links) { mNoticedActorLinks = links; }
 
 private:
     /* 0x28 */ NoticedActorLinks* mNoticedActorLinks;
@@ -147,13 +166,16 @@ public:
 
 class NPCFilter : public ksys::act::AwarenessFilter {
 public:
+    NPCFilter() = default;
     NPCFilter(bool only_confront, bool ignore_flag_2000)
         : mOnlyConfront(only_confront), mIgnoreFlag2000(ignore_flag_2000) {}
     bool isMatch(ksys::act::AwarenessSourceBase* source) override;
 
+    void setOnlyConfront(bool only_confront) { mOnlyConfront = only_confront; }
+
 private:
-    /* 0x28 */ bool mOnlyConfront;
-    /* 0x29 */ bool mIgnoreFlag2000;
+    /* 0x28 */ bool mOnlyConfront = false;
+    /* 0x29 */ bool mIgnoreFlag2000 = false;
 };
 
 class PlayerOrNPCFilter : public ksys::act::AwarenessFilter {
@@ -207,6 +229,13 @@ private:
 class SameActorFilter : public ksys::act::AwarenessFilter {
 public:
     explicit SameActorFilter(const ksys::act::BaseProcLink& link) { mLink = link; }
+    explicit SameActorFilter(const ksys::act::BaseProcLink* link) {
+        if (link)
+            mLink = *link;
+        else
+            mLink.reset();
+    }
+    void setLink(const ksys::act::BaseProcLink& link) { mLink = link; }
     bool isMatch(ksys::act::AwarenessSourceBase* source) override;
 
 private:

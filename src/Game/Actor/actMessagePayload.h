@@ -4,6 +4,7 @@
 #include <basis/seadTypes.h>
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include <prim/seadBitFlag.h>
 #include <thread/seadAtomic.h>
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 
@@ -104,6 +105,19 @@ struct MessageNestSwarmData {
 };
 
 struct MessageEnemyNoticeData {
+    void set(const ksys::act::BaseProcLink* target_, ksys::act::BaseProc* sender_, s32 a20, s32 a24,
+             const sead::Vector3f& pos, sead::BitFlag8 a34) {
+        if (target_)
+            target = *target_;
+        else
+            target.reset();
+        sender.acquire(sender_, false);
+        _20 = a20;
+        _24 = a24;
+        target_pos = pos;
+        _34 = a34;
+    }
+
     MessageEnemyNoticeData& operator=(const MessageEnemyNoticeData& other) {
         target = other.target;
         sender = other.sender;
@@ -120,7 +134,7 @@ struct MessageEnemyNoticeData {
         target_pos.set(sead::Vector3f::zero);
         sender.reset();
         target.reset();
-        _34 = false;
+        _34.makeAllZero();
     }
 
     ksys::act::BaseProcLink target;
@@ -128,7 +142,7 @@ struct MessageEnemyNoticeData {
     s32 _20 = 0x7fffffff;
     s32 _24 = 0;
     sead::Vector3f target_pos = sead::Vector3f::zero;
-    bool _34 = false;
+    sead::BitFlag8 _34;
 };
 
 struct MessagePreyDeadData {

@@ -74,6 +74,11 @@ public:
         : MessageSender(actor, ksys::MessageType(0x8000006)) {}
     void* getUserData() override { return &mPayload; }
 
+    void setNoticeData(const ksys::act::BaseProcLink* target, ksys::act::BaseProc* sender, s32 a3,
+                       s32 a4, const sead::Vector3f& target_pos, sead::BitFlag8 flags) {
+        mPayload.setData(target, sender, a3, a4, target_pos, flags);
+    }
+
     MessagePayload<MessageEnemyNoticeData> mPayload;
 };
 KSYS_CHECK_SIZE_NX150(MessageSenderEnemyNotice, 0x58);

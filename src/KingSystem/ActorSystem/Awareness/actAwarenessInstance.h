@@ -45,6 +45,7 @@ public:
 
     void removeFilter(AwarenessFilter* filter);
 
+    s32 get300() const { return _300; }
     AwarenessSensor* getSensor(AwarenessSensorType type) const { return mSensors[s32(type)]; }
     /// Finds the next source that has been detected by a sensor.
     DetectedAwarenessSource* findNext(AwarenessSensorType type, AwarenessFilter* filter) const {
@@ -75,7 +76,9 @@ private:
     /* 0x2c8 */ sead::Vector3f mEyePosMaybe;
     /* 0x2d4 */ u8 _2d4[0x2e8 - 0x2d4];
     /* 0x2e8 */ AwarenessFilter* mFirstFilter;
-    /* 0x2f0 */ u8 _2f0[0x334 - 0x2f0];
+    /* 0x2f0 */ u8 _2f0[0x300 - 0x2f0];
+    /* 0x300 */ s32 _300;
+    /* 0x304 */ u8 _304[0x334 - 0x304];
     /* 0x334 */ sead::TypedBitFlag<Flag> mFlags;
     /* 0x335 */ bool _335;
     /* 0x336 */ bool _336;

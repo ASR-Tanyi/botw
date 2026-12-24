@@ -34,6 +34,7 @@ public:
 
     bool isLightningStrikeTarget() const;
     bool isOnFire() const { return _b8 & 4; }
+    u8 getC0() const { return _c0; }
     bool isFlag40Set() const { return _b8 & 0x40; }
     HeatSource* getHeatSource() const { return mHeatSource->source; }
     f32 getVoltage() const { return mVoltage; }
@@ -64,7 +65,9 @@ private:
     /* 0x090 */ HeatSourceRef* mHeatSource;
     /* 0x098 */ u8 _98[0xb8 - 0x98];
     /* 0x0b8 */ u32 _b8;
-    /* 0x0bc */ u8 _bc[0x14c - 0xbc];
+    /* 0x0bc */ u8 _bc[0xc0 - 0xbc];
+    /* 0x0c0 */ u8 _c0;
+    /* 0x0c1 */ u8 _c1[0x14c - 0xc1];
     /* 0x14c */ f32 _14c;
     /* 0x150 */ u8 _150[0x1b8 - 0x150];
     /* 0x1b8 */ f32 mVoltage;

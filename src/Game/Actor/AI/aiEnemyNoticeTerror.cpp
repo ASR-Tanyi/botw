@@ -61,11 +61,12 @@ void EnemyNoticeTerror::calc_() {
                 links->removeFlags(mSource.link, 2);
             setFinished();
         } else if (isCurrentChild("眺める")) {
-            const auto pos = mActor->getMtx().getTranslation();
-            const f32 dx = source_pos.x - pos.x;
-            const f32 dz = source_pos.z - pos.z;
+            const sead::Vector3f target_pos = source_pos;
+            const sead::Vector3f pos = mActor->getMtx().getTranslation();
+            const f32 dx = target_pos.x - pos.x;
+            const f32 dz = target_pos.z - pos.z;
             const f32 distance = sead::Mathf::sqrt(dx * dx + dz * dz);
-            const f32 height = source_pos.y - pos.y;
+            const f32 height = target_pos.y - pos.y;
             if (distance < *mNoWarnDist_s && *mNoWarnHeightMin_s < height &&
                 height < *mNoWarnHeightMax_s) {
                 changeToEscape();

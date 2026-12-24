@@ -85,10 +85,21 @@ void calcAnchorOffsetTargetPos(sead::Vector3f* pos, ksys::act::Actor* actor,
                                const sead::SafeString& anchor_name, f32 distance);
 /// Returns null if the actor is neither an enemy nor an NPC.
 act::NoticedActorLinks* getEnemyOrNpcNoticedActorLinks(ksys::act::Actor* actor);
+/// Same as getEnemyOrNpcNoticedActorLinks.
+// 0x00000071005d9e64
+act::NoticedActorLinks* getEnemyOrNpcNoticedActorLinks2(ksys::act::Actor* actor);
 bool hasEnemyPendingDamageHitMaybe(ksys::act::Actor* actor);
 /// Tells the player that an attack can be dodged with good timing.
 void notifyPlayerJustAvoidOnAttackAS(ksys::act::Actor* actor, f32 side_dist, f32 back_dist,
                                      f32 angle, s32 slot);
+
+/// Sends a message to every actor that is linked to the map object of an actor and has a tag.
+// 0x00000071005e1884
+bool sendMessageToLinkedActorsByTag(ksys::act::Actor* actor, act::MessageSender* sender,
+                                    const char* tag);
+// 0x00000071005e19f8
+bool sendMessageToLinkedActorsByTagOnProcessingThread(ksys::act::Actor* actor,
+                                                      act::MessageSender* sender, const char* tag);
 
 // NPCs
 

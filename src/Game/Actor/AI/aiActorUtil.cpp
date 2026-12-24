@@ -1283,4 +1283,52 @@ void calcAnchorOffsetTargetPos(sead::Vector3f* pos, ksys::act::Actor* actor,
     actor->getHomePos(pos);
 }
 
+// NON_MATCHING: the return value is materialized separately for each return
+bool sendMessageToLinkedActorsByTag(ksys::act::Actor* actor, act::MessageSender* sender,
+                                    const char* tag) {
+    if (sead::SafeString(tag).isEmpty())
+        return false;
+
+    auto* object = actor->getMapObject();
+    if (!object || !object->getLinkData())
+        return false;
+
+    bool sent = false;
+    for (auto* linked_object : object->getLinkData()->mObjects) {
+        if (!linked_object)
+            continue;
+        ksys::act::ActorLinkConstDataAccess accessor;
+        linked_object->getActorWithAccessor(accessor);
+        if (accessor.hasProc() && accessor.hasTag(tag)) {
+            sender->sendMessageToAccessor(accessor, true);
+            sent = true;
+        }
+    }
+    return sent;
+}
+
+// NON_MATCHING: the return value is materialized separately for each return
+bool sendMessageToLinkedActorsByTagOnProcessingThread(ksys::act::Actor* actor,
+                                                      act::MessageSender* sender, const char* tag) {
+    if (sead::SafeString(tag).isEmpty())
+        return false;
+
+    auto* object = actor->getMapObject();
+    if (!object || !object->getLinkData())
+        return false;
+
+    bool sent = false;
+    for (auto* linked_object : object->getLinkData()->mObjects) {
+        if (!linked_object)
+            continue;
+        ksys::act::ActorLinkConstDataAccess accessor;
+        linked_object->getActorWithAccessor(accessor);
+        if (accessor.hasProc() && accessor.hasTag(tag)) {
+            sender->sendMessageToAccessorOnProcessingThread(accessor, true);
+            sent = true;
+        }
+    }
+    return sent;
+}
+
 }  // namespace uking::ai

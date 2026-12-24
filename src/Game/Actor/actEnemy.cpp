@@ -1,6 +1,9 @@
 #include "Game/Actor/actEnemy.h"
 #include <random/seadGlobalRandom.h>
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
+#include "KingSystem/ActorSystem/actTag.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectAttackInterval.h"
 
@@ -52,6 +55,23 @@ s32 RandomAttackInterval::next(f32 intensity) {
         break;
     }
     return interval * intensity;
+}
+
+void LastAttackInfo::set(ksys::act::BaseProcLink& link, const sead::Matrix34f& attack_mtx) {
+    attacker = link;
+    mtx = attack_mtx;
+
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(&attacker, &accessor);
+    previous_pos = accessor.getPreviousPos2();
+    is_arrow = false;
+    if (ksys::act::hasTag(&link, ksys::act::tags::Arrow)) {
+        mtx.setTranslation(mtx.getTranslation() - accessor.getVelocity());
+        previous_pos -= accessor.getVelocity();
+        is_arrow = true;
+    }
+    velocity = accessor.getVelocity();
+    _5c = false;
 }
 
 }  // namespace uking::act

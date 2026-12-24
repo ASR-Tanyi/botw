@@ -32,7 +32,7 @@ void TargetLastAttackedPos::getTargetPos(sead::Vector3f* pos) {
     }
 
     const auto& info = enemy->getLastAttackInfo();
-    if (!info._5d) {
+    if (!info.is_arrow) {
         info.mtx.getTranslation(*pos);
         return;
     }
