@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiTargetPosAnchorOffsetTarget.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -21,6 +22,10 @@ void TargetPosAnchorOffsetTarget::calc_() {
 
 void TargetPosAnchorOffsetTarget::leave_() {
     TargetActorPos::leave_();
+}
+
+void TargetPosAnchorOffsetTarget::getTargetPos(sead::Vector3f* pos) {
+    calcAnchorOffsetTargetPos(pos, mActor, mAnchorName_s, *mDist_s);
 }
 
 void TargetPosAnchorOffsetTarget::loadParams_() {

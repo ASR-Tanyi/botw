@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiTargetHomeDir.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,13 @@ void TargetHomeDir::calc_() {
 
 void TargetHomeDir::leave_() {
     TargetActorPos::leave_();
+}
+
+void TargetHomeDir::getTargetPos(sead::Vector3f* pos) {
+    mActor->getMtx().getTranslation(*pos);
+    sead::Matrix34f home_mtx;
+    mActor->getHomeMtx(&home_mtx);
+    *pos += home_mtx.getBase(2) * 3.0f;
 }
 
 void TargetHomeDir::loadParams_() {

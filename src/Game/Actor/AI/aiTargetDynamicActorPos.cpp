@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiTargetDynamicActorPos.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,16 @@ void TargetDynamicActorPos::calc_() {
 
 void TargetDynamicActorPos::leave_() {
     TargetActorPos::leave_();
+}
+
+void TargetDynamicActorPos::getTargetPos(sead::Vector3f* pos) {
+    if (mTargetActor_d->hasProc()) {
+        ksys::act::ActorLinkConstDataAccess accessor;
+        ksys::act::acquireActor(mTargetActor_d, &accessor);
+        accessor.getActorMtx().getTranslation(*pos);
+    } else {
+        pos->set(sead::Vector3f::zero);
+    }
 }
 
 void TargetDynamicActorPos::loadParams_() {

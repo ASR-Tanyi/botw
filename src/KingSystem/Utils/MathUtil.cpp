@@ -1,4 +1,5 @@
 #include "KingSystem/Utils/MathUtil.h"
+#include <cmath>
 
 namespace ksys::util {
 
@@ -18,6 +19,15 @@ f32 absDot(const sead::Vector3f& a, const sead::Vector3f& b) {
 
 f32 calcLengthOnPlane(const sead::Vector3f& vec, const sead::Vector3f& normal) {
     return (normal * vec.dot(normal) - vec).length();
+}
+
+void rotateY(sead::Vector3f* vec, f32 angle) {
+    const f32 cos = std::cos(angle);
+    const f32 sin = std::sin(angle);
+    const f32 x = vec->x;
+    const f32 z = vec->z;
+    vec->x = cos * x + sin * z;
+    vec->z = cos * z - sin * x;
 }
 
 }  // namespace ksys::util

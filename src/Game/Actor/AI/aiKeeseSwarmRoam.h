@@ -1,5 +1,6 @@
 #pragma once
 
+#include <container/seadSafeArray.h>
 #include "Game/Actor/AI/aiCircleMove.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
@@ -17,13 +18,13 @@ public:
     void loadParams_() override;
 
 protected:
+    void getCenterPos(sead::Vector3f* pos) const override;
+    void calcCirclePos(sead::Vector3f* pos, f32 angle, f32 radius) const override;
+    f32 interpolateTableByAngle(f32 angle) const;
+
     // dynamic_param at offset 0x60
     sead::Vector3f* mCentralPos_d{};
-    void* _68 = nullptr;
-    void* _70 = nullptr;
-    void* _78 = nullptr;
-    void* _80 = nullptr;
-    void* _88 = nullptr;
+    sead::SafeArray<f32, 10> mHeightTable{};
 };
 
 }  // namespace uking::ai

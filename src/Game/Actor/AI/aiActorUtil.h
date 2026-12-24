@@ -74,6 +74,10 @@ const sead::Vector3f& getEnemyNoticePos(ksys::act::Actor* actor);
 const ksys::act::BaseProcLink& findNearbyAwareTarget(ksys::act::Actor* actor, f32 max_distance,
                                                      f32 max_speed, f32 angle, bool a5);
 void setEnemyFlagD68(ksys::act::Actor* actor, u8 flag, bool on);
+/// Calculates a position between the target and an anchor that is linked to the actor.
+/// @param distance Distance between the anchor and the position
+void calcAnchorOffsetTargetPos(sead::Vector3f* pos, ksys::act::Actor* actor,
+                               const sead::SafeString& anchor_name, f32 distance);
 /// Returns null if the actor is neither an enemy nor an NPC.
 act::NoticedActorLinks* getEnemyOrNpcNoticedActorLinks(ksys::act::Actor* actor);
 bool hasEnemyPendingDamageHitMaybe(ksys::act::Actor* actor);

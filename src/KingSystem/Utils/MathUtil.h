@@ -12,6 +12,18 @@ inline float remapRange(float value, float low, float high, float new_low, float
     return new_low + (value - low) * (new_high - new_low) / (high - low);
 }
 
+/// Wraps an angle to [0, 2π).
+inline f32 wrapAngle(f32 angle) {
+    angle -= sead::Mathf::floor(angle * (1.0f / sead::Mathf::pi2())) * sead::Mathf::pi2();
+    if (angle >= sead::Mathf::pi2())
+        angle = 0.0f;
+    return angle;
+}
+
+/// Rotates a vector around the Y axis.
+/// @param angle Angle in radians
+void rotateY(sead::Vector3f* vec, f32 angle);
+
 /// Clamp `value` to [low, high] and then remap the value to the range [new_low, new_high].
 inline float clampAndRemapRange(float value, float low, float high, float new_low, float new_high) {
     value = sead::Mathf::clamp(value, low, high);

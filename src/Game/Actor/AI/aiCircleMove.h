@@ -24,6 +24,22 @@ protected:
     virtual f32 getCircleRadius() const { return *mRadius_s; }
     /// @param pos [out] Optional.
     virtual void calcCirclePos(sead::Vector3f* pos, f32 angle, f32 radius) const;
+    enum class RangeState {
+        TooClose,
+        InRange,
+        TooFar,
+    };
+
+    RangeState checkRange() const;
+    void advanceAngle();
+    void changeToApproachChild();
+    void changeToMoveAwayChild();
+    /// @param keep_direction Whether the actor should keep turning around the center in the same
+    /// direction.
+    void moveToNextCirclePos(bool keep_direction);
+    /// @param pos [out] Optional.
+    void calcNearestPosOnCircle(sead::Vector3f* pos) const;
+    void decideDirectionSign(f32 angle);
 
     // static_param at offset 0x38
     const int* mDirection_s{};

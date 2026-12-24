@@ -61,6 +61,18 @@ struct NoticedActorLinks {
 };
 KSYS_CHECK_SIZE_NX150(NoticedActorLinks, 0x98);
 
+/// Information about the last attack that has hit an enemy.
+// TODO: incomplete
+struct LastAttackInfo {
+    /* 0x00 */ ksys::act::BaseProcLink attacker;
+    /* 0x10 */ sead::Matrix34f mtx;
+    /* 0x40 */ sead::Vector3f velocity;
+    /* 0x4c */ u8 _4c[0x5d - 0x4c];
+    /* 0x5d */ bool _5d;
+    /* 0x5e */ u8 _5e[0x68 - 0x5e];
+};
+KSYS_CHECK_SIZE_NX150(LastAttackInfo, 0x68);
+
 // TODO: incomplete
 class Enemy : public CombatActor {
     SEAD_RTTI_OVERRIDE(Enemy, CombatActor)
@@ -93,7 +105,8 @@ public:
     const sead::Vector3f& getNoticePos() const { return mTargetInfo.notice_pos; }
     s32 getTargetState() const { return mTargetInfo.state; }
     NoticedActorLinks& getNoticedActorLinks() { return mNoticedActorLinks; }
-    ksys::act::BaseProcLink& getPlayerLinkMaybe() { return mPlayerLinkMaybe; }
+    ksys::act::BaseProcLink& getPlayerLinkMaybe() { return mLastAttackInfo.attacker; }
+    LastAttackInfo& getLastAttackInfo() { return mLastAttackInfo; }
     sead::BitFlag32& getFlags() { return mFlags; }
     const sead::BitFlag32& getFlags() const { return mFlags; }
 
@@ -113,8 +126,8 @@ protected:
     /* 0x0c38 */ sead::Buffer<ksys::act::BaseProcLink> _c38;
     /* 0x0c48 */ EnemyTargetInfo mTargetInfo;
     /* 0x0d70 */ NoticedActorLinks mNoticedActorLinks;
-    /* 0x0e08 */ ksys::act::BaseProcLink mPlayerLinkMaybe;
-    /* 0x0e18 */ u8 _e18[0xe74 - 0xe18];
+    /* 0x0e08 */ LastAttackInfo mLastAttackInfo;
+    /* 0x0e70 */ u8 _e70[0xe74 - 0xe70];
     /* 0x0e74 */ f32 mNoDoubleNoticeTimer;
     /* 0x0e78 */ u8 _e78[0xe82 - 0xe78];
     /* 0x0e82 */ sead::BitFlag16 _e82;

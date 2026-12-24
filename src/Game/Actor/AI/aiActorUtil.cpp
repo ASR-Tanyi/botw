@@ -22,6 +22,7 @@
 #include "KingSystem/ActorSystem/actGlobalParameter.h"
 #include "KingSystem/ActorSystem/actHeldState.h"
 #include "KingSystem/Map/mapObject.h"
+#include "KingSystem/Map/mapObjectLink.h"
 #include "KingSystem/Physics/CharacterController/physCharacterController.h"
 #include "KingSystem/Physics/Ragdoll/physRagdollInstance.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
@@ -1257,6 +1258,29 @@ void getDamageImpactDirOrBackwardMaybe(sead::Vector3f* dir, ksys::act::Actor* ac
         impact_dir = -impact_dir;
     }
     *dir = impact_dir;
+}
+
+// NON_MATCHING: the size and the data pointer of the anchor buffer are only loaded once in the
+// original
+void calcAnchorOffsetTargetPos(sead::Vector3f* pos, ksys::act::Actor* actor,
+                               const sead::SafeString& anchor_name, f32 distance) {
+    auto* object = actor->getMapObject();
+    if (object && object->getLinkData()) {
+        auto& anchors = object->getLinkData()->mObjects;
+        for (s32 i = 0; i < anchors.size(); ++i) {
+            if (sead::SafeString(anchors(i)->getUnitConfigName()) != anchor_name)
+                continue;
+
+            pos->set(getEnemyTargetPos(actor));
+            *pos -= anchors(i)->getTranslate();
+            pos->y = 0.0f;
+            pos->normalize();
+            *pos *= distance;
+            *pos += anchors(i)->getTranslate();
+            return;
+        }
+    }
+    actor->getHomePos(pos);
 }
 
 }  // namespace uking::ai

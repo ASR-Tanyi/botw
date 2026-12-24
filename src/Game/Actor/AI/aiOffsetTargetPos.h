@@ -19,6 +19,7 @@ public:
 
 protected:
     virtual void getBasePos(sead::Vector3f* pos) const {}
+    void getTargetPos(sead::Vector3f* pos) override;
 
     // static_param at offset 0x40
     const int* mDir_s{};

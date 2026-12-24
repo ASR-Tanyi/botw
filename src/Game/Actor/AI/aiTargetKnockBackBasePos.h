@@ -18,9 +18,9 @@ public:
     void loadParams_() override;
 
 protected:
-    f32 _40;
-    f32 _44;
-    f32 _48;
+    void getTargetPos(sead::Vector3f* pos) override;
+
+    sead::Vector3f mBasePos;
 };
 
 }  // namespace uking::ai

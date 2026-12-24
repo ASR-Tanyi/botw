@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiTargetPartsPos.h"
+#include "Game/Actor/actEnemy.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 
 namespace uking::ai {
 
@@ -20,6 +22,19 @@ void TargetPartsPos::calc_() {
 
 void TargetPartsPos::leave_() {
     TargetActorPos::leave_();
+}
+
+void TargetPartsPos::getTargetPos(sead::Vector3f* pos) {
+    auto* enemy = sead::DynamicCast<act::Enemy>(mActor);
+    if (!enemy)
+        return;
+
+    auto& link = enemy->getPartLink(mPartsName_s);
+    if (link.hasProcInCalcState()) {
+        ksys::act::ActorLinkConstDataAccess accessor;
+        ksys::act::acquireActor(&link, &accessor);
+        accessor.getActorMtx().getTranslation(*pos);
+    }
 }
 
 void TargetPartsPos::loadParams_() {

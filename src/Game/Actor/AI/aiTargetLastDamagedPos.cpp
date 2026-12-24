@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiTargetLastDamagedPos.h"
+#include "Game/Actor/actEnemy.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,13 @@ void TargetLastDamagedPos::calc_() {
 
 void TargetLastDamagedPos::leave_() {
     TargetActorPos::leave_();
+}
+
+void TargetLastDamagedPos::getTargetPos(sead::Vector3f* pos) {
+    if (auto* enemy = sead::DynamicCast<act::Enemy>(mActor))
+        enemy->getLastAttackInfo().mtx.getTranslation(*pos);
+    else
+        pos->set(0, 0, 0);
 }
 
 void TargetLastDamagedPos::loadParams_() {

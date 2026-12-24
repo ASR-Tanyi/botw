@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiTargetTargetPos.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,11 @@ void TargetTargetPos::calc_() {
 
 void TargetTargetPos::leave_() {
     TargetActorPos::leave_();
+}
+
+void TargetTargetPos::getTargetPos(sead::Vector3f* pos) {
+    *pos = getEnemyTargetPos(mActor);
+    *pos += getEnemyTargetVelocity(mActor) * *mAddSpeed_s;
 }
 
 void TargetTargetPos::loadParams_() {

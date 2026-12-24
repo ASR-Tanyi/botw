@@ -18,6 +18,10 @@ public:
     void loadParams_() override;
 
 protected:
+    void changeToMoveChild(const sead::Vector3f& pos) override;
+    void updateChildTargetPos(const sead::Vector3f& pos) override;
+    f32 getCircleRadius() const override;
+
     // static_param at offset 0x68
     const float* mFinRadius_s{};
     // static_param at offset 0x70
