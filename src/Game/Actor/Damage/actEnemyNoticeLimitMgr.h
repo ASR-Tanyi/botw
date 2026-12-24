@@ -44,6 +44,7 @@ public:
     /// @param limit The enemy is only added if less than this number of enemies are closer.
     bool tryAdd(const Entry& entry, s32 limit);
     bool contains(ksys::act::Actor* actor) const;
+    s32 getNumActiveEntries() const { return mNumActiveEntries; }
     bool remove(ksys::act::Actor* actor);
 
     /// Only one actor can own the slot.

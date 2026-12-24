@@ -19,6 +19,10 @@ void ForkMoveDistanceCheckByMapUnit::leave_() {
     ForkMoveDistanceCheckByDistance::leave_();
 }
 
+f32 ForkMoveDistanceCheckByMapUnit::getDistanceThreshold() {
+    return *mRange_m;
+}
+
 void ForkMoveDistanceCheckByMapUnit::loadParams_() {
     ForkMoveDistanceCheckByDistance::loadParams_();
     getMapUnitParam(&mRange_m, "Range");

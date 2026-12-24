@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiBeeBattle.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,15 @@ void BeeBattle::calc_() {
 
 void BeeBattle::leave_() {
     EnemyBattle::leave_();
+}
+
+void BeeBattle::getTargetPos(sead::Vector3f* pos) {
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(&getTargetLink(), &accessor);
+    const auto& target_pos = accessor.get454();
+    pos->x = target_pos.x;
+    pos->y = target_pos.y;
+    pos->z = target_pos.z;
 }
 
 void BeeBattle::loadParams_() {

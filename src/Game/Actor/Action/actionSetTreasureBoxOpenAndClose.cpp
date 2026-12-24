@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionSetTreasureBoxOpenAndClose.h"
+#include "KingSystem/ActorSystem/actActor.h"
 
 namespace uking::action {
 
@@ -12,7 +13,23 @@ bool SetTreasureBoxOpenAndClose::init_(sead::Heap* heap) {
 }
 
 void SetTreasureBoxOpenAndClose::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    if (*mIsSetOpen_d) {
+        if (*mIsOpenTreasureBox_a) {
+            mActor->emitBasicSigOff();
+            *mIsOpenTreasureBox_a = false;
+            playAS("Close", true, 0, 0, -1.0f);
+        } else {
+            setFinished();
+        }
+    } else {
+        if (!*mIsOpenTreasureBox_a) {
+            *mIsOpenTreasureBox_a = true;
+            playAS("Open", true, 0, 0, -1.0f);
+        } else {
+            setFinished();
+        }
+    }
+    mFlags.set(Flag::Changeable);
 }
 
 void SetTreasureBoxOpenAndClose::leave_() {

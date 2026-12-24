@@ -18,6 +18,7 @@ public:
 
 protected:
     void calc_() override;
+    f32 getDistanceThreshold() override;
 
     // map_unit_param at offset 0x48
     const float* mRange_m{};

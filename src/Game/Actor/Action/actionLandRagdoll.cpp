@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionLandRagdoll.h"
+#include "Game/Actor/actDynamicActor.h"
+#include "Game/Actor/actSensorUtil.h"
 
 namespace uking::action {
 
@@ -16,6 +18,9 @@ void LandRagdoll::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void LandRagdoll::leave_() {
     Ragdoll::leave_();
+    if (auto* actor = sead::DynamicCast<act::DynamicActor>(mActor))
+        actor->setRagdollMode(true);
+    act::addTgtRigidBodiesToWorld(mActor);
 }
 
 void LandRagdoll::loadParams_() {

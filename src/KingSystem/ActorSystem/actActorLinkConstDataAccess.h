@@ -144,6 +144,8 @@ public:
     // 0x0000007100d13448
     bool isChemicalObjectBurningMaybe(s32 idx) const;
     // 0x0000007100d13654
+    // 0x0000007100d1463c
+    bool sub_7100D1463C() const;
     bool sub_7100D13654(s32 idx) const;
     // 0x0000007100d12fcc
     bool sub_7100D12FCC(Chemical* chemical) const;

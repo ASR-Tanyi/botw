@@ -12,6 +12,9 @@ public:
     ~DynamicActor() override;
 
     // FIXME: figure out the remaining return types and parameters
+    // 0x00000071006dd92c
+    void setRagdollMode(bool on);
+
     virtual f32 getFallHighestPosY();
     virtual void clearElementState();
     virtual void clearAllElementStates();

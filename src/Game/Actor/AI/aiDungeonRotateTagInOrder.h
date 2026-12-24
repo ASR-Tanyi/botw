@@ -13,10 +13,10 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    void calc_() override;
 
 protected:
-    // FIXME: remove this
-    u8 pad_0x38[0x8];
+    bool mIsSignalOn = false;
     // static_param at offset 0x40
     const bool* mRotateTurnOn_s{};
 };

@@ -18,9 +18,11 @@ public:
 
 protected:
     void calc_() override;
+    virtual f32 getDistanceThreshold() { return 0.0f; }
 
     // static_param at offset 0x30
     const bool* mIsCheckOnlyXZ_s{};
+    sead::Vector3f mStartPos;
 };
 
 }  // namespace uking::action

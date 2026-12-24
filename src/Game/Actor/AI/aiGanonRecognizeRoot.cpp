@@ -18,6 +18,14 @@ void GanonRecognizeRoot::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
+void GanonRecognizeRoot::calc_() {
+    if (!isCurrentChild("前半"))
+        return;
+    auto* child = getCurrentChild();
+    if (child->isFinished() || child->isFailed())
+        changeChild("後半");
+}
+
 void GanonRecognizeRoot::loadParams_() {}
 
 }  // namespace uking::ai

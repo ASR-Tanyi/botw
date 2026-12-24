@@ -52,6 +52,7 @@ target_sources(uking PRIVATE
   actDragon.cpp
   actDragon.h
   actDynamicActor.h
+  actEnemy.cpp
   actEnemy.h
   actFlyHeightMinCheck.cpp
   actFlyHeightMinCheck.h

@@ -18,6 +18,13 @@ void GanonBeastDying::leave_() {
     GanonBeastWait::leave_();
 }
 
+void GanonBeastDying::calc_() {
+    GanonBeastWait::calc_();
+    auto* child = getCurrentChild();
+    if ((child->isFinished() || child->isFailed()) && isCurrentChild("復帰"))
+        _41 = false;
+}
+
 void GanonBeastDying::loadParams_() {
     GanonBeastWait::loadParams_();
 }

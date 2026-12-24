@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionOnLeaveAttackInterval.h"
+#include "Game/Actor/actEnemy.h"
 
 namespace uking::action {
 
@@ -15,7 +16,8 @@ void OnLeaveAttackInterval::enter_(ksys::act::ai::InlineParamPack* params) {
 }
 
 void OnLeaveAttackInterval::leave_() {
-    ksys::act::ai::Action::leave_();
+    if (auto* enemy = static_cast<act::Enemy*>(mActor))
+        enemy->resetAttackTimer(1.0f);
 }
 
 void OnLeaveAttackInterval::loadParams_() {}

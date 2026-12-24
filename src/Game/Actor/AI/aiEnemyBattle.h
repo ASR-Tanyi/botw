@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::ai {
 
@@ -16,7 +17,23 @@ public:
     void loadParams_() override;
 
 protected:
+    virtual void changeToInitialState(ksys::act::ai::InlineParamPack* params);
     virtual ksys::act::BaseProcLink& getTargetLink();
+    virtual void getTargetPos(sead::Vector3f* pos);
+    virtual void changeToBattlePrepare();
+    virtual void changeToBattleAttack();
+    virtual bool canAttack();
+    virtual bool isTargetInAttackAngle();
+    virtual bool isReadyToAttack() { return true; }
+    virtual bool shouldWaitBeforeAttack() { return !isReadyToAttack(); }
+    virtual void setAttackParams(ksys::act::ai::InlineParamPack* params) {}
+    /// @param time The timer is not changed if this is negative
+    void setAttackTimer(s32 time);
+    bool isTargetLineReachable() const;
+    bool isSelfOrTargetAttacking();
+    bool isTargetInLargeDamage();
+    void resetAttackIntervalTimer();
+    bool tryStartGlobalNoAtkTime();
 
     // static_param at offset 0x38
     const int* mRetFrmGrdAtkTimer_s{};

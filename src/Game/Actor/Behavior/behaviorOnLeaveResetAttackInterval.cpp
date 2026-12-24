@@ -1,4 +1,5 @@
 #include "Game/Actor/Behavior/behaviorOnLeaveResetAttackInterval.h"
+#include "Game/Actor/actEnemy.h"
 
 namespace uking::behavior {
 
@@ -16,7 +17,10 @@ void OnLeaveResetAttackInterval::enter() {}
 void OnLeaveResetAttackInterval::calc() {}
 
 // FIXME: implement
-void OnLeaveResetAttackInterval::leave() {}
+void OnLeaveResetAttackInterval::leave() {
+    if (auto* enemy = static_cast<uking::act::Enemy*>(mActor))
+        enemy->resetAttackTimer(1.0f);
+}
 
 void OnLeaveResetAttackInterval::loadParams() {}
 

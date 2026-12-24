@@ -1,4 +1,7 @@
 #include "Game/Actor/Action/actionChangeFreeMovingForDemo.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::action {
 
@@ -11,7 +14,21 @@ bool ChangeFreeMovingForDemo::init_(sead::Heap* heap) {
 }
 
 void ChangeFreeMovingForDemo::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Action::enter_(params);
+    if (auto* body = mActor->getMainBody()) {
+        if (*mSetFreeMoving_d)
+            body->setGravityFactor(0.0f);
+        else
+            body->setGravityFactor(1.0f);
+    } else if (auto* controller = mActor->getCharacterController()) {
+        if (*mSetFreeMoving_d) {
+            controller->sub_7100F5F458(ksys::phys::CharacterState(3));
+            controller->setGravityFactor(0.0f);
+        } else {
+            controller->sub_7100F5F458(ksys::phys::CharacterState(0));
+            controller->setGravityFactor(1.0f);
+        }
+    }
+    setFinished();
 }
 
 void ChangeFreeMovingForDemo::leave_() {

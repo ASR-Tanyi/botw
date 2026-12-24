@@ -8,6 +8,7 @@
 #include "Game/Actor/actCombatActor.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actPartsActorList.h"
+#include "KingSystem/System/Timer.h"
 
 namespace ksys::act {
 class ActorLinkConstDataAccess;
@@ -73,9 +74,26 @@ struct LastAttackInfo {
     /* 0x40 */ sead::Vector3f velocity;
     /* 0x4c */ u8 _4c[0x5d - 0x4c];
     /* 0x5d */ bool _5d;
-    /* 0x60 */ f32 attack_interval;
 };
-KSYS_CHECK_SIZE_NX150(LastAttackInfo, 0x68);
+KSYS_CHECK_SIZE_NX150(LastAttackInfo, 0x60);
+
+/// Chooses the time between two attacks. Short, normal and long intervals follow each other
+/// randomly.
+struct RandomAttackInterval {
+    enum class Type : s32 {
+        Short = 0,
+        Middle = 1,
+        Long = 2,
+    };
+
+    /// @param intensity The interval is multiplied by this value
+    /// @return the number of frames until the next attack
+    s32 next(f32 intensity);
+
+    ksys::act::Actor* actor;
+    Type type;
+};
+KSYS_CHECK_SIZE_NX150(RandomAttackInterval, 0x10);
 
 // TODO: incomplete
 class Enemy : public CombatActor {
@@ -118,7 +136,9 @@ public:
     NavSearchControl* getNavSearchControl() const { return mNavSearchControl; }
     void requestNavSearchControl() { _e82.set(0x40); }
 
-    f32 getAttackIntervalMaybe() const { return mLastAttackInfo.attack_interval; }
+    f32 getAttackIntervalMaybe() const { return mAttackTimer.value; }
+    ksys::Timer& getAttackTimer() { return mAttackTimer; }
+    void resetAttackTimer(f32 intensity) { mAttackTimer.reset(mAttackInterval.next(intensity)); }
     f32 getForceTiredLODCountMaybe() const { return mForceTiredLODCountMaybe; }
     void setNoDoubleNoticeTimer(f32 time) { mNoDoubleNoticeTimer = time; }
 
@@ -133,12 +153,14 @@ protected:
     /* 0x0c48 */ EnemyTargetInfo mTargetInfo;
     /* 0x0d70 */ NoticedActorLinks mNoticedActorLinks;
     /* 0x0e08 */ LastAttackInfo mLastAttackInfo;
-    /* 0x0e70 */ u8 _e70[0xe74 - 0xe70];
+    /* 0x0e68 */ ksys::Timer mAttackTimer;
     /* 0x0e74 */ f32 mNoDoubleNoticeTimer;
     /* 0x0e78 */ u8 _e78[0xe82 - 0xe78];
     /* 0x0e82 */ sead::BitFlag16 _e82;
     /* 0x0e84 */ sead::BitFlag32 mFlags;
-    /* 0x0e88 */ u8 _e88[0xf4c - 0xe88];
+    /* 0x0e88 */ u8 _e88[0xf28 - 0xe88];
+    /* 0x0f28 */ RandomAttackInterval mAttackInterval;
+    /* 0x0f38 */ u8 _f38[0xf4c - 0xf38];
     /* 0x0f4c */ f32 mForceTiredLODCountMaybe = 0;
     /* 0x0f50 */ u8 _f50[0x1128 - 0xf50];
     /* 0x1128 */ ksys::act::PartsActorList mPartsActorList;
