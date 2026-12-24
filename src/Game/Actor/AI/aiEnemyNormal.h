@@ -111,7 +111,7 @@ protected:
     };
     KSYS_CHECK_SIZE_NX150(NoticeInfoMaybe, 0x68);
 
-    enum class Flag : u32 {
+    enum class StateFlag : u32 {
         _1 = 1,
         _2 = 2,
         ReducedTerritory = 4,
@@ -308,7 +308,7 @@ protected:
     u8 _378[0x390 - 0x378];
     ksys::act::BaseProcLink mActiveAlly;
     sead::Vector3f mActiveAllyPos;
-    sead::TypedBitFlag<Flag> mFlags{};
+    sead::TypedBitFlag<StateFlag> mStateFlags{};
     const float* mTerritoryArea = nullptr;
     f32 mTerritoryAreaOffset = 0.0f;
     ksys::act::BaseProcLink _3c0;

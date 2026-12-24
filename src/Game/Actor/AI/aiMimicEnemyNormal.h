@@ -17,10 +17,16 @@ public:
     }
     bool isChangeable() const override { return getCurrentChild()->isChangeable(); }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
+    void calc_() override;
     void leave_() override;
     void loadParams_() override;
 
 protected:
+    bool tryNoticePlayerInRange();
+    bool tryNoticeSuspiciousPersonHit();
+    bool isHitByActor() const;
+    void changeToEndMimicry();
+
     // static_param at offset 0x3d0
     const float* mPlayerForceFindDist_s{};
     // static_param at offset 0x3d8

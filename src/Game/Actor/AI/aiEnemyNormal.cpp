@@ -61,17 +61,17 @@ void EnemyNormal::TargetInfo::set(ksys::act::BaseProcLink* target) {
 }
 
 inline void EnemyNormal::enableFlag2() {
-    if (mFlags.isOn(Flag::_2))
+    if (mStateFlags.isOn(StateFlag::_2))
         return;
-    mFlags.set(Flag::_2);
+    mStateFlags.set(StateFlag::_2);
     if (auto* unk = mActor->get598())
         unk->_14.set(0x2000000);
 }
 
 inline void EnemyNormal::disableFlag2() {
-    if (!mFlags.isOn(Flag::_2))
+    if (!mStateFlags.isOn(StateFlag::_2))
         return;
-    mFlags.reset(Flag::_2);
+    mStateFlags.reset(StateFlag::_2);
     if (auto* unk = mActor->get598())
         unk->_14.reset(0x2000000);
 }
@@ -97,9 +97,9 @@ EnemyNormal::~EnemyNormal() {
 }
 
 bool EnemyNormal::init_(sead::Heap* heap) {
-    mFlags.reset(Flag::_2);
-    mFlags.reset(Flag::ReducedTerritory);
-    mFlags.set(Flag::_2);
+    mStateFlags.reset(StateFlag::_2);
+    mStateFlags.reset(StateFlag::ReducedTerritory);
+    mStateFlags.set(StateFlag::_2);
     return true;
 }
 
@@ -119,8 +119,9 @@ void EnemyNormal::enter_(ksys::act::ai::InlineParamPack* params) {
     mNoticeDelay = 0;
     changeToInitialState();
     mSpreadTimer = 15;
-    mFlags.makeAllZero();
-    mFlags.change(Flag::_1, mActor->getActorFlags2().isOn(ksys::act::Actor::ActorFlag2::_2000000));
+    mStateFlags.makeAllZero();
+    mStateFlags.change(StateFlag::_1,
+                       mActor->getActorFlags2().isOn(ksys::act::Actor::ActorFlag2::_2000000));
     enableFlag2();
 
     mNoActionTimer.setRange(*mNoActionReactTimeMin_s, *mNoActionReactTimeMax_s);
@@ -161,7 +162,8 @@ bool EnemyNormal::findInitialAttacker(TargetInfo* info, const NoticeResponse& re
     if (!enemy)
         return false;
     auto& attack = enemy->getLastAttackInfo();
-    if (mFlags.isOn(Flag::HasLostTarget) && !ksys::act::isPlayerProfile(&attack.attacker) &&
+    if (mStateFlags.isOn(StateFlag::HasLostTarget) &&
+        !ksys::act::isPlayerProfile(&attack.attacker) &&
         !ksys::act::isNotLivingCreature(&attack.attacker)) {
         return false;
     }
@@ -306,13 +308,13 @@ void EnemyNormal::changeToInitialState() {
 }
 
 void EnemyNormal::updateTerritoryReduction() {
-    if (!mFlags.isOn(Flag::ReducedTerritory))
+    if (!mStateFlags.isOn(StateFlag::ReducedTerritory))
         return;
 
     auto* player_info = act::PlayerInfo::instance();
     if (!player_info) {
         mTerritoryAreaOffset = 0;
-        mFlags.reset(Flag::ReducedTerritory);
+        mStateFlags.reset(StateFlag::ReducedTerritory);
         return;
     }
 
@@ -327,7 +329,7 @@ void EnemyNormal::updateTerritoryReduction() {
     accessor.getActorMtx().getTranslation(player_pos);
     if (isInTerritory(player_pos, *player)) {
         mTerritoryAreaOffset = 0;
-        mFlags.reset(Flag::ReducedTerritory);
+        mStateFlags.reset(StateFlag::ReducedTerritory);
     }
 }
 
@@ -440,9 +442,9 @@ void EnemyNormal::updateTimersAndFlags() {
         ksys::Timer::update(&mIgnorePlayerSoundTimer, -1);
 
     if (mActor->getActorFlags2().isOn(ksys::act::Actor::ActorFlag2::_2000000))
-        mFlags.set(Flag::_1);
+        mStateFlags.set(StateFlag::_1);
     else
-        mFlags.reset(Flag::_1);
+        mStateFlags.reset(StateFlag::_1);
 }
 
 void EnemyNormal::notifyPressBreakObjects() {
@@ -575,7 +577,7 @@ void EnemyNormal::applyNextState(const NextStateInfo& next) {
         links->removeFlagsFromAll(8);
 
     if (next.flags.isOn(1)) {
-        mFlags.set(Flag::ReducedTerritory);
+        mStateFlags.set(StateFlag::ReducedTerritory);
         const f32 area = *mTerritoryArea;
         const f32 reduction = *mSubsTerritoryArea_s;
         mTerritoryAreaOffset = area > reduction * 2.0f ? -reduction : area * -0.5f;
@@ -596,7 +598,7 @@ void EnemyNormal::updateTargetSpread(bool a1) {
     if (!mActor->getActorFlags2().isOn(ksys::act::Actor::ActorFlag2::_2000000))
         return;
 
-    if (!mFlags.isOn(Flag::_1)) {
+    if (!mStateFlags.isOn(StateFlag::_1)) {
         if (auto* target = getEnemyTargetLink(mActor)) {
             mEnemyNoticeSender.setNoticeData(target, mActor, 0, 2, getEnemyTargetPos(mActor), a1);
             notifyNearbyEnemies(true);
@@ -739,11 +741,11 @@ bool EnemyNormal::tryNoticePlayer(bool ignore_territory) {
     changeToPlayerFound(info);
 
     if (actor->getActorFlags2().isOn(ksys::act::Actor::ActorFlag2::_2000000)) {
-        mFlags.set(Flag::_1);
+        mStateFlags.set(StateFlag::_1);
         mEnemyNoticeSender.setNoticeData(link, actor, 0, source->_a0, source->_88, false);
         notifyNearbyEnemies(true);
     } else {
-        mFlags.reset(Flag::_1);
+        mStateFlags.reset(StateFlag::_1);
     }
     return true;
 }
@@ -784,10 +786,10 @@ void EnemyNormal::changeToPlayerFound(const TargetInfo& info) {
     if (isCurrentChild("プレイヤー発見") && *info.link == getEnemyTargetLinkOrEmpty(mActor))
         return;
 
-    mFlags.reset(Flag::HasLostTarget);
+    mStateFlags.reset(StateFlag::HasLostTarget);
     if (auto* links = getEnemyOrNpcNoticedActorLinks(mActor))
         links->removeFlagsFromAll(4);
-    mFlags.reset(Flag::ReducedTerritory);
+    mStateFlags.reset(StateFlag::ReducedTerritory);
     mTerritoryAreaOffset = 0;
     restartNoActionTimer();
     mNoticedSoundSource.reset();
@@ -916,8 +918,8 @@ void EnemyNormal::setNoticeTarget(NoticeType type, const TargetInfo& info) {
 }
 
 void EnemyNormal::changeToWait() {
-    mFlags.reset(Flag::HasLostTarget);
-    mFlags.reset(Flag::ReducedTerritory);
+    mStateFlags.reset(StateFlag::HasLostTarget);
+    mStateFlags.reset(StateFlag::ReducedTerritory);
     mTerritoryAreaOffset = 0;
     resetAwarenessRange();
     mNoticedSoundSource.reset();
@@ -932,7 +934,7 @@ void EnemyNormal::changeToWait() {
 
 void EnemyNormal::changeToGiveUp() {
     if (isCurrentChild("プレイヤー発見"))
-        mFlags.set(Flag::HasLostTarget);
+        mStateFlags.set(StateFlag::HasLostTarget);
     resetEnemyNoticeReceiver();
     mNoticedSoundSource.reset();
     resetAwarenessRange();
@@ -955,7 +957,7 @@ void EnemyNormal::changeToGiveUp() {
 
 void EnemyNormal::changeToLost() {
     if (isCurrentChild("プレイヤー発見"))
-        mFlags.set(Flag::HasLostTarget);
+        mStateFlags.set(StateFlag::HasLostTarget);
     resetEnemyNoticeReceiver();
     resetAwarenessRange();
     mNoticedSoundSource.reset();
@@ -964,7 +966,7 @@ void EnemyNormal::changeToLost() {
 }
 
 void EnemyNormal::changeToAnger() {
-    mFlags.reset(Flag::HasLostTarget);
+    mStateFlags.reset(StateFlag::HasLostTarget);
     restartNoActionTimer();
     resetEnemyNoticeReceiver();
     mNoticedSoundSource.reset();
@@ -977,7 +979,7 @@ void EnemyNormal::changeToAnger() {
 }
 
 void EnemyNormal::changeToSuspiciousPersonFound(const TargetInfo& info) {
-    mFlags.reset(Flag::HasLostTarget);
+    mStateFlags.reset(StateFlag::HasLostTarget);
     restartNoActionTimer();
     mNoticedSoundSource.reset();
     mIgnorePlayerSoundTimer = 0;
@@ -994,7 +996,7 @@ void EnemyNormal::changeToSuspiciousPersonFound(const TargetInfo& info) {
 }
 
 void EnemyNormal::changeToSoundNoticed(const TargetInfo& info) {
-    mFlags.reset(Flag::HasLostTarget);
+    mStateFlags.reset(StateFlag::HasLostTarget);
     if (!ksys::act::isPlayerProfile(info.link)) {
         if (auto* links = getEnemyOrNpcNoticedActorLinks(mActor))
             links->addFlags(*info.link, 4);
@@ -1010,7 +1012,7 @@ void EnemyNormal::changeToSoundNoticed(const TargetInfo& info) {
 }
 
 void EnemyNormal::changeToTerrorNoticed(const TargetInfo& info) {
-    mFlags.reset(Flag::HasLostTarget);
+    mStateFlags.reset(StateFlag::HasLostTarget);
     restartNoActionTimer();
 
     ksys::act::ai::InlineParamPack params;
@@ -1021,7 +1023,7 @@ void EnemyNormal::changeToTerrorNoticed(const TargetInfo& info) {
 }
 
 void EnemyNormal::changeToPresenceNoticed(const TargetInfo& info) {
-    mFlags.reset(Flag::HasLostTarget);
+    mStateFlags.reset(StateFlag::HasLostTarget);
     restartNoActionTimer();
 
     ksys::act::ai::InlineParamPack params;
@@ -1032,7 +1034,7 @@ void EnemyNormal::changeToPresenceNoticed(const TargetInfo& info) {
 }
 
 void EnemyNormal::changeToActiveAllyFound(const TargetInfo& info) {
-    mFlags.reset(Flag::HasLostTarget);
+    mStateFlags.reset(StateFlag::HasLostTarget);
     resetEnemyNoticeReceiver();
     resetAwarenessRange();
     mNoticedSoundSource.reset();
@@ -1047,7 +1049,7 @@ void EnemyNormal::changeToActiveAllyFound(const TargetInfo& info) {
 }
 
 void EnemyNormal::changeToUnwellAllyFound(const TargetInfo& info) {
-    mFlags.reset(Flag::HasLostTarget);
+    mStateFlags.reset(StateFlag::HasLostTarget);
     resetEnemyNoticeReceiver();
     resetAwarenessRange();
     mAllyReceiver.reset();
@@ -1061,7 +1063,7 @@ void EnemyNormal::changeToUnwellAllyFound(const TargetInfo& info) {
 }
 
 void EnemyNormal::changeToAttackReaction(const TargetInfo& info) {
-    mFlags.reset(Flag::HasLostTarget);
+    mStateFlags.reset(StateFlag::HasLostTarget);
     restartNoActionTimer();
     auto* actor = mActor;
     mIgnorePlayerSoundTimer = 0;

@@ -153,6 +153,8 @@ public:
     bool sub_7100D1463C() const;
     // 0x0000007100d13654
     bool sub_7100D13654(s32 idx) const;
+    // 0x0000007100d13bb8
+    bool sub_7100D13BB8() const;
     // 0x0000007100d12fcc
     bool sub_7100D12FCC(Chemical* chemical) const;
     bool isRidingMaybe() const;
