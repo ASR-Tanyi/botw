@@ -47,6 +47,7 @@ public:
     void eraseActor(Actor* actor);
 
     void setActorFactory(IActorFactory* factory) { mActorFactory = factory; }
+    bool areSpawnsBlocked() const { return mBlockSpawns; }
     bool get5a() const { return _5a; }
 
     sead::OffsetList<Actor>& getActorList() { return mActorList; }

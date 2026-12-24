@@ -76,6 +76,8 @@ public:
         _40 = -1;
     }
 
+    BaseProcLink* getActorLink() { return &mActorLink; }
+
     BaseProcLink mActorLink;
     sead::SafeArray<f32, 4> mLevels;
     sead::SafeArray<f32, 4> mLevelScales;

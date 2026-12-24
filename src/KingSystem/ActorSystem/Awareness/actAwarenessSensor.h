@@ -3,6 +3,8 @@
 #include <basis/seadTypes.h>
 #include <container/seadBuffer.h>
 #include <container/seadObjArray.h>
+#include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include <prim/seadRuntimeTypeInfo.h>
 #include "KingSystem/ActorSystem/Awareness/actAwarenessSource.h"
 
@@ -15,6 +17,22 @@ enum class AwarenessSensorType : s32 {
     Hearing = 1,
     Terror = 2,
     Worry = 3,
+};
+
+/// A source that has been detected by a sensor.
+// TODO: incomplete
+struct DetectedAwarenessSource {
+    /* 0x00 */ AwarenessSource source;
+    /* 0x58 */ sead::Matrix34f mtx;
+    /* 0x88 */ sead::Vector3f _88;
+    /* 0x94 */ u8 _94[0xa4 - 0x94];
+    /* 0xa4 */ f32 _a4;
+};
+
+class DetectedAwarenessSources : public sead::ObjArray<DetectedAwarenessSource> {
+public:
+    /// @return nullptr if the index is invalid.
+    DetectedAwarenessSource* get(s32 index) const;
 };
 
 /// Detects awareness sources.
@@ -43,13 +61,15 @@ public:
     void enable() { mEnabled = true; }
     void disable() { mEnabled = false; }
 
+    const DetectedAwarenessSources& getSources() const { return mSources; }
+
     void clearSources() {
         mSources.clear();
         _3c = 0;
     }
 
 private:
-    /* 0x08 */ sead::ObjArray<AwarenessSource> mSources;
+    /* 0x08 */ DetectedAwarenessSources mSources;
     /* 0x28 */ sead::Buffer<AwarenessSource> _28;
     /* 0x38 */ u32 _38;
     /* 0x3c */ u32 _3c;

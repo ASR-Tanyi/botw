@@ -2,6 +2,7 @@
 
 #include <basis/seadTypes.h>
 #include <container/seadBuffer.h>
+#include <math/seadVector.h>
 #include <thread/seadCriticalSection.h>
 #include "KingSystem/Utils/Types.h"
 
@@ -10,6 +11,17 @@ namespace ksys::act {
 // TODO: incomplete
 class Chemical {
 public:
+    // TODO: chm::Object?
+    class HeatSource {
+    public:
+        // 0x0000007100d8d1e0
+        const sead::Vector3f& getPosition() const;
+    };
+
+    struct HeatSourceRef {
+        HeatSource* source;
+    };
+
     virtual ~Chemical();
 
     s32 getNumObjects() const { return mObjects.size() + mNumExtraObjects; }
@@ -21,6 +33,7 @@ public:
     void sub_7100D91098(bool on);
 
     bool isOnFire() const { return _b8 & 4; }
+    HeatSource* getHeatSource() const { return mHeatSource->source; }
     f32 getVoltage() const { return mVoltage; }
 
     void set14c(f32 value) { _14c = value; }
@@ -41,7 +54,9 @@ private:
     u8 _68[0x8];
     sead::Buffer<Object> mExtraObjects;
     s32 mNumExtraObjects;
-    /* 0x084 */ u8 _84[0xb8 - 0x84];
+    /* 0x084 */ u8 _84[0x90 - 0x84];
+    /* 0x090 */ HeatSourceRef* mHeatSource;
+    /* 0x098 */ u8 _98[0xb8 - 0x98];
     /* 0x0b8 */ u32 _b8;
     /* 0x0bc */ u8 _bc[0x14c - 0xbc];
     /* 0x14c */ f32 _14c;

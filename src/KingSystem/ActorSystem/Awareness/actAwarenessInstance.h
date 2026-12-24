@@ -3,11 +3,11 @@
 #include <basis/seadTypes.h>
 #include <container/seadSafeArray.h>
 #include <prim/seadTypedBitFlag.h>
+#include "KingSystem/ActorSystem/Awareness/actAwarenessSensor.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::act {
 
-class AwarenessSensor;
 class AwarenessSensorParamMaybe;
 enum class AwarenessSensorType : s32;
 
@@ -40,6 +40,10 @@ public:
     void setSensorScale(AwarenessSensorType type, f32 scale);
     f32 getSensorScale(AwarenessSensorType type) const;
 
+    AwarenessSensor* getSensor(AwarenessSensorType type) const { return mSensors[s32(type)]; }
+    /// @return the sources that have been detected by any sensor.
+    const DetectedAwarenessSources& getSources() const { return mSources; }
+
     bool checkFlag(Flag flag) const { return mFlags.isOn(flag); }
     void setFlag(Flag flag) { mFlags.set(flag); }
     void resetFlag(Flag flag) { mFlags.reset(flag); }
@@ -47,7 +51,8 @@ public:
 private:
     void updateMaxRangeMaybe();
 
-    /* 0x008 */ u8 _8[0x260 - 0x8];
+    /* 0x008 */ DetectedAwarenessSources mSources;
+    /* 0x028 */ u8 _28[0x260 - 0x28];
     /* 0x260 */ sead::SafeArray<AwarenessSensor*, 4> mSensors;
     /* 0x280 */ u8 _280[0x334 - 0x280];
     /* 0x334 */ sead::TypedBitFlag<Flag> mFlags;
