@@ -83,6 +83,9 @@ public:
     void setSystemGroupHandler(SystemGroupHandler* handler);
     // 0x0000007101221424
     void x_22(int index, float value);
+    // 0x0000007101221d24
+    bool sub_7101221D24() const;
+    void setE0(RigidBody* body) { _e0 = body; }
     void setContactPointInfo(ContactPointInfo* info);
     void enableContactLayer(ContactLayer layer);
     void disableContactLayer(ContactLayer layer);
@@ -205,7 +208,7 @@ private:
     sead::BitFlag32 mKeyframedBonesToSyncTo;
     gsys::Model* mModel = nullptr;
     RigidBody* mExtraRigidBody = nullptr;
-    void* _e0 = nullptr;
+    RigidBody* _e0 = nullptr;
     u8 _e8;
     u8 _e9;
     u8 _ea = 0;

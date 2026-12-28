@@ -108,7 +108,6 @@ public:
     // 0x00000071006e1050
     bool checkDamageFlag4AtLevel(s32 level);
     // 0x00000071006ee2b0
-    bool sub_71006EE2B0() const;
     s32 getField40() const { return mField_40; }
 
     inline void tryBuffDamage(s32& damage);

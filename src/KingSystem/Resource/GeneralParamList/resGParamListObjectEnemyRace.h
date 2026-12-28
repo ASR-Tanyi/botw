@@ -16,6 +16,12 @@ public:
     const f32& getWeaponScaleSpear() const { return mWeaponScaleSpear.ref(); }
     const f32& getWeaponScaleBow() const { return mWeaponScaleBow.ref(); }
     const f32& getWeaponScaleShield() const { return mWeaponScaleShield.ref(); }
+    const s32& getSmallRagdollTime() const { return mSmallRagdollTime.ref(); }
+    const s32& getSmallRagdollRecoverTime() const { return mSmallRagdollRecoverTime.ref(); }
+    const s32& getSmallLargeRagdollTime() const { return mSmallLargeRagdollTime.ref(); }
+    const s32& getSmallLargeRagdollRecoverTime() const {
+        return mSmallLargeRagdollRecoverTime.ref();
+    }
 
     agl::utl::Parameter<sead::SafeString> mEquipableWeapon;
     agl::utl::Parameter<bool> mIsFitGroundByAnimalUnit;

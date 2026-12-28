@@ -28,6 +28,8 @@ public:
     void setShieldGuardPower(s32 power) { mShieldGuardPower = power; }
     void setReduceAncientEnemyDamage(f32 value) { mReduceAncientEnemyDamage = value; }
     void setResistThunder(f32 value) { mResistThunder = value; }
+    // 0x00000071006ee2b0
+    bool sub_71006EE2B0() const;
     bool checkFlag216(u8 mask) const { return _216.isOn(mask); }
 
 private:
@@ -42,6 +44,8 @@ private:
     /* 0x210 */ sead::BitFlag16 _210;
     /* 0x212 */ u8 _212[0x216 - 0x212];
     /* 0x216 */ sead::BitFlag8 _216;
+    /* 0x217 */ u8 _217;
+    /* 0x218 */ sead::BitFlag8 _218;
 };
 
 }  // namespace uking::act

@@ -110,6 +110,17 @@ public:
     void sub_7100FBD284(const sead::Matrix34f& mtx);
     void sub_7100FBC890(const sead::Matrix34f& mtx, bool a2, bool a3);
     s32 sub_7100FBDA2C(const sead::SafeString& name) const;
+    // 0x0000007100fbc838
+    void sub_7100FBC838(s32 a1);
+    // 0x0000007100fbd94c
+    void sub_7100FBD94C(RigidBody* body, bool a2);
+    // 0x0000007100fbdb90
+    void sub_7100FBDB90(s32 idx, f32 weight);
+    // 0x0000007100fbdc70
+    void sub_7100FBDC70(f32 scale);
+    // 0x0000007100fbdd40
+    void sub_7100FBDD40(bool on);
+    s32 get112() const { return _112; }
     void setGroupHandler(SystemGroupHandler* handler);
     // 0x0000007100fb9db0
     void setUseSystemTimeFactor(bool use);
@@ -162,6 +173,7 @@ private:
     NavMeshCharacter* mNavMeshCharacter;
     sead::Buffer<void*> _100;
     u16 _110{};
+    /* 0x112 */ s8 _112;
     sead::ObjArray<Unk1> mLinkMatricesMaybe;
     sead::Buffer<void*> _138;
     sead::TList<RigidBody*> mList;

@@ -463,6 +463,12 @@ public:
     // 0x0000007100edd308
     /// @param level The level of the fire (between 1 and 5).
     s32 getBurnDamage(s32 level) const;
+    // 0x00000071011cea90
+    bool sub_71011CEA90() const;
+    // 0x00000071011d7e24
+    void sub_71011D7E24();
+    // 0x00000071011d7e68
+    void sub_71011D7E68();
     // 0x0000007100ee9b68
     void sub_7100EE9B68(VFR::ScopedDeltaSetter* setter);
     // 0x00000071011db070

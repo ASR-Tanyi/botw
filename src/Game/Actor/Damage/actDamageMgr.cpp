@@ -32,4 +32,16 @@ bool DamageMgr::checkDamageFlags(s32 flag) {
     return mDamageFlags.isOnBit(flag);
 }
 
+bool DamageMgr::sub_71006EE2B0() const {
+    switch (mDamageType) {
+    case 1:
+    case 4:
+    case 5:
+    case 6:
+        return true;
+    default:
+        return _218.isOn(0x30);
+    }
+}
+
 }  // namespace uking::act

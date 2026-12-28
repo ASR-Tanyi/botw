@@ -436,15 +436,15 @@ KSYS_ALWAYS_INLINE inline void DynamicActor::startPartialRagdoll(DamageManagerBa
     damage_mgr->getAttackSourceMtx(&info.source_mtx);
     info.impulse = impulse;
     info._5f = damage_mgr->getAttackInfoFlagFC();
-    info.min_dmg = damage_mgr->getField50();
+    info.attack_type = damage_mgr->getField50();
     info.damage_type = damage_mgr->getField54();
-    info._3c = damage_mgr->getField40();
-    info._61 = damage_mgr->checkDamageFlags(0);
+    info.power = damage_mgr->getField40();
+    info.is_head_shot = damage_mgr->checkDamageFlags(0);
     damage_mgr->getAttackDirType(&info.dir_type);
     damage_mgr->getPosition(&info.pos);
-    info._5c = damage_mgr->sub_71006EE2B0();
+    info._5c = static_cast<DamageMgr*>(damage_mgr)->sub_71006EE2B0();
     info.is_attacker_source = *damage_mgr->getAttacker() == *damage_mgr->getDamageSourceProcLink();
-    mRagdollHelper->startPartialFromDamage(info);
+    mRagdollHelper->startPartialFromDamage(&info);
 }
 
 // NON_MATCHING: the state and the gravity share a stack slot in the original
@@ -545,7 +545,7 @@ void DynamicActor::onEnterDelete_() {
 
 void DynamicActor::startRagdollBlowFromDamage(const RagdollDamageInfo& info) {
     if (mRagdollHelper)
-        mRagdollHelper->startBlowFromDamage(info);
+        mRagdollHelper->startBlowFromDamage(&info);
 }
 
 void DynamicActor::getRagdollImpulseValuesMaybe(sead::Vector3f* values) {

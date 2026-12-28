@@ -98,6 +98,7 @@ target_sources(uking PRIVATE
   actPlayerCreateTrace.h
   actPlayerCreateUtils.cpp
   actPlayerCreateUtils.h
+  actRagdollHelper.cpp
   actRagdollHelper.h
   actRefPosVibrateCheck.cpp
   actRefPosVibrateCheck.h
@@ -113,7 +114,6 @@ target_sources(uking PRIVATE
   actSensorUtil.h
   actSiteBoss.h
   actSpeedTerrorEmitter.h
-  actSwarm.h
   actSwarm.h
   actSwarmDeadActor.h
   actTimer.cpp

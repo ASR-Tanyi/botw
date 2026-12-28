@@ -24,6 +24,7 @@ target_sources(uking PRIVATE
     Ragdoll/physRagdollController.h
     Ragdoll/physRagdollControllerKeyList.h
     Ragdoll/physRagdollControllerKeyList.cpp
+    Ragdoll/physRagdollImpulseHelper.h
     Ragdoll/physRagdollInstance.cpp
     Ragdoll/physRagdollInstance.h
     Ragdoll/physRagdollInstanceMgr.cpp

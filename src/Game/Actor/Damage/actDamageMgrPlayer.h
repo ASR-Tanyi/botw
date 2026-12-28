@@ -14,7 +14,7 @@ public:
     f32 get22c() const { return _22c; }
 
 private:
-    /* 0x218 */ u8 _218[0x22c - 0x218];
+    /* 0x21c */ u8 _21c[0x22c - 0x21c];
     /* 0x22c */ f32 _22c;
 };
 
