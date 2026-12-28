@@ -24,6 +24,11 @@ public:
 
     ksys::act::BaseProcLink& getMountLink() { return mMountLink; }
     bool isRidingMaybe() const { return mFlags.isOnBit(0); }
+    ksys::act::Actor* getMountActor() const {
+        if (mMountLink.isAccessingSpecifiedProcUnsafe(mActor))
+            return nullptr;
+        return sead::DynamicCast<ksys::act::Actor>(mMountLink.getProc(nullptr, mActor));
+    }
 
     /* 0x08 */ ksys::act::Actor* mActor;
     /* 0x10 */ void* _10;

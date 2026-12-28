@@ -304,7 +304,6 @@ void StalfosPartsFilter::setUp(ksys::act::Actor* actor, f32 max_distance, f32 ma
     mMaxHeight = max_height;
 }
 
-// NON_MATCHING: the destructor of the string is not inlined away without a change to sead
 TagFilter::~TagFilter() = default;
 
 bool TagFilter::isMatch(ksys::act::AwarenessSourceBase* source_) {

@@ -436,7 +436,7 @@ uking::act::Rideable* ActorLinkConstDataAccess::getRideable() const {
 }
 
 // NON_MATCHING: tail call
-BaseProcLink* ActorLinkConstDataAccess::getRiderLink() const {
+uking::act::RideableProcLink* ActorLinkConstDataAccess::getRiderLink() const {
     auto* actor = getActor();
     return actor ? actor->getRiderLink() : nullptr;
 }

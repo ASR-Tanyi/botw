@@ -108,6 +108,10 @@ bool Attention::getTarget(AttType type, s32 idx, BaseProcAccessor* accessor) con
     return true;
 }
 
+sead::SizedEnum<AttActionCode, u32> Attention::getTargetActionCode(AttType type, s32 idx) const {
+    return mClients[int(type)][idx]->getActionCode();
+}
+
 s32 Attention::getNumClients(AttType type) const {
     return mClients[int(type)].size();
 }
@@ -132,6 +136,13 @@ void Attention::set_c4c(s32 value) {
     if (u32(value) > 1)
         return;
     _c4c = value;
+}
+
+sead::SizedEnum<AttActionCode, u32> Attention::getActionCode() const {
+    auto* client = findActionClient(false, AttActionCode::None);
+    if (!client)
+        return AttActionCode::Dummy;
+    return client->getActionCode();
 }
 
 void Attention::requestAction(void* user_data) {

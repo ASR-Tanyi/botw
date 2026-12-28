@@ -14,12 +14,31 @@ public:
     // TODO: chm::Object?
     class HeatSource {
     public:
+        struct Name {
+            virtual void m0();
+            virtual const sead::SafeString& get() const;
+        };
+
+        struct Object {
+            u8 _0[0x28];
+            /* 0x28 */ Name* name;
+        };
+
         // 0x0000007100d8d1e0
         const sead::Vector3f& getPosition() const;
+        Object* getObject() const { return mObject; }
+
+    private:
+        u8 _0[0x80];
+        /* 0x80 */ Object* mObject;
     };
 
     struct HeatSourceRef {
-        HeatSource* source;
+        /* 0x00 */ HeatSource* source;
+        /* 0x08 */ u8 _8[0x16 - 0x8];
+        // FIXME: figure out the difference
+        /* 0x16 */ u8 level1;
+        /* 0x17 */ u8 level2;
     };
 
     virtual ~Chemical();
@@ -33,13 +52,25 @@ public:
     void sub_7100D91098(bool on);
 
     bool isLightningStrikeTarget() const;
+    // 0x0000007100d9155c
+    sead::Vector3f getPositionMaybe() const;
     bool isOnFire() const { return _b8 & 4; }
+    bool isFlag10Set() const { return _b8 & 0x10; }
+    // 0x0000007100d914c0
+    s32 sub_7100D914C0() const;
+    // 0x0000007100d91508
+    bool sub_7100D91508() const;
+    u8 getFireResistantLevel() const { return mFireResistantLevel; }
     u8 getC0() const { return _c0; }
     bool isFlag40Set() const { return _b8 & 0x40; }
     HeatSource* getHeatSource() const { return mHeatSource->source; }
+    s32 getHeatLevelMaybe() const {
+        return sead::Mathi::max(mHeatSource->level1, mHeatSource->level2);
+    }
     f32 getVoltage() const { return mVoltage; }
 
     void set14c(f32 value) { _14c = value; }
+    f32 getIceRatioMaybe() const { return mIceRatioMaybe; }
 
     void setPowerEnabledMaybe(bool enabled);
     void setVoltage(f32 voltage);
@@ -69,7 +100,11 @@ private:
     /* 0x0c0 */ u8 _c0;
     /* 0x0c1 */ u8 _c1[0x14c - 0xc1];
     /* 0x14c */ f32 _14c;
-    /* 0x150 */ u8 _150[0x1b8 - 0x150];
+    /* 0x150 */ u8 _150[0x180 - 0x150];
+    /* 0x180 */ u8 mFireResistantLevel;
+    /* 0x181 */ u8 _181[0x19c - 0x181];
+    /* 0x19c */ f32 mIceRatioMaybe;
+    /* 0x1a0 */ u8 _1a0[0x1b8 - 0x1a0];
     /* 0x1b8 */ f32 mVoltage;
 };
 

@@ -207,6 +207,7 @@ public:
     static bool hasParentActor(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool checkForbidAttentionSignal(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool hasChemicalEnergyForUseMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool isHitEnemy(const ksys::act::ActorLinkConstDataAccess& accessor);
 
     WeaponType getType() const { return mType; }
     s32 getArrowStateMaybe() const { return mArrowStateMaybe; }

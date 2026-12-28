@@ -25,4 +25,10 @@ private:
     /* 0xf88 */ sead::BitFlag<u64> mFlags;
 };
 
+// 0x00000071002c802c
+bool isMotorcycleFromAccess(const ksys::act::ActorLinkConstDataAccess& accessor);
+// 0x00000071002c8330
+bool getMotorcycleVec1178AndFlagFromAccessMaybe(const ksys::act::ActorLinkConstDataAccess& accessor,
+                                                sead::Vector3f* vec);
+
 }  // namespace uking::act

@@ -24,6 +24,7 @@ class Model;
 
 namespace uking::act {
 class Rideable;
+class RideableProcLink;
 class RideInfo;
 }  // namespace uking::act
 
@@ -317,7 +318,7 @@ public:
     virtual void m89();
     virtual void m90();
     virtual void m91();
-    virtual void m92();
+    virtual void onMaxPositionExceeded(phys::RigidBody* body);
     virtual void m93(int a1, float a2);
     virtual void m94();
     virtual void m95();
@@ -358,15 +359,15 @@ public:
     virtual uking::act::RideInfo* getRideInfo();
     virtual uking::act::Rideable* getRideable();
     virtual uking::act::Rideable* getRideableUnchecked();
-    virtual BaseProcLink* getRiderLink();
+    virtual uking::act::RideableProcLink* getRiderLink();
     // FIXME: return type (uking::act::DropData?)
     virtual void* getDropData();
     virtual void m135();
     virtual LifeRecoverInfo* getLifeRecoverInfo();
     virtual void m137();
     virtual void m138();
-    virtual void m139();
-    virtual void m140();
+    virtual f32 m139();
+    virtual bool m140();
     virtual void m141();
     virtual void m142();
     virtual void m143();

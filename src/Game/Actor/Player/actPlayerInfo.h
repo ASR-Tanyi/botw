@@ -26,6 +26,7 @@ class PlayerInfo : public PlayerInfoBase {
     ~PlayerInfo() override;
 
 public:
+    ksys::act::BaseProcLink& getHorseLink() { return mHorseLink; }
     ksys::act::BaseProcLink& getPlayerLink() { return mPlayerLink; }
     /// Acquires the player actor. Returns false if there is no player.
     static bool acquirePlayer(ksys::act::ActorLinkConstDataAccess* accessor);

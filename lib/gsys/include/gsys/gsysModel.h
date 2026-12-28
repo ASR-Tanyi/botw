@@ -45,6 +45,8 @@ public:
     void setBoneLocalMatrix(const BoneAccessKey& key, const sead::Matrix34f& matrix,
                             const sead::Vector3f& scale);
 
+    BoneAccessKey searchBone(const sead::SafeString& bone_name) const;
+
     // For internal use.
     void add_(IModelAccesssHandle* handle) const;
     void remove_(IModelAccesssHandle* handle) const;

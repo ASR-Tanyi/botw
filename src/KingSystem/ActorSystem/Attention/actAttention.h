@@ -7,6 +7,7 @@
 #include <prim/seadBitFlag.h>
 #include <prim/seadEnum.h>
 #include <prim/seadSafeString.h>
+#include <prim/seadSizedEnum.h>
 #include <random/seadGlobalRandom.h>
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/Utils/Thread/MessageTransceiverTxOnly.h"
@@ -112,11 +113,14 @@ public:
     bool hasNoClients(AttType type) const;
     bool getTarget(AttType type, s32 idx, BaseProcLink* link) const;
     bool getTarget(AttType type, s32 idx, BaseProcAccessor* accessor) const;
+    sead::SizedEnum<AttActionCode, u32> getTargetActionCode(AttType type, s32 idx) const;
     s32 getNumClients(AttType type) const;
 
     // region Action
 
     bool hasActionTarget() const;
+    /// Returns AttActionCode::Dummy if there is no action target.
+    sead::SizedEnum<AttActionCode, u32> getActionCode() const;
     bool getActionTarget(BaseProcLink* link) const;
     bool getActionTarget(BaseProcAccessor* accessor) const;
     /// Requests the current action to be triggered.

@@ -6,6 +6,7 @@
 #include <prim/seadBitFlag.h>
 #include <prim/seadDelegate.h>
 #include <prim/seadSafeString.h>
+#include <prim/seadSizedEnum.h>
 #include "KingSystem/ActorSystem/Attention/actAttention.h"
 #include "KingSystem/Resource/Actor/resResourceAttClient.h"
 #include "KingSystem/Utils/Types.h"
@@ -69,7 +70,7 @@ public:
 
     Actor* getActor() const;
     AttType getAttType() const;
-    AttActionCode getActionCode() const;
+    sead::SizedEnum<AttActionCode, u32> getActionCode() const;
 
     bool check(Actor* player, const res::AttPlayerParam* player_param, bool x) const;
     f32 calcMaxRange() const;

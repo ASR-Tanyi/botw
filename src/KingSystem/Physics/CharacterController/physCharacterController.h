@@ -69,6 +69,8 @@ public:
     void sub_7100F5EDE8(const sead::Vector3f& dir);
     // 0x0000007100f5ef08
     void sub_7100F5EF08(bool on);
+    // 0x0000007100f5f0a4
+    bool isSlidingMaybe() const;
     // 0x0000007100f5f0e4
     CharacterState getState() const;
     // 0x0000007100f5f270
@@ -108,6 +110,7 @@ public:
     f32 getGravityFactor() const { return mGravityFactor; }
     // 0x0000007100f5eeb8
     void setGravityFactor(f32 factor);
+    bool isInWaterMaybe() const { return mFlags2.isOn(4); }
     sead::BitFlag32& getFlags118() { return _118; }
 
 private:
@@ -119,6 +122,7 @@ private:
     u8 _7c[0x110 - 0x7c];
     f32 mGravityFactor;
     u16 mFlags;
+    sead::BitFlag8 mFlags2;
     sead::BitFlag32 _118;
 };
 

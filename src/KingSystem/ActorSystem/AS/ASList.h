@@ -25,8 +25,10 @@ public:
     // These check whether an event is active or has just changed its state.
     // If `check_speed` is true, they return false if the animation is not moving forwards.
     bool checkTriggerEvent(ASEventInfo* info, s32 event_id, bool check_speed) const;
+    // 0x000000710116383c
     bool checkHoldEventStart(ASEventInfo* info, s32 event_id, bool check_speed) const;
     bool checkHoldEventEnd(ASEventInfo* info, s32 event_id, bool check_speed) const;
+    // 0x00000071011638dc
     bool checkHoldEvent(ASEventInfo* info, s32 event_id, bool check_speed) const;
     bool sub_7101163940() const;
     // 0x0000007101162f2c

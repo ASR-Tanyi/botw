@@ -1,10 +1,17 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <prim/seadBitFlag.h>
 #include <prim/seadRuntimeTypeInfo.h>
 #include <prim/seadSafeString.h>
 #include <prim/seadTypedBitFlag.h>
 #include <thread/seadAtomic.h>
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
+
+namespace ksys::act {
+class Actor;
+class ActorLinkConstDataAccess;
+}  // namespace ksys::act
 
 namespace ksys::as {
 class ASList;
@@ -53,6 +60,7 @@ public:
     ~Rideable() override;
 
     ASController& getASController() { return mASController; }
+    bool isFlag400OnMaybe() const { return mRiderType & 0x400; }
     RiderType getRiderType() const { return RiderType(mRiderType & 0xff); }
 
 private:
@@ -60,6 +68,26 @@ private:
     /* 0x018 */ ASController mASController;
     /* 0x070 */ u8 _70[0x188 - 0x70];
     /* 0x188 */ sead::Atomic<u32> mRiderType;
+};
+
+/// Links a rideable actor to its rider.
+class RideableProcLink {
+public:
+    explicit RideableProcLink();
+    virtual ~RideableProcLink();
+
+    u32 getFlags() const { return mFlags; }
+    // 0x0000007100e8c03c
+    s32 getRiddenAnimalType() const;
+
+private:
+    /* 0x08 */ sead::Atomic<u32> mRideState;
+    /* 0x0c */ u32 _c = 0;
+    /* 0x10 */ sead::Atomic<u32> mFlags;
+    /* 0x18 */ ksys::act::Actor* mActor = nullptr;
+    /* 0x20 */ ksys::act::BaseProcLink mRiderLink;
+    /* 0x30 */ void* _30 = nullptr;
+    /* 0x38 */ u32 _38 = 0;
 };
 
 /// The gait of an animal, for instance.
@@ -79,5 +107,8 @@ void playASByName(RideableBase::ASController* controller, const sead::SafeString
 /// @param gear Clamped to the highest available gear
 // 0x0000007100e63224
 void setAnimalGear(Rideable* rideable, GearType type, Gear gear);
+
+// 0x0000007100d14598
+s32 getRiddenAnimalTypeFromAccess(const ksys::act::ActorLinkConstDataAccess& accessor);
 
 }  // namespace uking::act

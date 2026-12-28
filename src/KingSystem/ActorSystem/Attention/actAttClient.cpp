@@ -201,7 +201,7 @@ AttType AttClient::getAttType() const {
     return mClient->client->getAttType();
 }
 
-AttActionCode AttClient::getActionCode() const {
+sead::SizedEnum<AttActionCode, u32> AttClient::getActionCode() const {
     return mClient->client->getActionCode();
 }
 

@@ -35,6 +35,9 @@ class PlayerBase;
 class Rideable;
 enum class WeaponType;
 
+// 0x00000071007a4a90
+bool isActorOnGroundContact(ksys::act::Actor* actor, bool x);
+
 bool isPlayerDead();
 bool isPlayerDamageOrDeathActionActiveMaybe();
 bool isSlowTimeMaybe();

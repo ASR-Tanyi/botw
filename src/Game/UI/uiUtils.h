@@ -27,6 +27,8 @@ struct WeaponStats {
     int bow_add_value{};
 };
 
+// 0x0000007100a991c0
+bool isShortcutMenuStateActive();
 bool isMasterSwordItem(const PouchItem& item);
 
 int getItemHitPointRecover(const sead::SafeString& name);

@@ -106,8 +106,12 @@ public:
     void addTerror(AITerror* terror);
     void removeTerror(AITerror* terror);
 
+    void setDisabledMaybe(bool disabled) { mIsDisabledMaybe = disabled; }
+
 private:
     AITerror* mFirstTerror = nullptr;
+    /* 0x10 */ u8 _10[0x68 - 0x10];
+    /* 0x68 */ bool mIsDisabledMaybe;
 };
 
 }  // namespace ksys::act

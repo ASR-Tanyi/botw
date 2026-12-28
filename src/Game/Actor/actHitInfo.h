@@ -41,6 +41,7 @@ KSYS_CHECK_SIZE_NX150(AttackInfo, 0x78);
 // TODO: incomplete
 struct SensorAttackInfo : HitInfoBaseMaybe {
     bool hasAttackType(u32 types) const;
+    bool isFlag2Set() const { return flags & 2; }
     bool hasAttackAttr(u32 attrs) const { return attr.isOn(attrs); }
 
     sead::BitFlag32 type;

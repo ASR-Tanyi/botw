@@ -134,7 +134,7 @@ public:
 
     /// Returns null if the actor cannot be ridden.
     uking::act::Rideable* getRideable() const;
-    BaseProcLink* getRiderLink() const;
+    uking::act::RideableProcLink* getRiderLink() const;
     Schedule* getSchedule() const;
     bool isInWaterMaybe() const;
     /// Returns 0 if the actor is not in water.

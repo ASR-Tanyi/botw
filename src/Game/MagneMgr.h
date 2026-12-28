@@ -13,6 +13,8 @@ class MagneMgr {
     virtual ~MagneMgr();
 
 public:
+    // 0x00000071009059d4
+    bool isMagneGrabbing() const;
     // 0x0000007100905c8c
     void forceOffMagneGrabbed();
 };

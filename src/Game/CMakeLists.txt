@@ -2,15 +2,19 @@ add_subdirectory(Actor)
 add_subdirectory(AOC)
 add_subdirectory(AutoPlacement)
 add_subdirectory(Cooking)
+add_subdirectory(Event)
 add_subdirectory(Scene)
 add_subdirectory(Sound)
 add_subdirectory(UI)
 
 target_sources(uking PRIVATE
+  gameCommonConstants.h
   gameItemUtils.cpp
   gameItemUtils.h
   gamePlayReport.cpp
   gamePlayReport.h
+  gamePlayerControllerHook.cpp
+  gamePlayerControllerHook.h
   gameRayCastHelper.cpp
   gameRayCastHelper.h
   gameRayCastUtil.cpp
@@ -20,6 +24,7 @@ target_sources(uking PRIVATE
   HorseColorInfoMgr.h
   IceMakerMgr.h
   MagneMgr.h
+  MotorcycleMgr.h
   NXArgs.cpp
   NXArgs.h
   RuneMgr.h
