@@ -111,7 +111,7 @@ public:
     ksys::act::Actor* m31() override;
     ksys::act::Actor* m48() override;
     bool getChemicalPos(sead::Vector3f* pos, ksys::act::Chemical* chemical) override;
-    void initMaybe() override;
+    void onEnterCalcInit() override;
     void postSensorCalc() override;
     void preCalcBegin(ksys::VFR::ScopedDeltaSetter* setter) override;
     void updateMtxFromPhysics() override;

@@ -1,5 +1,6 @@
 #include "Game/Actor/Damage/actDamageMgrSword.h"
 #include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/actDynamicActor.h"
 #include "Game/Actor/actHitInfo.h"
 #include "Game/Actor/actSensorUtil.h"
 #include "Game/Actor/actWeapon.h"
@@ -91,7 +92,8 @@ bool DamageMgrSword::calcWeaponDamage(s32* damage, s32* f48, s32* min_damage, s3
 
         ksys::act::ActorLinkConstDataAccess accessor;
         ksys::act::acquireActor(&info->target, &accessor);
-        if (!checkActorDamageFlag16AtLevel(&accessor, mDamageLevelMaybe) && !(info->flags & 1))
+        if (!DynamicActor::checkDamageFlag16AtLevel(accessor, mDamageLevelMaybe) &&
+            !(info->flags & 1))
             return false;
         if (ksys::act::hasTag(&info->target, 0x51e73965))
             return false;
@@ -122,7 +124,8 @@ bool DamageMgrSword::calcWeaponDamage(s32* damage, s32* f48, s32* min_damage, s3
         if (auto* info = getAttackInfo(weapon, 0)) {
             ksys::act::ActorLinkConstDataAccess accessor;
             ksys::act::acquireActor(&info->target, &accessor);
-            if (!checkActorDamageFlag16AtLevel(&accessor, mDamageLevelMaybe) && !(info->flags & 1))
+            if (!DynamicActor::checkDamageFlag16AtLevel(accessor, mDamageLevelMaybe) &&
+                !(info->flags & 1))
                 return false;
             if (ksys::act::hasTag(&info->target, 0x51e73965))
                 return false;

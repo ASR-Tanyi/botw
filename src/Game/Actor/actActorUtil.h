@@ -54,6 +54,18 @@ ksys::act::BaseProcLink& getPlayerLink();
 ksys::act::Actor* getPlayerActorOrNull();
 
 bool isActorDeadOrDying(ksys::act::Actor* actor);
+bool isInWaterIce(ksys::act::Actor* actor);
+bool isInWaterHot(ksys::act::Actor* actor);
+// 0x0000007100732fc0
+void calcDamage(ksys::act::Actor* actor);
+// 0x000000710079dfc0
+bool actorHasTgtBody(ksys::act::Actor* actor);
+// 0x00000071006d28ac
+bool hasAtkOrDamageParamMaybe(ksys::act::Actor* actor);
+// 0x00000071006d28fc
+DamageManagerBase* makeDamageMgr(ksys::act::Actor* actor, sead::Heap* heap);
+// 0x00000071007393ec
+void addBodyAndCharacterControllerToWorld(ksys::act::Actor* actor);
 DamageManagerBase* getDamageManager(ksys::act::Actor* actor);
 
 /// @return 0 if there is no grass (or no terrain) at the specified position.
@@ -117,8 +129,6 @@ bool triggerGetAnotherItemDemo(ksys::act::Actor* actor, const sead::SafeString& 
                                bool can_get_pouch, bool a4, void* a5);
 
 /// Returns an empty string if the actor is not a weapon.
-// 0x00000071006de628
-bool checkActorDamageFlag16AtLevel(ksys::act::ActorLinkConstDataAccess* accessor, s32 level);
 // 0x0000007100674804
 s32 get10();
 // 0x0000007100732fc0

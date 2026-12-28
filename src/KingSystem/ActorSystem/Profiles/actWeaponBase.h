@@ -78,8 +78,8 @@ public:
     Actor* m31() override { return getParentActor(); }
     Actor* m48() override;
     // TODO
-    void initMaybe() override;
-    void updatePositionMaybe() override;
+    void onEnterCalcInit() override;
+    void postCalc() override;
     bool m86() override;
     void onMaxPositionExceeded(phys::RigidBody* body) override;
 

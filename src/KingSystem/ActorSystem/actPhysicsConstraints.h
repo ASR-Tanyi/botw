@@ -20,6 +20,8 @@ public:
     void finalize();
     void calc();
 
+    s32 size() const { return mConstraints.size(); }
+    phys::Constraint* get(s32 idx) const { return mConstraints[idx]; }
     bool isEmpty() const { return mConstraints.size() == 0; }
 
 private:

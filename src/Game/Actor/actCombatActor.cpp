@@ -57,8 +57,8 @@ ksys::act::BaseProc::InitResult CombatActor::init_() {
     return createInitialWeapons() ? InitResult::Ok : InitResult::Failed;
 }
 
-void CombatActor::initMaybe() {
-    DynamicActor::initMaybe();
+void CombatActor::onEnterCalcInit() {
+    DynamicActor::onEnterCalcInit();
 }
 
 void CombatActor::onDeleteRequested_(DeleteReason reason) {

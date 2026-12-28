@@ -119,8 +119,8 @@ void Bullet::setShootParams(const BulletShootParams& params) {
     mShootParams = params;
 }
 
-void Bullet::initMaybe() {
-    DynamicActor::initMaybe();
+void Bullet::onEnterCalcInit() {
+    DynamicActor::onEnterCalcInit();
     mBulletFlags.reset(1 | 2);
 
     if (const auto* link = getParam()->getRes().mActorLink) {

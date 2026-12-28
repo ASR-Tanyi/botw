@@ -1,6 +1,7 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <prim/seadRuntimeTypeInfo.h>
 #include <prim/seadSafeString.h>
 #include <utility>
 
@@ -32,6 +33,11 @@ public:
     void release() { acquire(nullptr); }
 
     bool hasProc() const { return mProc != nullptr; }
+
+    template <typename T>
+    T* getDerived() const {
+        return sead::DynamicCast<T>(mProc);
+    }
 
 protected:
     friend class ActorLinkConstDataAccess;

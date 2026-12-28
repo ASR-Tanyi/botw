@@ -54,6 +54,7 @@ KSYS_CHECK_SIZE_NX150(ActorOnGroundContactList, 0x2d0);
 class ActorContactCollector : public ksys::act::ActorContactCollectorBase {
     SEAD_RTTI_OVERRIDE(ActorContactCollector, ksys::act::ActorContactCollectorBase)
 public:
+    explicit ActorContactCollector(ksys::act::Actor* actor) : ActorContactCollectorBase(actor) {}
     ~ActorContactCollector() override = default;
 
     // FIXME: figure out the parameters
@@ -82,7 +83,10 @@ private:
     /* 0x10 */ ActorSteepContactList* mSteepContacts = nullptr;
     /* 0x18 */ ActorOnGroundContactList* mOnGroundContacts = nullptr;
     /* 0x20 */ BodyHitList* mBodyHits = nullptr;
-    /* 0x28 */ u8 _28[0x48 - 0x28];
+    /* 0x28 */ s32 _28 = 0;
+    /* 0x30 */ void* _30 = nullptr;
+    /* 0x38 */ s32 _38 = 0;
+    /* 0x40 */ void* _40 = nullptr;
 };
 KSYS_CHECK_SIZE_NX150(ActorContactCollector, 0x48);
 

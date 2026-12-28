@@ -9,7 +9,6 @@ class RigidBody;
 namespace uking::act {
 
 // TODO: incomplete
-// TODO: incomplete
 class DamageMgr : public DamageManagerBase {
     SEAD_RTTI_OVERRIDE(DamageMgr, DamageManagerBase)
 public:
@@ -22,6 +21,8 @@ public:
     // 0x00000071006d8130
     s32 getAttackChemicalLinkIndexMaybe();
 
+    bool checkFlag210(s32 bit) const { return _210.isOnBit(bit); }
+    s32 getDefenceAddLevel() const { return mDefenceAddLevel; }
     void setDefenceAddLevel(s32 level) { mDefenceAddLevel = level; }
     void setShieldGuardPower(s32 power) { mShieldGuardPower = power; }
     void setReduceAncientEnemyDamage(f32 value) { mReduceAncientEnemyDamage = value; }
@@ -36,7 +37,9 @@ private:
     /* 0x78 */ f32 mResistThunder;
     /* 0x7c */ u8 _7c[0x8c - 0x7c];
     /* 0x8c */ sead::BitFlag32 mDamageFlags;
-    /* 0x90 */ u8 _90[0x216 - 0x90];
+    /* 0x90 */ u8 _90[0x210 - 0x90];
+    /* 0x210 */ sead::BitFlag16 _210;
+    /* 0x212 */ u8 _212[0x216 - 0x212];
     /* 0x216 */ sead::BitFlag8 _216;
 };
 

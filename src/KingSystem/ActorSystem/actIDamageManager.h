@@ -2,9 +2,14 @@
 
 #include <basis/seadTypes.h>
 #include <container/seadBuffer.h>
+#include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
 #include <prim/seadRuntimeTypeInfo.h>
 #include "KingSystem/Utils/Thread/SpinLock.h"
+
+namespace ksys {
+class Message;
+}
 
 namespace ksys::act {
 
@@ -50,6 +55,14 @@ public:
     virtual sead::BitFlag32 getFlags2() = 0;
     virtual void addDamageCallback(s32 eventId, DamageCallback* callback);
     virtual void removeDamageCallback(DamageCallback* callback);
+    virtual f32 getStasisBlowPowerRatio() = 0;
+    virtual bool getStasisBlowVelocity(sead::Vector3f* velocity) = 0;
+    virtual bool applyDamage(s32& life) = 0;
+    virtual bool handleMessage(const Message& message) = 0;
+    virtual void accumulateStasisBlowVelocity() = 0;
+    virtual s32 getNumCallbacks() = 0;
+    virtual bool initCallbacks(sead::Heap* heap) = 0;
+    virtual void resetDamage() = 0;
 
     void combineStruct20(Struct20Base* data) {
         if (!mStruct20_a)
@@ -59,6 +72,7 @@ public:
         mStruct20Lock.unlock();
     }
 
+    void clearCallbacks();
     void freeCallbacks();
     void callDamageCallbacks(s32 event_id, u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6);
 

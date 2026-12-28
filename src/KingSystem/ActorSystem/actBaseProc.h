@@ -370,6 +370,8 @@ public:
     void invoke() override { mDelegate.invoke(); }
     void invokeSpecial() override { mDelegateSpecial.invoke(); }
 
+    void setDelegate(T* proc, void (T::*fn)()) { mDelegate.bind(proc, fn); }
+
 private:
     sead::Delegate<T> mDelegate;
     sead::Delegate<T> mDelegateSpecial;

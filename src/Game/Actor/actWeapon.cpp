@@ -806,7 +806,7 @@ void Weapon::addMainBodyToWorld() {
     if (!body->isAddedToWorld())
         body->addToWorld();
     if (mPhysics)
-        mPhysics->sub_7100FC012C(nullptr);
+        mPhysics->addNavMeshCutsMaybe(nullptr);
 }
 
 s32 Weapon::getGlobalWeaponRickeyLife() {
@@ -821,14 +821,14 @@ ksys::act::IDamageManager* Weapon::getDamageMgr() {
     return mDamageMgr;
 }
 
-void Weapon::initMaybe() {
-    WeaponBase::initMaybe();
+void Weapon::onEnterCalcInit() {
+    WeaponBase::onEnterCalcInit();
 
     if (mNoDrawTimerMaybe >= 0)
         _4f8 = mNoDrawTimerMaybe;
 
     if (mMagneComponent)
-        mMagneComponent->onActorInitMaybe(this);
+        mMagneComponent->init(this);
 
     if (mClothReactionUnit) {
         mClothReactionUnit->resetBones();
@@ -1238,11 +1238,11 @@ void Weapon::updateScaleForBoundNpcOrEnemy() {
     }
 }
 
-void Weapon::updatePositionMaybe() {
+void Weapon::postCalc() {
     if (_f73)
         return;
 
-    WeaponBase::updatePositionMaybe();
+    WeaponBase::postCalc();
     mWeaponFlags.change(4, isHeldMaybe());
     switch (mActionRequest.data.type) {
     case 3:
@@ -1262,7 +1262,7 @@ void Weapon::updatePositionMaybe() {
 
     mWeaponFlags2.reset(1);
     if (mMagneComponent)
-        mMagneComponent->postCalcMaybe();
+        mMagneComponent->calcMagneGrab();
     if (mClothReactionUnit && !hasParentActor() && mClothReactionUnit)
         mClothReactionUnit->calcGroundUnits();
     syncModelStateFromParent();
@@ -1277,8 +1277,7 @@ void Weapon::preDelete2_(const PreDeleteArg& arg) {
 
     mAtk.free();
 
-    if (mMagneComponent)
-        mMagneComponent->destroy();
+    delete mMagneComponent;
     mMagneComponent = nullptr;
 
     if (mContactCollector) {

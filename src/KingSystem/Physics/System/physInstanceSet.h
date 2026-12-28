@@ -36,6 +36,12 @@ struct ParamSet;
 class RagdollInstance;
 class RigidBodySet;
 class SystemGroupHandler;
+
+class NavMeshCutMaybe {
+public:
+    // 0x0000007100f7fac8
+    void sub_7100F7FAC8(bool x);
+};
 class UserTag;
 
 class InstanceSet : public sead::hostio::Node {
@@ -90,7 +96,9 @@ public:
     RigidBodySet* findRigidBodySet(const sead::SafeString& name);
     s32 findRigidBodySetIdx(const sead::SafeString& name) const;
     RigidBodySet* findRigidBodySet(const sead::SafeString& name) const;
-    void addNavMeshCutsMaybe(void* a1);
+    /// @param mtx Optional
+    // 0x0000007100fc012c
+    void addNavMeshCutsMaybe(const sead::Matrix34f* mtx);
     void removeNavMeshCutsMaybe();
     /// Resets the contact layer and the ground hit of a body.
     bool resetBodyFromParam(RigidBody* body);
@@ -105,9 +113,14 @@ public:
     void setGroupHandler(SystemGroupHandler* handler);
     // 0x0000007100fb9db0
     void setUseSystemTimeFactor(bool use);
-    /// @param mtx Optional
-    void sub_7100FC012C(const sead::Matrix34f* mtx);
     void sub_7100FC0600(RigidBody* body);
+    // 0x0000007100fbe0a0
+    void linkGroupHandlerMaybe(SystemGroupHandler* handler, ContactLayerType type);
+    // 0x0000007100fbdf08
+    bool sub_7100FBDF08(RigidBody* body) const;
+    // 0x0000007100fc00ec
+    NavMeshCutMaybe* sub_7100FC00EC(s32 idx) const;
+    s32 getNum100() const { return _100.size(); }
     void setFlag20000(bool on) { mFlags.change(Flag::_20000, on); }
 
 private:

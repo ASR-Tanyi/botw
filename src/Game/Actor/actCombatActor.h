@@ -40,7 +40,7 @@ public:
     bool isStruckByLightning() override;
     void setIgnoreChemicalElements(bool ignore) override;
     bool receivesStasisDamage() override { return true; }
-    void initMaybe() override;
+    void onEnterCalcInit() override;
     void preCalc() override;
     void postSensorCalc() override;
     void preCalcBegin(ksys::VFR::ScopedDeltaSetter* setter) override;

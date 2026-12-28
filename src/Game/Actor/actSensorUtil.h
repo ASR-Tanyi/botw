@@ -52,6 +52,25 @@ void setAttackSensorTargetMask15(AtkSensor* sensor);
 // 0x00000071007390d8
 void setAttackSensorTargetMask8(AtkSensor* sensor);
 
+// 0x00000071007390e8
+void setAttackSensorTargetMask5(AtkSensor* sensor);
+// 0x00000071007390f8
+void setAttackSensorTargetMask1(AtkSensor* sensor);
+// 0x0000007100739118
+void setAttackSensorGroup1(TgtSensor* sensor);
+// 0x0000007100739128
+void setAttackSensorGroup8(TgtSensor* sensor);
+// 0x0000007100739138
+void setAttackSensorGroup2(TgtSensor* sensor);
+// 0x0000007100739148
+void setTgtSensorGroup16(TgtSensor* sensor);
+// 0x0000007100739158
+void setTgtSensorGroup16_0(TgtSensor* sensor);
+// 0x0000007100739168
+void setAttackSensorGroup4(TgtSensor* sensor);
+// 0x00000071007394e8
+void addTgtAndChemicalBodiesToWorld(ksys::act::Actor* actor);
+
 // Attack bodies
 
 /// @param mtx Optional

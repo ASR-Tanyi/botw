@@ -66,6 +66,9 @@ public:
     bool isFlag2Set() const { return _8.isOn(2); }
     void set190(f32 value) { _190 = value; }
     s32 get68() const { return _68; }
+    void setFlag800000(bool on) {
+        _c = on ? _c.getDirect() | 0x800000 : _c.getDirect() & ~0x800000;
+    }
     sead::BitFlag32& getFlagsC() { return _c; }
     bool isFlag40Set() const { return _b8 & 0x40; }
     HeatSource* getHeatSource() const { return mHeatSource->source; }

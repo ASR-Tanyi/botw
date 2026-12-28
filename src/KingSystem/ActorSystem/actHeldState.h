@@ -27,6 +27,13 @@ public:
         Dropped = 4,
     };
 
+    struct Carrier {
+        sead::CriticalSection cs;
+        BaseProcLink link;
+    };
+
+    explicit HeldState(Actor* actor) : mActor(actor) {}
+
     void reset();
 
     /// @return false if the actor is already being held.
@@ -59,18 +66,17 @@ private:
     /* 0x048 */ sead::FixedSafeString<32> mBoneName;
     /* 0x080 */ sead::Matrix34f mRelativeMtx;
     /* 0x0b0 */ sead::Vector3f _b0;
-    /* 0x0bc */ bool mIsHeld;
+    /* 0x0bc */ bool mIsHeld = false;
     /* 0x0c0 */ sead::CriticalSection mTypeCS;
-    /* 0x100 */ Type mType;
-    /* 0x104 */ sead::Vector3f mThrowVelocity;
-    /* 0x110 */ sead::Vector3f mThrowTarget;
-    /* 0x11c */ f32 _11c;
-    /* 0x120 */ f32 _120;
-    /* 0x124 */ f32 _124;
-    /* 0x128 */ bool _128;
-    /* 0x129 */ bool mHasThrowTarget;
-    /* 0x130 */ sead::CriticalSection mCarrierCS;
-    /* 0x170 */ BaseProcLink mCarrier;
+    /* 0x100 */ Type mType = Type::Invalid;
+    /* 0x104 */ sead::Vector3f mThrowVelocity = sead::Vector3f::zero;
+    /* 0x110 */ sead::Vector3f mThrowTarget = sead::Vector3f::zero;
+    /* 0x11c */ f32 _11c = 0.0f;
+    /* 0x120 */ f32 _120 = 0.0f;
+    /* 0x124 */ f32 _124 = 1.0f;
+    /* 0x128 */ bool _128 = false;
+    /* 0x129 */ bool mHasThrowTarget = false;
+    /* 0x130 */ Carrier mCarrier;
 };
 
 }  // namespace ksys::act

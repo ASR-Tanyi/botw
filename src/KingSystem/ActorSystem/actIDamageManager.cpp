@@ -78,6 +78,12 @@ void IDamageManager::removeDamageCallback(DamageCallback* callback) {
     callback->mPrev = nullptr;
 }
 
+void IDamageManager::clearCallbacks() {
+    if (mCallbacks.isBufferReady())
+        mCallbacks.fill(nullptr);
+    resetDamage();
+}
+
 void IDamageManager::freeCallbacks() {
     if (!mCallbacks.isBufferReady())
         return;

@@ -143,6 +143,8 @@ target_sources(uking PRIVATE
     System/physContactListener.h
     System/physContactMgr.cpp
     System/physContactMgr.h
+    System/physContactDisableCallback.cpp
+    System/physContactDisableCallback.h
     System/physContactPointInfo.cpp
     System/physContactPointInfo.h
     System/physHavokMemoryAllocator.cpp

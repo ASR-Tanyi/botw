@@ -10,6 +10,7 @@
 #include <thread/seadCriticalSection.h>
 #include <xlink2/xlink2HandleSLink.h>
 #include "Game/Actor/actActorAtk.h"
+#include "Game/Actor/actMagneComponent.h"
 #include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/Profiles/actWeaponBase.h"
 #include "KingSystem/ActorSystem/actActor.h"
@@ -37,37 +38,6 @@ class GParamListObjectWeaponCommon;
 namespace ksys::act {
 class ActorWeapons;
 }
-
-namespace uking {
-
-// TODO: incomplete
-class MagneComponent {
-public:
-    virtual void m0();
-    virtual void m1();
-    virtual bool m2();
-    virtual void m3();
-    virtual void m4();
-    virtual void onActorInitMaybe(ksys::act::Actor* actor);
-    virtual void m6();
-    virtual void postCalcMaybe();
-    virtual void m8();
-    virtual void m9();
-    virtual void m10();
-    virtual void m11();
-    virtual void m12();
-    virtual void m13();
-    virtual void m14();
-    virtual void m15();
-    virtual void m16();
-    virtual void m17();
-    virtual void destroy();
-
-    // 0x00000071006e7be4
-    bool handleActorMessage(const ksys::Message& message);
-};
-
-}  // namespace uking
 
 namespace uking::ui {
 class PouchItem;
@@ -439,10 +409,10 @@ public:
     void getParentArmorAffectRotOffsetShield(sead::Vector3f* offset) override;
     void detachFromParent() override;
     void setWakeUpState() override;
-    void initMaybe() override;
+    void onEnterCalcInit() override;
     void updateMtxFromPhysics() override;
     bool handleActorMessage(const ksys::Message& message) override;
-    void updatePositionMaybe() override;
+    void postCalc() override;
     void getEquipRotOffset(sead::Vector3f* offset) override;
     void getEquipTransOffset(sead::Vector3f* offset) override;
     void getHoldRotOffset(sead::Vector3f* offset) override;
@@ -476,7 +446,7 @@ public:
     bool isParentNpc() override { return ksys::act::isNPCProfile(&mParentLink); }
     bool m183() override { return mWeaponFlags.isOn(8); }
     bool m184() override { return mAttackRequest.data.type == 1; }
-    bool m205() override { return mMagneComponent && mMagneComponent->m2(); }
+    bool m205() override { return mMagneComponent && mMagneComponent->isMagneGrabbed(); }
     bool isFireGuarding() override { return mIsFireGuarding; }
     ksys::phys::RigidBody* getThrowRigidBody() override { return mThrowRigidBody; }
     bool m225() override { return _fd8; }

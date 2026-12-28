@@ -47,16 +47,14 @@ public:
     s32 getField54() override { return mField_54; }
     bool checkDamageFlags(s32 flag) override { return false; }
     sead::BitFlag32 getFlags2() override { return mFlags2; }
-    virtual f32 getStasisBlowPowerRatio() { return 0.0f; }
-    virtual bool getStasisBlowVelocity(sead::Vector3f* velocity) { return false; }
-    virtual bool applyDamage(s32& life);
-    virtual bool handleMessage(const ksys::Message&) { return false; }
-    virtual void accumulateStasisBlowVelocity() {}
-    virtual s32 getNumCallbacks();
-    virtual bool initCallbacks(sead::Heap* heap);
-
-    // m20 (FIXME: incomplete)
-    virtual void resetDamage();
+    f32 getStasisBlowPowerRatio() override { return 0.0f; }
+    bool getStasisBlowVelocity(sead::Vector3f* velocity) override { return false; }
+    bool applyDamage(s32& life) override;
+    bool handleMessage(const ksys::Message&) override { return false; }
+    void accumulateStasisBlowVelocity() override {}
+    s32 getNumCallbacks() override;
+    bool initCallbacks(sead::Heap* heap) override;
+    void resetDamage() override;
 
     virtual void preDelete2() {}
     virtual void calcDamage() {}
@@ -73,7 +71,7 @@ public:
     virtual bool getDamageDirection(sead::Vector3f* dir);
 
     virtual bool getHitDirection(sead::Vector3f* dir) { return false; }
-    virtual s32 getDamageImpulse() { return 0; }
+    virtual s32 getDamageImpulse(sead::Vector3f* impulse) { return 0; }
     virtual const ksys::phys::MaterialMask* getAttackOtherMaterialMask() { return nullptr; }
     virtual s64 tgSensorMaterialOnHitMaybe() { return 0; }
     virtual bool getAttackSourceMtx(sead::Matrix34f* mtx) { return false; }
@@ -88,8 +86,8 @@ public:
 
     virtual bool isSlowTime();
 
-    virtual s32 getAttackDirType() { return 0; }
-    virtual s32 getAttackInfoFlagFC() { return 0; }
+    virtual s32 getAttackDirType(s32* type) { return 0; }
+    virtual bool getAttackInfoFlagFC() { return false; }
     virtual s32 isDamageItemFlagCheckDisabled() { return 0; }
     virtual void applyAttackInfoStateChangeDamage() {}
     virtual bool canTakeDamage();
@@ -101,9 +99,15 @@ public:
     virtual s32 getDamageFromTypeIndex(s32 damageTypeMaybe);
 
     void setOwnedByPlayer(bool owned) { mIsOwnedByPlayer = owned; }
-    void clearCallbacks();
     void resetDamageInfo();
     s64 calcMaybe();
+    // 0x00000071006e11f4
+    bool checkDamageFlag16AtLevel(s32 level);
+    // 0x00000071006e1050
+    bool checkDamageFlag4AtLevel(s32 level);
+    // 0x00000071006ee2b0
+    bool sub_71006EE2B0() const;
+    s32 getField40() const { return mField_40; }
 
     inline void tryBuffDamage(s32& damage);
     inline void tryApplyDamageRecovery(s32& damage);

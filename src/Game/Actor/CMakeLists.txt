@@ -72,6 +72,7 @@ target_sources(uking PRIVATE
   actGuardian.h
   actHorseMgr.h
   actListenerNode.h
+  actMagneComponent.h
   actMessage3DText.h
   actMessagePayload.h
   actMessageReceiver.cpp
@@ -94,6 +95,7 @@ target_sources(uking PRIVATE
   actPlayerCreateTrace.h
   actPlayerCreateUtils.cpp
   actPlayerCreateUtils.h
+  actRagdollHelper.h
   actRefPosVibrateCheck.cpp
   actRefPosVibrateCheck.h
   actRefVelRotVibrateCheck.cpp
@@ -106,6 +108,7 @@ target_sources(uking PRIVATE
   actSensorUserTag.h
   actSensorUtil.cpp
   actSensorUtil.h
+  actSpeedTerrorEmitter.h
   actSwarm.h
   actSwarmDeadActor.h
   actTimer.cpp

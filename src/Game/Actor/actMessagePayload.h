@@ -97,6 +97,12 @@ struct MessageBlowOffSpinData {
     bool _10 = false;
 };
 
+struct MessageOnBoardDataMaybe {
+    MessageOnBoardDataMaybe() {}
+
+    bool is_on_board;
+};
+
 struct MessageNestSwarmData {
     ksys::act::BaseProcLink _0;
     ksys::act::BaseProcLink sender;

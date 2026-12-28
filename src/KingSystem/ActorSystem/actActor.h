@@ -15,6 +15,7 @@
 #include "KingSystem/ActorSystem/actPhysicsConstraints.h"
 #include "KingSystem/ActorSystem/actPhysicsUserTag.h"
 #include "KingSystem/Map/mapMubinIter.h"
+#include "KingSystem/Physics/physDefines.h"
 #include "KingSystem/System/VFR.h"
 #include "KingSystem/Utils/AtomicLongBitFlag.h"
 #include "KingSystem/Utils/Thread/ActorMessageTransceiver.h"
@@ -56,6 +57,7 @@ class InstanceSet;
 class NavMeshCharacter;
 class Reaction;
 class RigidBody;
+class RagdollInstance;
 class RigidBodySet;
 class CharacterController;
 }  // namespace phys
@@ -127,6 +129,7 @@ public:
     };
 
     enum class ActorFlag {
+        _13 = 0x13,
         _18 = 0x18,
         _1c = 0x1c,
         _25 = 0x25,
@@ -141,6 +144,7 @@ public:
     enum class ActorFlag2 : u32 {
         InstEvent = 0x8,
         _20 = 0x20,
+        _40 = 0x40,
         NoDistanceCheck = 0x80,
         _200 = 0x200,
         _2000 = 0x2000,
@@ -241,6 +245,12 @@ public:
     void setDeleteDistance(f32 distance) { mDeleteDistanceSq = sead::Mathf::square(distance); }
 
     phys::CharacterController* getCharacterController();
+    // 0x00000071011db2d0
+    phys::RagdollInstance* getRagdollInstance();
+    // 0x0000007100ee686c
+    bool actorAIGetBool(const sead::SafeString& key, bool default_) const;
+    // 0x0000007100ee6818
+    bool getBoolParam(const sead::SafeString& key, bool default_) const;
     phys::RigidBody* getPhysicsMainBody() const;
     const phys::RigidBody* findPhysicsBody(const char* group_name,
                                            const char* body_name) const;
@@ -273,7 +283,8 @@ public:
     virtual void m33();
     virtual void m34();
     virtual void m35();
-    virtual void m36();
+    virtual void applyImpulse(const sead::Vector3f& impulse, const sead::Vector3f& pos, bool a3,
+                              bool a4, bool a5);
     virtual f32 getGuardableAngle();
     virtual void m38();
     virtual void m39();
@@ -300,15 +311,15 @@ public:
     virtual void m60();
     virtual void m61(f32 opacity);
     virtual bool shouldUnload(void* x);
-    virtual void m63();
-    virtual void initMaybe();
+    virtual void enterCalcSetup();
+    virtual void onEnterCalcInit();
     virtual void updateLodStuff();
     virtual void m66();
     virtual void m67();
     virtual void m68();
     virtual void preCalc();
     virtual void m70();
-    virtual void updatePositionMaybe();
+    virtual void postCalc();
     virtual void m72();
     virtual void postSensorCalc();
     virtual void m74();
@@ -444,6 +455,13 @@ public:
     bool sub_71011CBC28() const;
     // 0x00000071011d8a34
     Chemical* x_4(s32 idx) const;
+    // 0x00000071011d8718
+    void sub_71011D8718(const sead::Vector3f& impulse, const sead::Vector3f& pos, bool a3, bool a4,
+                        bool a5, s32 a6, bool a7, bool a8);
+    // 0x0000007100ee1d18
+    bool sub_7100EE1D18();
+    // 0x0000007100ee9b68
+    void sub_7100EE9B68(VFR::ScopedDeltaSetter* setter);
     // 0x00000071011db070
     void x_7();
     // 0x00000071011d722c
@@ -475,6 +493,8 @@ public:
     const sead::TypedBitFlag<ActorFlag2>& getActorFlags2Prev() const { return mActorFlags2Prev; }
 
     void* get1a0() const { return _1a0; }
+    phys::Material getWaterMaterialMaybe() const { return _6fc; }
+    s32 getWaterSubMaterialMaybe() const { return _700; }
     sead::BitFlag16& getDrawDistanceFlags() { return mDrawDistanceFlags; }
 
     void onAiEnter(const char* name, const char* context);
@@ -487,8 +507,10 @@ protected:
     void onDeleteRequested_(DeleteReason reason) override;
     void onSleepRequested_(SleepWakeReason reason) override;
     void onWakeUpRequested_(SleepWakeReason reason) override;
+    bool startPreparingForPreDelete_() override;
     void onEnterDelete_() override;
     bool canWakeUp_() override;
+    IsSpecialJobTypeResult isSpecialJobType_(JobType type) override;
 
     friend class ActorCreator;
 

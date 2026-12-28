@@ -9,6 +9,10 @@ namespace ksys {
 class Message;
 }
 
+namespace ksys::act {
+class Actor;
+}
+
 namespace uking::act {
 
 /// Keeps track of status effects such as being frozen or on fire.
@@ -30,11 +34,16 @@ public:
     virtual void startStatus();
     virtual void endStatus(s32 type);
 
+    // 0x00000071006dfa04
+    void setInvincible(bool invincible);
+    void setFlag2(bool on) { _a = on ? _a.getDirect() | 2 : _a.getDirect() & ~2; }
     bool hasStatus(u16 type) const { return mActiveStatuses.isOnBit(type); }
     bool hasAnyStatus(u32 mask) const { return mActiveStatuses.isOn(mask); }
 
 protected:
     /* 0x08 */ sead::BitFlag16 mActiveStatuses;
+    /* 0x0a */ sead::BitFlag8 _a;
+    /* 0x10 */ ksys::act::Actor* mActor;
 };
 
 // TODO: incomplete

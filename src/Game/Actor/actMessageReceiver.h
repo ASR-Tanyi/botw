@@ -68,6 +68,38 @@ public:
     void resetPayload() override {}
 };
 
+class MessageReceiverSetParentActor : public MessageReceiver {
+public:
+    ~MessageReceiverSetParentActor() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePayload<ksys::act::BaseProcLink> mPayload;
+};
+
+class MessageReceiverUnsetParentActor : public MessageReceiver {
+public:
+    ~MessageReceiverUnsetParentActor() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+};
+
+class MessageReceiverSetActorFlag13Maybe : public MessageReceiver {
+public:
+    ~MessageReceiverSetActorFlag13Maybe() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+};
+
+class MessageReceiverOnBoardMaybe : public MessageReceiver {
+public:
+    ~MessageReceiverOnBoardMaybe() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePayload<MessageOnBoardDataMaybe> mPayload;
+};
+
 class MessageReceiverGrab : public AttentionBinder {
 public:
     MessageReceiverGrab() : AttentionBinder(0x1800004) {}

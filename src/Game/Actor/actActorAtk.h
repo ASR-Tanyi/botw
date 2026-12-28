@@ -66,6 +66,11 @@ public:
 
     void setAtIgnoreObstacle(bool ignore) { setFlag(1, ignore); }
     void setTgIgnoreObstacle(bool ignore) { setFlag(2, ignore); }
+    bool isAtIgnoreObstacle() const { return mFlags.isOn(1); }
+    bool isTgIgnoreObstacle() const { return mFlags.isOn(2); }
+
+    // 0x000000710079e088
+    static ActorAtk* makeForActor(ksys::act::Actor* actor, sead::Heap* heap);
 
 private:
     void setFlag(u8 flag, bool on) {
