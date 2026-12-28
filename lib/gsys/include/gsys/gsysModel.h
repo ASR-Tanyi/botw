@@ -13,6 +13,7 @@
 namespace gsys {
 
 class IModelAccesssHandle;
+struct BoneAccessKey;
 class ModelBone;
 class ModelUnit;
 

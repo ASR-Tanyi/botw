@@ -42,6 +42,7 @@ public:
     enum class BoolType;
 
     enum class Flag {
+        MaterialChangedMaybe = 1,
         DebugWorldCallback = 4,
         DebugDrawCallback = 8,
     };
@@ -56,6 +57,13 @@ public:
 
     enum class ORFlag {
         Force = 1,
+    };
+
+    struct MaterialInfo {
+        sead::BitFlag32 _0;
+        u16 _4;
+        sead::BitFlag16 _6;
+        u32 _8;
     };
 
     ModelUnit();
@@ -186,6 +194,20 @@ public:
     virtual void forceCalcDrawSetup();
     virtual void setUpMaterialImpl(int, sead::Heap* heap);
 
+    void setXluAlpha(float alpha, int material_idx, int view_idx);
+    void enableRenderOption(ModelEnum::RenderOption option, bool enable);
+    void enableRenderViewOption(ModelEnum::RenderViewOption option, bool enable, int view_idx);
+
+    void changeMaterialFlag400000(int material_idx, bool on) {
+        mMaterialInfo[material_idx]._0.change(0x400000, on);
+        mFlags.set(Flag::MaterialChangedMaybe);
+        mMaterialInfo[material_idx]._6.set(2);
+    }
+
+    void setUnkIndex(s8 index) { mUnkIndex = index; }
+    void resetAttribute(Attribute attribute) { mAttributeFlags.reset(attribute); }
+    void* getUserData() const { return mUserData; }
+
 protected:
     sead::TypedBitFlag<Flag, u8> mFlags;
     s8 mUnkIndex;
@@ -206,11 +228,12 @@ protected:
     sead::Vector3f* _50;
     void* _58;
     void* _60;
-    void* mMaterialInfo;
+    MaterialInfo* mMaterialInfo;
     void* _70;
     void* _78;
     void* _80;
-    void* _88;
+    /// Not used by gsys.
+    void* mUserData;
     void* _90;
     ModelUnitCallbackStorage mCallback;
     sead::SafeString mName;
