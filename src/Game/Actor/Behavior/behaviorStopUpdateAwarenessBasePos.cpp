@@ -15,14 +15,14 @@ bool StopUpdateAwarenessBasePos::init_(sead::Heap* heap) {
 
 void StopUpdateAwarenessBasePos::enter() {
     if (auto* awareness = mActor->getAwareness())
-        awareness->setFlag(ksys::act::AwarenessInstance::Flag::_10);
+        awareness->setFlag(ksys::act::AwarenessInstance::Flag::FixedEyePos);
 }
 
 void StopUpdateAwarenessBasePos::calc() {}
 
 void StopUpdateAwarenessBasePos::leave() {
     if (auto* awareness = mActor->getAwareness())
-        awareness->resetFlag(ksys::act::AwarenessInstance::Flag::_10);
+        awareness->resetFlag(ksys::act::AwarenessInstance::Flag::FixedEyePos);
 }
 
 void StopUpdateAwarenessBasePos::loadParams() {}

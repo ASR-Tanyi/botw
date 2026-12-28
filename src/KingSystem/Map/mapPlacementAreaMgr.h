@@ -237,7 +237,7 @@ public:
     sead::SafeArray<FarModel, 128> mFarModels{};
     s32 mFarModelsCount;
     f32 _2d5c4;     // distance?
-    u8 _2d5c8 = 0;  // enum potentially
+    sead::BitFlag8 _2d5c8;
 };
 KSYS_CHECK_SIZE_NX150(PlacementAreaMgr, 0x2D5D0);
 

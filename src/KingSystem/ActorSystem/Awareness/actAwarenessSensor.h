@@ -63,12 +63,16 @@ public:
 
     f32 getScale() const { return mScale; }
     void setScale(f32 scale) { mScale = scale; }
+    void setIgnoreWeather(bool ignore) { mIgnoreWeather = ignore; }
 
     bool isEnabled() const { return mEnabled; }
     void enable() { mEnabled = true; }
     void disable() { mEnabled = false; }
 
     const DetectedAwarenessSources& getSources() const { return mSources; }
+    DetectedAwarenessSource* getSource(s32 index) const {
+        return mSources.size() > index ? mSources.get(index) : nullptr;
+    }
 
     void clearSources() {
         mSources.clear();

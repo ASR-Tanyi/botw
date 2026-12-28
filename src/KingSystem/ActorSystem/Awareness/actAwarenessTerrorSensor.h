@@ -20,13 +20,13 @@ public:
                 const sead::Vector3f& source_pos, f32 level, bool a8) override;
     f32 getRange() const override { return mRange; }
 
-private:
     void set(f32 range, f32 angle) {
         mRange = range;
         mAngle = angle;
         mAngleCos = std::cos(angle);
     }
 
+private:
     /* 0x54 */ f32 mRange = 0.0f;
     /* 0x58 */ f32 mAngle = 0.0f;
     /* 0x5c */ f32 mAngleCos = 1.0f;

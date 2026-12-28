@@ -19,6 +19,9 @@ namespace ksys::act {
 
 SEAD_SINGLETON_DISPOSER_IMPL(Awareness)
 
+sead::BitFlag32 Awareness::sFlagsA0c{0x100010};
+const u32 Awareness::cNumInstancesA = 2;
+
 bool Awareness::Instances::registerInstance(AwarenessInstance* instance) {
     auto lock = sead::makeScopedLock(critical_section);
 

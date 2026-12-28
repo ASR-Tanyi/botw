@@ -83,6 +83,8 @@ public:
 
     BaseProcLink* getActorLink() { return &mActorLink; }
 
+    s32 getPriority() const { return _48; }
+    bool checkFlags44(u32 mask) const { return _44.isOn(mask); }
     void setRadius(f32 radius) { mRadius = radius; }
     void setDisabled(bool disabled) { mIsDisabled = disabled; }
 
@@ -92,8 +94,8 @@ public:
     sead::BitFlag16 mFlags;
     sead::BitFlag32 _3c;
     sead::BitFlag32 _40;
-    f32 _44 = 0;
-    f32 _48 = 0;
+    sead::BitFlag32 _44;
+    s32 _48 = 0;
     f32 mRadius = -1.0;
     bool mIsDisabled = false;
     bool _51 = false;

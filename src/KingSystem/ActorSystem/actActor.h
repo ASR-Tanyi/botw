@@ -232,6 +232,7 @@ public:
     PhysicsUserTag& getPhysicsUserTag() { return mPhysicsUserTag; }
     AwarenessInstance* getAwareness() const { return mAwareness; }
     Unk3* get598() const { return _598; }
+    f32 get4f8() const { return _4f8; }
     AwarenessSourceHolder* getAwarenessSourceHolder() const { return mAwarenessSourceHolder; }
 
     ActorMessageTransceiver& getMsgTransceiver() { return mMsgTransceiver; }

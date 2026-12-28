@@ -19,6 +19,8 @@ public:
                 const sead::Vector3f& source_pos, f32 level, bool a8) override;
     f32 getRange() const override { return mRange; }
 
+    void set(f32 range) { mRange = range; }
+
 private:
     /* 0x54 */ f32 mRange = 0.0f;
 };

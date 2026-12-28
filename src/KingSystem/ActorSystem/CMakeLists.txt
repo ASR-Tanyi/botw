@@ -153,6 +153,8 @@ target_sources(uking PRIVATE
     actInfoData.h
     actInstParamPack.cpp
     actInstParamPack.h
+    actLODMgr.cpp
+    actLODMgr.h
     actLifeRecoveryInfo.h
     actLodState.cpp
     actLodState.h

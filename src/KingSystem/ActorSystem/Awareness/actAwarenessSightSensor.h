@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cmath>
+#include <limits>
 #include "KingSystem/ActorSystem/Awareness/actAwarenessJob.h"
 #include "KingSystem/ActorSystem/Awareness/actAwarenessSensor.h"
 #include "KingSystem/System/StatisticsMgr.h"
@@ -34,6 +35,21 @@ public:
 
     void setActor(BaseProc* actor) { mActor = actor; }
 
+    void set(f32 range, f32 angle, f32 far_top, f32 far_bottom, f32 near_top, f32 near_bottom,
+             f32 sub_range, f32 sub_angle, f32 sub_far_top, f32 sub_far_bottom, f32 sub_near_top,
+             f32 sub_near_bottom, f32 a13, f32 ray_length, bool use_far_angle,
+             f32 far_angle_distance, f32 far_angle) {
+        mMainView.set(range, angle, far_top, far_bottom, near_top, near_bottom);
+        mSubView.set(sub_range, sub_angle, sub_far_top, sub_far_bottom, sub_near_top,
+                     sub_near_bottom);
+        _c4 = a13;
+        mRayLength = ray_length;
+        mUseFarAngle = use_far_angle;
+        mFarAngleDistance = far_angle_distance;
+        mFarAngle = far_angle;
+        mFarAngleCos = std::cos(far_angle);
+    }
+
 private:
     /// The view is a sector of a circle. The top and the bottom depend on the distance.
     struct View {
@@ -57,21 +73,6 @@ private:
         f32 angle_cos = 1.0f;
     };
 
-    void set(f32 range, f32 angle, f32 far_top, f32 far_bottom, f32 near_top, f32 near_bottom,
-             f32 sub_range, f32 sub_angle, f32 sub_far_top, f32 sub_far_bottom, f32 sub_near_top,
-             f32 sub_near_bottom, f32 a13, f32 ray_length, bool use_far_angle,
-             f32 far_angle_distance, f32 far_angle) {
-        mMainView.set(range, angle, far_top, far_bottom, near_top, near_bottom);
-        mSubView.set(sub_range, sub_angle, sub_far_top, sub_far_bottom, sub_near_top,
-                     sub_near_bottom);
-        _c4 = a13;
-        mRayLength = ray_length;
-        mUseFarAngle = use_far_angle;
-        mFarAngleDistance = far_angle_distance;
-        mFarAngle = far_angle;
-        mFarAngleCos = std::cos(far_angle);
-    }
-
     AwarenessSightRayCastJob* findIdleJob();
 
     bool isHiddenByGrass(const sead::Vector3f& pos, const sead::Vector3f& up,
@@ -93,8 +94,9 @@ private:
     /* 0x68 */ sead::BitFlag8 mFlags;
     /* 0x70 */ BaseProc* mActor = nullptr;
     /* 0x78 */ const StatisticsMgr::Stats* mForestStats = nullptr;
-    /* 0x80 */ sead::Vector3f mPlayerPos{sead::Mathf::nan(), sead::Mathf::nan(),
-                                         sead::Mathf::nan()};
+    /* 0x80 */ sead::Vector3f mPlayerPos{std::numeric_limits<f32>::quiet_NaN(),
+                                         std::numeric_limits<f32>::quiet_NaN(),
+                                         std::numeric_limits<f32>::quiet_NaN()};
     /* 0x8c */ View mMainView;
     /* 0xa8 */ View mSubView;
     /* 0xc4 */ f32 _c4 = 0.0f;

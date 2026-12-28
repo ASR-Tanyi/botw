@@ -4,6 +4,7 @@
 #include <container/seadOrderedSet.h>
 #include <container/seadSafeArray.h>
 #include <heap/seadDisposer.h>
+#include <math/seadMathCalcCommon.h>
 #include <prim/seadEnum.h>
 #include <prim/seadTypedBitFlag.h>
 #include <thread/seadAtomic.h>
@@ -56,6 +57,10 @@ public:
     void setFlag0() { setFlag(Flag::_0); }
 
     SEAD_ENUM(WeatherIdx, Bluesky, Cloudy, Rain, HeavyRain, Snow, HeavySnow, ThunderStorm, ThunderRain, BlueskyRain)
+
+    /// See AwarenessInstance::calc2.
+    static sead::BitFlag32 sFlagsA0c;
+    static const u32 cNumInstancesA;
 
     static f32 getWeatherScale(s32 type, WeatherIdx weather);
     static f32 getLevelScale(s32 type);
@@ -158,6 +163,9 @@ private:
         bool add(phys::RigidBody* body);
         void calc();
 
+        s32 size() const { return sead::Mathi::min(buffer.size(), count); }
+        Link* get(s32 idx) { return idx < size() ? &buffer[idx] : nullptr; }
+
         sead::Buffer<Link> buffer;
         sead::Atomic<int> count;
     };
@@ -171,6 +179,9 @@ private:
         bool remove(phys::RigidBody* body);
         void calc();
 
+        s32 size() const { return sead::Mathi::min(buffer.size(), count); }
+        Link2* get(s32 idx) { return idx < size() ? &buffer[idx] : nullptr; }
+
         sead::Buffer<Link2> buffer;
         sead::Atomic<int> count;
     };
@@ -180,6 +191,8 @@ private:
 
     bool checkFlag(Flag flag) const { return (1u << flag) & mFlags.getDirect(); }
     const SensorFilterBuffer::Params* getSensorFilterBuffer(const char* name) const;
+
+    bool isStopped() const { return checkFlag(Flag::EventActive) || checkFlag(Flag::Paused); }
 
     void setFlag(Flag flag) { mFlags.setBit(flag); }
     void resetFlag(Flag flag) { mFlags.resetBit(flag); }

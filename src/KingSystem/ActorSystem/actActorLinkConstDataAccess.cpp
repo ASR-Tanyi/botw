@@ -1,6 +1,7 @@
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include <prim/seadRuntimeTypeInfo.h>
 #include "Game/Actor/actRideInfo.h"
+#include "KingSystem/ActorSystem/Awareness/actAwarenessSource.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
@@ -221,9 +222,23 @@ bool ActorLinkConstDataAccess::isStateCalc() const {
     return actor && actor->isCalc();
 }
 
+bool ActorLinkConstDataAccess::isNoDrawMaybe() const {
+    auto* actor = getActor();
+    return actor && actor->get4f8() > 0.0f;
+}
+
 bool ActorLinkConstDataAccess::isDeletedOrDeleting() const {
     auto* actor = getActor();
     return actor && actor->isDeletedOrDeleting();
+}
+
+AwarenessSourceBase* ActorLinkConstDataAccess::getAwarenessSource() const {
+    auto* actor = getActor();
+    if (!actor || !actor->getAwarenessSourceHolder() ||
+        !actor->getAwarenessSourceHolder()->getSource()) {
+        return nullptr;
+    }
+    return actor->getAwarenessSourceHolder()->getSource();
 }
 
 res::GParamList* ActorLinkConstDataAccess::getGParamList() const {

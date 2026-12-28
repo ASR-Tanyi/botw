@@ -19,7 +19,6 @@ public:
                 const sead::Vector3f& source_pos, f32 level, bool a8) override;
     f32 getRange() const override { return mRange; }
 
-private:
     void set(f32 range, f32 behind_angle_min, f32 behind_angle_max, f32 behind_ratio,
              f32 warn_ratio, f32 notice_ratio) {
         mRange = range;
@@ -30,6 +29,7 @@ private:
         mNoticeRatio = notice_ratio;
     }
 
+private:
     /* 0x54 */ f32 mRange = 0.0f;
     /* 0x58 */ f32 mBehindAngleMin = 0.0f;
     /* 0x5c */ f32 mBehindAngleMax = 0.0f;

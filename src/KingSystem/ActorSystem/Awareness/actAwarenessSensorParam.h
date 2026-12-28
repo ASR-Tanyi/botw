@@ -51,7 +51,7 @@ public:
     f32 sub_near_top = 0.0f;
     f32 sub_near_bottom = 0.0f;
     f32 _38 = 0.0f;
-    f32 _3c = 0.0f;
+    f32 _3c = -1.0f;
     bool use_far_angle = false;
     f32 far_angle_distance = 0.0f;
     f32 far_angle = 0.0f;

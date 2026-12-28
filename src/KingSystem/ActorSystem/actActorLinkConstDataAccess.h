@@ -34,6 +34,8 @@ namespace ksys::act {
 class Actor;
 
 /// Provides read-only access to actor data for safe, multi-threaded access.
+class AwarenessSourceBase;
+
 class ActorLinkConstDataAccess : public BaseProcAccessor {
 public:
     ActorLinkConstDataAccess() = default;
@@ -183,6 +185,12 @@ public:
     f32 getHorseMoveRadius() const;
     f32 getHorseAvoidOffset() const;
     bool horseTargetedIsCircularMoveAlways() const;
+
+    /// Checks Actor::_4f8.
+    // 0x0000007100d0f048
+    bool isNoDrawMaybe() const;
+    // 0x0000007100d0fdf8
+    AwarenessSourceBase* getAwarenessSource() const;
 
     Actor* getActor() const;
 
