@@ -162,7 +162,7 @@ bool WeaponBase::requestDropAtPos(const sead::Vector3f& pos, const sead::Vector3
     return true;
 }
 
-bool WeaponBase::requestPorchDrop(const sead::Vector3f& pos) {
+bool WeaponBase::requestPorchDrop(const sead::Vector3f& pos, void* a2) {
     const auto lock = sead::makeScopedLock(mRequest.cs);
     mRequest.data.parent_link.reset();
     mRequest.data.slot = -1;
@@ -402,6 +402,17 @@ f32 WeaponBase::getNpcEquipmentScale(Actor* actor, s32 idx) {
     default:
         return 1.0f;
     }
+}
+
+void WeaponBase::setWakeUpState(const ActorLinkConstDataAccess& accessor) {
+    if (auto* weapon = sead::DynamicCast<WeaponBase>(accessor.getActor()))
+        weapon->setWakeUpState();
+}
+
+void WeaponBase::onHolderDeleteRequested(const ActorLinkConstDataAccess& accessor,
+                                         BaseProc* holder) {
+    if (auto* weapon = sead::DynamicCast<WeaponBase>(accessor.getActor()))
+        weapon->onHolderDeleteRequested(holder);
 }
 
 }  // namespace ksys::act

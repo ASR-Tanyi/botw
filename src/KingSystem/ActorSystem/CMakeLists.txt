@@ -66,6 +66,7 @@ target_sources(uking PRIVATE
     actActorSignal.cpp
     actActorUtil.cpp
     actActorUtil.h
+    actActorWeapons.cpp
     actActorWeapons.h
     actRayCastUtil.cpp
     actRayCastUtil.h

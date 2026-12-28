@@ -446,6 +446,8 @@ public:
     Chemical* x_4(s32 idx) const;
     // 0x00000071011db070
     void x_7();
+    // 0x00000071011d722c
+    void x_17(void* arg);
     // 0x0000007100ee6974
     void x_57(Actor* actor);
     void xlinkEventOn(u32 property_idx, s32 value, bool force);

@@ -66,9 +66,9 @@ void CombatActor::onDeleteRequested_(DeleteReason reason) {
     const bool x = sub_71011CBC28();
     auto* weapons = getWeapons();
     if (x)
-        weapons->deleteWeapons(this);
+        weapons->onHolderDeleteRequested(this);
     else
-        weapons->deleteWeapons(false);
+        weapons->deleteWeapons(DeleteReason::_0);
 }
 
 bool CombatActor::createInitialWeapons() {
@@ -383,7 +383,7 @@ void CombatActor::updateWeaponsDamage() {
     }
     updateWeaponDamageCopyInfo();
     if (auto* weapons = getWeapons())
-        weapons->m3();
+        weapons->updateWeaponLife();
 }
 
 bool CombatActor::isAlreadyHitOrLinkedActorBody(ksys::phys::RigidBody* body) {

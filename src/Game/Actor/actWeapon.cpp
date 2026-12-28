@@ -1982,10 +1982,10 @@ bool Weapon::requestDropAtPos(const sead::Vector3f& pos, const sead::Vector3f& v
     return WeaponBase::requestDropAtPos(pos, velocity, a3, a4, option, a6);
 }
 
-bool Weapon::requestPorchDrop(const sead::Vector3f& pos) {
+bool Weapon::requestPorchDrop(const sead::Vector3f& pos, void* a2) {
     if (_598)
         _598->_26.set(1);
-    return WeaponBase::requestPorchDrop(pos);
+    return WeaponBase::requestPorchDrop(pos, a2);
 }
 
 bool Weapon::requestThrowWithRawVelocity(const sead::Vector3f& velocity) {

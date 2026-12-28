@@ -27,40 +27,35 @@ public:
     ~ActorWeapons();
 
     // FIXME: figure out names and the remaining parameters
-    virtual bool createAndEquipWeaponMaybe(s32 idx, const char* name, s32 x, bool a4, bool a5);
+    /// Creates a weapon and puts it into the specified slot.
+    virtual bool createAndEquipWeaponMaybe(s32 idx, const char* name, void* a3, bool a4, bool a5);
     virtual bool equipWeapon(s32 idx, WeaponBase* weapon, bool a3, bool a4);
-    virtual bool m2(s32 idx, WeaponBase* weapon);
-    virtual void m3();
+    /// Moves a weapon that is already equipped to another slot.
+    virtual bool changeWeaponSlotMaybe(s32 idx, WeaponBase* weapon);
+    virtual void updateWeaponLife();
 
     /// Returns null if the weapon is not in the calc state.
     WeaponBase* getEquippedWeapon(s32 idx);
+    bool resetWeaponLink(s32 idx);
     bool dropWeapon(s32 idx, const sead::Vector3f& velocity, bool a3, bool a4,
                     WeaponDropOption* option, bool a6);
-
-    // 0x0000007100efc3d4
     bool dropAllWeapons(const sead::Vector3f& velocity, bool a2, bool a3, WeaponDropOption* option,
                         bool a5);
-    // 0x0000007100efc4e0
-    bool dropAllWeaponsAtPos(const sead::Vector3f& velocity, const sead::Vector3f& a2, bool a3,
+    bool dropAllWeaponsAtPos(const sead::Vector3f& pos, const sead::Vector3f& velocity, bool a3,
                              bool a4, WeaponDropOption* option, bool a6);
-    // 0x0000007100efc5f4
     bool requestPorchDrop(s32 idx, const sead::Vector3f& pos, void* a3);
-    // 0x0000007100efbfb8
-    void resetWeaponLink(s32 idx);
-    // 0x0000007100efc6ec
-    void releaseWeapon(s32 idx);
-    // 0x0000007100efcc20
-    void deleteWeapons(bool x);
-    // 0x0000007100efcd98
-    void deleteWeapons(Actor* actor);
-    // 0x0000007100efcf10
+    bool releaseWeapon(s32 idx);
+    /// Resets the link to the specified weapon.
+    void resetWeaponLink(BaseProc* weapon);
+    void sleepWeapons(BaseProc::SleepWakeReason reason);
+    void wakeUpWeapons(BaseProc::SleepWakeReason reason);
+    void deleteWeapons(BaseProc::DeleteReason reason);
+    void onHolderDeleteRequested(Actor* holder);
     void setIgnoreChemicalElements(bool ignore);
-    // 0x0000007100efd1f8
     bool isStruckByLightning();
-    // 0x0000007100efd458
+    void setWakeUpState();
     void forwardEventJoinRequest(void* arg);
-    /// @return the number of actors that were moved to the start of the array.
-    // 0x0000007100efd524
+    /// @return the lowest index of a weapon in the array, or the size of the array.
     s32 fixupLinkedActorArray(sead::PtrArray<Actor>* actors);
 
     /// @return whether there is a weapon in the specified slot.
@@ -76,6 +71,9 @@ public:
     Slot& getSlot(s32 idx) { return mSlots[idx]; }
 
 private:
+    WeaponBase* getWeaponInSlot(s32 idx);
+    s32 findSlot(BaseProc* weapon) const;
+
     sead::SafeArray<Slot, 6> mSlots;
     Actor* mActor;
 };

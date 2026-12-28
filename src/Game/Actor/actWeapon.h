@@ -399,7 +399,7 @@ public:
                      ksys::act::WeaponDropOption* option, bool a5) override;
     bool requestDropAtPos(const sead::Vector3f& pos, const sead::Vector3f& velocity, bool a3,
                           bool a4, ksys::act::WeaponDropOption* option, bool a6) override;
-    bool requestPorchDrop(const sead::Vector3f& pos) override;
+    bool requestPorchDrop(const sead::Vector3f& pos, void* a2) override;
     bool requestThrowWithRawVelocity(const sead::Vector3f& velocity) override;
     bool isHeldMaybe() override;
     void notifyPlayerWeaponBroken() override;

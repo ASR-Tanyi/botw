@@ -13,6 +13,7 @@
 namespace ksys::act {
 
 class OptionalWeapon;
+class ActorLinkConstDataAccess;
 struct WeaponDropOption;
 
 /// Base class for weapons, shields and bows.
@@ -56,6 +57,9 @@ public:
     explicit WeaponBase(const CreateArg& arg);
     ~WeaponBase() override;
 
+    static void setWakeUpState(const ActorLinkConstDataAccess& accessor);
+    static void onHolderDeleteRequested(const ActorLinkConstDataAccess& accessor, BaseProc* holder);
+
     static void requestCreateWeaponActor(const char* actor, const sead::Matrix34f& matrix,
                                          f32 scale, sead::Heap* heap,
                                          ksys::act::BaseProcHandle* handle, s32 life,
@@ -64,6 +68,12 @@ public:
     bool areExtraActorsReady() const;
     void sub_7100EF91B0(bool a, bool b);
     bool hasCanPullGiantObjectTag() const;
+
+    bool hasNoRequest() const { return mRequest.data.type == RequestType::None; }
+    bool isHeldBy(BaseProc* holder) const {
+        return !mRequest.data._e1 && mParentLink.hasProcById(holder);
+    }
+    void setFlag8() { mFlags.set(8); }
 
     Actor* m31() override { return getParentActor(); }
     Actor* m48() override;
@@ -108,7 +118,7 @@ public:
                              WeaponDropOption* option, bool a5);
     virtual bool requestDropAtPos(const sead::Vector3f& pos, const sead::Vector3f& velocity,
                                   bool a3, bool a4, WeaponDropOption* option, bool a6);
-    virtual bool requestPorchDrop(const sead::Vector3f& pos);
+    virtual bool requestPorchDrop(const sead::Vector3f& pos, void* a2);
     virtual bool requestThrowWithRawVelocity(const sead::Vector3f& velocity);
     virtual void requestPickUpMaybe();
     virtual void requestChangeSlotMaybe(s32 slot, Actor* actor, const char* hold_node,

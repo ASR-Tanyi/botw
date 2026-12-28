@@ -30,6 +30,7 @@ class ActorLinkConstDataAccess;
 class AttClient;
 class BaseProcAccessor;
 class BaseProcLink;
+class WeaponBase;
 
 enum class ArrowType {
     /// Wooden arrows.
@@ -246,6 +247,17 @@ void sub_7100EFA364(const ActorLinkConstDataAccess& weapon, sead::Vector3f* offs
 // 0x0000007100efa48c
 void sub_7100EFA48C(const ActorLinkConstDataAccess& weapon, sead::Vector3f* offset);
 const sead::SafeString& getWeaponBoneNameMaybe(Actor* actor, s32 weapon_idx);
+// 0x0000007100edd26c
+const sead::SafeString& getWeaponEquipBoneNameMaybe(Actor* actor, s32 weapon_idx);
+// 0x0000007100ef28d4
+WeaponBase* createWeaponND(const char* name, const sead::Matrix34f& mtx, f32 scale, void* a4,
+                           bool a5, bool a6, s32 task_lane_id);
+// 0x0000007100d0feac
+bool isStruckByLightning(const ActorLinkConstDataAccess& accessor);
+// 0x0000007100d14250
+bool sub_7100D14250(const ActorLinkConstDataAccess& accessor);
+// 0x0000007100d150e8
+void sub_7100D150E8(ActorLinkConstDataAccess* accessor, Actor* actor);
 
 void addBodyGroupToWorld(Actor* actor, const sead::SafeString& group_name);
 void addMainBodyToWorld(Actor* actor);
