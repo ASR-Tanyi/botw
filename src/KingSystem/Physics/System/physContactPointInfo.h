@@ -12,13 +12,12 @@
 #include <prim/seadSafeString.h>
 #include <thread/seadAtomic.h>
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
+#include "KingSystem/Physics/System/physContactMgr.h"
 #include "KingSystem/Physics/physDefines.h"
 #include "KingSystem/Physics/physLayerMaskBuilder.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::phys {
-
-struct ContactPoint;
 
 class ContactPointInfoBase : public sead::INamable {
 public:
@@ -118,8 +117,11 @@ public:
         Iterator(const Points& points, int count);
         Iterator(const Points& points, int count, IsEnd is_end);
 
+        /// Invalid contact points are skipped.
         Iterator& operator++() {
-            ++mIdx;
+            do {
+                ++mIdx;
+            } while (mIdx != mPointsNum && mPoints[mIdx]->flags.isOn(ContactPoint::Flag::Invalid));
             return *this;
         }
 

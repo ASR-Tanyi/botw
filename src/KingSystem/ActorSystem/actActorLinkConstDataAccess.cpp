@@ -491,6 +491,11 @@ const sead::Vector3f& ActorLinkConstDataAccess::getVelocity() const {
     return actor ? actor->getVelocity() : sead::Vector3f::zero;
 }
 
+const sead::Vector3f& ActorLinkConstDataAccess::getAngVelocity() const {
+    auto* actor = getActorFromProc(mProc);
+    return actor ? actor->getAngVelocity() : sead::Vector3f::zero;
+}
+
 f32 ActorLinkConstDataAccess::get490() const {
     auto* actor = getActor();
     return actor ? actor->get490() : 0;

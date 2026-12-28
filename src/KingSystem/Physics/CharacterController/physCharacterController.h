@@ -75,6 +75,16 @@ public:
     CharacterState getState() const;
     // 0x0000007100f5f270
     bool changeFormMaybe(s32 form);
+    // 0x0000007100f5f128
+    bool sub_7100F5F128() const;
+    // 0x0000007100f5f134
+    const sead::Vector3f& sub_7100F5F134() const;
+    // 0x0000007100f5f140
+    const sead::Vector3f& sub_7100F5F140() const;
+    // 0x0000007100f5f14c
+    bool sub_7100F5F14C() const;
+    // 0x0000007100f609c0
+    const sead::Vector3f& sub_7100F609C0() const;
     // 0x0000007100f5f6e0
     void getPosition(sead::Vector3f* pos) const;
     /// @return the direction opposite to gravity.

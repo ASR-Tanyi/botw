@@ -63,6 +63,7 @@ public:
     SystemGroupHandler* getGroupHandler(ContactLayerType type) const { return _188[int(type)]; }
     SystemGroupHandler* getOwnGroupHandler(ContactLayerType type) const { return _178[int(type)]; }
     CharacterController* getCharacterController() const { return mCharacterController; }
+    ClothSet* getClothSet() const { return mClothSet; }
 
     void setFlag2();
     void clothVisibleStuff();

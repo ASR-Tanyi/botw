@@ -13,7 +13,8 @@ namespace uking::act {
 /// A contact with the ground or with something steep.
 // TODO: incomplete
 struct GroundContact {
-    u8 _0[0x18];
+    sead::Vector3f pos;
+    u8 _c[0x18 - 0xc];
     ksys::act::BaseProcLink actor_link;
     u8 _28[0x58 - 0x28];
 };

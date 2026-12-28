@@ -131,6 +131,7 @@ public:
     const sead::Vector3f& get460() const;
     const sead::Vector3f& get478() const;
     const sead::Vector3f& getVelocity() const;
+    const sead::Vector3f& getAngVelocity() const;
 
     /// Returns null if the actor cannot be ridden.
     uking::act::Rideable* getRideable() const;

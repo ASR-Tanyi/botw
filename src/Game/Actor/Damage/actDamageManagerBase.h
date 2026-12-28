@@ -82,7 +82,7 @@ public:
     virtual ksys::act::BaseProcLink* getAttacker();
 
     // FIXME: incomplete. Same as getAttacker, but return different Actor ProcLink I assume.
-    virtual s64 m37();
+    virtual ksys::act::BaseProcLink* getDamageSourceProcLink();
 
     virtual s32 isDamageSourceObjectMaybe() { return 0; }
 

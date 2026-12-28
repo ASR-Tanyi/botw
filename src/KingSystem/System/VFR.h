@@ -72,6 +72,8 @@ public:
     f32 getDeltaFrame(u32 core) const { return *mDeltaFrames[core]; }
     f32 getDeltaFrame() const { return getDeltaFrame(sead::CoreInfo::getCurrentCoreId()); }
 
+    u32 getFrameRate() const { return mFrameRate; }
+
     f32 getDeltaTime(u32 core) const { return *mDeltaTimes[core]; }
     f32 getDeltaTime() const { return getDeltaTime(sead::CoreInfo::getCurrentCoreId()); }
 

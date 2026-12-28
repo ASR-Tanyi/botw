@@ -21,6 +21,10 @@ public:
     bool search(gsys::Model* model) override;
     gsys::BoneAccessKey* getKey() override;
 
+    gsys::BoneAccessKey getBoneKey() const { return mKey.getKey(); }
+    const sead::Matrix34f& getMtx() const { return mMtx; }
+    void setMtx(const sead::Matrix34f& mtx) { mMtx = mtx; }
+
 protected:
     sead::SafeString mName = sead::SafeString::cEmptyString;
     gsys::BoneAccessKeyEx mKey;
