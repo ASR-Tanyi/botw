@@ -88,12 +88,12 @@ bool LandHumEnemyFindPlayer::changeToAvoidDangerChild() {
         return false;
 
     mDangerLink.reset();
-    const auto& danger = findNearbyAwareTarget(
-        mActor, *mExplosivesAvoidDist_s, *mExplosivesAvoidSpeed_s, *mExplosivesAvoidAng_s, true);
-    if (!danger.hasProc())
+    auto* danger = findNearbyExplosives(mActor, true, *mExplosivesAvoidDist_s,
+                                        *mExplosivesAvoidSpeed_s, *mExplosivesAvoidAng_s);
+    if (!danger->hasProc())
         return false;
 
-    mDangerLink = danger;
+    mDangerLink = *danger;
     if (mDangerLink.hasProc()) {
         ksys::act::ai::InlineParamPack params;
         params.addActor(mDangerLink, "TargetActor", -1);
