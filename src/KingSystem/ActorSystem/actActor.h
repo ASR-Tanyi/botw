@@ -319,7 +319,7 @@ public:
     virtual void m67();
     virtual void m68();
     virtual void preCalc();
-    virtual void m70();
+    virtual const sead::Vector3f& m70();
     virtual void postCalc();
     virtual void m72();
     virtual void postSensorCalc();

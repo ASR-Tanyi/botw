@@ -50,7 +50,8 @@ target_sources(uking PRIVATE
     StagePreActorCache.h
     StarterPackMgr.cpp
     StarterPackMgr.h
-    StringBoard.h
+    StatisticsMgr.h
+  StringBoard.h
     SystemTimers.cpp
     SystemTimers.h
     Terminal.cpp

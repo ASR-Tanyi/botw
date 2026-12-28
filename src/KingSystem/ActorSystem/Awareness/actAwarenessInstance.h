@@ -11,7 +11,7 @@
 namespace ksys::act {
 
 class AwarenessFilter;
-class AwarenessSensorParamMaybe;
+class AwarenessSensorParam;
 enum class AwarenessSensorType : s32;
 
 // FIXME
@@ -36,7 +36,7 @@ public:
     bool isEnabled() const;
     bool enableSensor(AwarenessSensorType type);
     void disableSensor(AwarenessSensorType type);
-    bool setSensorParam(const AwarenessSensorParamMaybe& param, AwarenessSensorType type);
+    bool setSensorParam(const AwarenessSensorParam& param, AwarenessSensorType type);
 
     // Used for scaling the range of the sensors.
     void setAllSensorScales(f32 scale);

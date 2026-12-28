@@ -54,9 +54,9 @@ inline bool HiddenOctarockFindPlayer::isTargetLost() const {
 
     f32 range = 0;
     if (auto* awareness = mActor->getAwareness()) {
-        ksys::act::AwarenessWorryParamMaybe param;
+        ksys::act::AwarenessWorryParam param;
         auto* sensor = awareness->getSensor(ksys::act::AwarenessSensorType::Worry);
-        if (sensor && sensor->m4(&param))
+        if (sensor && sensor->getActualParam(&param))
             range = param.range;
     }
 

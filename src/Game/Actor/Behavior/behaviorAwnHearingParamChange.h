@@ -20,7 +20,7 @@ public:
 protected:
     const f32* mNoticeRatio_s{};
     const f32* mWarnRatio_s{};
-    ksys::act::AwarenessHearingParamMaybe mPrevParam;
+    ksys::act::AwarenessHearingParam mPrevParam;
 };
 KSYS_CHECK_SIZE_NX150(AwnHearingParamChange, 0x58);
 

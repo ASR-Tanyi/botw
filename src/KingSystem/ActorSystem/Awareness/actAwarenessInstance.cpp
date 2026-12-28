@@ -19,10 +19,10 @@ void AwarenessInstance::disable() {
     }
 }
 
-bool AwarenessInstance::setSensorParam(const AwarenessSensorParamMaybe& param,
+bool AwarenessInstance::setSensorParam(const AwarenessSensorParam& param,
                                        AwarenessSensorType type) {
     auto* sensor = mSensors[s32(type)];
-    if (!sensor || !sensor->setParamMaybe(param))
+    if (!sensor || !sensor->setParam(&param))
         return false;
     updateMaxRangeMaybe();
     return true;

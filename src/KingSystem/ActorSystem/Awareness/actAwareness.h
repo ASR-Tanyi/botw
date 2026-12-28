@@ -5,7 +5,6 @@
 #include <container/seadSafeArray.h>
 #include <heap/seadDisposer.h>
 #include <prim/seadEnum.h>
-#include <prim/seadRuntimeTypeInfo.h>
 #include <prim/seadTypedBitFlag.h>
 #include <thread/seadAtomic.h>
 #include <thread/seadCriticalSection.h>
@@ -18,30 +17,8 @@ class RigidBody;
 
 namespace ksys::act {
 
+class AwarenessDeferredJob;
 class AwarenessInstance;
-
-/// Something that is processed asynchronously by Awareness.
-// TODO: incomplete
-class AwarenessTask {
-    SEAD_RTTI_BASE(AwarenessTask)
-public:
-    enum class State : s32 {
-        Idle = 0,
-        Queued = 1,
-        Done = 2,
-    };
-
-    virtual ~AwarenessTask();
-    virtual void process() = 0;
-
-private:
-    friend class Awareness;
-
-    AwarenessTask* mNext = nullptr;
-    s32 mCost;
-    State mState = State::Idle;
-};
-KSYS_CHECK_SIZE_NX150(AwarenessTask, 0x18);
 
 class Awareness {
     SEAD_SINGLETON_DISPOSER(Awareness)
@@ -74,6 +51,8 @@ public:
         return mLinks2.add(body, sensor_mask, flags);
     }
     bool isFlag0Set() const { return mFlags.isOnBit(Flag(Flag::_0)); }
+    void addJob(AwarenessDeferredJob* job) { mUnk.add(job); }
+    void removeJob(AwarenessDeferredJob* job) { mUnk.remove(job); }
     void setFlag0() { setFlag(Flag::_0); }
 
     SEAD_ENUM(WeatherIdx, Bluesky, Cloudy, Rain, HeavyRain, Snow, HeavySnow, ThunderStorm, ThunderRain, BlueskyRain)
@@ -100,16 +79,12 @@ private:
         virtual ~Unk1() { finalize(); }
         void finalize();
         void calc();
-        void add(AwarenessTask* task);
-        void remove(AwarenessTask* task);
-        void popFront() {
-            auto* task = first;
-            first = task->mNext;
-            task->mNext = nullptr;
-        }
+        void add(AwarenessDeferredJob* job);
+        void remove(AwarenessDeferredJob* job);
+        void popFront();
 
-        AwarenessTask* first{};
-        AwarenessTask* last{};
+        AwarenessDeferredJob* first{};
+        AwarenessDeferredJob* last{};
     };
 
     struct TerrorFilter {
