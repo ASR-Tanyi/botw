@@ -69,13 +69,10 @@ protected:
     bool isInPoisonWater() const;
     bool isInColdWater() const;
     bool isInHotWater() const;
-    bool isInLava() const;
-    bool isInDeepLava() const;
     void startPoisonBog();
     void startColdWater();
     void startHotWater();
     void startCurse();
-    void applyLavaDeepDamage();
     s32 getWetDamage() const;
     /// @param element See Chemical::getC0.
     bool isElementActive(s32 element) const;

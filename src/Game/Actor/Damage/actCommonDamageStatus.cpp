@@ -272,22 +272,6 @@ inline bool CommonDamageStatus::isInHotWater() const {
     return param && mActor->getWaterDepthMaybe() > param->mHotWaterHealStartDepth.ref();
 }
 
-inline bool CommonDamageStatus::isInLava() const {
-    auto* actor = mActor;
-    return actor->get68f() && int(actor->getWaterMaterialMaybe()) == ksys::phys::Material::Lava;
-}
-
-inline bool CommonDamageStatus::isInDeepLava() const {
-    auto* actor = mActor;
-    if (!isInLava())
-        return false;
-    const auto* param = getDamageParam();
-    if (!param)
-        return false;
-    const f32 deep_depth = param->mLavaDeepDepth.ref();
-    return deep_depth >= 0.0f && actor->getWaterDepthMaybe() >= deep_depth;
-}
-
 static f32 calcWaterIntervalRate(ksys::act::Actor* actor, s32 interval_deep, s32 interval,
                                  const f32& start_depth, const f32& deep_depth) {
     if (interval_deep < 0)
@@ -484,16 +468,6 @@ void CommonDamageStatus::startWet() {
         requestDamage(damage);
     }
     mActiveStatuses.setBit(Wet);
-}
-
-inline void CommonDamageStatus::applyLavaDeepDamage() {
-    if (!mActor->getDamageMgr())
-        return;
-    StatusDamage damage;
-    damage.status = Lava;
-    damage.damage = getLavaDeepDamage();
-    damage.flags = StatusDamage::DeepLava;
-    requestDamage(damage);
 }
 
 void CommonDamageStatus::startLava() {

@@ -6,8 +6,6 @@ target_sources(uking PRIVATE
     actDamageCallbacks.h
     actDamageInfoMgr.cpp
     actDamageInfoMgr.h
-    actEnemyNoticeLimitMgr.cpp
-    actEnemyNoticeLimitMgr.h
     actDamageManagerBase.cpp
     actDamageManagerBase.h
     actDamageMgr.cpp
@@ -23,6 +21,20 @@ target_sources(uking PRIVATE
     actDamageMgrWeapon.h
     actDamageStatus.cpp
     actDamageStatus.h
+    actEnemyDamageStatus.cpp
+    actEnemyDamageStatus.h
+    actEnemyNoticeLimitMgr.cpp
+    actEnemyNoticeLimitMgr.h
+    actFireElectricDamageStatus.cpp
+    actFireElectricDamageStatus.h
+    actLastBossDamageStatus.cpp
+    actLastBossDamageStatus.h
+    actPlayerDamageStatus.cpp
+    actPlayerDamageStatus.h
+    actSiteBossDamageStatus.cpp
+    actSiteBossDamageStatus.h
     actStruct20.h
+    actSwarmDamageStatus.cpp
+    actSwarmDamageStatus.h
     actTgtHitFilter.h
 )

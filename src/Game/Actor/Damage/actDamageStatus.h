@@ -20,6 +20,7 @@ struct StatusDamage {
         Critical = 2,
         DeepLava = 4,
         Attack = 8,
+        Metamorphosis = 0x20,
     };
 
     /// See DamageStatus::StatusType.
@@ -36,9 +37,12 @@ class DamageStatus {
 public:
     // The names are based on the damage parameters that are used for the statuses.
     enum StatusType {
+        Hot = 0,
+        Cold = 1,
         Burn = 2,
         Ice = 3,
         Electric = 4,
+        Shock = 5,
         Wet = 6,
         PoisonBog = 7,
         ColdWater = 8,
@@ -78,6 +82,30 @@ public:
 
 protected:
     void updateDamageStatusChemicalElement();
+
+    bool isInLava() const {
+        auto* actor = mActor;
+        return actor->get68f() && int(actor->getWaterMaterialMaybe()) == ksys::phys::Material::Lava;
+    }
+    bool isInDeepLava() const {
+        auto* actor = mActor;
+        if (!isInLava())
+            return false;
+        const auto* param = getDamageParam();
+        if (!param)
+            return false;
+        const f32 deep_depth = param->mLavaDeepDepth.ref();
+        return deep_depth >= 0.0f && actor->getWaterDepthMaybe() >= deep_depth;
+    }
+    void applyLavaDeepDamage() {
+        if (!mActor->getDamageMgr())
+            return;
+        StatusDamage damage;
+        damage.status = Lava;
+        damage.damage = getLavaDeepDamage();
+        damage.flags = StatusDamage::DeepLava;
+        requestDamage(damage);
+    }
 
     // region Damage parameters
     bool isBurnable() const {
@@ -196,6 +224,58 @@ protected:
         const auto* param = getDamageParam();
         return param ? param->mCurseContinuousDamage.ref() : 0;
     }
+    bool canDieFromBurn() const {
+        const auto* param = getDamageParam();
+        return param && (param->mIsDeadBurnout.ref() || param->mIsMetamorBurnout.ref());
+    }
+    bool canDieFromIce() const {
+        const auto* param = getDamageParam();
+        return param && (param->mIsDeadIce.ref() || param->mIsMetamorIce.ref());
+    }
+    bool canDieFromElectricity() const {
+        const auto* param = getDamageParam();
+        return param && (param->mIsDeadElectric.ref() || param->mIsMetamorElectric.ref());
+    }
+    bool isMetamorBurnout() const {
+        const auto* param = getDamageParam();
+        return param && param->mIsMetamorBurnout.ref();
+    }
+    bool isMetamorIce() const {
+        const auto* param = getDamageParam();
+        return param && param->mIsMetamorIce.ref();
+    }
+    bool isMetamorElectric() const {
+        const auto* param = getDamageParam();
+        return param && param->mIsMetamorElectric.ref();
+    }
+    bool isMetamorFromTg() const {
+        const auto* param = getDamageParam();
+        return param && param->mIsMatamorFromTg.ref();
+    }
+    bool canFreezeInColdWater() const {
+        const auto* param = getDamageParam();
+        return param && param->mColdWaterFrozenTime.ref() >= 0;
+    }
+    f32 getColdWaterFrozenTime() const {
+        const auto* param = getDamageParam();
+        return param ? f32(param->mColdWaterFrozenTime.ref()) : -1.0f;
+    }
+    bool canBoilInHotWater() const {
+        const auto* param = getDamageParam();
+        return param && param->mHotWaterBoiledTime.ref() >= 0;
+    }
+    f32 getHotWaterBoiledTime() const {
+        const auto* param = getDamageParam();
+        return param ? f32(param->mHotWaterBoiledTime.ref()) : -1.0f;
+    }
+    bool canFreezeInHeavySnow() const {
+        const auto* param = getDamageParam();
+        return param && param->mHeavySnowColdTime.ref() >= 0;
+    }
+    f32 getHeavySnowColdTime() const {
+        const auto* param = getDamageParam();
+        return param ? f32(param->mHeavySnowColdTime.ref()) : -1.0f;
+    }
     // endregion
 
     void setFlag8(bool on) { mFlags = on ? mFlags.getDirect() | 8 : mFlags.getDirect() & ~8; }
@@ -210,5 +290,8 @@ protected:
     /* 0x18 */ s32 mChemicalAttackInfoIdx = -1;
 };
 KSYS_CHECK_SIZE_NX150(DamageStatus, 0x20);
+
+// 0x00000071006dfb58
+bool isWorldChemicalFlag10SetMaybe();
 
 }  // namespace uking::act

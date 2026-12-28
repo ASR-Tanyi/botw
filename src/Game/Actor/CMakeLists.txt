@@ -64,6 +64,8 @@ target_sources(uking PRIVATE
   actEnemy.h
   actFlyHeightMinCheck.cpp
   actFlyHeightMinCheck.h
+  actGiantArmor.h
+  actGiantEnemy.h
   actGiantGuardWeakPointPart.cpp
   actGiantGuardWeakPointPart.h
   actHitInfo.cpp
@@ -71,6 +73,7 @@ target_sources(uking PRIVATE
   actGravityUtil.h
   actGuardian.h
   actHorseMgr.h
+  actLastBoss.h
   actListenerNode.h
   actMagneComponent.h
   actMessage3DText.h
@@ -108,7 +111,9 @@ target_sources(uking PRIVATE
   actSensorUserTag.h
   actSensorUtil.cpp
   actSensorUtil.h
+  actSiteBoss.h
   actSpeedTerrorEmitter.h
+  actSwarm.h
   actSwarm.h
   actSwarmDeadActor.h
   actTimer.cpp

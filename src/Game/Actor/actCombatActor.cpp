@@ -1,7 +1,7 @@
 #include "Game/Actor/actCombatActor.h"
 #include "Game/Actor/AI/aiActorUtil.h"
+#include "Game/Actor/Damage/actCommonDamageStatus.h"
 #include "Game/Actor/Damage/actDamageMgr.h"
-#include "Game/Actor/Damage/actDamageStatus.h"
 #include "Game/Actor/actActorAtk.h"
 #include "Game/Actor/actActorContactCollector.h"
 #include "Game/Actor/actActorUtil.h"

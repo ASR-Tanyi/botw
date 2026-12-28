@@ -5,6 +5,8 @@
 #include "Game/Actor/actHitInfo.h"
 #include "Game/Actor/actSensorUtil.h"
 #include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/World/worldChemicalMgr.h"
+#include "KingSystem/World/worldManager.h"
 
 namespace uking::act {
 
@@ -120,6 +122,17 @@ void DamageStatus::setInvincible(bool invincible) {
 
     setChemicalImmune(invincible);
     mFlags.change(1, invincible);
+}
+
+bool isWorldChemicalFlag10SetMaybe() {
+    auto* world = ksys::world::Manager::instance();
+    if (!world)
+        return false;
+    auto* chemical_mgr = world->getChemicalMgr();
+    if (!chemical_mgr)
+        return false;
+    const auto* unk = chemical_mgr->getUnk1();
+    return unk && unk->_ca.isOn(0x10);
 }
 
 }  // namespace uking::act

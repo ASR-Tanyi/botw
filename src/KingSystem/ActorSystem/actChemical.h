@@ -96,6 +96,8 @@ public:
     bool sub_7100D91080() const;
     // 0x0000007100d91158
     void sub_7100D91158(bool on);
+    // 0x0000007100d91958
+    f32 getTemperatureMaybe() const;
     // 0x0000007100d8eee0
     void sub_7100D8EEE0();
     // 0x0000007100d90a40
@@ -124,6 +126,7 @@ public:
     void sub_7100D945BC(f32 a1, f32 a2, f32 a3);
     s32 get182() const { return _182; }
     f32 get1bc() const { return _1bc; }
+    void set1b4(f32 value) { _1b4 = value; }
     f32 getWetRatioMaybe() const { return _c.isOn(0x1000000) ? 0.0f : _190; }
     f32 getEnvWetRatioMaybe() const { return _c.isOn(0x1000000) ? 0.0f : _18c; }
     bool isFlag200Set() const { return _b8 & 0x200; }
@@ -167,6 +170,11 @@ private:
     KSYS_CHECK_SIZE_NX150(Object, 0x2d8);
 
 public:
+    // 0x0000007100e380fc, on another class?
+    Chemical* sub_7100E380FC(s32 idx);
+    // 0x0000007100e3816c, on another class?
+    Chemical* sub_7100E3816C(s32 idx);
+    s32 getNumExtraObjects() const { return mNumExtraObjects; }
     // 0x0000007100e37fa8, on the base class
     Object* getObject(s32 idx);
 
@@ -206,7 +214,8 @@ private:
     /* 0x190 */ f32 _190;
     /* 0x194 */ u8 _194[0x19c - 0x194];
     /* 0x19c */ f32 mIceRatioMaybe;
-    /* 0x1a0 */ u8 _1a0[0x1b8 - 0x1a0];
+    /* 0x1a0 */ u8 _1a0[0x1b4 - 0x1a0];
+    /* 0x1b4 */ f32 _1b4;
     /* 0x1b8 */ f32 mVoltage;
     /* 0x1bc */ f32 _1bc;
 };
