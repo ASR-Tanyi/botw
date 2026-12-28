@@ -374,6 +374,9 @@ public:
     static bool checkForbidAttentionSignal(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isHitEnemy(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool x_2(const ksys::act::ActorLinkConstDataAccess& accessor);
+    // 0x00000071002f06d0
+    static void updateDamage(const ksys::act::ActorLinkConstDataAccess& accessor,
+                             ksys::act::Actor* attacker, void* arg);
     static bool x_3(const ksys::act::ActorLinkConstDataAccess& accessor);
     static void setNoDrawTimerMaybe(const ksys::act::ActorLinkConstDataAccess& accessor, s32 timer);
     // endregion
@@ -388,7 +391,7 @@ public:
     s32 getArrowStateMaybe() const { return mArrowStateMaybe; }
 
     s32 getMaxLife() override;
-    void* getDropData() override;
+    ksys::act::IDropData* getDropData() override;
     bool requestEquip(s32 slot, ksys::act::Actor* actor, const char* hold_node,
                       const char* equip_node, bool x, bool y) override;
     bool requestUnequip() override;
@@ -504,6 +507,8 @@ public:
     s32 getArrowDeletePercent();
     s32 getShieldGuardPower();
     bool isThrowingWeapon();
+    // 0x00000071002edce8
+    bool isDreadActorMaybe(ksys::act::Actor* actor);
     f32 getThrowDistWithModifier();
     bool isMasterSwordWithHolderAtFullLife();
     f32 getMasterSwordHolderLifeClamped();

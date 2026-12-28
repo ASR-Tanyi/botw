@@ -1947,7 +1947,7 @@ s32 Weapon::getMaxLife() {
     return (mModifierInfo.getAddLifeValue() + life) * WeaponModifierInfo::getLifeMultiplier();
 }
 
-void* Weapon::getDropData() {
+ksys::act::IDropData* Weapon::getDropData() {
     return mDropData;
 }
 

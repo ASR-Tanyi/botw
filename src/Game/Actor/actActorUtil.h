@@ -423,6 +423,12 @@ void setPartsDropFlag(ksys::act::Actor* actor, s32 idx);
 bool checkPartsDropFlag(ksys::act::Actor* actor, s32 idx);
 
 bool isHitImpactForceDamageTypeMaybe(s32 damage_type);
+// 0x0000007100732664
+void applyShieldOrSelfChemicalToActor(ksys::act::Actor* actor, ksys::act::BaseProcLink* source,
+                                      ksys::phys::RigidBody* body, u8 element, s32 idx);
+// 0x000000710073278c
+void applyOwnChemicalToActor(ksys::act::Actor* actor, ksys::act::BaseProcLink* source,
+                             ksys::phys::RigidBody* body, u8 element, s32 idx);
 bool isGuardDamageType11To13Maybe(s32 damage_type);
 bool isGuardDamageType9_10_14Maybe(s32 damage_type);
 

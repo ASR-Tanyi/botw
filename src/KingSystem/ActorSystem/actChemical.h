@@ -88,6 +88,8 @@ public:
     }
     // 0x0000007100d91080
     bool sub_7100D91080() const;
+    // 0x0000007100d91158
+    void sub_7100D91158(bool on);
     // 0x0000007100d8eee0
     void sub_7100D8EEE0();
     // 0x0000007100d93b84

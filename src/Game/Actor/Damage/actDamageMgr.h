@@ -2,6 +2,10 @@
 
 #include "Game/Actor/Damage/actDamageManagerBase.h"
 
+namespace ksys::phys {
+class RigidBody;
+}
+
 namespace uking::act {
 
 // TODO: incomplete
@@ -13,10 +17,24 @@ public:
     ~DamageMgr() override;
 
     bool checkDamageFlags(s32 flag) override;
+    // 0x00000071006d69f8
+    ksys::phys::RigidBody* getDamageRigidBody();
+    // 0x00000071006d8130
+    s32 getAttackChemicalLinkIndexMaybe();
+
+    void setDefenceAddLevel(s32 level) { mDefenceAddLevel = level; }
+    void setShieldGuardPower(s32 power) { mShieldGuardPower = power; }
+    void setReduceAncientEnemyDamage(f32 value) { mReduceAncientEnemyDamage = value; }
+    void setResistThunder(f32 value) { mResistThunder = value; }
     bool checkFlag216(u8 mask) const { return _216.isOn(mask); }
 
 private:
-    /* 0x68 */ u8 _68[0x8c - 0x68];
+    /* 0x68 */ s32 mDefenceAddLevel;
+    /* 0x6c */ u8 _6c[0x70 - 0x6c];
+    /* 0x70 */ s32 mShieldGuardPower;
+    /* 0x74 */ f32 mReduceAncientEnemyDamage;
+    /* 0x78 */ f32 mResistThunder;
+    /* 0x7c */ u8 _7c[0x8c - 0x7c];
     /* 0x8c */ sead::BitFlag32 mDamageFlags;
     /* 0x90 */ u8 _90[0x216 - 0x90];
     /* 0x216 */ sead::BitFlag8 _216;

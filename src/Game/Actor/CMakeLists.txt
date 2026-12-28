@@ -44,6 +44,7 @@ target_sources(uking PRIVATE
   actBodyHitList.h
   actBoneControlUtil.cpp
   actBoneControlUtil.h
+  actCombatActor.cpp
   actCombatActor.h
   actBoneMtxHandle.cpp
   actBoneMtxHandle.h

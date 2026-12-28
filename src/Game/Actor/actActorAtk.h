@@ -58,6 +58,9 @@ public:
     void addTgtHitFilter(TgtHitFilter* filter);
     void removeTgtHitFilter(TgtHitFilter* filter);
 
+    // 0x000000710079e300
+    bool hasHitHistoryActor(ksys::act::Actor* actor);
+
     AtkSensor* getAtkSensor() const { return mAtkSensor; }
     TgtSensor* getTgtSensor() const { return mTgtSensor; }
 

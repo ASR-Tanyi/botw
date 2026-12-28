@@ -4,6 +4,7 @@
 #include <heap/seadHeap.h>
 #include <prim/seadBitFlag.h>
 #include <prim/seadRuntimeTypeInfo.h>
+#include "KingSystem/ActorSystem/actIDropData.h"
 
 namespace ksys::act {
 class IDamageManager;
@@ -13,7 +14,8 @@ namespace uking::act {
 
 /// Information about the items that an actor drops when it dies.
 // TODO: incomplete
-class DropData {
+class DropData : public ksys::act::IDropData {
+    SEAD_RTTI_OVERRIDE(DropData, ksys::act::IDropData)
 public:
     static void destroy(DropData* data);
     void setFlagsFromDamage(ksys::act::IDamageManager* damage_mgr, bool x);

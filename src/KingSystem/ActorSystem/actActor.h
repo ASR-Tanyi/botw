@@ -92,6 +92,7 @@ class Chemical;
 class HeldState;
 class ImpulseBaseProcLink;
 class IDamageManager;
+class IDropData;
 class ModelBindInfo;
 class PartsActorList;
 class Schedule;
@@ -147,6 +148,7 @@ public:
         _1000000 = 0x1000000,
         _2000000 = 0x2000000,
         Alive = 0x4000000,
+        _10000000 = 0x10000000,
         _40000000 = 0x40000000,
         _80000000 = 0x80000000,
     };
@@ -272,7 +274,7 @@ public:
     virtual void m34();
     virtual void m35();
     virtual void m36();
-    virtual void getGuardableAngle();
+    virtual f32 getGuardableAngle();
     virtual void m38();
     virtual void m39();
     virtual void m40();
@@ -284,13 +286,13 @@ public:
     virtual void m46();
     virtual void m47();
     virtual Actor* m48();
-    virtual void m49();
-    virtual void m50();
-    virtual void m51();
+    virtual bool isAlreadyHitOrLinkedActorBody(phys::RigidBody* body);
+    virtual bool isStruckByLightning();
+    virtual void setIgnoreChemicalElements(bool ignore);
     virtual bool getChemicalPos(sead::Vector3f* pos, Chemical* chemical);
     virtual void m53();
     virtual void killWithDropsAndEffects(int emit_type);
-    virtual void m55();
+    virtual bool receivesStasisDamage();
     virtual void m56();
     virtual void m57();
     virtual void onPreFadeOutDelete();
@@ -304,7 +306,7 @@ public:
     virtual void m66();
     virtual void m67();
     virtual void m68();
-    virtual void calcMaybe();
+    virtual void preCalc();
     virtual void m70();
     virtual void updatePositionMaybe();
     virtual void m72();
@@ -351,8 +353,8 @@ public:
     virtual void m113();
     virtual void m114();
     virtual void m115();
-    virtual void m116();
-    virtual void m117();
+    virtual void updateASKeys();
+    virtual void forwardEventJoinRequest(void* arg);
     virtual void m118();
     virtual void m119();
     virtual void m120();
@@ -370,7 +372,7 @@ public:
     virtual uking::act::Rideable* getRideableUnchecked();
     virtual uking::act::RideableProcLink* getRiderLink();
     // FIXME: return type (uking::act::DropData?)
-    virtual void* getDropData();
+    virtual IDropData* getDropData();
     virtual void* m135();
     virtual LifeRecoverInfo* getLifeRecoverInfo();
     virtual bool m137();
@@ -383,7 +385,7 @@ public:
     virtual void m144();
     virtual void m145();
     virtual void m146();
-    virtual void m147();
+    virtual void fixupLinkedActorArray(sead::PtrArray<Actor>* actors);
 
     sead::Atomic<bool>& get68f() { return _68f; }
     bool get690() const { return _690; }
@@ -438,6 +440,8 @@ public:
     void resetModelBindInfo(ModelBindInfo* info);
     void setRevivalFlagForUsed(bool used);
     /// @param force Whether to set the value even if the property is not assigned
+    // 0x00000071011cbc28
+    bool sub_71011CBC28() const;
     // 0x00000071011d8a34
     Chemical* x_4(s32 idx) const;
     // 0x00000071011db070
