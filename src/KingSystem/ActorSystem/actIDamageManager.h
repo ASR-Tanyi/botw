@@ -4,6 +4,7 @@
 #include <container/seadBuffer.h>
 #include <prim/seadBitFlag.h>
 #include <prim/seadRuntimeTypeInfo.h>
+#include "KingSystem/Utils/Thread/SpinLock.h"
 
 namespace ksys::act {
 
@@ -50,6 +51,15 @@ public:
     virtual void addDamageCallback(s32 eventId, DamageCallback* callback);
     virtual void removeDamageCallback(DamageCallback* callback);
 
+    void combineStruct20(Struct20Base* data) {
+        if (!mStruct20_a)
+            return;
+        mStruct20Lock.lock();
+        mStruct20_a->combineMaybe(data);
+        mStruct20Lock.unlock();
+    }
+
+    void freeCallbacks();
     void callDamageCallbacks(s32 event_id, u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6);
 
     // Sturct20 for Damage receive/send?
@@ -61,7 +71,7 @@ public:
     sead::Buffer<DamageCallback*> mCallbacks{};
 
     // Callback status flags?
-    s32 mField_30 = 0;
+    util::SpinLock mStruct20Lock;
     s8 mField_34 = 0;
 };
 

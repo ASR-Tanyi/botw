@@ -100,6 +100,7 @@ public:
 
     virtual s32 getDamageFromTypeIndex(s32 damageTypeMaybe);
 
+    void setOwnedByPlayer(bool owned) { mIsOwnedByPlayer = owned; }
     void clearCallbacks();
     void resetDamageInfo();
     s64 calcMaybe();

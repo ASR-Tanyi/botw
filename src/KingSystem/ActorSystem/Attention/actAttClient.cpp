@@ -288,7 +288,7 @@ f32 AttClient::calcScore(ActorLinkConstDataAccess& player) const {
     return mScoreMin + (mScoreMax - mScoreMin) * score;
 }
 
-void AttClient::setAppealCallback(sead::IDelegate* callback) {
+void AttClient::setAppealCallback(sead::IDelegate1<Actor*>* callback) {
     mAppealCallback = callback;
 }
 

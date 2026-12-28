@@ -76,7 +76,7 @@ public:
     f32 calcMaxRange() const;
     bool check(const CheckArg* arg) const;
 
-    void setAppealCallback(sead::IDelegate* callback);
+    void setAppealCallback(sead::IDelegate1<Actor*>* callback);
 
 private:
     void initPriority();
@@ -91,7 +91,7 @@ private:
     f32 mScoreMin = 0;
     f32 mScoreMax = 1;
     f32 mAppealTimer = 0;
-    sead::IDelegate* mAppealCallback = nullptr;
+    sead::IDelegate1<Actor*>* mAppealCallback = nullptr;
     sead::IDelegate* mActionCallback = nullptr;
     sead::Buffer<sead::Matrix34f> mCheckMtx;
     sead::Vector3f mActorScale;

@@ -194,6 +194,10 @@ bool enableAttClient(Actor* actor, const sead::SafeString& client);
 bool disableAttClient(Actor* actor, const sead::SafeString& client);
 void enableAllAttClients(Actor* actor);
 void disableAllAttClients(Actor* actor);
+// 0x0000007100d1336c
+bool sub_7100D1336C(const ActorLinkConstDataAccess* accessor, s32 a2);
+// 0x0000007100d135a0
+f32 sub_7100D135A0(const ActorLinkConstDataAccess* accessor, s32 a2);
 // 0x0000007100ee428c
 void callGetDemoHandler(Actor* actor, const sead::SafeString& name);
 AttClient* getAttClientByName(Actor* actor, const sead::SafeString& client);

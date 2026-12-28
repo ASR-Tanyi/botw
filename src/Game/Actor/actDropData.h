@@ -15,6 +15,7 @@ namespace uking::act {
 // TODO: incomplete
 class DropData {
 public:
+    static void destroy(DropData* data);
     void setFlagsFromDamage(ksys::act::IDamageManager* damage_mgr, bool x);
 };
 

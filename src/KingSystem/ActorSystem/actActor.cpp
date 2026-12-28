@@ -3,6 +3,7 @@
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actBaseProcMgr.h"
 #include "KingSystem/ActorSystem/aiRootAi.h"
+#include "KingSystem/Graphics/gfxUkingModelRenderOptionsMgr.h"
 #include "KingSystem/Map/mapObject.h"
 #include "KingSystem/Map/mapObjectLink.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodySet.h"
@@ -141,6 +142,34 @@ bool Actor::checkLinkSignal(map::MapLinkDefType type) const {
         return false;
     auto* links = mMapObject->getLinkData();
     return links && links->mLinksOther.checkLink(type, true);
+}
+
+void Actor::setWarpEffectValueMaybe(f32 value) {
+    if (_4f4 != value) {
+        _4f4 = value;
+        if (mModel)
+            gfx::UkingModelRenderOptionsMgr::instance()->setProcDiscard(mModel, value);
+    }
+}
+
+void Actor::setModelOpacity(f32 opacity) {
+    if (_4f0 == opacity)
+        return;
+    _4f0 = opacity;
+    _68e = true;
+}
+
+void Actor::applyModelOpacity() {
+    if (!_68e)
+        return;
+
+    const f32 opacity = m139();
+    if (mModel) {
+        const bool x = mStartModelOpacity < 1.0f && !mActorFlags.isOnBit(ActorFlag(33));
+        gfx::UkingModelRenderOptionsMgr::instance()->setOpacity(mModel, opacity, x);
+    }
+    m61(opacity);
+    _68e = false;
 }
 
 }  // namespace ksys::act

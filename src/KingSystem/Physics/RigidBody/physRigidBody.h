@@ -208,6 +208,7 @@ public:
     void setCollisionInfo(CollisionInfo* info);
 
     ContactPointInfo* getContactPointInfo() const { return mContactPointInfo; }
+    const RigidBodyAccessor& getRigidBodyAccessor() const { return mRigidBodyAccessor; }
     void setContactPointInfo(ContactPointInfo* info);
 
     void freeze(ShouldFreeze should_freeze, PreserveVelocities preserve_velocities,
@@ -315,6 +316,7 @@ public:
 
     void updateShape();
     void setScale(float scale);
+    float getScale() const { return mScale; }
 
     void changeMotionType(MotionType motion_type);
     // 0x0000007100f9045c - calls a bunch of Havok world functions

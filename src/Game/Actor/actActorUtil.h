@@ -8,6 +8,8 @@
 #include "KingSystem/Physics/System/physRayCast.h"
 
 namespace ksys::act {
+class BaseProcHandle;
+class Chemical;
 class Actor;
 class ActorLinkConstDataAccess;
 class BaseProcLink;
@@ -33,6 +35,7 @@ class DamageManagerBase;
 class NoticedActorLinks;
 class PlayerBase;
 class Rideable;
+class Weapon;
 enum class WeaponType;
 
 // 0x00000071007a4a90
@@ -127,6 +130,15 @@ void copyActorAtkField20FromActor(ksys::act::ActorLinkConstDataAccess* accessor,
                                   ksys::act::Actor* actor);
 // 0x000000710067477c
 bool sub_710067477C();
+// 0x00000071002eed40
+bool launchPreparedBullet(ksys::act::BaseProcHandle* handle, Weapon* weapon,
+                          const sead::Matrix34f& mtx, ksys::act::Actor* owner);
+// 0x00000071006f5934
+bool isChemicalFlag2Set(ksys::act::Chemical* chemical);
+// 0x00000071006f5a80
+void addChemicalToWorld(ksys::act::Chemical* chemical);
+// 0x0000007100da0b00
+void emitItemKirakira(bool x, sead::Vector3f pos);
 // 0x000000710073bce4
 void weaponBroken(ksys::act::Actor* weapon);
 // 0x000000710073bef0

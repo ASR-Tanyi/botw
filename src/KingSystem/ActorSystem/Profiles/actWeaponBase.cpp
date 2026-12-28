@@ -10,6 +10,7 @@
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectBow.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectLargeSword.h"
+#include "KingSystem/Resource/GeneralParamList/resGParamListObjectNpcEquipment.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectSmallSword.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectSpear.h"
 
@@ -377,6 +378,30 @@ void WeaponBase::requestCreateWeaponActor(const char* actor, const sead::Matrix3
     params->addMatrix(matrix);
     ksys::act::ActorCreator::instance()->requestCreateActor(actor, heap, handle, &params, nullptr,
                                                             task_lane_id);
+}
+
+f32 WeaponBase::getNpcEquipmentScale(Actor* actor, s32 idx) {
+    if (!actor)
+        return 1.0f;
+    const auto* gparam = actor->getParam()->getRes().mGParamList;
+    if (!gparam)
+        return 1.0f;
+    const auto* param = gparam->getNpcEquipment();
+    if (!param)
+        return 1.0f;
+
+    switch (idx) {
+    case 0:
+        return param->mScale1.ref();
+    case 1:
+        return param->mScale2.ref();
+    case 2:
+        return param->mScale3.ref();
+    case 3:
+        return param->mScale4.ref();
+    default:
+        return 1.0f;
+    }
 }
 
 }  // namespace ksys::act

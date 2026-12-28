@@ -19,8 +19,13 @@ public:
 
     bool shouldKeepOnShooterDeleteMaybe() const { return _cf4.isOn(0x10); }
 
+    void setAttackerMaybe(ksys::act::Actor* attacker);
+    void setOwner(ksys::act::Actor* owner);
+
 private:
-    /* 0xb90 */ u8 _b90[0xcf4 - 0xb90];
+    /* 0xb90 */ ksys::act::BaseProcLink mAttackerMaybe;
+    /* 0xba0 */ ksys::act::BaseProcLink mOwner;
+    /* 0xbb0 */ u8 _bb0[0xcf4 - 0xbb0];
     /* 0xcf4 */ sead::BitFlag8 _cf4;
 };
 

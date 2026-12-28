@@ -213,6 +213,9 @@ public:
     bool sub_71011DB30C() const;
     void setModelDrawDisabled(bool disabled);
     void setWarpEffectValueMaybe(f32 value);
+    f32 getWarpEffectValueMaybe() const { return _4f4; }
+    void setModelOpacity(f32 opacity);
+    void applyModelOpacity();
     gsys::Model* getModel() const { return mModel; }
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }
@@ -292,7 +295,7 @@ public:
     virtual void onPreFadeOutDelete();
     virtual void onFadeOutSleep();
     virtual void m60();
-    virtual void m61();
+    virtual void m61(f32 opacity);
     virtual bool shouldUnload(void* x);
     virtual void m63();
     virtual void initMaybe();
@@ -312,7 +315,7 @@ public:
     virtual void afterModelMatrixUpdate();
     virtual void m79();
     virtual bool m80();
-    virtual void m81();
+    virtual bool handleActorMessage(const Message& message);
     virtual int getCalcTiming();
     virtual void m83();
     virtual void updateMtxFromPhysics();
@@ -449,6 +452,8 @@ public:
     BoneControlSpine* getBoneControlSpine() const;
     xlink::XLink* getXLink() const { return mXLink; }
 
+    // 0x00000071011c88bc
+    void nullsub_4648();
     void nullsub_4649();  // Some kind of logging which has been excluded from the build?
 
     const PhysicsConstraints& getConstraints() const { return mConstraints; }

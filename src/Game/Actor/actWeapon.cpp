@@ -9,13 +9,19 @@
 #include "Game/Actor/actClothReactionUnit.h"
 #include "Game/Actor/actCombatActor.h"
 #include "Game/Actor/actDropData.h"
+#include "Game/Actor/actEnemy.h"
 #include "Game/Actor/actHitInfo.h"
 #include "Game/Actor/actNPC.h"
+#include "Game/Actor/actSensorUserTag.h"
 #include "Game/Actor/actSensorUtil.h"
 #include "Game/Event/evtEventUtil.h"
 #include "Game/UI/uiPauseMenuDataMgr.h"
 #include "Game/UI/uiUtils.h"
 #include "KingSystem/ActorSystem/AS/ASList.h"
+#include "KingSystem/ActorSystem/Attention/actAttClient.h"
+#include "KingSystem/ActorSystem/Attention/actAttention.h"
+#include "KingSystem/ActorSystem/Profiles/actOptionalWeapon.h"
+#include "KingSystem/ActorSystem/actActorContactCollectorBase.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actActorWeapons.h"
@@ -25,8 +31,14 @@
 #include "KingSystem/ActorSystem/actInfoData.h"
 #include "KingSystem/ActorSystem/actInstParamPack.h"
 #include "KingSystem/ActorSystem/actTag.h"
+#include "KingSystem/ActorSystem/actWeaponDropOption.h"
+#include "KingSystem/ActorSystem/aiRootAi.h"
 #include "KingSystem/GameData/gdtCommonFlagsUtils.h"
+#include "KingSystem/Graphics/gfxUkingModelRenderOptionsMgr.h"
+#include "KingSystem/Map/mapObject.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
+#include "KingSystem/Physics/RigidBody/physRigidBodyCapsule.h"
+#include "KingSystem/Physics/RigidBody/physRigidBodyFromShape.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodySet.h"
 #include "KingSystem/Physics/System/physInstanceSet.h"
 #include "KingSystem/Physics/System/physRayCastBodyQuery.h"
@@ -513,6 +525,19 @@ bool WeaponModifierInfo::pickRandomYellowModifierActor(
     return false;
 }
 
+static ui::PouchItemType getPouchItemTypeFromSlot(s32 slot) {
+    switch (slot % 3) {
+    case 0:
+        return ui::PouchItemType::Sword;
+    case 1:
+        return ui::PouchItemType::Shield;
+    case 2:
+        return ui::PouchItemType::Bow;
+    default:
+        return ui::PouchItemType::Invalid;
+    }
+}
+
 Weapon::Weapon(const CreateArg& arg)
     : WeaponBase(arg), _d5c(mScale), mAtk(this),
       mEmitBlinkEffectDelegate(this, &Weapon::invokedEmitBlinkEffect), _f78(this) {}
@@ -792,6 +817,862 @@ s32 Weapon::getGlobalWeaponRickeyLife() {
     return params ? params->mWeaponRickeyLife.ref() * 100 : 0;
 }
 
+ksys::act::IDamageManager* Weapon::getDamageMgr() {
+    return mDamageMgr;
+}
+
+void Weapon::initMaybe() {
+    WeaponBase::initMaybe();
+
+    if (mNoDrawTimerMaybe >= 0)
+        _4f8 = mNoDrawTimerMaybe;
+
+    if (mMagneComponent)
+        mMagneComponent->onActorInitMaybe(this);
+
+    if (mClothReactionUnit) {
+        mClothReactionUnit->resetBones();
+        _fe8 = false;
+    }
+
+    if (!mWeaponFlags.isOn(2) && !hasCanPullGiantObjectTag())
+        setTgtBodyContactLayerSensorQueryOnly(this);
+
+    mRepairReceiver.reset();
+    _f78.reset();
+
+    if (mModifierInfo.flags.getDirect() != 0) {
+        if (auto* client = ksys::act::getAttClientByName(this, "NoticeDo"))
+            client->setAppealCallback(&mEmitBlinkEffectDelegate);
+    }
+
+    mWeaponFlags2.makeAllZero();
+    _e58 = sead::SafeString::cEmptyString;
+    _e68 = sead::SafeString::cEmptyString;
+    _fc8 = false;
+    _102c = 0.12f;
+}
+
+void Weapon::UnkF78::reset() {
+    _10 = true;
+    _8 = 0;
+    _c = 0;
+    _11 = true;
+    if (!weapon)
+        return;
+
+    auto* as_list = weapon->getASList();
+    if (!as_list)
+        return;
+
+    if (weapon->isHeldMaybe()) {
+        if (as_list->hasAnimationMaybe("Off")) {
+            _10 = false;
+            as_list->startAnimationMaybe(-1.0f, -1.0f, "Off", 0, 0, true);
+        }
+    } else if (!weapon->isHeldMaybe()) {
+        if (as_list->hasAnimationMaybe("On")) {
+            as_list->startAnimationMaybe(-1.0f, -1.0f, "On", 0, 0, true);
+            const f32 frame = as_list->callPlayer(0, 0, &ksys::as::ASPlayer::getFrameCountMaybe);
+            as_list->callPlayer(0, 0, &ksys::as::ASPlayer::setFrameMaybe, frame);
+        }
+    }
+}
+
+void Weapon::updateMtxFromPhysics() {
+    if (!mThrowRigidBody || !mThrowRigidBody->isAddedToWorld()) {
+        Actor::updateMtxFromPhysics();
+        return;
+    }
+
+    sead::Vector3f velocity;
+    mThrowRigidBody->getRigidBodyAccessor().getLinearVelocity(&velocity);
+    velocity = velocity * (1.0f / 30.0f);
+    sead::Vector3f ang_velocity;
+    mThrowRigidBody->getRigidBodyAccessor().getAngularVelocity(&ang_velocity);
+    ang_velocity = ang_velocity * (1.0f / 30.0f);
+    mVelocity = velocity;
+    mAngVelocity = ang_velocity;
+    mMtx = mThrowRigidBody->getTransform();
+    nullsub_4648();
+}
+
+bool Weapon::handleActorMessage(const ksys::Message& message) {
+    if (mMagneComponent && mMagneComponent->handleActorMessage(message))
+        return true;
+
+    if (message.getType() == ksys::MessageType(0x3000007))
+        return hasParentActor();
+
+    if (message.getType() == ksys::MessageType(0x800002c)) {
+        if (auto* chemical = getChemicalStuff())
+            chemical->sub_7100D90B78();
+        return true;
+    }
+
+    if (mRepairReceiver.receive(message))
+        return true;
+
+    if (_eb0.receive(message)) {
+        if (isShield() && !isHeldMaybe()) {
+            mIsFireGuarding = true;
+            return true;
+        }
+        return false;
+    }
+
+    if (mHitNoDamageReceiver.receive(message))
+        return true;
+
+    if (mArrowHitShieldReceiver.receive(message))
+        return true;
+
+    return false;
+}
+
+ksys::act::Actor* Weapon::getArrowActor() {
+    if (isBow() && (mArrowStateMaybe == 1 || mArrowStateMaybe == 2))
+        return sead::DynamicCast<ksys::act::Actor>(getConnectedCalcChild());
+    return nullptr;
+}
+
+void Weapon::setModelColor(const sead::Color4f& color) {
+    if (mModelColor == color)
+        return;
+
+    if (mModel)
+        ksys::gfx::UkingModelRenderOptionsMgr::instance()->setDamageColor(mModel, color);
+
+    auto* arrow = getArrowActor();
+    if (arrow && arrow->getModel())
+        ksys::gfx::UkingModelRenderOptionsMgr::instance()->setDamageColor(arrow->getModel(), color);
+
+    mModelColor = color;
+}
+
+void Weapon::setModelOpacityWithArrow(f32 opacity) {
+    if (mModel)
+        setModelOpacity(opacity);
+
+    auto* arrow = getArrowActor();
+    if (arrow && arrow->getModel())
+        arrow->setModelOpacity(opacity);
+}
+
+void Weapon::setModelOpacityImmediate(f32 opacity) {
+    if (mModel) {
+        setModelOpacity(opacity);
+        applyModelOpacity();
+    }
+
+    auto* optional_weapon = getOptionalWeapon();
+    if (optional_weapon && optional_weapon->getModel()) {
+        optional_weapon->setModelOpacity(opacity);
+        optional_weapon->applyModelOpacity();
+    }
+
+    auto* arrow = getArrowActor();
+    if (arrow && arrow->getModel()) {
+        arrow->setModelOpacity(opacity);
+        arrow->applyModelOpacity();
+    }
+}
+
+void Weapon::setModelIceRatio(f32 ratio) {
+    if (mModelIceRatio == ratio)
+        return;
+
+    if (mModel)
+        ksys::gfx::UkingModelRenderOptionsMgr::instance()->setChemicalIceRatio(mModel, ratio);
+
+    auto* arrow = getArrowActor();
+    if (arrow && arrow->getModel()) {
+        ksys::gfx::UkingModelRenderOptionsMgr::instance()->setChemicalIceRatio(arrow->getModel(),
+                                                                               ratio);
+    }
+
+    if (auto* physics = mPhysics) {
+        if (ratio == 0.0f)
+            physics->setFlag20000(false);
+        else
+            physics->setFlag20000(true);
+    }
+    mModelIceRatio = ratio;
+}
+
+void Weapon::setWarpEffectValueWithArrow(f32 value) {
+    if (mModel)
+        setWarpEffectValueMaybe(value);
+
+    auto* arrow = getArrowActor();
+    if (arrow && arrow->getModel())
+        arrow->setWarpEffectValueMaybe(value);
+}
+
+void Weapon::applyOpacityFadeRequest() {
+    if (!mModel || !mOpacityFadeRequest.requested)
+        return;
+
+    if (mOpacityFadeRequest.data.immediate) {
+        if (auto* parent = sead::DynamicCast<ksys::act::Actor>(getParentActor()))
+            setModelOpacityWithArrow(parent->m139());
+        return;
+    }
+
+    const f32 speed = mOpacityFadeRequest.data.opacity;
+    const f32 opacity = sead::Mathf::clamp(speed + m139(), 0.0f, 1.0f);
+    if (sead::Mathf::equalsEpsilon(opacity, 0.0f))
+        mActorFlags2.set(ActorFlag2::_20);
+    setModelOpacityWithArrow(opacity);
+    mOpacityFadeRequest.requested = false;
+
+    if (mXLink) {
+        if (speed < 0.0f)
+            mXLink->sleep(1);
+        else
+            mXLink->toggle(1);
+    }
+}
+
+bool Weapon::getPlayerAttentionTargetEnemyMaybe(ksys::act::BaseProcLink* target) {
+    if (!isParentPlayer())
+        return false;
+
+    ksys::act::BaseProcLink link;
+    if (ksys::act::Attention::instance()->getLockOnTarget(&link) &&
+        ksys::act::isEnemyProfile(&link) && mActionRequest.data._20.hasProc()) {
+        if (mActionRequest.data._20 == link) {
+            *target = link;
+            return true;
+        }
+        if (ksys::act::isEnemyProfile(&mActionRequest.data._20)) {
+            *target = mActionRequest.data._20;
+            return true;
+        }
+    }
+    return false;
+}
+
+void Weapon::launchElectricWaterBallAtHitTarget(ksys::act::Actor* attacker) {
+    if (!mBulletHandle || !hasChemicalEnergyForUse() || !uking::act::hasAttackInfo(this))
+        return;
+
+    auto* info = uking::act::getAttackInfo(this, 0);
+    if (!info)
+        return;
+
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(&info->target, &accessor);
+    if (ksys::act::isEnemyProfile(&info->target) || ksys::act::isPreyOrSwarm(&info->target) ||
+        ksys::act::isHorseProfile(&info->target)) {
+        if (!(ksys::act::sub_7100D135A0(&accessor, 0) > 0.1f))
+            return;
+    } else if (ksys::act::isNPCProfile(&info->target) || !ksys::act::sub_7100D1336C(&accessor, 0)) {
+        return;
+    }
+
+    sead::Matrix34f mtx = sead::Matrix34f::ident;
+    sead::Vector3f pos;
+    accessor.getActorMtx().getTranslation(pos);
+    pos.y = info->pos.y;
+    mtx.setTranslation(pos);
+    launchPreparedBullet(&mBulletHandle->handle, this, mtx, attacker);
+}
+
+void Weapon::updateLifeMaybe(ksys::act::Actor* attacker) {
+    if (mDamageMgr->getField54() == -1)
+        return;
+
+    if ((isThrowingBreakWeapon() && mWeaponFlags.isOn(2)) || mWeaponFlags.isOn(0x10)) {
+        if (auto* damage_mgr = sead::DynamicCast<DamageMgrWeapon>(mDamageMgr))
+            damage_mgr->setOwnedByPlayer(false);
+    }
+
+    const s32* life = getLife();
+    const f32 old_life = life ? *life : 1.0f;
+    const bool damaged = mDamageMgr->applyDamage(*static_cast<Actor*>(this)->getLife());
+    life = getLife();
+    const s32 new_life = life ? *life : 1;
+
+    if ((mPlayerAtkBodyMaybe && mCurrentAtkBody == mPlayerAtkBodyMaybe && mWeaponFlags.isOn(2)) ||
+        mWeaponFlags.isOn(0x10) || isParentPlayer()) {
+        if (!isParentPlayer() || !isUnequipRequested()) {
+            const f32 rickey_life = getGlobalWeaponRickeyLife();
+            if (new_life <= 0) {
+                if (isMasterSword())
+                    ui::showInfoOverlayWithString(13, getName().cstr());
+                else
+                    ui::showInfoOverlayWithString(9, getName().cstr());
+            } else if (old_life > rickey_life && new_life <= rickey_life) {
+                if (isMasterSword())
+                    ui::showInfoOverlayWithString(12, getName().cstr());
+                else
+                    ui::showInfoOverlayWithString(8, getName().cstr());
+            }
+        }
+    }
+
+    if (damaged && !(isParentPlayer() && isUnequipRequested()) && isParentPlayer()) {
+        const auto type = getPouchItemTypeFromSlot(mSlot);
+        auto* mgr = ui::PauseMenuDataMgr::instance();
+        life = getLife();
+        mgr->setEquippedWeaponItemValue(life ? *life : 1, type);
+    }
+
+    launchElectricWaterBallAtHitTarget(attacker);
+}
+
+bool Weapon::getMainBodyMaterialMask(ksys::phys::MaterialMask* mask) {
+    auto* body = getMainBody();
+    if (!body)
+        return false;
+    auto* shape_body = sead::DynamicCast<ksys::phys::RigidBodyFromShape>(body);
+    if (!shape_body)
+        return false;
+    *mask = *shape_body->tryGetMaterialMask();
+    return true;
+}
+
+void Weapon::getEquipRotOffset(sead::Vector3f* offset) {
+    if (isHeldMaybe() || !ksys::act::hasTag(&mParentLink, 0xbc723f22)) {
+        WeaponBase::getEquipRotOffset(offset);
+        return;
+    }
+
+    if (isSmallSword())
+        *offset = getParam()->getRes().mGParamList->getSmallSword()->mStandEquipRotOffset.ref();
+    else if (isLargeSword())
+        *offset = getParam()->getRes().mGParamList->getLargeSword()->mStandEquipRotOffset.ref();
+    else if (isSpear())
+        *offset = getParam()->getRes().mGParamList->getSpear()->mStandEquipRotOffset.ref();
+    else if (isShield())
+        *offset = getParam()->getRes().mGParamList->getShield()->mStandEquipRotOffset.ref();
+    else if (isBow())
+        *offset = getParam()->getRes().mGParamList->getBow()->mStandEquipRotOffset.ref();
+    else
+        *offset = sead::Vector3f::zero;
+}
+
+void Weapon::getEquipTransOffset(sead::Vector3f* offset) {
+    if (isHeldMaybe() || !ksys::act::hasTag(&mParentLink, 0xbc723f22)) {
+        WeaponBase::getEquipTransOffset(offset);
+        return;
+    }
+
+    if (isSmallSword())
+        *offset = getParam()->getRes().mGParamList->getSmallSword()->mStandEquipTransOffset.ref();
+    else if (isLargeSword())
+        *offset = getParam()->getRes().mGParamList->getLargeSword()->mStandEquipTransOffset.ref();
+    else if (isSpear())
+        *offset = getParam()->getRes().mGParamList->getSpear()->mStandEquipTransOffset.ref();
+    else if (isShield())
+        *offset = getParam()->getRes().mGParamList->getShield()->mStandEquipTransOffset.ref();
+    else if (isBow())
+        *offset = getParam()->getRes().mGParamList->getBow()->mStandEquipTransOffset.ref();
+    else
+        *offset = sead::Vector3f::zero;
+}
+
+void Weapon::getHoldRotOffset(sead::Vector3f* offset) {
+    if (!ksys::act::hasTag(&mParentLink, 0xbc723f22)) {
+        WeaponBase::getHoldRotOffset(offset);
+        return;
+    }
+
+    if (isSmallSword())
+        *offset = getParam()->getRes().mGParamList->getSmallSword()->mPlayerHoldRotOffset.ref();
+    else if (isLargeSword())
+        *offset = getParam()->getRes().mGParamList->getLargeSword()->mPlayerHoldRotOffset.ref();
+    else if (isSpear())
+        *offset = getParam()->getRes().mGParamList->getSpear()->mPlayerHoldRotOffset.ref();
+    else if (isShield())
+        *offset = getParam()->getRes().mGParamList->getShield()->mPlayerHoldRotOffset.ref();
+    else if (isBow())
+        *offset = getParam()->getRes().mGParamList->getBow()->mPlayerHoldRotOffset.ref();
+    else
+        *offset = sead::Vector3f::zero;
+}
+
+void Weapon::getHoldTransOffset(sead::Vector3f* offset) {
+    if (!ksys::act::hasTag(&mParentLink, 0xbc723f22)) {
+        WeaponBase::getHoldTransOffset(offset);
+        return;
+    }
+
+    if (isSmallSword())
+        *offset = getParam()->getRes().mGParamList->getSmallSword()->mPlayerHoldTransOffset.ref();
+    else if (isLargeSword())
+        *offset = getParam()->getRes().mGParamList->getLargeSword()->mPlayerHoldTransOffset.ref();
+    else if (isSpear())
+        *offset = getParam()->getRes().mGParamList->getSpear()->mPlayerHoldTransOffset.ref();
+    else if (isShield())
+        *offset = getParam()->getRes().mGParamList->getShield()->mPlayerHoldTransOffset.ref();
+    else if (isBow())
+        *offset = getParam()->getRes().mGParamList->getBow()->mPlayerHoldTransOffset.ref();
+    else
+        *offset = sead::Vector3f::zero;
+}
+
+void Weapon::updateScaleForBoundNpcOrEnemy() {
+    if (hasParentActor())
+        return;
+    if (!get1a0() &&
+        !(mMapObject && mMapObject->getFlags0().isOn(ksys::map::Object::Flag0::_20000)))
+        return;
+    if (!mModelBindInfo)
+        return;
+
+    auto* actor = mModelBindInfo->getActor(this);
+    if (!actor)
+        return;
+
+    if (ksys::act::isNPCProfile(actor)) {
+        sead::Vector3f scale = _d5c;
+        scale *= getNpcEquipmentScale(actor, _9f8);
+        mScale = scale;
+    } else if (ksys::act::isEnemyProfile(actor)) {
+        sead::Vector3f scale = _d5c;
+        scale *= getParam()->getRes().mGParamList->getWeaponCommon()->mEnemyEqScale.ref();
+        scale *= getEnemyRaceWeaponScaleByType(actor, getType());
+        mScale = scale;
+    }
+}
+
+void Weapon::updatePositionMaybe() {
+    if (_f73)
+        return;
+
+    WeaponBase::updatePositionMaybe();
+    mWeaponFlags.change(4, isHeldMaybe());
+    switch (mActionRequest.data.type) {
+    case 3:
+        mArrowStateMaybe = 1;
+        break;
+    case 4:
+        mArrowStateMaybe = 2;
+        break;
+    case 5:
+        mArrowStateMaybe = 0;
+        break;
+    default:
+        if (mActionRequest.data.isShotMaybe())
+            mArrowStateMaybe = 0;
+        break;
+    }
+
+    mWeaponFlags2.reset(1);
+    if (mMagneComponent)
+        mMagneComponent->postCalcMaybe();
+    if (mClothReactionUnit && !hasParentActor() && mClothReactionUnit)
+        mClothReactionUnit->calcGroundUnits();
+    syncModelStateFromParent();
+    updateScaleForBoundNpcOrEnemy();
+}
+
+void Weapon::preDelete2_(const PreDeleteArg& arg) {
+    if (mDropData) {
+        DropData::destroy(mDropData);
+        mDropData = nullptr;
+    }
+
+    mAtk.free();
+
+    if (mMagneComponent)
+        mMagneComponent->destroy();
+    mMagneComponent = nullptr;
+
+    if (mContactCollector) {
+        mContactCollector->free();
+        if (mContactCollector)
+            delete mContactCollector;
+        mContactCollector = nullptr;
+    }
+
+    if (auto* damage_mgr = mDamageMgr) {
+        damage_mgr->freeCallbacks();
+        damage_mgr->preDelete1();
+        damage_mgr->preDelete2();
+        if (mDamageMgr)
+            delete mDamageMgr;
+        mDamageMgr = nullptr;
+    }
+
+    if (mClothReactionUnit) {
+        delete mClothReactionUnit;
+        mClothReactionUnit = nullptr;
+    }
+
+    if (mBulletHandle) {
+        delete mBulletHandle;
+        mBulletHandle = nullptr;
+    }
+
+    if (mChemicalEnergy) {
+        delete mChemicalEnergy;
+        mChemicalEnergy = nullptr;
+    }
+
+    if (mThrowRigidBody) {
+        if (mThrowRigidBody->isAddedToWorld())
+            mThrowRigidBody->removeFromWorldImmediately();
+        if (mPhysics) {
+            mPhysics->sub_7100FC0600(mThrowRigidBody);
+            mThrowRigidBody = nullptr;
+        }
+    }
+}
+
+void Weapon::invokedEmitBlinkEffect(ksys::act::Actor*) {
+    ksys::act::ActorLinkConstDataAccess accessor(this);
+    if (!mMapObject || !ksys::act::hasForSaleLink(mMapObject))
+        emitItemKirakira(true, accessor.getPreviousPos2());
+}
+
+void getActorBodyTipInLocal(ksys::act::Actor* actor, sead::Vector3f* tip) {
+    auto* body = actor->getMainBody();
+    if (auto* capsule = sead::DynamicCast<ksys::phys::CapsuleRigidBody>(body)) {
+        sead::Vector3f a, b;
+        capsule->getVertices(&a, &b);
+        *tip = sead::Vector3f(b);
+    } else {
+        sead::BoundBox3f aabb;
+        body->getAabbInLocal(&aabb);
+        const auto center = aabb.getCenter();
+        tip->set(center.x, center.y, aabb.getMax().z);
+    }
+}
+
+bool Weapon::x_2(const ksys::act::ActorLinkConstDataAccess& accessor) {
+    auto* weapon = sead::DynamicCast<Weapon>(accessor.getActor());
+    if (!weapon)
+        return false;
+    auto* chemical = weapon->getChemicalStuff();
+    return chemical && chemical->isConductiveMaybe() && !chemical->sub_7100D91080();
+}
+
+bool Weapon::x_3(const ksys::act::ActorLinkConstDataAccess& accessor) {
+    auto* weapon = sead::DynamicCast<Weapon>(accessor.getActor());
+    if (!weapon || !weapon->mWeaponFlags.isOn(0x200))
+        return false;
+    auto* damage_mgr = sead::DynamicCast<DamageMgrWeapon>(weapon->getDamageMgr());
+    return damage_mgr ? damage_mgr->m53() : false;
+}
+
+s32 Weapon::getArrowDeletePercent() {
+    const auto* param = getParam()->getRes().mGParamList->getBow();
+    if (param->mIsLeadShot.ref() || isBowMultiShot() || param->mIsRapidFire.ref() ||
+        isBowRapidFire()) {
+        return 100;
+    }
+
+    if (isParentPlayer())
+        return 0;
+
+    if (auto* enemy = sead::DynamicCast<Enemy>(getParentActor())) {
+        sead::FixedSafeString<32> arrow_name;
+        if (enemy->getArrowName(&arrow_name)) {
+            const s32 shoot_num = ksys::act::getArrowEnemyShootNumForDelete(
+                ksys::act::InfoData::instance(), arrow_name.cstr());
+            if (shoot_num < 1)
+                return 0;
+            if (enemy->getNumArrowsShotMaybe() >= shoot_num)
+                return 100;
+            return ksys::act::getArrowArrowDeletePer(ksys::act::InfoData::instance(),
+                                                     arrow_name.cstr());
+        }
+    }
+    return 0;
+}
+
+s32 Weapon::getEffectiveAttackPower(ksys::act::Actor* actor) {
+    s32 power = getAttackPower();
+
+    if (auto* player = sead::DynamicCast<PlayerBase>(actor ? actor : getParentActor())) {
+        const f32 ancient_rate = player->getAncientAttackRate();
+        if (!sead::Mathf::equalsEpsilon(ancient_rate, 1.0f) &&
+            ksys::act::hasTag(this, ksys::act::tags::AncientWeapon)) {
+            power = power * ancient_rate;
+        }
+
+        const f32 bone_rate = player->getBoneAttackRate();
+        if (!sead::Mathf::equalsEpsilon(bone_rate, 1.0f) &&
+            ksys::act::hasTag(this, ksys::act::tags::BoneWeapon)) {
+            power = power * bone_rate;
+        }
+
+        power *= player->getAtkMultiplier();
+    }
+
+    auto* combat_actor = sead::DynamicCast<CombatActor>(actor);
+    if (!combat_actor)
+        combat_actor = sead::DynamicCast<CombatActor>(getParentActor());
+    if (combat_actor)
+        power += combat_actor->getBaseAtkPower();
+    return power;
+}
+
+void Weapon::setAttackSensorParams(u32 flags, AttackDirType dir, const sead::BitFlag8* x, s32 a4,
+                                   s32 a5, f32 power, f32 scale) {
+    if (!mCurrentAtkBody)
+        return;
+
+    if (!sead::Mathf::equalsEpsilon(scale, mCurrentAtkBody->getScale())) {
+        if (scale <= 0.0f)
+            scale = 1.0f;
+        mCurrentAtkBody->setScale(scale);
+    }
+
+    u32 attack_flags = getFlags(flags);
+    const auto* param = getParam()->getRes().mGParamList->getAttack();
+    const bool is_weak = (attack_flags & 6) == 0;
+    const s32& impulse_small = param->mImpulse.ref();
+    const s32& impulse_large = param->mImpulseLarge.ref();
+    s32 impulse = f32(is_weak ? impulse_small : impulse_large);
+    s32 impact = param->mGuardBreakPower.ref();
+    impact = is_weak ? impact : (impact * 3) >> 1;
+
+    if (x && x->isOn(4))
+        impulse = a5;
+    isParentPlayer();
+    if (x && x->isOn(1))
+        impact = -1;
+    const s32 power_int = power;
+    const s32 type = getSensorAttackType();
+    if (x && x->isOn(2))
+        attack_flags |= mModifierInfo.flags.isOn(WeaponModifier::AddCrit) ? 0x20000 : 0;
+
+    getActorAttackSensor(this)->setAttackParams(type, attack_flags, power_int, impulse, 0.0f,
+                                                impact, 1, s32(dir), false, a4, -1);
+}
+
+inline bool Weapon::isChemicalObjectActiveMaybe() {
+    if (!mChemical)
+        return false;
+    auto* object = mChemical->getObject(0);
+    return object && object->isUnk18Active();
+}
+
+u32 Weapon::getFlags(const u32& flags) {
+    u32 result = flags;
+    auto* chemical = getChemicalStuff();
+    if ((chemical && chemical->getC0() == 2) ||
+        (isChemicalObjectActiveMaybe() && hasChemicalEnergyForUse())) {
+        result |= 0x200;
+    }
+
+    chemical = getChemicalStuff();
+    if (chemical && chemical->getC0() == 1)
+        result |= 0x400;
+
+    if (const auto* param = getParam()->getRes().mGParamList->getWeaponCommon()) {
+        result = param->mIsHammer.ref() ? result | 0x1000 : result;
+        result = param->mIsLuckyWeapon.ref() ? result | 0x2000 : result;
+        result = param->mIsBlunt.ref() ? result | 0x4000 : result;
+    }
+
+    if (ksys::act::hasTag(this, ksys::act::tags::CanPullOutGiantObject))
+        result |= 0x8000;
+    return result;
+}
+
+void Weapon::doAttackMaybe_inner1() {
+    if (!getParentActor())
+        return;
+
+    if (mAttackRequest.requested) {
+        const auto& request = mAttackRequest.data;
+        if (request.type == 0 || request.type == 2) {
+            _d08 = true;
+            _cf4 = request.attack_flags;
+            _d00 = request._c;
+            _d04 = request._8;
+            _cf8 = request.dir;
+            _d0c = request._18;
+            _d10 = request._1c;
+            _cfc = request._14;
+            _d09 = request.type == 2;
+            _d14 = request._24;
+            if (!request._28) {
+                resetAttackRigidBodyContactLayer(mCurrentAtkBody, this,
+                                                 getParentActor()->getPhysics()->getGroupHandler(
+                                                     ksys::phys::ContactLayerType::Sensor));
+            }
+        } else if (m184()) {
+            _d08 = false;
+            _d09 = false;
+            _cf4 = 0;
+            _cf8 = AttackDirType::Invalid;
+            _cfc = 0;
+            _d00 = 1.0f;
+            _d0c = 1;
+            _d10 = 1;
+            _d14 = 1;
+            setBodyContactLayerSensorNoHit(mCurrentAtkBody,
+                                           getParentActor()->getPhysics()->getGroupHandler(
+                                               ksys::phys::ContactLayerType::Sensor));
+        }
+        mAttackRequest.requested = false;
+    }
+
+    if (_d08) {
+        s32 flags = _cf4;
+        if (willBreakOnNextAttack())
+            flags |= 0x120000;
+        const f32 power = getEffectiveAttackPower(nullptr) * _d04;
+        const f32 scale = _d00 * mScale.x;
+        setAttackSensorParams(flags, getAttackDirTypeMaybe(), &_cfc, _d0c, _d10, power, scale);
+        mWeaponFlags.set(8);
+    } else {
+        if (mCurrentAtkBody)
+            mCurrentAtkBody->setScale(mScale.x);
+        if (mWeaponFlags.isOn(8))
+            mWeaponFlags.set(0x400);
+        mWeaponFlags.reset(8);
+    }
+}
+
+void Weapon::prepareDrop(const sead::Vector3f& velocity, bool a2, bool a3,
+                         ksys::act::WeaponDropOption* option, bool a5) {
+    if (auto* opt = sead::DynamicCast<ksys::act::WeaponDropOption>(option)) {
+        using Flag = ksys::act::WeaponDropOption::Flag;
+        if (opt->flags.isOn(Flag::KeepParentLink))
+            _f60.operator=(mParentLink);
+        _f70 = opt->flags.isOn(Flag::_2);
+        _f71 = opt->flags.isOn(Flag::_4);
+    } else {
+        _f70 = false;
+        _f71 = false;
+    }
+
+    if (_598)
+        _598->_26.set(1);
+
+    auto* weapon = getOptionalWeapon();
+    if (weapon && weapon->getModel()) {
+        ksys::gfx::UkingModelRenderOptionsMgr::instance()->setDamageColor(
+            weapon->getModel(), sead::Color4f{0, 0, 0, 0});
+        weapon->setModelOpacity(1.0f);
+        ksys::gfx::UkingModelRenderOptionsMgr::instance()->setChemicalIceRatio(weapon->getModel(),
+                                                                               0.0f);
+        weapon->setWarpEffectValueMaybe(0.0f);
+        weapon->getActorFlags2().set(ksys::act::Actor::ActorFlag2::_20);
+    }
+}
+
+void Weapon::detachFromParent() {
+    _598->_26.reset(1);
+
+    if (isParentPlayer())
+        weaponBroken(this);
+
+    removeTgtRigidBodiesFromWorld(this);
+    if (!hasCanPullGiantObjectTag())
+        setTgtBodyContactLayerSensorQueryOnly(this);
+
+    if (mCurrentAtkBody) {
+        removeAttackRigidBodyFromWorld(mCurrentAtkBody);
+        mCurrentAtkBody = nullptr;
+    }
+    mWeaponFlags.set(0x10);
+
+    if (auto* chemical = getChemicalStuff()) {
+        if (!isChemicalFlag2Set(chemical))
+            addChemicalToWorld(chemical);
+        chemical->getFlagsC().reset(0x18000);
+        if (u32(mType) <= u32(WeaponType::Shield)) {
+            if (auto* weapon_chemical = getChemicalStuff()) {
+                if (isShield())
+                    weapon_chemical->getFlagsC().reset(0x1000);
+                else if (isMeleeWeapon())
+                    weapon_chemical->getFlagsC().reset(0x800);
+                else if (isBow())
+                    weapon_chemical->getFlagsC().reset(0x2000);
+            }
+        }
+    }
+
+    if (mModel) {
+        ksys::gfx::UkingModelRenderOptionsMgr::instance()->setDamageColor(
+            mModel, sead::Color4f{0, 0, 0, 0});
+        setModelOpacity(1.0f);
+        setWarpEffectValueMaybe(0.0f);
+        mModelColor = {0, 0, 0, 0};
+    }
+
+    if (isBow()) {
+        auto* arrow = sead::DynamicCast<ksys::act::Actor>(getConnectedCalcChild());
+        if (arrow && arrow->getModel()) {
+            ksys::gfx::UkingModelRenderOptionsMgr::instance()->setDamageColor(
+                arrow->getModel(), sead::Color4f{0, 0, 0, 0});
+            arrow->setModelOpacity(1.0f);
+            arrow->setWarpEffectValueMaybe(0.0f);
+        }
+    }
+
+    _fc9 = false;
+    WeaponBase::detachFromParent();
+}
+
+inline void Weapon::syncChemicalStateFromParent(ksys::act::Chemical* parent_chemical) {
+    if (!parent_chemical)
+        return;
+
+    setModelIceRatio(parent_chemical->getIceRatioMaybe());
+    if (parent_chemical->getC0() != 1)
+        return;
+
+    if (auto* chemical = getChemicalStuff()) {
+        if (chemical->getC0() == 2)
+            chemical->sub_7100D8EEE0();
+        chemical->sub_7100D90C2C(true);
+    }
+    if (mXLink)
+        mXLink->setFlag800();
+}
+
+void Weapon::syncModelStateFromParent() {
+    if (!hasParentActor())
+        return;
+
+    if (isParentPlayer()) {
+        auto* parent = getParentActor();
+        if (!parent)
+            return;
+        if (auto* player = sead::DynamicCast<PlayerBase>(parent)) {
+            setModelColor(player->getDamageColor());
+            setModelOpacityWithArrow(player->m139());
+            setWarpEffectValueWithArrow(player->getWarpEffectValue());
+        }
+        syncChemicalStateFromParent(parent->getChemicalStuff());
+    } else if (m142()) {
+        auto* parent = getParentActor();
+        if (!parent)
+            return;
+        setWarpEffectValueWithArrow(parent->getWarpEffectValueMaybe());
+        syncChemicalStateFromParent(parent->getChemicalStuff());
+        setModelOpacityWithArrow(parent->m139());
+    } else if (isParentNpc()) {
+        if (mOpacityFadeRequest.requested)
+            applyOpacityFadeRequest();
+    }
+}
+
+void Weapon::setDamage(s32 damage) {
+    if (auto* damage_mgr = sead::DynamicCast<DamageMgrWeapon>(mDamageMgr)) {
+        Struct20 data;
+        data.mField_8 = damage_mgr->getLifeDamage() * damage;
+        data.mField_14 = 5;
+        data.mField_18 = 15;
+        damage_mgr->combineStruct20(&data);
+    } else if (auto* base_mgr = sead::DynamicCast<DamageManagerBase>(mDamageMgr)) {
+        Struct20 data;
+        data.mField_8 = damage;
+        data.mField_14 = 5;
+        data.mField_18 = 15;
+        base_mgr->combineStruct20(&data);
+    }
+}
+
 void Weapon::setThrowVelocity(const sead::Vector3f& velocity) {
     if (mThrowRigidBody) {
         if (isParentPlayer()) {
@@ -978,8 +1859,8 @@ void Weapon::calcPorchDropMtx(sead::Matrix34f* mtx, ksys::act::Actor* actor) {
     dropActorFromPorchCalculateMtx(mtx, actor);
 }
 
-void Weapon::updateLifeAndSetBrokenFlag(void* arg) {
-    updateLifeMaybe(arg);
+void Weapon::updateLifeAndSetBrokenFlag(ksys::act::Actor* attacker) {
+    updateLifeMaybe(attacker);
     const s32* life = static_cast<Actor*>(this)->getLife();
     if (life && *life <= 0)
         mWeaponFlags.set(0x200);
@@ -1653,7 +2534,7 @@ bool Weapon::getArrowName(sead::BufferedSafeString* name) {
 }
 
 bool Weapon::hasNockedArrow() {
-    if ((mActionRequest.data.type | 1) == 7)
+    if (mActionRequest.data.isShotMaybe())
         return false;
     auto* child = sead::DynamicCast<ksys::act::Actor>(getConnectedCalcChild());
     if (!child)
@@ -1901,6 +2782,64 @@ void Weapon::setNoDrawTimerMaybe(const ksys::act::ActorLinkConstDataAccess& acce
     auto* weapon = sead::DynamicCast<Weapon>(accessor.getActor());
     if (weapon)
         weapon->mNoDrawTimerMaybe = timer;
+}
+
+struct WeaponShockwaveInfo {
+    sead::Matrix34f mtx = sead::Matrix34f::ident;
+    f32 power;
+    f32 _34 = 0.0f;
+    f32 scale = 1.0f;
+    s32 attack_attr = 0;
+};
+
+// NON_MATCHING: different register allocation and scheduling
+bool weaponShockwaveWakeUpActorAndSetAtk(ksys::act::BaseProcHandle* handle,
+                                         const WeaponShockwaveInfo& info) {
+    if (!handle->isProcReady())
+        return false;
+
+    auto* actor = sead::DynamicCast<ksys::act::Actor>(handle->releaseAndWakeProc());
+    if (!actor)
+        return false;
+
+    const auto& params = actor->getRootAi()->getMapUnitParams();
+    const s32 attack_attr = info.attack_attr;
+    params.setAITreeVariable("AttackAttr", ksys::AIDefParamType::Int, attack_attr);
+    const s32 attack_power = info.power;
+    params.setAITreeVariable("AttackPower", ksys::AIDefParamType::Int, attack_power);
+    const sead::Vector3f scale{info.scale, info.scale, info.scale};
+    actor->setMatrix(info.mtx, &scale);
+    return true;
+}
+
+bool launchPreparedBullet(ksys::act::BaseProcHandle* handle, Weapon* weapon,
+                          const sead::Matrix34f& mtx, ksys::act::Actor* owner) {
+    if (!handle->isProcReady())
+        return false;
+
+    auto* bullet = sead::DynamicCast<Bullet>(handle->releaseAndWakeProc());
+    if (!bullet)
+        return false;
+
+    bullet->setMatrix(mtx, nullptr);
+    auto* bullet_chemical = bullet->getChemical();
+    auto* chemical = bullet->getChemicalStuff();
+    if (bullet_chemical && chemical) {
+        chemical->set190(1.0f);
+        chemical->sub_7100D8EAB4(bullet_chemical->get68());
+    }
+
+    if (owner) {
+        bullet->setAttackerMaybe(owner);
+        bullet->setOwner(owner);
+    } else if (auto* parent = weapon->getParentActor()) {
+        bullet->setAttackerMaybe(parent);
+        bullet->setOwner(parent);
+    } else if (auto* actor = weapon->getUnkFB8Actor()) {
+        bullet->setAttackerMaybe(actor);
+        bullet->setOwner(actor);
+    }
+    return true;
 }
 
 bool MessageReceiver8000033::receive(const ksys::Message& message) {

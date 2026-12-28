@@ -90,6 +90,8 @@ public:
     explicit Enemy(const CreateArg& arg);
     ~Enemy() override;
 
+    s32 getNumArrowsShotMaybe() const { return mNumArrowsShotMaybe; }
+
     static bool testEnemyFlagsMaybe(const ksys::act::ActorLinkConstDataAccess& accessor, s32 flags);
     static bool canEnemyStartBurnMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isEnemyTargetAccMaybe(const ksys::act::ActorLinkConstDataAccess& accessor,
@@ -153,7 +155,9 @@ protected:
     /* 0x0f4c */ f32 mForceTiredLODCountMaybe = 0;
     /* 0x0f50 */ u8 _f50[0x1128 - 0xf50];
     /* 0x1128 */ ksys::act::PartsActorList mPartsActorList;
-    /* 0x1148 */ u8 _1148[0x12d0 - 0x1148];
+    /* 0x1148 */ u8 _1148[0x11a0 - 0x1148];
+    /* 0x11a0 */ s32 mNumArrowsShotMaybe;
+    /* 0x11a4 */ u8 _11a4[0x12d0 - 0x11a4];
     /* 0x12d0 */ NavSearchControl* mNavSearchControl;
     /* 0x12d8 */ u8 _12d8[0x14c8 - 0x12d8];
 };

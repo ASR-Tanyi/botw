@@ -63,6 +63,10 @@ public:
     bool sub_7100D91508() const;
     u8 getFireResistantLevel() const { return mFireResistantLevel; }
     u8 getC0() const { return _c0; }
+    bool isFlag2Set() const { return _8.isOn(2); }
+    void set190(f32 value) { _190 = value; }
+    s32 get68() const { return _68; }
+    sead::BitFlag32& getFlagsC() { return _c; }
     bool isFlag40Set() const { return _b8 & 0x40; }
     HeatSource* getHeatSource() const { return mHeatSource->source; }
     s32 getHeatLevelMaybe() const {
@@ -92,6 +96,10 @@ public:
     void ignite(int a1, int a2, int a3, bool a4, int a5);
     // 0x0000007100d90b78
     void sub_7100D90B78();
+    // 0x0000007100d90c2c
+    void sub_7100D90C2C(bool on);
+    // 0x0000007100d8eab4
+    void sub_7100D8EAB4(s32 x);
     // 0x0000007100d90d7c
     void setElectricityDisabledMaybe(bool disabled);
     // 0x0000007100d90e40
@@ -102,25 +110,58 @@ public:
 private:
     // TODO: chm::Object
     struct Object {
-        u8 _0[0x198];
+        struct Unk {
+            virtual void m0();
+            virtual void m1();
+            virtual void m2();
+            virtual void m3();
+            virtual void m4();
+            virtual void m5();
+            virtual void m6();
+            virtual void m7();
+            virtual void m8();
+            virtual void m9();
+            virtual void m10();
+            virtual void m11();
+            virtual void m12();
+            virtual void m13();
+            virtual void m14();
+            virtual bool m15(s32 idx);
+        };
+
+        bool isUnk18Active() const { return _18->m15(_288); }
+
+        u8 _0[0x18];
+        Unk* _18;
+        u8 _20[0x198 - 0x20];
         bool mLightningStrikeEnabled;
         u8 _199[0x1b0 - 0x199];
         Chemical* mLightningStrikeTarget;
-        u8 _1b8[0x2d8 - 0x1b8];
+        u8 _1b8[0x288 - 0x1b8];
+        s32 _288;
+        u8 _28c[0x2d8 - 0x28c];
     };
     KSYS_CHECK_SIZE_NX150(Object, 0x2d8);
 
+public:
+    // 0x0000007100e37fa8, on the base class
+    Object* getObject(s32 idx);
+
+private:
     // TODO: chm::Rigid?
     struct Param {
         u8 _0[0x1f0];
         sead::BitFlag32 mAttribute;
     };
 
-    u8 _8[0x20 - 0x8];
+    /* 0x08 */ sead::BitFlag8 _8;
+    /* 0x0c */ sead::BitFlag32 _c;
+    /* 0x10 */ s32 _10;
+    u8 _14[0x20 - 0x14];
     /* 0x20 */ Param* mParam;
     u8 _28[0x58 - 0x28];
     sead::Buffer<Object> mObjects;
-    u8 _68[0x8];
+    /* 0x68 */ s32 _68;
     sead::Buffer<Object> mExtraObjects;
     s32 mNumExtraObjects;
     /* 0x084 */ u8 _84[0x90 - 0x84];
@@ -135,7 +176,9 @@ private:
     /* 0x14c */ f32 _14c;
     /* 0x150 */ u8 _150[0x180 - 0x150];
     /* 0x180 */ u8 mFireResistantLevel;
-    /* 0x181 */ u8 _181[0x19c - 0x181];
+    /* 0x181 */ u8 _181[0x190 - 0x181];
+    /* 0x190 */ f32 _190;
+    /* 0x194 */ u8 _194[0x19c - 0x194];
     /* 0x19c */ f32 mIceRatioMaybe;
     /* 0x1a0 */ u8 _1a0[0x1b8 - 0x1a0];
     /* 0x1b8 */ f32 mVoltage;

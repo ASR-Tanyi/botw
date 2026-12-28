@@ -46,6 +46,25 @@ public:
     virtual void m0();
     virtual void m1();
     virtual bool m2();
+    virtual void m3();
+    virtual void m4();
+    virtual void onActorInitMaybe(ksys::act::Actor* actor);
+    virtual void m6();
+    virtual void postCalcMaybe();
+    virtual void m8();
+    virtual void m9();
+    virtual void m10();
+    virtual void m11();
+    virtual void m12();
+    virtual void m13();
+    virtual void m14();
+    virtual void m15();
+    virtual void m16();
+    virtual void m17();
+    virtual void destroy();
+
+    // 0x00000071006e7be4
+    bool handleActorMessage(const ksys::Message& message);
 };
 
 }  // namespace uking
@@ -57,6 +76,7 @@ class PouchItem;
 namespace uking::act {
 
 class ClothReactionUnit;
+class DamageMgrWeapon;
 class DropData;
 
 enum class WeaponModifier : u32 {
@@ -240,6 +260,9 @@ struct WeaponActionRequest {
         return *this;
     }
 
+    /// Whether the type is 6 or 7.
+    bool isShotMaybe() const { return (type | 1) == 7; }
+
     s32 type = -1;
     s32 _4 = 0;
     sead::Vector3f _8{0, 0, 0};
@@ -247,7 +270,7 @@ struct WeaponActionRequest {
     ksys::act::BaseProcLink _20;
     f32 _30 = 1.0;
     f32 _34 = 1.0;
-    s32 _38 = -1;
+    AttackDirType _38 = AttackDirType::Invalid;
     /// Whether _8 is valid.
     bool _3c = false;
     void* _40 = nullptr;
@@ -350,6 +373,8 @@ public:
     static bool hasChemicalEnergyForUseMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool checkForbidAttentionSignal(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isHitEnemy(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool x_2(const ksys::act::ActorLinkConstDataAccess& accessor);
+    static bool x_3(const ksys::act::ActorLinkConstDataAccess& accessor);
     static void setNoDrawTimerMaybe(const ksys::act::ActorLinkConstDataAccess& accessor, s32 timer);
     // endregion
 
@@ -357,6 +382,9 @@ public:
     using WeaponBase::hasParentActor;
 
     WeaponType getType() const { return mType; }
+    ksys::act::Actor* getUnkFB8Actor() const {
+        return sead::DynamicCast<ksys::act::Actor>(_fb8.getProc(nullptr, nullptr));
+    }
     s32 getArrowStateMaybe() const { return mArrowStateMaybe; }
 
     s32 getMaxLife() override;
@@ -379,7 +407,7 @@ public:
     bool hasChemicalEnergyForUse() override;
     bool m239() override;
     void calcPorchDropMtx(sead::Matrix34f* mtx, ksys::act::Actor* actor) override;
-    void updateLifeAndSetBrokenFlag(void* arg) override;
+    void updateLifeAndSetBrokenFlag(ksys::act::Actor* attacker) override;
     void masterSwordReturnToForest() override;
     bool getArrowCount(s32* count) override;
     void addParentHorseRiderWeaponTransOffsetMaybe(sead::Vector3f* offset) override;
@@ -406,12 +434,22 @@ public:
     void getSquatPlayerHoldRotAddOffset(sead::Vector3f* offset) override;
     void getParentArmorAffectTransOffsetShield(sead::Vector3f* offset) override;
     void getParentArmorAffectRotOffsetShield(sead::Vector3f* offset) override;
+    void detachFromParent() override;
     void setWakeUpState() override;
+    void initMaybe() override;
+    void updateMtxFromPhysics() override;
+    bool handleActorMessage(const ksys::Message& message) override;
+    void updatePositionMaybe() override;
+    void getEquipRotOffset(sead::Vector3f* offset) override;
+    void getEquipTransOffset(sead::Vector3f* offset) override;
+    void getHoldRotOffset(sead::Vector3f* offset) override;
+    void getHoldTransOffset(sead::Vector3f* offset) override;
     bool isShieldStowedOnPlayer() override;
     bool getParentPlayerEquipNodeName(sead::SafeString* name) override;
     bool isMasterSword() override;
     void getScale(sead::Vector3f* scale) override;
     bool shouldUnload(void* x) override;
+    void preDelete2_(const PreDeleteArg& arg) override;
     void onEnterDelete_() override;
     bool isActiveEventDemo000To002() override;
     bool hasHoldOffsetChanged() override;
@@ -423,7 +461,7 @@ public:
     ksys::act::ActorContactCollectorBase* getContactCollector() override {
         return mContactCollector;
     }
-    ksys::act::IDamageManager* getDamageMgr() override { return mDamageMgr; }
+    ksys::act::IDamageManager* getDamageMgr() override;
     MagneComponent* m128() override { return mMagneComponent; }
     void* m135() override { return &mDieInfo; }
     bool m137() override { return m138(); }
@@ -459,6 +497,11 @@ public:
     s32 getSensorAttackType();
     f32 getShieldSurfingFriction();
     s32 getAttackPower();
+    s32 getEffectiveAttackPower(ksys::act::Actor* actor);
+    const AttackDirType& getAttackDirTypeMaybe() const {
+        return mActionRequest.data.type == 9 ? mActionRequest.data._38 : mAttackRequest.data.dir;
+    }
+    s32 getArrowDeletePercent();
     s32 getShieldGuardPower();
     bool isThrowingWeapon();
     f32 getThrowDistWithModifier();
@@ -488,7 +531,7 @@ public:
     void setActionRequest(const WeaponActionRequest& request);
     void setAttackRequest(const WeaponAttackRequest& request);
     void setStateRequestMaybe(const s32& state);
-    void updateLifeMaybe(void* arg);
+    void updateLifeMaybe(ksys::act::Actor* attacker);
     void onBreak();
     void resetAtkBodies(bool x);
     void initAtkBodies(bool x);
@@ -504,6 +547,23 @@ public:
     void doAttackMaybe_inner0();
     void doAttackMaybe_inner1();
     void addMainBodyToWorld();
+    void updateScaleForBoundNpcOrEnemy();
+    void syncChemicalStateFromParent(ksys::act::Chemical* parent_chemical);
+    void setAttackSensorParams(u32 flags, AttackDirType dir, const sead::BitFlag8* x, s32 a4,
+                               s32 a5, f32 power, f32 scale);
+    void setDamage(s32 damage);
+    bool isChemicalObjectActiveMaybe();
+    u32 getFlags(const u32& flags);
+    void syncModelStateFromParent();
+    void setModelColor(const sead::Color4f& color);
+    void setModelOpacityWithArrow(f32 opacity);
+    void setModelOpacityImmediate(f32 opacity);
+    void setModelIceRatio(f32 ratio);
+    void setWarpEffectValueWithArrow(f32 value);
+    void applyOpacityFadeRequest();
+    bool getPlayerAttentionTargetEnemyMaybe(ksys::act::BaseProcLink* target);
+    void launchElectricWaterBallAtHitTarget(ksys::act::Actor* attacker);
+    bool getMainBodyMaterialMask(ksys::phys::MaterialMask* mask);
     static s32 getGlobalWeaponRickeyLife();
 
     f32 calcThrowDistance(const sead::Vector3f& dir);
@@ -516,7 +576,7 @@ public:
     bool isThrownMaybe() const {
         return mWeaponFlags.isOn(2) && mCurrentAtkBody == mPlayerAtkBodyMaybe;
     }
-    bool hasShotArrowMaybe() const { return (mActionRequest.data.type | 1) == 7 && !_d58; }
+    bool hasShotArrowMaybe() const { return mActionRequest.data.isShotMaybe() && !_d58; }
     bool isArrowLoadingOrNocked();
     bool isIgnitable();
     bool isElectrifiable();
@@ -554,6 +614,8 @@ private:
         bool _11 = false;
     };
 
+    /// @return the nocked arrow if this is a bow that has one.
+    ksys::act::Actor* getArrowActor();
     void invokedEmitBlinkEffect(ksys::act::Actor* actor);
 
     /* 0x0ab8 */ AsyncRequest<WeaponActionRequest> mActionRequest;
@@ -566,8 +628,8 @@ private:
     /* 0x0cec */ s32 mNoDrawTimerMaybe = -1;
     /* 0x0cf0 */ WeaponType mType = WeaponType(-1);
     /* 0x0cf4 */ s32 _cf4 = 0;
-    /* 0x0cf8 */ s32 _cf8 = -1;
-    /* 0x0cfc */ bool _cfc = false;
+    /* 0x0cf8 */ AttackDirType _cf8 = AttackDirType::Invalid;
+    /* 0x0cfc */ sead::BitFlag8 _cfc = 0;
     /* 0x0d00 */ f32 _d00 = 1.0f;
     /* 0x0d04 */ f32 _d04 = 1.0f;
     /* 0x0d08 */ bool _d08 = false;
@@ -577,7 +639,7 @@ private:
     /* 0x0d14 */ s32 _d14 = 1;
     /* 0x0d18 */ UnkD18 _d18;
     /* 0x0d28 */ s32 _d28 = 0;
-    /* 0x0d30 */ void* _d30 = nullptr;
+    /* 0x0d30 */ UnkD18* mBulletHandle = nullptr;
     /* 0x0d38 */ WeaponChemicalEnergy* mChemicalEnergy = nullptr;
     /* 0x0d40 */ void* _d40 = nullptr;
     /* 0x0d48 */ f32 _d48 = -1.0f;
@@ -595,7 +657,7 @@ private:
     /* 0x0d98 */ ksys::act::ActorContactCollectorBase* mContactCollector = nullptr;
     /* 0x0da0 */ ActorAtk mAtk;
     /* 0x0e20 */ void* _e20 = nullptr;
-    /* 0x0e28 */ ksys::act::IDamageManager* mDamageMgr = nullptr;
+    /* 0x0e28 */ DamageMgrWeapon* mDamageMgr = nullptr;
     /* 0x0e30 */ sead::Delegate1<Weapon, ksys::act::Actor*> mEmitBlinkEffectDelegate;
     /* 0x0e50 */ sead::BitFlag16 mWeaponFlags;
     /* 0x0e52 */ sead::BitFlag16 mWeaponFlags2;

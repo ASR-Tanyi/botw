@@ -67,6 +67,9 @@ public:
 
     Actor* m31() override { return getParentActor(); }
     Actor* m48() override;
+    // TODO
+    void initMaybe() override;
+    void updatePositionMaybe() override;
     bool m86() override;
     void onMaxPositionExceeded(phys::RigidBody* body) override;
 
@@ -161,7 +164,7 @@ public:
     virtual bool hasHoldOffsetChanged() { return false; }
     virtual void onHolderDeleteRequested(BaseProc* holder) {}
     // TODO: figure out what the parameter is
-    virtual void updateLifeAndSetBrokenFlag(void* arg) {}
+    virtual void updateLifeAndSetBrokenFlag(Actor* attacker) {}
     virtual bool isMeleeWeapon() const;
     virtual bool isSmallSword() const;
     virtual bool isLargeSword() const;
@@ -193,6 +196,7 @@ protected:
     void onEnterDelete_() override;
     bool canWakeUp_() override;
 
+    f32 getNpcEquipmentScale(Actor* actor, s32 idx);
     void detachOptionalWeapon();
     void detachRequestedOptionalWeapon();
     // 0x0000007100ee6afc

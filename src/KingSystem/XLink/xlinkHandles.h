@@ -41,10 +41,18 @@ public:
     xlink2::UserInstanceELink* getELink() const { return mELink; }
     xlink2::UserInstanceSLink* getSLink() const { return mSLink; }
 
+    // 0x00000071012302d0
+    void toggle(s32 x);
+    // 0x0000007101230c88
+    void sleep(s32 x);
+    void setFlag800() { mFlags.set(0x800); }
+
 private:
     u8 _0[0x48];
     /* 0x48 */ xlink2::UserInstanceELink* mELink;
     /* 0x50 */ xlink2::UserInstanceSLink* mSLink;
+    u8 _58[0xcc - 0x58];
+    /* 0xcc */ sead::BitFlag32 mFlags;
 };
 
 // `handles` is always optional. It is only used for the specified link type.

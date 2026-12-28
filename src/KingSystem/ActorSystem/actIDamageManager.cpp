@@ -78,6 +78,18 @@ void IDamageManager::removeDamageCallback(DamageCallback* callback) {
     callback->mPrev = nullptr;
 }
 
+void IDamageManager::freeCallbacks() {
+    if (!mCallbacks.isBufferReady())
+        return;
+
+    const s32 num = mCallbacks.size();
+    for (s32 i = 0; i < num; ++i) {
+        while (auto* callback = mCallbacks[i])
+            removeDamageCallback(callback);
+    }
+    mCallbacks.freeBuffer();
+}
+
 void IDamageManager::callDamageCallbacks(s32 event_id, u32* a1, s32* a2, u32* a3, u32* a4, u32* a5,
                                          u64 a6) {
     if (!mCallbacks.isBufferReady())

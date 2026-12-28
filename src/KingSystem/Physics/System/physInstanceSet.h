@@ -105,6 +105,7 @@ public:
     void setGroupHandler(SystemGroupHandler* handler);
     /// @param mtx Optional
     void sub_7100FC012C(const sead::Matrix34f* mtx);
+    void sub_7100FC0600(RigidBody* body);
     void setFlag20000(bool on) { mFlags.change(Flag::_20000, on); }
 
 private:
