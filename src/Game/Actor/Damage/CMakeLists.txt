@@ -1,4 +1,7 @@
 target_sources(uking PRIVATE
+    actChemicalAttackInfo.h
+    actCommonDamageStatus.cpp
+    actCommonDamageStatus.h
     actDamageCallbacks.cpp
     actDamageCallbacks.h
     actDamageInfoMgr.cpp
@@ -18,6 +21,8 @@ target_sources(uking PRIVATE
     actDamageMgrSword.h
     actDamageMgrWeapon.cpp
     actDamageMgrWeapon.h
+    actDamageStatus.cpp
+    actDamageStatus.h
     actStruct20.h
     actTgtHitFilter.h
 )

@@ -1623,7 +1623,7 @@ inline void Weapon::syncChemicalStateFromParent(ksys::act::Chemical* parent_chem
     if (auto* chemical = getChemicalStuff()) {
         if (chemical->getC0() == 2)
             chemical->sub_7100D8EEE0();
-        chemical->sub_7100D90C2C(true);
+        chemical->setIgniteDisabledMaybe(true);
     }
     if (mXLink)
         mXLink->setFlag800();

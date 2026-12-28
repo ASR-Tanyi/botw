@@ -7,6 +7,10 @@
 #include "KingSystem/Physics/physMaterialMask.h"
 #include "KingSystem/Utils/Types.h"
 
+namespace ksys::phys {
+class RigidBody;
+}
+
 namespace uking::act {
 
 // TODO: incomplete
@@ -46,7 +50,11 @@ struct SensorAttackInfo : HitInfoBaseMaybe {
 
     sead::BitFlag32 type;
     sead::BitFlag32 attr;
-    u8 _58[0xd8 - 0x58];
+    u8 _58[0xb0 - 0x58];
+    s32 power;
+    ksys::phys::RigidBody* _b8;
+    ksys::phys::RigidBody* body;
+    u8 _c8[0xd8 - 0xc8];
     ksys::act::BaseProcLink _d8;
     ksys::act::BaseProcLink _e8;
     s32 _f8;

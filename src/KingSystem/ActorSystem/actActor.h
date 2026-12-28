@@ -398,7 +398,7 @@ public:
     virtual void m146();
     virtual void fixupLinkedActorArray(sead::PtrArray<Actor>* actors);
 
-    sead::Atomic<bool>& get68f() { return _68f; }
+    bool get68f() const { return _68f; }
     bool get690() const { return _690; }
     float get6f0() const { return _6f0; }
 
@@ -460,6 +460,9 @@ public:
                         bool a5, s32 a6, bool a7, bool a8);
     // 0x0000007100ee1d18
     bool sub_7100EE1D18();
+    // 0x0000007100edd308
+    /// @param level The level of the fire (between 1 and 5).
+    s32 getBurnDamage(s32 level) const;
     // 0x0000007100ee9b68
     void sub_7100EE9B68(VFR::ScopedDeltaSetter* setter);
     // 0x00000071011db070
@@ -494,7 +497,16 @@ public:
 
     void* get1a0() const { return _1a0; }
     phys::Material getWaterMaterialMaybe() const { return _6fc; }
+    s32 get6fc() const { return _6fc; }
     s32 getWaterSubMaterialMaybe() const { return _700; }
+    /// @return the distance between the surface of the water and the actor.
+    f32 getWaterDepthMaybe() const {
+        if (!_68f)
+            return 0.0f;
+        sead::Vector3f pos;
+        mMtx.getTranslation(pos);
+        return _6f0 - pos.y;
+    }
     sead::BitFlag16& getDrawDistanceFlags() { return mDrawDistanceFlags; }
 
     void onAiEnter(const char* name, const char* context);
@@ -642,7 +654,7 @@ protected:
     /* 0x68c */ sead::Atomic<bool> _68c = false;
     /* 0x68d */ sead::Atomic<bool> _68d = false;
     /* 0x68e */ sead::Atomic<bool> _68e = false;
-    /* 0x68f */ sead::Atomic<bool> _68f = false;
+    /* 0x68f */ bool _68f = false;
     /* 0x690 */ bool _690 = false;
     /* 0x691 */ bool _691 = false;
     /* 0x694 */ sead::Atomic<int> mFadeOutDeleteType = 0;

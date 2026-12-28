@@ -528,6 +528,14 @@ f32 ActorLinkConstDataAccess::getChemicalVoltage() const {
     return chemical ? chemical->getVoltage() : 0;
 }
 
+f32 ActorLinkConstDataAccess::getChemical1bc() const {
+    auto* actor = getActor();
+    if (!actor)
+        return 0;
+    auto* chemical = actor->getChemicalStuff();
+    return chemical ? chemical->get1bc() : 0;
+}
+
 bool ActorLinkConstDataAccess::isRidingMaybe() const {
     auto* actor = getActor();
     if (!actor)

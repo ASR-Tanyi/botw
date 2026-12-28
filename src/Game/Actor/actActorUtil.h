@@ -36,6 +36,7 @@ class NoticedActorLinks;
 class PlayerBase;
 class Rideable;
 class Weapon;
+struct SensorAttackInfo;
 enum class WeaponType;
 
 // 0x00000071007a4a90
@@ -443,6 +444,15 @@ bool isGuardDamageType11To13Maybe(s32 damage_type);
 bool isGuardDamageType9_10_14Maybe(s32 damage_type);
 
 bool isMasterSword(ksys::act::BaseProcLink* link);
+
+// 0x00000071006d7038
+bool isSilentKillAttack(ksys::act::Actor* actor, SensorAttackInfo* info);
+// 0x00000071007324e0
+void getEquippedShieldOrSelfAccess(ksys::act::ActorLinkConstDataAccess* accessor,
+                                   ksys::act::Actor* actor);
+// 0x0000007100734e68
+void getEquippedShieldAccess(ksys::act::ActorLinkConstDataAccess* accessor,
+                             ksys::act::Actor* actor);
 
 /// Checks whether an actor can currently be killed with a sneakstrike.
 bool isSilentKillable(ksys::act::Actor* attacker,

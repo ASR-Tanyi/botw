@@ -62,7 +62,7 @@ void ActorWaterDepthSelect::loadParams_() {
 }
 
 bool ActorWaterDepthSelect::isDeep() const {
-    return 0.0 < *mDeepDepth_s && mActor->get68f().load();
+    return 0.0 < *mDeepDepth_s && mActor->get68f();
 }
 
 bool ActorWaterDepthSelect::isUnderwater() const {

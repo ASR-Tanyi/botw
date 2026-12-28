@@ -11,7 +11,7 @@
 namespace uking::ai {
 
 static f32 getWaterDepth(ksys::act::Actor* actor) {
-    if (!actor->get68f().load())
+    if (!actor->get68f())
         return 0;
     const f32 y = actor->getMtx()(1, 3);
     return actor->get6f0() - y;

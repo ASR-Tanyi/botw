@@ -100,6 +100,21 @@ public:
     MessagePayload<MessageOnBoardDataMaybe> mPayload;
 };
 
+class MessageReceiverDamageField : public MessageReceiver {
+public:
+    ~MessageReceiverDamageField() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    s32 mFieldType = 2;
+};
+
+class MessageReceiverGerudoHeroShockMaybe : public MessageReceiver {
+public:
+    bool receive(const ksys::Message& message) override { return receiveImpl(message, 0x800009b); }
+    void resetPayload() override {}
+};
+
 class MessageReceiverGrab : public AttentionBinder {
 public:
     MessageReceiverGrab() : AttentionBinder(0x1800004) {}

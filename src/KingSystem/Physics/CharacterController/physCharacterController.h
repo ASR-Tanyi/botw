@@ -7,8 +7,9 @@
 
 namespace ksys::phys {
 
-class UserTag;
+class ContactPointInfo;
 class RigidBody;
+class UserTag;
 
 /// See hkpCharacterStateType.
 // clang-format off
@@ -115,6 +116,9 @@ public:
     void sub_7100F63554(bool a1);
     // 0x0000007100f636b0
     void sub_7100F636B0(bool a1);
+
+    // 0x0000007100f635e4
+    ContactPointInfo* getContactPointInfo() const;
 
     const sead::Vector3f& getGravity() const { return mGravity; }
     f32 getGravityFactor() const { return mGravityFactor; }

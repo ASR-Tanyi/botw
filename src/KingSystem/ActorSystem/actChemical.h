@@ -86,6 +86,9 @@ public:
     bool isElectrifiable() const {
         return mParam->mAttribute.isOnAll(0x88) && mDisabledAttributesMaybe.isOff(4);
     }
+    bool isElectrifiable2() const {
+        return mParam->mAttribute.isOnAll(0x108) && mDisabledAttributesMaybe.isOff(4);
+    }
     bool isConductiveMaybe() const {
         return mParam->mAttribute.isOn(8) && mDisabledAttributesMaybe.isOff(4);
     }
@@ -95,6 +98,8 @@ public:
     void sub_7100D91158(bool on);
     // 0x0000007100d8eee0
     void sub_7100D8EEE0();
+    // 0x0000007100d90a40
+    void freeze();
     // 0x0000007100d93b84
     void resetVoltageMaybe();
     // 0x0000007100d90858
@@ -102,13 +107,26 @@ public:
     // 0x0000007100d90b78
     void sub_7100D90B78();
     // 0x0000007100d90c2c
-    void sub_7100D90C2C(bool on);
+    void setIgniteDisabledMaybe(bool disabled);
+    // 0x0000007100d90cd8
+    void setFreezeDisabledMaybe(bool disabled);
     // 0x0000007100d8eab4
     void sub_7100D8EAB4(s32 x);
     // 0x0000007100d90d7c
     void setElectricityDisabledMaybe(bool disabled);
     // 0x0000007100d90e40
     void sub_7100D90E40(bool on);
+    // 0x0000007100d90f60
+    void sub_7100D90F60(bool on);
+    // 0x0000007100d945ac
+    f32 sub_7100D945AC() const;
+    // 0x0000007100d945bc
+    void sub_7100D945BC(f32 a1, f32 a2, f32 a3);
+    s32 get182() const { return _182; }
+    f32 get1bc() const { return _1bc; }
+    f32 getWetRatioMaybe() const { return _c.isOn(0x1000000) ? 0.0f : _190; }
+    f32 getEnvWetRatioMaybe() const { return _c.isOn(0x1000000) ? 0.0f : _18c; }
+    bool isFlag200Set() const { return _b8 & 0x200; }
     void setPowerEnabledMaybe(bool enabled);
     void setVoltage(f32 voltage);
 
@@ -181,12 +199,16 @@ private:
     /* 0x14c */ f32 _14c;
     /* 0x150 */ u8 _150[0x180 - 0x150];
     /* 0x180 */ u8 mFireResistantLevel;
-    /* 0x181 */ u8 _181[0x190 - 0x181];
+    /* 0x181 */ u8 _181;
+    /* 0x182 */ u8 _182;
+    /* 0x183 */ u8 _183[0x18c - 0x183];
+    /* 0x18c */ f32 _18c;
     /* 0x190 */ f32 _190;
     /* 0x194 */ u8 _194[0x19c - 0x194];
     /* 0x19c */ f32 mIceRatioMaybe;
     /* 0x1a0 */ u8 _1a0[0x1b8 - 0x1a0];
     /* 0x1b8 */ f32 mVoltage;
+    /* 0x1bc */ f32 _1bc;
 };
 
 }  // namespace ksys::act

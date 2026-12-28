@@ -145,6 +145,7 @@ public:
     bool getChemicalMtxMaybe(sead::Matrix34f* mtx) const;
     /// Returns 0 if the actor has no chemical.
     f32 getChemicalVoltage() const;
+    f32 getChemical1bc() const;
     // FIXME: figure out what this is. The chemical of the actor is used if `idx` is negative.
     // 0x0000007100d131d0
     s32 sub_7100D131D0(s32 idx) const;

@@ -21,6 +21,7 @@ public:
     // 0x00000071006d8130
     s32 getAttackChemicalLinkIndexMaybe();
 
+    s32 getAttackInfoIdx() const { return mAttackInfoIdx; }
     bool checkFlag210(s32 bit) const { return _210.isOnBit(bit); }
     s32 getDefenceAddLevel() const { return mDefenceAddLevel; }
     void setDefenceAddLevel(s32 level) { mDefenceAddLevel = level; }
@@ -31,7 +32,7 @@ public:
 
 private:
     /* 0x68 */ s32 mDefenceAddLevel;
-    /* 0x6c */ u8 _6c[0x70 - 0x6c];
+    /* 0x6c */ s32 mAttackInfoIdx;
     /* 0x70 */ s32 mShieldGuardPower;
     /* 0x74 */ f32 mReduceAncientEnemyDamage;
     /* 0x78 */ f32 mResistThunder;
