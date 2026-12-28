@@ -45361,7 +45361,7 @@ Address,Quality,Size,Name
 0x00000071006dfcb8,U,000004,uking::act::DamageStatus::endStatus
 0x00000071006dfcbc,O,000132,_ZN5uking3act17DamageManagerBase13allocStruct20EPN4sead4HeapE
 0x00000071006dfd40,O,000076,_ZN5uking3act17DamageManagerBase10preDelete1Ev
-0x00000071006dfd8c,m,000076,_ZN5uking3act17DamageManagerBaseC1EPN4ksys3act5ActorE
+0x00000071006dfd8c,O,000076,_ZN5uking3act17DamageManagerBaseC1EPN4ksys3act5ActorE
 0x00000071006dfdd8,U,000096,uking::act::DamageManagerBase::resetDamage
 0x00000071006dfe38,U,000020,uking::act::DamageManagerBase::resetDamageInfo
 0x00000071006dfe4c,O,000500,_ZN5uking3act17DamageManagerBase11applyDamageERi
