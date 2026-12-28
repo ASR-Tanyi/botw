@@ -113,6 +113,7 @@ target_sources(uking PRIVATE
   actSensorUtil.cpp
   actSensorUtil.h
   actSiteBoss.h
+  actSpeedTerrorEmitter.cpp
   actSpeedTerrorEmitter.h
   actSwarm.h
   actSwarmDeadActor.h

@@ -34,6 +34,8 @@ class ContactPointInfo;
 class NavMeshCharacter;
 struct ParamSet;
 class RagdollInstance;
+class SphereParam;
+class SphereRigidBody;
 class RigidBodySet;
 class SystemGroupHandler;
 
@@ -124,6 +126,8 @@ public:
     void setGroupHandler(SystemGroupHandler* handler);
     // 0x0000007100fb9db0
     void setUseSystemTimeFactor(bool use);
+    // 0x0000007100fc0300
+    SphereRigidBody* sub_7100FC0300(SphereParam* param, sead::Heap* heap);
     void sub_7100FC0600(RigidBody* body);
     // 0x0000007100fbe0a0
     void linkGroupHandlerMaybe(SystemGroupHandler* handler, ContactLayerType type);

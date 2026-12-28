@@ -5,6 +5,7 @@
 #include <hostio/seadHostIONode.h>
 #include <math/seadBoundBox.h>
 #include <math/seadMatrix.h>
+#include <math/seadSphere.h>
 #include <math/seadVector.h>
 #include <nn/g3d/g3d_World.h>
 #include <prim/seadBitFlag.h>
@@ -207,6 +208,7 @@ public:
     void setUnkIndex(s8 index) { mUnkIndex = index; }
     void resetAttribute(Attribute attribute) { mAttributeFlags.reset(attribute); }
     void* getUserData() const { return mUserData; }
+    const sead::Sphere3f& getBoundingSphere(int idx) const { return mBoundingSpheres[idx]; }
 
 protected:
     sead::TypedBitFlag<Flag, u8> mFlags;
@@ -225,7 +227,8 @@ protected:
     void* _38;
     sead::Vector3f _40;
     u32 _4c;
-    sead::Vector3f* _50;
+    /// One sphere per LOD level?
+    sead::Sphere3f* mBoundingSpheres;
     void* _58;
     void* _60;
     MaterialInfo* mMaterialInfo;

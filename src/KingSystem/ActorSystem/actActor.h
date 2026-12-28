@@ -224,6 +224,7 @@ public:
     void setModelOpacity(f32 opacity);
     void applyModelOpacity();
     gsys::Model* getModel() const { return mModel; }
+    ModelBindInfo* getModelBindInfo() const { return mModelBindInfo; }
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }
     phys::InstanceSet* getPhysics() const { return mPhysics; }
@@ -463,6 +464,8 @@ public:
     // 0x0000007100edd308
     /// @param level The level of the fire (between 1 and 5).
     s32 getBurnDamage(s32 level) const;
+    // 0x00000071011cf108
+    bool x_18(sead::Vector3f* pos) const;
     // 0x00000071011cea90
     bool sub_71011CEA90() const;
     // 0x00000071011d7e24

@@ -50,6 +50,7 @@ public:
     void unregister();
     bool isRegistered() const;
 
+    void setB0(u8 mask) { _b0.set(mask); }
     phys::SphereRigidBody* getBody() const { return mBody; }
 
 private:
@@ -75,7 +76,7 @@ private:
     sead::Vector3f mLocalOffset = sead::Vector3f::zero;
     sead::Vector3f mOffset = sead::Vector3f::zero;
     Links mLinks;
-    bool _b0 = false;
+    sead::BitFlag8 _b0;
 };
 KSYS_CHECK_SIZE_NX150(AITerror, 0xb8);
 
