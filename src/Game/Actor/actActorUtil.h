@@ -128,6 +128,8 @@ void masterSwordBroken();
 // 0x00000071006e3b64
 void copyActorAtkField20FromActor(ksys::act::ActorLinkConstDataAccess* accessor,
                                   ksys::act::Actor* actor);
+// 0x0000007100674774
+s8 sub_7100674774();
 // 0x000000710067477c
 bool sub_710067477C();
 // 0x00000071002eed40

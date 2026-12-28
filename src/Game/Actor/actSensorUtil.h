@@ -45,6 +45,8 @@ AtkSensor* getActorAttackSensor(ksys::act::Actor* actor);
 
 // 0x00000071007390b8
 void setAttackSensorTargetMaskFFFD(AtkSensor* sensor);
+// 0x0000007100739108
+void setAttackSensorTargetMaskFFFF(AtkSensor* sensor);
 // 0x00000071007390c8
 void setAttackSensorTargetMask15(AtkSensor* sensor);
 // 0x00000071007390d8

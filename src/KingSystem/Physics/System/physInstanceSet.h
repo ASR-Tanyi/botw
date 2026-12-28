@@ -103,6 +103,8 @@ public:
     void sub_7100FBC890(const sead::Matrix34f& mtx, bool a2, bool a3);
     s32 sub_7100FBDA2C(const sead::SafeString& name) const;
     void setGroupHandler(SystemGroupHandler* handler);
+    // 0x0000007100fb9db0
+    void setUseSystemTimeFactor(bool use);
     /// @param mtx Optional
     void sub_7100FC012C(const sead::Matrix34f* mtx);
     void sub_7100FC0600(RigidBody* body);

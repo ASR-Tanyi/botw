@@ -571,6 +571,7 @@ public:
                      ksys::act::WeaponDropOption* option, bool a5);
 
     bool checkFlag40Maybe() const { return mWeaponFlags.isOn(0x40); }
+    const WeaponActionRequest& getActionRequest() const { return mActionRequest.data; }
     const WeaponAttackRequest& getAttackRequest() const { return mAttackRequest.data; }
     WeaponChemicalEnergy* getChemicalEnergy() const { return mChemicalEnergy; }
     bool isThrownMaybe() const {

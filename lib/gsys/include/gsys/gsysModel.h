@@ -41,12 +41,21 @@ public:
     const sead::PtrArray<ModelInfo>& getUnits() const { return mUnitAccess; }
 
     const sead::Matrix34f& getMatrix() const { return mMatrix; }
+    void setMatrix(const sead::Matrix34f& matrix) {
+        _a0.set(1);
+        mMatrix = matrix;
+    }
     const sead::Vector3f& getScale() const { return _88; }
 
     void setBoneLocalMatrix(const BoneAccessKey& key, const sead::Matrix34f& matrix,
                             const sead::Vector3f& scale);
 
     BoneAccessKey searchBone(const sead::SafeString& bone_name) const;
+
+    bool isVisible(int view_idx) const;
+    void updateWorldMatrix();
+    // TODO: figure out the name
+    void x(bool a, bool b);
 
     // For internal use.
     void add_(IModelAccesssHandle* handle) const;
@@ -61,7 +70,7 @@ private:
     sead::Matrix34f mMatrix = sead::Matrix34f::ident;
     sead::Vector3f _88 = sead::Vector3f::ones;
     sead::Vector3f _94 = sead::Vector3f::ones;
-    bool _a0 = true;
+    sead::BitFlag8 _a0 = 1;
     bool _a1 = false;
     bool _a2 = true;
     bool _a3 = false;

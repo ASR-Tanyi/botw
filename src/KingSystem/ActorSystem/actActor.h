@@ -15,6 +15,7 @@
 #include "KingSystem/ActorSystem/actPhysicsConstraints.h"
 #include "KingSystem/ActorSystem/actPhysicsUserTag.h"
 #include "KingSystem/Map/mapMubinIter.h"
+#include "KingSystem/System/VFR.h"
 #include "KingSystem/Utils/AtomicLongBitFlag.h"
 #include "KingSystem/Utils/Thread/ActorMessageTransceiver.h"
 
@@ -286,7 +287,7 @@ public:
     virtual void m49();
     virtual void m50();
     virtual void m51();
-    virtual void m52();
+    virtual bool getChemicalPos(sead::Vector3f* pos, Chemical* chemical);
     virtual void m53();
     virtual void killWithDropsAndEffects(int emit_type);
     virtual void m55();
@@ -307,10 +308,10 @@ public:
     virtual void m70();
     virtual void updatePositionMaybe();
     virtual void m72();
-    virtual void m73();
+    virtual void postSensorCalc();
     virtual void m74();
     virtual void m75();
-    virtual void m76();
+    virtual void preCalcBegin(VFR::ScopedDeltaSetter* setter);
     virtual void m77();
     virtual void afterModelMatrixUpdate();
     virtual void m79();
@@ -319,7 +320,7 @@ public:
     virtual int getCalcTiming();
     virtual void m83();
     virtual void updateMtxFromPhysics();
-    virtual void setMtx();
+    virtual void setMtx(const sead::Matrix34f& mtx, bool x, bool y);
     virtual bool m86();
     virtual s32* getLife();
     virtual void m88();
@@ -437,6 +438,12 @@ public:
     void resetModelBindInfo(ModelBindInfo* info);
     void setRevivalFlagForUsed(bool used);
     /// @param force Whether to set the value even if the property is not assigned
+    // 0x00000071011d8a34
+    Chemical* x_4(s32 idx) const;
+    // 0x00000071011db070
+    void x_7();
+    // 0x0000007100ee6974
+    void x_57(Actor* actor);
     void xlinkEventOn(u32 property_idx, s32 value, bool force);
 
     void addBoneHandle(BoneHandleBase* handle, bool sorted);

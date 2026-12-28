@@ -1,6 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/System/VFR.h"
 
 namespace ksys::act {
 class ActorLinkConstDataAccess;
@@ -14,6 +15,17 @@ class DynamicActor : public ksys::act::Actor {
 public:
     explicit DynamicActor(const CreateArg& arg);
     ~DynamicActor() override;
+
+    // 0x00000071006dd944
+    ksys::act::Actor* m31() override;
+    // 0x00000071006dda64
+    ksys::act::Actor* m48() override;
+    // 0x00000071006dcef0
+    void initMaybe() override;
+    // 0x00000071006dd73c
+    void postSensorCalc() override;
+    // 0x00000071006dcf80
+    void preCalcBegin(ksys::VFR::ScopedDeltaSetter* setter) override;
 
     // 0x00000071006e3fb4
     static bool isFlagA69Set(const ksys::act::ActorLinkConstDataAccess& accessor);

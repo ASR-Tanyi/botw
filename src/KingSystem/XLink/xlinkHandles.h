@@ -46,6 +46,9 @@ public:
     // 0x0000007101230c88
     void sleep(s32 x);
     void setFlag800() { mFlags.set(0x800); }
+    void setFlag4(bool on) {
+        mFlags.setDirect(on ? mFlags.getDirect() | 4 : mFlags.getDirect() & ~4);
+    }
 
 private:
     u8 _0[0x48];

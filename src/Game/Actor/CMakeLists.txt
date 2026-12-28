@@ -49,6 +49,8 @@ target_sources(uking PRIVATE
   actBoneMtxHandle.h
   actBoneRotationHandle.cpp
   actBoneRotationHandle.h
+  actBullet.cpp
+  actBullet.h
   actCameraUtil.cpp
   actCameraUtil.h
   actClothReactionUnit.cpp
