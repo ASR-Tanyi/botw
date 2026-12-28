@@ -392,6 +392,7 @@ public:
     virtual bool m217() { return false; }
     virtual bool m218() { return false; }
     virtual bool m219() { return false; }
+    bool isFlag2000000Maybe() const { return _c48.isOn(0x2000000); }
     bool isRestartPosUpdatedThisFrameMaybe() override { return _c48.isOn(0x20000); }
     bool isInAirAfterLeavingMountMaybe() override { return _c4c.isOn(0x1000); }
     bool isInPlayerDeadAI() override { return _c4c.isOn(0x40000); }

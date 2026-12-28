@@ -22,6 +22,10 @@ namespace gsys {
 class Model;
 }  // namespace gsys
 
+namespace uking {
+class MagneComponent;
+}
+
 namespace uking::act {
 class Rideable;
 class RideableProcLink;
@@ -136,6 +140,7 @@ public:
         InstEvent = 0x8,
         _20 = 0x20,
         NoDistanceCheck = 0x80,
+        _200 = 0x200,
         _2000 = 0x2000,
         _10000 = 0x10000,
         _1000000 = 0x1000000,
@@ -288,7 +293,7 @@ public:
     virtual void onFadeOutSleep();
     virtual void m60();
     virtual void m61();
-    virtual bool shouldUnload();
+    virtual bool shouldUnload(void* x);
     virtual void m63();
     virtual void initMaybe();
     virtual void updateLodStuff();
@@ -354,7 +359,7 @@ public:
     virtual ActorAtkBase* getAtk();
     virtual ActorContactCollectorBase* getContactCollector();
     virtual IDamageManager* getDamageMgr();
-    virtual void m128();
+    virtual uking::MagneComponent* m128();
     virtual void m129();
     virtual uking::act::RideInfo* getRideInfo();
     virtual uking::act::Rideable* getRideable();
@@ -362,14 +367,14 @@ public:
     virtual uking::act::RideableProcLink* getRiderLink();
     // FIXME: return type (uking::act::DropData?)
     virtual void* getDropData();
-    virtual void m135();
+    virtual void* m135();
     virtual LifeRecoverInfo* getLifeRecoverInfo();
-    virtual void m137();
-    virtual void m138();
+    virtual bool m137();
+    virtual bool m138();
     virtual f32 m139();
     virtual bool m140();
     virtual void m141();
-    virtual void m142();
+    virtual bool m142();
     virtual void m143();
     virtual void m144();
     virtual void m145();
@@ -418,6 +423,12 @@ public:
     bool checkVelocityControlSignal() const;
     bool checkFreezeSignal() const;
     bool checkForbidAttentionSignal() const;
+    // 0x00000071011c8050
+    void resetMubinBymlIter();
+    // 0x00000071011c8088
+    void unlinkPlacementObj();
+    // 0x00000071011cd3a0
+    bool shouldUnloadBecauseOfDistance(void* x);
 
     void setModelBindInfo(ModelBindInfo* info);
     void resetModelBindInfo(ModelBindInfo* info);

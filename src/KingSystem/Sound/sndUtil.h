@@ -63,4 +63,7 @@ CurseGanonBgm* getCurrentCurseGanonBgm();
 bool isBgmListField80Set();
 bool isBgmListField81Set();
 
+// 0x000000710105df50
+void emitActorGetDemoSound(const sead::SafeString& actor_name);
+
 }  // namespace ksys::snd

@@ -45,7 +45,7 @@ public:
     /// @param idx Weapon slot, or a negative value to check all weapons
     virtual bool isEquippedWeaponPreparedMaybe(s32 idx);
     virtual bool equipWeapon(s32 idx, ksys::act::WeaponBase* weapon, bool a3, bool a4);
-    virtual const sead::SafeString& getArrowName();
+    virtual bool getArrowName(sead::BufferedSafeString* name);
     virtual bool isGuard();
     virtual bool isGuardJust();
     virtual s32 getBaseAtkPower();

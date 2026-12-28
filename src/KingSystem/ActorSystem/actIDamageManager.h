@@ -50,6 +50,8 @@ public:
     virtual void addDamageCallback(s32 eventId, DamageCallback* callback);
     virtual void removeDamageCallback(DamageCallback* callback);
 
+    void callDamageCallbacks(s32 event_id, u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6);
+
     // Sturct20 for Damage receive/send?
     Struct20Base* mStruct20_a = nullptr;
     Struct20Base* mStruct20_b = nullptr;

@@ -3,6 +3,7 @@
 #include <basis/seadTypes.h>
 #include <container/seadBuffer.h>
 #include <math/seadVector.h>
+#include <prim/seadBitFlag.h>
 #include <thread/seadCriticalSection.h>
 #include "KingSystem/Utils/Types.h"
 
@@ -72,6 +73,29 @@ public:
     void set14c(f32 value) { _14c = value; }
     f32 getIceRatioMaybe() const { return mIceRatioMaybe; }
 
+    bool isIgnitable() const {
+        return mParam->mAttribute.isOn(1) && mDisabledAttributesMaybe.isOff(1);
+    }
+    bool isElectrifiable() const {
+        return mParam->mAttribute.isOnAll(0x88) && mDisabledAttributesMaybe.isOff(4);
+    }
+    bool isConductiveMaybe() const {
+        return mParam->mAttribute.isOn(8) && mDisabledAttributesMaybe.isOff(4);
+    }
+    // 0x0000007100d91080
+    bool sub_7100D91080() const;
+    // 0x0000007100d8eee0
+    void sub_7100D8EEE0();
+    // 0x0000007100d93b84
+    void resetVoltageMaybe();
+    // 0x0000007100d90858
+    void ignite(int a1, int a2, int a3, bool a4, int a5);
+    // 0x0000007100d90b78
+    void sub_7100D90B78();
+    // 0x0000007100d90d7c
+    void setElectricityDisabledMaybe(bool disabled);
+    // 0x0000007100d90e40
+    void sub_7100D90E40(bool on);
     void setPowerEnabledMaybe(bool enabled);
     void setVoltage(f32 voltage);
 
@@ -86,8 +110,15 @@ private:
     };
     KSYS_CHECK_SIZE_NX150(Object, 0x2d8);
 
-    sead::CriticalSection mCS;
-    u8 _48[0x10];
+    // TODO: chm::Rigid?
+    struct Param {
+        u8 _0[0x1f0];
+        sead::BitFlag32 mAttribute;
+    };
+
+    u8 _8[0x20 - 0x8];
+    /* 0x20 */ Param* mParam;
+    u8 _28[0x58 - 0x28];
     sead::Buffer<Object> mObjects;
     u8 _68[0x8];
     sead::Buffer<Object> mExtraObjects;
@@ -96,7 +127,9 @@ private:
     /* 0x090 */ HeatSourceRef* mHeatSource;
     /* 0x098 */ u8 _98[0xb8 - 0x98];
     /* 0x0b8 */ u32 _b8;
-    /* 0x0bc */ u8 _bc[0xc0 - 0xbc];
+    /* 0x0bc */ u8 _bc[0xbe - 0xbc];
+    /* 0x0be */ sead::BitFlag8 mDisabledAttributesMaybe;
+    /* 0x0bf */ u8 _bf;
     /* 0x0c0 */ u8 _c0;
     /* 0x0c1 */ u8 _c1[0x14c - 0xc1];
     /* 0x14c */ f32 _14c;

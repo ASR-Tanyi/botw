@@ -114,6 +114,29 @@ bool triggerGetAnotherItemDemo(ksys::act::Actor* actor, const sead::SafeString& 
                                bool can_get_pouch, bool a4, void* a5);
 
 /// Returns an empty string if the actor is not a weapon.
+// 0x00000071006de628
+bool checkActorDamageFlag16AtLevel(ksys::act::ActorLinkConstDataAccess* accessor, s32 level);
+// 0x0000007100674804
+s32 get10();
+// 0x0000007100732fc0
+void calcDamage(ksys::act::Actor* actor);
+// 0x000000710073bd34
+void masterSwordBroken();
+// 0x00000071006e3b64
+void copyActorAtkField20FromActor(ksys::act::ActorLinkConstDataAccess* accessor,
+                                  ksys::act::Actor* actor);
+// 0x000000710067477c
+bool sub_710067477C();
+// 0x000000710073bce4
+void weaponBroken(ksys::act::Actor* weapon);
+// 0x000000710073bef0
+void dropActorFromPorchCalculateMtx(sead::Matrix34f* mtx, ksys::act::Actor* actor);
+// 0x0000007100e2cbb8
+void getArmorAffectRotOffsetShield(const ksys::act::ActorLinkConstDataAccess& armor,
+                                   sead::Vector3f* offset);
+// 0x0000007100e2cd1c
+void getArmorAffectTransOffsetShield(const ksys::act::ActorLinkConstDataAccess& armor,
+                                     sead::Vector3f* offset);
 const sead::SafeString& getWeaponSubType(ksys::act::Actor* actor);
 const sead::SafeString& getWeaponSubType(ksys::act::BaseProcLink* link);
 const sead::SafeString& getWeaponSubType(const ksys::act::ActorLinkConstDataAccess& accessor);

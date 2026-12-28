@@ -20,6 +20,10 @@ class Actor;
 class ActorParam;
 }  // namespace ksys::act
 
+namespace ksys::phys {
+class MaterialMask;
+}
+
 namespace uking::act {
 
 // FIXME: Unknown base 2. Helper functions maybe? Might also contain some of the fields from
@@ -60,7 +64,7 @@ public:
     virtual void preDelete1();
     virtual s64 m25() { return 0; }
     virtual s64 m26() { return 0; }
-    virtual s32 getPosition() { return 0; }
+    virtual bool getPosition(sead::Vector3f* pos) { return false; }
     virtual bool getDamageDir(sead::Vector3f* dir) { return false; }
 
     /// Gets the horizontal direction from the attacker to the actor.
@@ -70,7 +74,7 @@ public:
 
     virtual bool getHitDirection(sead::Vector3f* dir) { return false; }
     virtual s32 getDamageImpulse() { return 0; }
-    virtual s64 getAttackOtherMaterialMask() { return 0; }
+    virtual const ksys::phys::MaterialMask* getAttackOtherMaterialMask() { return nullptr; }
     virtual s64 tgSensorMaterialOnHitMaybe() { return 0; }
     virtual bool getAttackSourceMtx(sead::Matrix34f* mtx) { return false; }
 
@@ -98,13 +102,12 @@ public:
 
     void clearCallbacks();
     void resetDamageInfo();
-    void callDamageCallbacks(u32 a2, u32* a3, s32* a4, u32* a5, u32* a6, u32* a7, u64 a8);
     s64 calcMaybe();
 
     inline void tryBuffDamage(s32& damage);
     inline void tryApplyDamageRecovery(s32& damage);
 
-private:
+protected:
     s32 mField_40 = 0;
     s32 mDamage = 0;
     s32 mField_48 = 0;

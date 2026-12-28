@@ -127,7 +127,7 @@ public:
     virtual bool m193() { return mRequest.data._e3; }
     virtual bool isUnequipping() { return false; }
     virtual bool isParentGuardianMini() { return false; }
-    virtual bool m196() { return false; }
+    virtual bool m196(sead::SafeString* name) { return false; }
     virtual bool getBindMyNodeName(sead::SafeString* name) { return false; }
     virtual bool applyEquipRequestMaybe();
     virtual bool m199();
@@ -137,7 +137,7 @@ public:
     virtual bool m203() { return mFlags.isOn(1); }
     virtual bool isActiveEventDemo000To002() { return false; }
     virtual bool m205() { return false; }
-    virtual void onPickedUp() {}
+    virtual void onPickedUp(bool play_sound) {}
     virtual void onThrown();
     virtual void onReleased();
     virtual void setThrowVelocity(const sead::Vector3f& velocity) {}
@@ -154,13 +154,14 @@ public:
     virtual void masterSwordReturnToForest() {}
     virtual phys::RigidBody* getThrowRigidBody() { return nullptr; }
     virtual bool hasNockedArrow() { return false; }
-    virtual s32 getArrowCount() { return 0; }
+    virtual bool getArrowCount(s32* count) { return false; }
     virtual void getScale(sead::Vector3f* scale) { *scale = sead::Vector3f::ones; }
     virtual bool m225() { return false; }
     virtual bool m226() { return false; }
     virtual bool hasHoldOffsetChanged() { return false; }
     virtual void onHolderDeleteRequested(BaseProc* holder) {}
-    virtual void updateLifeAndSetBrokenFlag() {}
+    // TODO: figure out what the parameter is
+    virtual void updateLifeAndSetBrokenFlag(void* arg) {}
     virtual bool isMeleeWeapon() const;
     virtual bool isSmallSword() const;
     virtual bool isLargeSword() const;
@@ -180,7 +181,7 @@ public:
     virtual void getSquatPlayerHoldRotAddOffset(sead::Vector3f* offset) {}
     virtual void getParentArmorAffectTransOffsetShield(sead::Vector3f* offset) {}
     virtual void getParentArmorAffectRotOffsetShield(sead::Vector3f* offset) {}
-    virtual void calcPorchDropMtx(sead::Matrix34f* mtx) {}
+    virtual void calcPorchDropMtx(sead::Matrix34f* mtx, Actor* actor) {}
     virtual bool shouldKeepChildBulletOnDelete(Actor* child) { return false; }
 
     BaseProcLink& getParentLink() { return mParentLink; }

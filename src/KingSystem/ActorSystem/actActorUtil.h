@@ -194,6 +194,8 @@ bool enableAttClient(Actor* actor, const sead::SafeString& client);
 bool disableAttClient(Actor* actor, const sead::SafeString& client);
 void enableAllAttClients(Actor* actor);
 void disableAllAttClients(Actor* actor);
+// 0x0000007100ee428c
+void callGetDemoHandler(Actor* actor, const sead::SafeString& name);
 AttClient* getAttClientByName(Actor* actor, const sead::SafeString& client);
 const AttClient* getAttClientByName(const Actor* actor, const sead::SafeString& client);
 void setEnabledTalkAndLockOn(Actor* actor, bool enabled);
@@ -228,6 +230,17 @@ const sead::SafeString& getStr_CameraCheck();
 const sead::SafeString& getStr_GeneralSensor();
 
 /// Returns the name of the bone that holds a weapon.
+// 0x0000007100efd8e4
+bool sub_7100EFD8E4(Actor* actor);
+// These get an offset from the parameters of a weapon.
+// 0x0000007100efa114
+void sub_7100EFA114(const ActorLinkConstDataAccess& weapon, sead::Vector3f* offset);
+// 0x0000007100efa23c
+void sub_7100EFA23C(const ActorLinkConstDataAccess& weapon, sead::Vector3f* offset);
+// 0x0000007100efa364
+void sub_7100EFA364(const ActorLinkConstDataAccess& weapon, sead::Vector3f* offset);
+// 0x0000007100efa48c
+void sub_7100EFA48C(const ActorLinkConstDataAccess& weapon, sead::Vector3f* offset);
 const sead::SafeString& getWeaponBoneNameMaybe(Actor* actor, s32 weapon_idx);
 
 void addBodyGroupToWorld(Actor* actor, const sead::SafeString& group_name);

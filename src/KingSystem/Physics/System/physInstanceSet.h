@@ -45,6 +45,7 @@ public:
         _2 = 1 << 1,
         _8 = 1 << 3,
         DisableDraw = 1 << 2,
+        _20000 = 1 << 17,
         _200000 = 1 << 21,
         Cloth1 = 1 << 22,
         Cloth2 = 1 << 23,
@@ -101,6 +102,9 @@ public:
     void sub_7100FBC890(const sead::Matrix34f& mtx, bool a2, bool a3);
     s32 sub_7100FBDA2C(const sead::SafeString& name) const;
     void setGroupHandler(SystemGroupHandler* handler);
+    /// @param mtx Optional
+    void sub_7100FC012C(const sead::Matrix34f* mtx);
+    void setFlag20000(bool on) { mFlags.change(Flag::_20000, on); }
 
 private:
     struct Unk1 {

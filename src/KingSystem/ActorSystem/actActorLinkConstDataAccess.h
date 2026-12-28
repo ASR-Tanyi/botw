@@ -158,6 +158,10 @@ public:
     // 0x0000007100d12fcc
     bool sub_7100D12FCC(Chemical* chemical) const;
     bool isRidingMaybe() const;
+    // 0x0000007100d13fd0
+    s32 actorGetLife() const;
+    // 0x0000007100d14078
+    s32 actorGetMaxLife() const;
 
     void setThisActorAsParent(BaseProc* child, bool delete_parent_on_delete);
     void setThisActorAsChild(BaseProc* parent, bool delete_child_on_delete);

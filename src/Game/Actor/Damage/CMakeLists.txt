@@ -9,7 +9,15 @@ target_sources(uking PRIVATE
     actDamageManagerBase.h
     actDamageMgr.cpp
     actDamageMgr.h
+    actDamageMgrBow.cpp
+    actDamageMgrBow.h
     actDamageMgrPlayer.h
+    actDamageMgrShield.cpp
+    actDamageMgrShield.h
+    actDamageMgrSword.cpp
+    actDamageMgrSword.h
+    actDamageMgrWeapon.cpp
+    actDamageMgrWeapon.h
     actStruct20.h
     actTgtHitFilter.h
 )

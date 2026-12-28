@@ -43,6 +43,13 @@ AttackInfo* getAttackInfo(ksys::act::Actor* actor, s32 idx);
 s32 getNumAttackInfo(ksys::act::Actor* actor);
 AtkSensor* getActorAttackSensor(ksys::act::Actor* actor);
 
+// 0x00000071007390b8
+void setAttackSensorTargetMaskFFFD(AtkSensor* sensor);
+// 0x00000071007390c8
+void setAttackSensorTargetMask15(AtkSensor* sensor);
+// 0x00000071007390d8
+void setAttackSensorTargetMask8(AtkSensor* sensor);
+
 // Attack bodies
 
 /// @param mtx Optional
