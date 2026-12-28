@@ -257,7 +257,7 @@ public:
 
     // FIXME: figure out return types, parameters and names
     virtual s32 getMaxLife();
-    virtual void m31();
+    virtual Actor* m31();
     virtual void m32();
     virtual void m33();
     virtual void m34();
@@ -274,7 +274,7 @@ public:
     virtual phys::NavMeshCharacter* getNavMeshCharacter();
     virtual void m46();
     virtual void m47();
-    virtual void m48();
+    virtual Actor* m48();
     virtual void m49();
     virtual void m50();
     virtual void m51();
@@ -312,7 +312,7 @@ public:
     virtual void m83();
     virtual void updateMtxFromPhysics();
     virtual void setMtx();
-    virtual void m86();
+    virtual bool m86();
     virtual s32* getLife();
     virtual void m88();
     virtual void m89();
@@ -455,6 +455,12 @@ public:
     }
 
 protected:
+    void onDeleteRequested_(DeleteReason reason) override;
+    void onSleepRequested_(SleepWakeReason reason) override;
+    void onWakeUpRequested_(SleepWakeReason reason) override;
+    void onEnterDelete_() override;
+    bool canWakeUp_() override;
+
     friend class ActorCreator;
 
     struct Unk1 {

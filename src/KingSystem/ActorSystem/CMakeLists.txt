@@ -30,6 +30,7 @@ target_sources(uking PRIVATE
 
     Profiles/actRopeBase.cpp
     Profiles/actRopeBase.h
+    Profiles/actOptionalWeapon.h
     Profiles/actWeaponBase.cpp
     Profiles/actWeaponBase.h
 
