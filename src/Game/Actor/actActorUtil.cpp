@@ -1751,6 +1751,7 @@ bool isDamageManagerField54_1_2_5(ksys::act::Actor* actor) {
            damage_mgr->getField54() == 5;
 }
 
+// NON_MATCHING: the constructors of the strings are inlined differently
 bool getImpactSizeName(const sead::BitFlag32& impact_flags, sead::SafeString* name) {
     if (impact_flags.isOnBit(29))
         *name = "SuperBlow";

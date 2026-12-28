@@ -72,6 +72,7 @@ void ShootingEnemyBattle::changeToOffScreenAttack() {
     ++mOutScreenAttackCount;
 }
 
+// NON_MATCHING: regalloc and the order of the floating point operations
 void ShootingEnemyBattle::calcOffScreenAttackOffset(sead::Vector3f* offset) {
     sead::Vector3f pos;
     mActor->getMtx().getTranslation(pos);

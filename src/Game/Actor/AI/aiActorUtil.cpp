@@ -1175,6 +1175,7 @@ bool sendMessageToRegistedBroadCastTag(ksys::act::Actor* actor, act::MessageSend
     return true;
 }
 
+// NON_MATCHING: the order of two operands
 bool isPlayerFartherThan100(ksys::act::Actor* actor) {
     auto* x = actor->get598();
     if (x && x->_1c != 1) {

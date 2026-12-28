@@ -66,6 +66,7 @@ void AssassinBossFirstBattle::calc_() {
     }
 }
 
+// NON_MATCHING: regalloc
 void AssassinBossFirstBattle::notifyIronBalls(s32 a1, s32 a2) {
     auto* enemy = sead::DynamicCast<act::Enemy>(mActor);
     if (!enemy)
@@ -83,6 +84,7 @@ void AssassinBossFirstBattle::notifyIronBalls(s32 a1, s32 a2) {
     }
 }
 
+// NON_MATCHING: regalloc and the position of one instruction
 bool AssassinBossFirstBattle::isTargetInAttackAngle() {
     if (getHorizontalDistanceToTarget() <= *mAttackInterseptDist_s)
         return false;
