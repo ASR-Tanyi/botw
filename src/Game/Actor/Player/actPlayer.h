@@ -161,7 +161,10 @@ public:
     /* 0x1838 */ u8 _1838[0x1844 - 0x1838];
     /* 0x1844 */ ksys::Timer _1844;
     /* 0x1850 */ ksys::Timer _1850;
-    /* 0x185c */ u8 _185c[0x1c68 - 0x185c];
+    /* 0x185c */ u8 _185c[0x1868 - 0x185c];
+    /* 0x1868 */ s32 mMaxLife;
+    /* 0x186c */ f32 mMaxStamina;
+    /* 0x1870 */ u8 _1870[0x1c68 - 0x1870];
     /* 0x1c68 */ AngleIdx _1c68;
     /* 0x1c6c */ AngleIdx _1c6c;
     /* 0x1c70 */ AngleIdx _1c70;

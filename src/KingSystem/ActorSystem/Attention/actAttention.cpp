@@ -2,6 +2,7 @@
 #include "KingSystem/ActorSystem/Attention/actAttClient.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actBaseProcAccessor.h"
+#include "KingSystem/ActorSystem/actPlayerLink.h"
 
 namespace ksys::act {
 
@@ -118,6 +119,13 @@ s32 Attention::getNumClients(AttType type) const {
 
 void Attention::setPlayerLink(PlayerLink* link) {
     mPlayerLink = link;
+}
+
+void Attention::acquirePlayer(BaseProcAccessor* accessor) const {
+    if (mPlayerLink)
+        mPlayerLink->acquireAccessor(accessor);
+    else
+        accessor->acquire(nullptr);
 }
 
 void Attention::setFlags1_1() {

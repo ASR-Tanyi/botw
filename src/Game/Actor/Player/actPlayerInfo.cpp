@@ -1,5 +1,7 @@
 #include "Game/Actor/Player/actPlayerInfo.h"
+#include "Game/Actor/Player/actPlayer.h"
 #include "Game/Actor/Player/actPlayerBase.h"
+#include "Game/UI/uiUtils.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actBaseProc.h"
 #include "KingSystem/ActorSystem/actBaseProcMgr.h"
@@ -8,6 +10,9 @@
 
 namespace uking::act {
 
+// 0x00000071025cb0e8
+extern bool sIsRestartingAfterGameOverMaybe;
+
 SEAD_SINGLETON_DISPOSER_IMPL(PlayerInfo)
 
 PlayerInfo::PlayerInfo() = default;
@@ -15,6 +20,14 @@ PlayerInfo::~PlayerInfo() = default;
 
 bool PlayerInfo::init() {
     return true;
+}
+
+void PlayerInfo::setAndAcquirePlayer(PlayerBase* player) {
+    if (mPlayerActor)
+        return;
+    mPlayerActor = player;
+    ksys::setPlayerLink(player);
+    mPlayerLink.acquire(player, false);
 }
 
 void PlayerInfo::resetPlayer(PlayerBase* player) {
@@ -46,6 +59,18 @@ PlayerBase* PlayerInfo::getPlayer_() const {
     }
     ksys::act::BaseProcMgr::instance()->isAccessingProcSafe(mPlayerActor, nullptr);
     return mPlayerActor;
+}
+
+ksys::act::Actor* PlayerInfo::getRiddenHorse() const {
+    auto* player = getPlayer();
+    if (!player || !player->isRidingHorse())
+        return nullptr;
+    return sead::DynamicCast<ksys::act::Actor>(mHorseLink.getProc(nullptr, nullptr));
+}
+
+void PlayerInfo::setMaxLifeForPlayerActor(s32 max_heart) {
+    if (mPlayerActor)
+        static_cast<Player*>(mPlayerActor)->mMaxLife = max_heart;
 }
 
 s32 PlayerInfo::getMaxLifeFromPlayerActor() const {
@@ -80,6 +105,44 @@ s32 PlayerInfo::getLifeFromPlayerActor() const {
     return life ? *life : 1;
 }
 
+void PlayerInfo::updateCurrentHartFlagFromPlayerActor() {
+    s32 life = getLifeFromPlayerActor();
+    if (life > getMaxLifeFromPlayerActor()) {
+        life = getMaxLifeFromPlayerActor();
+        setLifeForPlayerActor(life);
+    }
+    ksys::gdt::setFlag_CurrentHart(life);
+}
+
+// NON_MATCHING: the original does not merge the two selects
+void PlayerInfo::updateLifeAfterGameOver() {
+    s32 life = ksys::gdt::getFlag_CurrentHart();
+    if (sIsRestartingAfterGameOverMaybe)
+        life = sead::Mathi::max(life, 12);
+    setLifeForPlayerActor(life != 0 ? life : 1);
+}
+
+void PlayerInfo::resetLifeToBeforeSwordPull() {
+    if (!mPlayerActor)
+        return;
+
+    if (getLifeFromPlayerActor() != mPlayerActor->getMaxLife())
+        ui::startHeartGaugeLifeUpDemo();
+
+    if (mExtraLifeBeforeSwordPull != 0.0f) {
+        mPlayerActor->setExtraLife(mExtraLifeBeforeSwordPull, 0.0f);
+        mPlayerActor->applyPendingStatusEffects();
+    }
+    setLifeForPlayerActor(mLifeBeforeSwordPull);
+}
+
+void PlayerInfo::saveLifeInfoForSwordPull() {
+    if (!mPlayerActor)
+        return;
+    mLifeBeforeSwordPull = getLifeFromPlayerActor();
+    mExtraLifeBeforeSwordPull = mPlayerActor->getExtraLife();
+}
+
 void PlayerInfo::recoverLife() {
     setLifeForPlayerActor(getMaxLifeFromPlayerActor());
 }
@@ -110,6 +173,24 @@ void PlayerInfo::updateStaminaMaxFromGameData() {
     mStaminaMax = ksys::gdt::getFlag_StaminaMax();
 }
 
+void PlayerInfo::setMaxStaminaForPlayerActor(f32 max_stamina) {
+    if (mPlayerActor)
+        static_cast<Player*>(mPlayerActor)->mMaxStamina = max_stamina;
+}
+
+f32 PlayerInfo::getMaxStamina() const {
+    return mPlayerActor ? static_cast<Player*>(mPlayerActor)->mMaxStamina : 0.0f;
+}
+
+void PlayerInfo::recoverStamina() {
+    setStaminaCurrentMax(getMaxStamina());
+}
+
+void PlayerInfo::recoverCondition() {
+    if (mPlayerActor)
+        mPlayerActor->requestRecoverConditionMaybe();
+}
+
 PlayerBase* PlayerInfo::getPlayerUnchecked() {
     return mPlayerActor;
 }
@@ -128,6 +209,12 @@ sead::Vector3f& PlayerInfo::getPlayerPosForPostCalc() {
     ksys::act::acquireActor(&mPlayerLink, &accessor);
     accessor.debugLog(0, "getPlayerPosForPostCalc");
     return mPlayerPosForPostCalc;
+}
+
+const sead::Vector3f& PlayerInfo::getPlayerM265() {
+    if (!mPlayerActor)
+        return sead::Vector3f::zero;
+    return mPlayerActor->m265();
 }
 
 }  // namespace uking::act
