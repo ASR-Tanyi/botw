@@ -24,17 +24,36 @@ enum class AwarenessSensorType : s32 {
 /// A source that has been detected by a sensor.
 // TODO: incomplete
 struct DetectedAwarenessSource {
+    DetectedAwarenessSource() = default;
+    DetectedAwarenessSource(const DetectedAwarenessSource& other)
+        : mtx(other.mtx), _88(other._88), _94(other._94), _a0(other._a0), _a4(other._a4),
+          mDistanceMaybe(other.mDistanceMaybe) {
+        source = const_cast<AwarenessSource&>(other.source);
+    }
+
     /* 0x00 */ AwarenessSource source;
-    /* 0x58 */ sead::Matrix34f mtx;
+    /* 0x58 */ sead::Matrix34f mtx = sead::Matrix34f::ident;
     /* 0x88 */ sead::Vector3f _88;
-    /* 0x94 */ u8 _94[0xa0 - 0x94];
-    /* 0xa0 */ s32 _a0;
-    /* 0xa4 */ f32 _a4;
-    /* 0xa8 */ f32 mDistanceMaybe;
+    /* 0x94 */ sead::Vector3f _94;
+    /* 0xa0 */ s32 _a0 = 0;
+    /* 0xa4 */ f32 _a4 = 0;
+    /* 0xa8 */ f32 mDistanceMaybe = 0;
 };
+KSYS_CHECK_SIZE_NX150(DetectedAwarenessSource, 0xb0);
 
 class DetectedAwarenessSources : public sead::ObjArray<DetectedAwarenessSource> {
 public:
+    DetectedAwarenessSources();
+    ~DetectedAwarenessSources();
+
+    void finalize();
+    bool init(s32 num_max, sead::Heap* heap);
+
+    void add(AwarenessSource* source, const sead::Vector3f& a2, const sead::Matrix34f& mtx,
+             const sead::Vector3f& a4, s32 a5, f32 a6, f32 distance);
+    /// Inserts a source. The sources are sorted by their distances and only the closest ones are
+    /// kept.
+    void addSorted(DetectedAwarenessSource& source);
     /// @return nullptr if the index is invalid.
     DetectedAwarenessSource* get(s32 index) const;
     /// Finds the next source that matches the filter.

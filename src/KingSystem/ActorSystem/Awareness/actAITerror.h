@@ -46,7 +46,9 @@ public:
         mUserTag.mSource.reset();
     }
 
-    bool registerTo(AwarenessSourceHolder* holder, AITerror* previous);
+    void update();
+
+    bool registerTo(AwarenessSourceHolderBase* holder, AITerror* previous);
     void unregister();
     bool isRegistered() const;
 
@@ -54,7 +56,7 @@ public:
     phys::SphereRigidBody* getBody() const { return mBody; }
 
 private:
-    friend class AwarenessSourceHolder;
+    friend class AwarenessSourceHolderBase;
 
     struct Links {
         void erase() {
@@ -72,7 +74,7 @@ private:
 
     phys::SphereRigidBody* mBody = nullptr;
     AwarenessSourceUserTag mUserTag;
-    AwarenessSourceHolder* mHolder = nullptr;
+    AwarenessSourceHolderBase* mHolder = nullptr;
     sead::Vector3f mLocalOffset = sead::Vector3f::zero;
     sead::Vector3f mOffset = sead::Vector3f::zero;
     Links mLinks;

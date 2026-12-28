@@ -63,6 +63,7 @@ public:
     bool sub_7100D91508() const;
     u8 getFireResistantLevel() const { return mFireResistantLevel; }
     u8 getC0() const { return _c0; }
+    bool checkFlagsBC(u16 mask) const { return _bc.isOn(mask); }
     bool isFlag2Set() const { return _8.isOn(2); }
     void set190(f32 value) { _190 = value; }
     s32 get68() const { return _68; }
@@ -199,7 +200,7 @@ private:
     /* 0x090 */ HeatSourceRef* mHeatSource;
     /* 0x098 */ u8 _98[0xb8 - 0x98];
     /* 0x0b8 */ u32 _b8;
-    /* 0x0bc */ u8 _bc[0xbe - 0xbc];
+    /* 0x0bc */ sead::BitFlag16 _bc;
     /* 0x0be */ sead::BitFlag8 mDisabledAttributesMaybe;
     /* 0x0bf */ u8 _bf;
     /* 0x0c0 */ u8 _c0;

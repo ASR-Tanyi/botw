@@ -771,7 +771,7 @@ const sead::Vector3f& PlayerBase::getPlayerPosForPostCalc() {
 
 void PlayerBase::setAwarenessSourceDisabled(bool disabled) {
     if (getAwarenessSourceHolder())
-        getAwarenessSourceHolder()->setDisabledMaybe(disabled);
+        getAwarenessSourceHolder()->setDisabled(disabled);
 }
 
 f32 PlayerBase::getChemicalIceRatio() {

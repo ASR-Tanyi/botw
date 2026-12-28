@@ -13,13 +13,11 @@ namespace ksys::act {
 class AITerror;
 class Actor;
 
-// TODO: incomplete
 class AwarenessSourceBase {
     SEAD_RTTI_BASE(AwarenessSourceBase)
 public:
-    virtual ~AwarenessSourceBase();
+    virtual ~AwarenessSourceBase() { ; }
 
-    // FIXME: figure out the remaining names, return types and parameters
     /// Returns the level multiplied by its scale and by a global factor.
     virtual f32 getScaledLevel(s32 type) = 0;
     virtual bool checkFlag(s32 bit) = 0;
@@ -31,22 +29,29 @@ public:
     /// Noise and terror levels can only be raised.
     virtual void requestLevel(s32 type, f32 level) = 0;
     virtual void setFlag(s32 bit, bool on) = 0;
-    virtual void m11() = 0;
-    virtual void m12() = 0;
-    virtual f32 m13() = 0;
-    virtual void m14() = 0;
+    /// Clears the levels and the flags that have to be requested again every frame.
+    virtual void clearRequests(Actor* actor) {}
+    /// Makes the source detectable if it has any level.
+    virtual void update(Actor* actor) {}
+    virtual f32 getRadius() { return -1.0f; }
+    /// @return false if the source does not have the same type.
+    virtual bool copyFrom(AwarenessSourceBase* other) = 0;
     virtual void reset() = 0;
     virtual bool isSameActor(AwarenessSourceBase* other) = 0;
     virtual f32 getLevel(s32 type) = 0;
     virtual void m18() = 0;
 };
 
-// TODO: incomplete
 class AwarenessSource : public AwarenessSourceBase {
     SEAD_RTTI_OVERRIDE(AwarenessSource, AwarenessSourceBase)
 public:
+    AwarenessSource();
     explicit AwarenessSource(Actor* actor);
     ~AwarenessSource() final;
+    AwarenessSource& operator=(AwarenessSource& other) {
+        copyFrom(&other);
+        return *this;
+    }
 
     f32 getScaledLevel(s32 type) override;
     bool checkFlag(s32 bit) override;
@@ -55,63 +60,97 @@ public:
     bool getVelocity(sead::Vector3f* velocity) override;
     void requestLevel(s32 type, f32 level) override;
     void setFlag(s32 bit, bool on) override;
-    void m11() override;
-    void m12() override;
-    f32 m13() override { return _4c; }
-    void m14() override;
+    void clearRequests(Actor* actor) override;
+    void update(Actor* actor) override;
+    f32 getRadius() override { return mRadius; }
+    bool copyFrom(AwarenessSourceBase* other) override;
     void reset() override;
     bool isSameActor(AwarenessSourceBase* other) override;
     f32 getLevel(s32 type) override { return mLevels[type]; }
-    void m18() override;
+    void m18() override {}
 
     void setLevel(s32 type, f32 level);
     void addLevel(s32 type, f32 level, u32 layer_mask) {
         if (type == 2) {
             setLevel(2, level);
-            _3c |= layer_mask;
+            _3c.set(layer_mask);
         } else {
             setLevel(type, level);
             mFlags.set(u8(layer_mask));
         }
-        _40 = -1;
+        _40.setDirect(-1);
     }
 
     BaseProcLink* getActorLink() { return &mActorLink; }
+
+    void setRadius(f32 radius) { mRadius = radius; }
+    void setDisabled(bool disabled) { mIsDisabled = disabled; }
 
     BaseProcLink mActorLink;
     sead::SafeArray<f32, 4> mLevels;
     sead::SafeArray<f32, 4> mLevelScales;
     sead::BitFlag16 mFlags;
-    s32 _3c;
-    s32 _40;
-    f32 _44;
-    f32 _48;
-    f32 _4c;
-    bool _50;
-    bool _51;
+    sead::BitFlag32 _3c;
+    sead::BitFlag32 _40;
+    f32 _44 = 0;
+    f32 _48 = 0;
+    f32 mRadius = -1.0;
+    bool mIsDisabled = false;
+    bool _51 = false;
+
+private:
+    /// @return whether the source can still be seen.
+    bool processRequests(Actor* actor);
 };
 KSYS_CHECK_SIZE_NX150(AwarenessSource, 0x58);
 
-// TODO: incomplete
-class AwarenessSourceHolder {
-    SEAD_RTTI_BASE(AwarenessSourceHolder)
+/// Holds the main awareness source of an actor and any number of terrors.
+class AwarenessSourceHolderBase {
+    SEAD_RTTI_BASE(AwarenessSourceHolderBase)
 public:
-    virtual ~AwarenessSourceHolder();
-    virtual void m4();
-    virtual void m5();
-    virtual void m6();
-    virtual void m7();
-    virtual AwarenessSource* getSource();
+    virtual ~AwarenessSourceHolderBase();
+
+    virtual u16 getFlags() { return getSource()->getFlags()->getDirect(); }
+    virtual void clearRequests(Actor* actor) { getSource()->clearRequests(actor); }
+    virtual void update(Actor* actor);
+    virtual void reset() { getSource()->reset(); }
+    virtual AwarenessSourceBase* getSource() = 0;
 
     void addTerror(AITerror* terror);
     void removeTerror(AITerror* terror);
 
-    void setDisabledMaybe(bool disabled) { mIsDisabledMaybe = disabled; }
-
 private:
     AITerror* mFirstTerror = nullptr;
-    /* 0x10 */ u8 _10[0x68 - 0x10];
-    /* 0x68 */ bool mIsDisabledMaybe;
 };
+KSYS_CHECK_SIZE_NX150(AwarenessSourceHolderBase, 0x10);
+
+// FIXME: figure out what this is
+class AwarenessSourceHolderInterface {
+public:
+    virtual ~AwarenessSourceHolderInterface() = default;
+};
+
+class AwarenessSourceHolder : public AwarenessSourceHolderBase,
+                              public AwarenessSourceHolderInterface {
+    SEAD_RTTI_OVERRIDE(AwarenessSourceHolder, AwarenessSourceHolderBase)
+public:
+    explicit AwarenessSourceHolder(Actor* actor) : mSource(actor), mActor(actor) {}
+    ~AwarenessSourceHolder() override;
+
+    void clearRequests(Actor* actor) override;
+    void update(Actor* actor) override;
+    AwarenessSourceBase* getSource() override { return &mSource; }
+
+    bool init();
+
+    void setDisabled(bool disabled) { mSource.setDisabled(disabled); }
+
+private:
+    /* 0x18 */ AwarenessSource mSource;
+    /* 0x70 */ Actor* mActor;
+    /* 0x78 */ bool _78 = false;
+    /* 0x79 */ bool _79 = false;
+};
+KSYS_CHECK_SIZE_NX150(AwarenessSourceHolder, 0x80);
 
 }  // namespace ksys::act

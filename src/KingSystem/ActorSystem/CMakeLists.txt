@@ -26,6 +26,7 @@ target_sources(uking PRIVATE
     Awareness/actAwarenessSensorParam.h
     Awareness/actAwarenessSource.cpp
     Awareness/actAwarenessSource.h
+  Awareness/actAwarenessSourceHolderBase.cpp
 
 
     Profiles/actRopeBase.cpp
