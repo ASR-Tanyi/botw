@@ -404,7 +404,7 @@ public:
     virtual int getExtraHeapSize() { return 0; }
     virtual void m103() {}
     void handleAck(const MessageAck& ack) override;
-    int handleMessage(const Message& message) override;
+    int handleMessage(const Message* message) override;
     virtual bool m106() { return true; }
     virtual void m107();
     virtual void initMaterialAnim(void* arg);

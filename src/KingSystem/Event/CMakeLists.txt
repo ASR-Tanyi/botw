@@ -1,14 +1,26 @@
 target_sources(uking PRIVATE
+  evtActionRequest.cpp
+  evtActionRequest.h
+  evtActor.h
   evtActorBinding.cpp
   evtActorBinding.h
   evtActorBindings.cpp
   evtActorBindings.h
   evtActorManager.cpp
   evtActorManager.h
+  evtBaseProcLinkForEvent.cpp
+  evtBaseProcLinkForEvent.h
+  evtCallArg.h
+  evtContext.cpp
+  evtContext.h
   evtDemoInfo.cpp
   evtDemoInfo.h
   evtEvent.cpp
   evtEvent.h
+  evtEventFlow.cpp
+  evtEventFlow.h
+  evtEventFlowMgr.cpp
+  evtEventFlowMgr.h
   evtEventResource.cpp
   evtEventResource.h
   evtInfoData.cpp
@@ -19,11 +31,13 @@ target_sources(uking PRIVATE
   evtMetadata.h
   evtOrderParam.cpp
   evtOrderParam.h
+  evtResidentEvent.cpp
   evtResidentEvent.h
   evtResourceFlowchart.cpp
   evtResourceFlowchart.h
   evtResourceTimeline.cpp
   evtResourceTimeline.h
+  evtSysActors.h
   evtUtil.cpp
   evtUtil.h
 )

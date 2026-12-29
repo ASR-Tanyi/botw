@@ -27,7 +27,7 @@ bool callDemo007_1(ksys::act::Actor* actor) {
     ksys::evt::Metadata metadata("Demo007_1");
     metadata.setSkipIsStartableAirCheck(false);
     metadata.set13(false);
-    ksys::evt::Manager::CallArg arg;
+    ksys::evt::CallArg arg;
     arg._31 = true;
     arg.metadata = &metadata;
     arg.actor = actor;

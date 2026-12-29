@@ -2,7 +2,6 @@
 
 #include <basis/seadTypes.h>
 #include <prim/seadSafeString.h>
-#include <prim/seadTypedBitFlag.h>
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::act {
@@ -15,20 +14,10 @@ class OrderParam;
 
 class Metadata {
 public:
-    enum class Flag {
-        _1 = 1,
-        _2 = 2,
-        _4 = 4,
-        _8 = 8,
-        _10 = 0x10,
-        _20 = 0x20,
-        _40 = 0x40,
-        _80 = 0x80,
-        _100 = 0x100,
-
-        DefaultFlags = _4 | _20 | _40,
-    };
-    friend constexpr Flag operator|(Flag a, Flag b) { return Flag(u32(a) | u32(b)); }
+    /// Lower values take precedence.
+    static constexpr s32 cDefaultPriority = 100;
+    /// Events with this priority do not block other events.
+    static constexpr s32 cAsyncPriority = 500;
 
     Metadata();
     Metadata(const char* event, const char* entry_point, const char* type = "");
@@ -56,13 +45,15 @@ public:
     const sead::SafeString& getEventName() const { return mEventName; }
     const sead::SafeString& getEntryPointName() const { return mEntryPointName; }
     const sead::SafeString& getType() const { return mType; }
-    const sead::TypedBitFlag<Flag>& getFlags() const { return mFlags; }
+    s32 getPriority() const { return mPriority; }
+    void setPriority(s32 priority) { mPriority = priority; }
     OrderParam* getOrderParam() const { return mOrderParam; }
     bool isAsync() const { return mIsAsync; }
+    void setAsync(bool async) { mIsAsync = async; }
 
 private:
     void initOrderParam_();
-    void initFlags_();
+    void initPriority_();
     void doAssign_(const Metadata& other);
 
     act::Actor* mCurrentActor;
@@ -76,7 +67,7 @@ private:
     sead::FixedSafeString<64> mEventName;
     sead::FixedSafeString<128> mEntryPointName;
     sead::FixedSafeString<16> mType;
-    sead::TypedBitFlag<Flag> mFlags = Flag::DefaultFlags;
+    s32 mPriority = cDefaultPriority;
     OrderParam* mOrderParam{};
     bool mIsAsync;
 };
