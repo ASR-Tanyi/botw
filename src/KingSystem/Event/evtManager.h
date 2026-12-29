@@ -8,6 +8,8 @@
 #include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
 #include <thread/seadCriticalSection.h>
+#include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/Event/evtActionContext.h"
 #include "KingSystem/Event/evtBaseProcLinkForEvent.h"
 #include "KingSystem/Event/evtCallArg.h"
 #include "KingSystem/Event/evtEventFlowMgr.h"
@@ -23,7 +25,9 @@ namespace ksys::evt {
 
 class Context;
 class Event;
+class EventMgrDebug;
 class EventPatroller;
+class EventXlinkInfo;
 class IGameEventSystem;
 class TimelineClipTable;
 class EventSysActors;
@@ -57,13 +61,16 @@ class Manager : public IManager, public ActorMessageTransceiver::IHandler {
     ~Manager() override;
 
 public:
-    void init(sead::Heap* heap);
+    /// @param debug_heap  Heap for debug tools (optional)
+    void init(sead::Heap* heap, sead::Heap* debug_heap);
+    void loadResidentEvents(sead::Heap* heap);
 
     void initBeforeStageGen();
     void initBeforeStageGenB();
     void residentMgrFinish();
     void clearAllPendingEvents();
     void preCalc();
+    void patrolPreCalc();
 
     /// @param actor  The actor that starts the event
     bool callEvent(const Metadata& metadata, act::Actor* actor = nullptr, void* x = nullptr);
@@ -103,6 +110,19 @@ public:
     act::Actor* getStarterActor(act::Actor* actor);
     void setNoDeleteCurrentActor(bool no_delete);
     void setActorBeingDeletedOnContexts(act::Actor* actor);
+    /// @return whether an actor needs to be hidden because of the active event.
+    bool shouldHideActor(act::Actor* actor) const;
+    /// @return false if the actor does not take part in any event.
+    bool sub_7100DB10B0(const char* action_name, act::Actor* actor, const char** out_1b8,
+                        const char** out_1c0) const;
+
+    /// @return the time since the start of the clip, 0 for cNoClip or -1 if there is no such clip.
+    f32 getClipTime(s32 idx) const;
+    f32 getClipDuration(s32 idx) const;
+    void removeClip(s32 idx);
+
+    /// @return the xlink info of the active event (or nullptr if there is none).
+    EventXlinkInfo* getActiveEventXlinkInfo() const;
 
     void incrementAliveEventFlowCount();
     void decrementAliveEventFlowCount();
@@ -112,6 +132,9 @@ public:
     bool eventResidentMgrFinished();
     bool loadAllEventResources(bool x);
     void sub_7100DB2884();
+    /// Loads an event that is played during a scene change and its first child event.
+    void loadSceneChangeEventFlow(const sead::SafeString& event_name,
+                                  const sead::SafeString& entry_point);
     void unloadSceneChangeEventFlows();
     void setFlags1000();
 
@@ -127,6 +150,9 @@ public:
     sead::BitFlag32& getFlags1d2f4() { return _1d2f4; }
     s32 get1d2f8() const { return mNumFramesWithoutEvent; }
     EventFlowMgr* getEventFlowMgr() const { return mEventFlowMgr; }
+
+    /// Index that is used by actions that do not belong to a timeline.
+    static constexpr s32 cNoClip = -99;
 
 private:
     struct CameraOffset {
@@ -164,6 +190,28 @@ private:
         virtual bool m21();
     };
 
+    struct ActionContexts {
+        ActionContexts() {
+            for (s32 i = 0; i < contexts.size(); ++i)
+                contexts[i].reset();
+        }
+
+        sead::SafeArray<ActionContext, 256> contexts;
+    };
+
+    // FIXME: figure out what this is.
+    struct Unk2 {
+        struct Entry {
+            void* _0 = nullptr;
+            void* _8;
+        };
+
+        act::BaseProcLink link;
+        bool _10 = false;
+        sead::SafeArray<Entry, 4> _18;
+    };
+    KSYS_CHECK_SIZE_NX150(Unk2, 0x58);
+
     static constexpr s32 cNumContexts = 32;
     static constexpr s32 cNumPendingEvents = 256;
 
@@ -180,7 +228,7 @@ private:
     sead::FixedObjList<BaseProcLinkForEvent, cNumPendingEvents> mPendingEvents;
     void* _1d100 = nullptr;
     Unk1* _1d108 = nullptr;
-    void* _1d110 = nullptr;
+    EventMgrDebug* mDebug = nullptr;
     bool _1d118 = false;
     EventPatroller* mPatroller = nullptr;
     u8 _1d128[4]{};
@@ -197,9 +245,9 @@ private:
     Context* mPreviousContextMaybe;
     IGameEventSystem* mGameEventSystem = nullptr;
     TimelineClipTable* mTimelineClipTable;
-    void* _1d2d8;
+    ActionContexts* mActionContexts;
     EventFlowMgr* mEventFlowMgr;
-    void* _1d2e8 = nullptr;
+    sead::SafeArray<Unk2, 200>* _1d2e8 = nullptr;
     s32 _1d2f0 = 0;
     sead::BitFlag32 _1d2f4;
     s32 mNumFramesWithoutEvent = 999;
@@ -207,10 +255,9 @@ private:
     EventSysActors* mSysActors;
     sead::FixedSafeString<64> _1d380;
     s32 _1d3d8;
-    EventFlow* _1d3e0;
-    EventFlow* _1d3e8;
+    sead::SafeArray<EventFlow*, 2> mSceneChangeEventFlows;
     sead::Vector3f _1d3f0;
-    sead::FixedSafeString<32> _1d400;
+    sead::FixedSafeString<32> mSceneChangeEventName;
 };
 KSYS_CHECK_SIZE_NX150(Manager, 0x1d438);
 

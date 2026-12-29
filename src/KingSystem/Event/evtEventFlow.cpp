@@ -146,7 +146,7 @@ void EventFlow::allocActorInfos() {
         const sead::SafeString name = binding->getActorName();
         if (isEventTag(name))
             continue;
-        if (Manager::instance()->getSysActors()->sub_7100DC7F58(name))
+        if (Manager::instance()->getSysActors()->hasActor(name))
             continue;
 
         if (!act::InfoData::instance()->hasTag(name.cstr(), act::tags::DisableResidentUnit))
@@ -167,7 +167,7 @@ void EventFlow::allocActorInfos() {
         const sead::SafeString name = binding->getActorName();
         if (isEventTag(name))
             continue;
-        if (Manager::instance()->getSysActors()->sub_7100DC7F58(name))
+        if (Manager::instance()->getSysActors()->hasActor(name))
             continue;
 
         if (!act::InfoData::instance()->hasTag(name.cstr(), act::tags::DisableResidentUnit)) {

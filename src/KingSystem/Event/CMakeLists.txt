@@ -36,6 +36,7 @@ target_sources(uking PRIVATE
   evtEventFlowchart.h
   evtEventMovie.cpp
   evtEventMovie.h
+  evtEventPatroller.h
   evtEventResource.cpp
   evtEventResource.h
   evtEventTimeline.cpp
@@ -46,6 +47,7 @@ target_sources(uking PRIVATE
   evtInfoData.h
   evtManager.cpp
   evtManager.h
+  evtManagerDebug.h
   evtMetadata.cpp
   evtMetadata.h
   evtOrderParam.cpp
@@ -58,6 +60,7 @@ target_sources(uking PRIVATE
   evtResourceFlowchart.h
   evtResourceTimeline.cpp
   evtResourceTimeline.h
+  evtSysActors.cpp
   evtSysActors.h
   evtTimelineClipTable.cpp
   evtTimelineClipTable.h

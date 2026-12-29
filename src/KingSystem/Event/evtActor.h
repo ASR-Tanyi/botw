@@ -84,6 +84,8 @@ public:
     const sead::SafeString& getSubName() const { return mSubName; }
     State getState() const { return mState; }
     ActorManager* getManager() const { return mManager; }
+    const char* get1b8() const { return _1b8; }
+    const char* get1c0() const { return _1c0; }
     const sead::PtrArray<ActionBase>& getActions() const { return mActions; }
     void set1b2(bool value) { _1b2 = value; }
 
