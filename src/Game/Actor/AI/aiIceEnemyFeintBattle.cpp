@@ -15,7 +15,7 @@ static bool isFrozenMaybe(ksys::act::BaseProcLink* link) {
     ksys::act::acquireActor(link, &accessor);
     if (!accessor.hasProc())
         return false;
-    return accessor.sub_7100D131D0(-1) == 1;
+    return accessor.getChemicalState(-1) == 1;
 }
 
 void IceEnemyFeintBattle::calc_() {

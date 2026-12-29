@@ -43,7 +43,16 @@ class NavMeshCutMaybe {
 public:
     // 0x0000007100f7fac8
     void sub_7100F7FAC8(bool x);
+
+    u32 getIdMaybe() const { return mIdMaybe; }
+
+private:
+    // TODO: incomplete
+    u8 _0[0xac];
+    /* 0xac */ u32 mIdMaybe;
 };
+KSYS_CHECK_SIZE_NX150(NavMeshCutMaybe, 0xb0);
+
 class UserTag;
 
 class InstanceSet : public sead::hostio::Node {
@@ -149,9 +158,9 @@ public:
     void linkGroupHandlerMaybe(SystemGroupHandler* handler, ContactLayerType type);
     // 0x0000007100fbdf08
     bool sub_7100FBDF08(RigidBody* body) const;
-    // 0x0000007100fc00ec
-    NavMeshCutMaybe* sub_7100FC00EC(s32 idx) const;
-    s32 getNum100() const { return _100.size(); }
+    NavMeshCutMaybe* getNavMeshCut(s32 idx);
+    const sead::Buffer<NavMeshCutMaybe>* getNavMeshCuts() const;
+    s32 getNum100() const { return mNavMeshCuts.size(); }
     bool isFlagOn(Flag flag) const { return mFlags.isOn(flag); }
     void setFlag100000(bool on) { _24.change(0x100000, on); }
     void setFlag20000(bool on) {
@@ -197,7 +206,7 @@ private:
     void* _f0{};
 
     NavMeshCharacter* mNavMeshCharacter;
-    sead::Buffer<void*> _100;
+    sead::Buffer<NavMeshCutMaybe> mNavMeshCuts;
     u16 _110{};
     /* 0x112 */ s8 _112;
     sead::ObjArray<Unk1> mLinkMatricesMaybe;
@@ -205,7 +214,7 @@ private:
     sead::TList<RigidBody*> mList;
     sead::ListNode _160;
     u32 _170{};
-    SystemGroupHandler* _178[2];
+    sead::SafeArray<SystemGroupHandler*, 2> _178;
     sead::SafeArray<SystemGroupHandler*, 2> _188;
 };
 KSYS_CHECK_SIZE_NX150(InstanceSet, 0x198);

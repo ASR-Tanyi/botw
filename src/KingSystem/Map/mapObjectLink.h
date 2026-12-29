@@ -5,6 +5,11 @@
 #include "KingSystem/Map/mapMubinIter.h"
 #include "KingSystem/Utils/Types.h"
 
+namespace ksys {
+class MessageTransceiverBase;
+enum class MessageType : u32;
+}  // namespace ksys
+
 namespace ksys::act {
 class Actor;
 class ActorLinkConstDataAccess;
@@ -99,8 +104,14 @@ public:
 
     bool sub_7100D4EC40(Object* src, ObjectLink* link, Object* dest);
     void sub_7100D4FB78(Object* obj);
-    // 0x0000007100d4ef30
     bool sub_7100D4EF30(const act::ActorLinkConstDataAccess& accessor);
+    /// @param list_idx The list that is used to keep track of actors that were already visited
+    /// @param link_arrays 1: other links, 2: C links
+    /// @param directions 1: actors that are linked to this one, 2: actors this one is linked to
+    /// @param name Optional. If specified, only the actors with that name receive the message.
+    void sendMessageToLinkedActors(s32 list_idx, MessageTransceiverBase* sender, u32 link_arrays,
+                                   u32 directions, MessageType type, void* user_data,
+                                   const sead::SafeString* name) const;
     // 0x0000007100d4f9dc
     bool isInGenGroupMaybe(const Object* obj) const;
     // 0x0000007100d4f958

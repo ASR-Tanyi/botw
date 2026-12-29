@@ -1,5 +1,6 @@
 #include "KingSystem/Physics/NavMesh/physNavMeshCharacter.h"
 #include "KingSystem/Physics/NavMesh/physHavokAI.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
 
 namespace ksys::phys {
 
@@ -144,12 +145,24 @@ void NavMeshCharacter::resumeMaybe() {
 }
 
 void NavMeshCharacter::setIgnoredCharacterMaybe(NavMeshCharacter* other) {
-    mIgnoredCharacterMaybe = other->_8->_98;
-    _d0 = 1;
+    mIgnoredIdsMaybe[0] = other->_8->_98;
+    mNumIgnoredIdsMaybe = 1;
+}
+
+// NON_MATCHING: the first return is merged with the last one
+NavMeshCharacter::IgnoredCutIndex NavMeshCharacter::addIgnoredCutMaybe(const NavMeshCutMaybe* cut) {
+    const s32 idx = mNumIgnoredIdsMaybe;
+    if (idx >= mIgnoredIdsMaybe.size())
+        return IgnoredCutIndex(-1);
+
+    mIgnoredIdsMaybe[idx] = cut->getIdMaybe();
+    if (!mNumIgnoredIdsMaybe.compareExchange(idx, idx + 1))
+        return IgnoredCutIndex(-1);
+    return IgnoredCutIndex(idx);
 }
 
 void NavMeshCharacter::clearIgnoredCharacterMaybe() {
-    _d0 = 0;
+    mNumIgnoredIdsMaybe = 0;
 }
 
 }  // namespace ksys::phys

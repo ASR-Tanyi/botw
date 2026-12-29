@@ -199,8 +199,7 @@ public:
         void sub_710125122C();
 
         void* _0;
-        u8 _8;
-        sead::BitFlag8 _9;
+        sead::BitFlag16 _8;
         u8 _a[0x10 - 0xa];
         sead::BitFlag32 _10;
         sead::BitFlag32 _14;
@@ -246,6 +245,8 @@ public:
     const sead::Vector3f& get478() const { return _478; }
     const sead::Vector3f& getPreviousPos3() const { return mPreviousPos3; }
     f32 get490() const { return _490; }
+    const sead::Vector3f& get46c() const { return _46c; }
+    phys::StaticCompoundRigidBodyGroup* const& getFieldBodyGroup() const { return mFieldBodyGroup; }
     Schedule* getSchedule() const { return mSchedule; }
     /// Gets the home matrix in world space. (This matters for actors that belong to a field body
     /// group.)
@@ -456,6 +457,11 @@ public:
     bool get690() const { return _690; }
     float get6f0() const { return _6f0; }
     void set686(s8 value) { _686 = value; }
+    void set687() { _687 = true; }
+    void set68d(u8 value) { _68d = value; }
+    void increment720() { _720.increment(); }
+    void decrement720() { _720.decrement(); }
+    bool isSignalOn(s32 type) const { return mSignals.isOnBit(type); }
     ImpulseBaseProcLink* getImpulseBaseProcLink() const { return mImpulseBaseProcLink; }
 
     /// Finds a link that has this actor as its destination.
@@ -682,6 +688,13 @@ public:
     void x_57(Actor* actor);
     void xlinkEventOn(u32 property_idx, s32 value, bool force);
 
+    /// Sends a message to every actor that is linked to this one.
+    /// @param list_idx The list that is used to keep track of actors that were already visited
+    /// @param name Optional. If specified, only the actors with that name receive the message.
+    void sendMessageToLinkedActors(s32 list_idx, MessageTransceiverBase* sender, u32 link_arrays,
+                                   u32 directions, MessageType type, void* user_data,
+                                   const sead::SafeString* name);
+
     void addBoneHandle(BoneHandleBase* handle, bool sorted);
     void removeBoneHandle(BoneHandleBase* handle);
 
@@ -882,7 +895,7 @@ protected:
     /* 0x68a */ sead::Atomic<bool> _68a = false;
     /* 0x68b */ sead::Atomic<bool> mNoFadeInCreate = false;
     /* 0x68c */ sead::Atomic<bool> _68c = false;
-    /* 0x68d */ sead::Atomic<bool> _68d = false;
+    /* 0x68d */ sead::Atomic<u8> _68d = 0;
     /* 0x68e */ sead::Atomic<bool> _68e = false;
     /* 0x68f */ bool _68f = false;
     /* 0x690 */ bool _690 = false;
@@ -910,7 +923,7 @@ protected:
     /* 0x714 */ float mLodLoadDistanceMultiplier = 1.0;
     /* 0x718 */ float _718 = 0.0;
     /* 0x71c */ sead::BitFlag32 mSignals;
-    /* 0x720 */ s32 _720 = 0;
+    /* 0x720 */ sead::Atomic<s32> _720 = 0;
     /* 0x728 */ void* _728 = nullptr;
     /* 0x730 */ u16 _730 = 0;
     /* 0x732 */ sead::BitFlag16 mDrawDistanceFlags;
@@ -951,6 +964,10 @@ private:
 KSYS_CHECK_SIZE_NX150(Actor, 0x840);
 
 BaseProcLink& getDummyBaseProcLink();
+
+/// Keeps track of the actors that have already received a message from linked actors.
+/// @return false if the BaseProc is already in the list.
+bool addProcToMessageListMaybe(BaseProc* proc, s32 list_idx);
 
 }  // namespace act
 

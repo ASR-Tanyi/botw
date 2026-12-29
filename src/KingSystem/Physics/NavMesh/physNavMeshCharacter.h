@@ -18,6 +18,7 @@
 namespace ksys::phys {
 
 class NavMeshCharacter;
+class NavMeshCutMaybe;
 
 /// Decides which parts of the nav mesh an actor can use.
 class NavCostModifier {
@@ -31,6 +32,8 @@ public:
 // TODO: incomplete
 class NavMeshCharacter {
 public:
+    static constexpr u16 cInvalidMaterialMaybe = 23;
+
     // clang-format off
     SEAD_ENUM(PathStatus, None, Found, Reached, PartiallyFound, _4, _5)
     // clang-format on
@@ -85,6 +88,15 @@ public:
     /// Lets the character ignore another character.
     void setIgnoredCharacterMaybe(NavMeshCharacter* other);
     void clearIgnoredCharacterMaybe();
+    struct IgnoredCutIndex {
+        explicit IgnoredCutIndex(s32 value_) : value(value_) {}
+        bool isValid() const { return value >= 0; }
+        s32 value;
+    };
+
+    /// Lets the character ignore a navmesh cut.
+    /// @return an invalid index if there are already too many ignored cuts.
+    IgnoredCutIndex addIgnoredCutMaybe(const NavMeshCutMaybe* cut);
     void setFlag1000000(bool on) { on ? setFlags(0x1000000) : resetFlags(0x1000000); }
 
     const sead::Vector3f& get248() const { return _248; }
@@ -92,6 +104,12 @@ public:
     NavCostModifier* getCostModifier() const { return mCostModifier; }
     u8 getType() const { return mType; }
     u16 getMaterial() const { return mMaterial.load(); }
+    /// Gets the last known position on the nav mesh. The position is not set if there is none.
+    void getNavMeshPosMaybe(sead::Vector3f* pos) {
+        sead::ScopedLock<sead::CriticalSection> lock(&mCS);
+        if (getMaterial() != cInvalidMaterialMaybe)
+            *pos = _298;
+    }
     f32 getRadius() const { return mRadius * mScale; }
     const sead::Vector3f& getGoal() const { return mGoal; }
 
@@ -219,9 +237,8 @@ private:
     /* 0x058 */ NavCostModifier* mCostModifier;
     /* 0x060 */ void* _60;
     /* 0x068 */ sead::CriticalSection _68;
-    /* 0x0a8 */ u32 mIgnoredCharacterMaybe;
-    u8 _ac[0xd0 - 0xac];
-    /* 0x0d0 */ s32 _d0;
+    /* 0x0a8 */ sead::SafeArray<u32, 10> mIgnoredIdsMaybe;
+    /* 0x0d0 */ sead::Atomic<s32> mNumIgnoredIdsMaybe;
     /* 0x0d4 */ sead::Vector3f mRequestedGoal;
     u8 _e0[0x194 - 0xe0];
     /* 0x194 */ sead::Vector3f mGoal;

@@ -260,4 +260,14 @@ s32 InstanceSet::sub_7100FBDA2C(const sead::SafeString& name) const {
     return -1;
 }
 
+NavMeshCutMaybe* InstanceSet::getNavMeshCut(s32 idx) {
+    if (idx < 0 || idx >= mNavMeshCuts.size())
+        return nullptr;
+    return &mNavMeshCuts[idx];
+}
+
+const sead::Buffer<NavMeshCutMaybe>* InstanceSet::getNavMeshCuts() const {
+    return &mNavMeshCuts;
+}
+
 }  // namespace ksys::phys

@@ -198,10 +198,10 @@ bool enableAttClient(Actor* actor, const sead::SafeString& client);
 bool disableAttClient(Actor* actor, const sead::SafeString& client);
 void enableAllAttClients(Actor* actor);
 void disableAllAttClients(Actor* actor);
-// 0x0000007100d1336c
-bool sub_7100D1336C(const ActorLinkConstDataAccess* accessor, s32 a2);
-// 0x0000007100d135a0
-f32 sub_7100D135A0(const ActorLinkConstDataAccess* accessor, s32 a2);
+/// Calculates the world matrix of a locator. The locator matrix is relative to `mtx`.
+// 0x0000007100ee6d1c
+void calcLocatorMtx(sead::Matrix34f* out, const sead::Matrix34f& mtx, const sead::Vector3f& scale,
+                    const InfoData::Locator& locator);
 // 0x0000007100ee428c
 void callGetDemoHandler(Actor* actor, const sead::SafeString& name);
 AttClient* getAttClientByName(Actor* actor, const sead::SafeString& client);
@@ -268,10 +268,6 @@ WeaponBase* createWeaponND(const char* name, const sead::Matrix34f& mtx, f32 sca
                            bool a5, bool a6, s32 task_lane_id);
 // 0x0000007100d0feac
 bool isStruckByLightning(const ActorLinkConstDataAccess& accessor);
-// 0x0000007100d14250
-bool sub_7100D14250(const ActorLinkConstDataAccess& accessor);
-// 0x0000007100d150e8
-void sub_7100D150E8(ActorLinkConstDataAccess* accessor, Actor* actor);
 
 void addBodyGroupToWorld(Actor* actor, const sead::SafeString& group_name);
 void addMainBodyToWorld(Actor* actor);

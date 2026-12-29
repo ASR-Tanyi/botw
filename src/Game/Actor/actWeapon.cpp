@@ -580,10 +580,10 @@ void Weapon::breakIfNeeded() {
         return;
 
     if (mDamageMgr && mDamageMgr->getField50() == 9 && mDamageMgr->getField54() == 30) {
-        getDieInfo()->_4 = 4;
+        getDieInfo()->mType = DieInfo::Type(4);
     } else {
         ksys::xlink::xlinkSearchAndEmit(this, "Break", ksys::xlink::LinkType::Both, nullptr);
-        getDieInfo()->_4 = 2;
+        getDieInfo()->mType = DieInfo::Type(2);
     }
 
     if (mDropData)
@@ -1066,9 +1066,9 @@ void Weapon::launchElectricWaterBallAtHitTarget(ksys::act::Actor* attacker) {
     ksys::act::acquireActor(&info->target, &accessor);
     if (ksys::act::isEnemyProfile(&info->target) || ksys::act::isPreyOrSwarm(&info->target) ||
         ksys::act::isHorseProfile(&info->target)) {
-        if (!(ksys::act::sub_7100D135A0(&accessor, 0) > 0.1f))
+        if (!(accessor.getChemicalObjectWetRatio(0) > 0.1f))
             return;
-    } else if (ksys::act::isNPCProfile(&info->target) || !ksys::act::sub_7100D1336C(&accessor, 0)) {
+    } else if (ksys::act::isNPCProfile(&info->target) || !accessor.isChemicalConductive(0)) {
         return;
     }
 

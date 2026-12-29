@@ -87,6 +87,7 @@ public:
     bool checkFlags44(u32 mask) const { return _44.isOn(mask); }
     void setRadius(f32 radius) { mRadius = radius; }
     void setDisabled(bool disabled) { mIsDisabled = disabled; }
+    bool isDisabled() const { return mIsDisabled; }
 
     BaseProcLink mActorLink;
     sead::SafeArray<f32, 4> mLevels;
@@ -146,6 +147,7 @@ public:
     bool init();
 
     void setDisabled(bool disabled) { mSource.setDisabled(disabled); }
+    bool isDisabled() const { return mSource.isDisabled(); }
     void requestLevel(s32 type, f32 level, u32 layer_mask) {
         AwarenessSourceBase* source = &mSource;
         source->requestLevel(type, level);

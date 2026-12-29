@@ -608,7 +608,7 @@ bool DynamicActor::handleActorMessage(const ksys::Message* message) {
     if (message->getType() == ksys::MessageType(0x80000c2)) {
         if (auto* physics = mPhysics) {
             for (s32 i = 0, num = physics->getNum100(); i < num; ++i) {
-                if (auto* x = physics->sub_7100FC00EC(i))
+                if (auto* x = physics->getNavMeshCut(i))
                     x->sub_7100F7FAC8(true);
             }
         }
@@ -616,7 +616,7 @@ bool DynamicActor::handleActorMessage(const ksys::Message* message) {
     if (message->getType() == ksys::MessageType(0x80000c3)) {
         if (auto* physics = mPhysics) {
             for (s32 i = 0, num = physics->getNum100(); i < num; ++i) {
-                if (auto* x = physics->sub_7100FC00EC(i))
+                if (auto* x = physics->getNavMeshCut(i))
                     x->sub_7100F7FAC8(false);
             }
         }

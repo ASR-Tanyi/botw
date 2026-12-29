@@ -47,7 +47,7 @@ bool AreaActorObserveByGroup::isIdleRideableAnimal(
         return false;
 
     const auto& link = rideable->getProcLink();
-    switch (link.getRiddenAnimalType()) {
+    switch (link.getRiddenAnimalType().value) {
     case 1:
     case 3:
     case 4:

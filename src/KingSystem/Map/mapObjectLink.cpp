@@ -229,4 +229,53 @@ ObjectLink* ObjectLinkArray::findLinkWithType_0(MapLinkDefType type) {
     return nullptr;
 }
 
+bool ObjectLinkData::sub_7100D4EF30(const act::ActorLinkConstDataAccess& accessor) {
+    for (const auto& link : mLinksOther.links) {
+        if (link.type == MapLinkDefType::Recreate && link.other_obj == accessor.getMapObject()) {
+            accessor.set687();
+            return true;
+        }
+    }
+    return false;
+}
+
+void ObjectLinkData::sendMessageToLinkedActors(s32 list_idx, MessageTransceiverBase* sender,
+                                               u32 link_arrays, u32 directions, MessageType type,
+                                               void* user_data,
+                                               const sead::SafeString* name) const {
+    const bool use_other_links = link_arrays & 1;
+    const bool use_c_links = link_arrays & 2;
+
+    if (directions & 2) {
+        if (use_other_links) {
+            for (const auto& link : mLinksOther.links) {
+                act::ActorLinkConstDataAccess accessor;
+                link.getObjectProcWithAccessor(accessor);
+                accessor.sendMessageToLinkedActors(list_idx, sender, link_arrays, directions, type,
+                                                   user_data, name);
+            }
+        }
+        if (use_c_links) {
+            for (const auto& link : mLinksCs.links) {
+                act::ActorLinkConstDataAccess accessor;
+                link.getObjectProcWithAccessor(accessor);
+                accessor.sendMessageToLinkedActors(list_idx, sender, link_arrays, directions, type,
+                                                   user_data, name);
+            }
+        }
+    }
+
+    if (directions & 1) {
+        for (const auto& link : mLinksToSelf.links) {
+            const bool is_c_link = u32(link.type) - 0x20 < 9;
+            if ((use_c_links && is_c_link) != (!use_other_links || is_c_link))
+                continue;
+            act::ActorLinkConstDataAccess accessor;
+            link.getObjectProcWithAccessor(accessor);
+            accessor.sendMessageToLinkedActors(list_idx, sender, link_arrays, directions, type,
+                                               user_data, name);
+        }
+    }
+}
+
 }  // namespace ksys::map

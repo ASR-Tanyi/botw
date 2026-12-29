@@ -59,6 +59,9 @@ public:
     bool loadMapUnitParams(const AIDef& def, sead::Heap* heap);
     bool loadAITreeParams(const AIDef& def, sead::Heap* heap);
 
+    // 0x0000007100d66b48
+    void sub_7100D66B48(const sead::Vector3f& a1, const sead::Vector3f& a2, f32 a3);
+
     bool getMapUnitParam(sead::SafeString* value, const sead::SafeString& key) const;
     bool getMapUnitParam(const s32** value, const sead::SafeString& key) const;
     bool getMapUnitParam(const f32** value, const sead::SafeString& key) const;

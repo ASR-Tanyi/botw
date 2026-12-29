@@ -43,7 +43,7 @@ bool ActorWeapons::equipWeapon(s32 idx, WeaponBase* weapon, bool a3, bool a4) {
     mSlots[idx].link.acquire(weapon, false);
 
     ActorLinkConstDataAccess accessor(weapon);
-    sub_7100D150E8(&accessor, mActor);
+    accessor.sub_7100D150E8(mActor);
     return true;
 }
 
@@ -68,7 +68,7 @@ bool ActorWeapons::changeWeaponSlotMaybe(s32 idx, WeaponBase* weapon) {
     mSlots[idx].link.acquire(weapon, false);
 
     ActorLinkConstDataAccess accessor(weapon);
-    sub_7100D150E8(&accessor, mActor);
+    accessor.sub_7100D150E8(mActor);
     return true;
 }
 
@@ -173,7 +173,7 @@ void ActorWeapons::deleteWeapons(BaseProc::DeleteReason reason) {
     for (s32 i = 0; i < mSlots.size(); ++i) {
         ActorLinkConstDataAccess weapon;
         acquireActor(&mSlots[i].link, &weapon);
-        if (!sub_7100D14250(weapon))
+        if (!weapon.isDoNotDeleteFlagSet())
             weapon.deleteLater(reason);
     }
 }
@@ -182,7 +182,7 @@ void ActorWeapons::onHolderDeleteRequested(Actor* holder) {
     for (s32 i = 0; i < mSlots.size(); ++i) {
         ActorLinkConstDataAccess weapon;
         acquireActor(&mSlots[i].link, &weapon);
-        if (!sub_7100D14250(weapon))
+        if (!weapon.isDoNotDeleteFlagSet())
             WeaponBase::onHolderDeleteRequested(weapon, holder);
     }
 }

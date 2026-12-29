@@ -210,6 +210,8 @@ public:
     void* getUserData() const { return mUserData; }
     const sead::Sphere3f& getBoundingSphere(int idx) const { return mBoundingSpheres[idx]; }
 
+    const sead::Sphere3f* getBoundingSpheres() const { return mBoundingSpheres; }
+
 protected:
     sead::TypedBitFlag<Flag, u8> mFlags;
     s8 mUnkIndex;

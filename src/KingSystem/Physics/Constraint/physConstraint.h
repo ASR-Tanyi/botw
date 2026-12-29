@@ -20,6 +20,9 @@ public:
 
     // 0x0000007100f6abd8
     RigidBody* getBody(s32 idx) const;
+    /// @return false if the body cannot be changed.
+    // 0x0000007100f6a92c
+    bool setBodyB(RigidBody* body);
     s32 getTypeMaybe() const { return _10; }
 
 private:

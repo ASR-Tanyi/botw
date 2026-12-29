@@ -422,7 +422,8 @@ void LandHumEnemyFindPlayer::calc_() {
         ksys::act::acquireActor(&mChemicalSourceLink, &accessor);
         auto* weapon = getEquippedWeaponChecked(mActor, *mWeaponIdx_s);
         if (weapon &&
-            (accessor.sub_7100D13654(-1) || accessor.sub_7100D12FCC(weapon->getChemicalStuff())) &&
+            (accessor.sub_7100D13654(-1) ||
+             accessor.isElectrifiableBy(weapon->getChemicalStuff())) &&
             mChemicalSourceLink.hasProc()) {
             return;
         }

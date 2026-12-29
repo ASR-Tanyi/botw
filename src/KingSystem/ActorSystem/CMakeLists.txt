@@ -175,6 +175,8 @@ target_sources(uking PRIVATE
     actPlayerArmors.cpp
     actPlayerArmors.h
     actPlayerLink.h
+    actStopTimerUtil.cpp
+    actStopTimerUtil.h
     actTag.h
 
     actionDummyAction.cpp

@@ -60,7 +60,7 @@ bool WeaponChemicalSourceFilter::isMatch(ksys::act::AwarenessSourceBase* source_
 
     auto* weapon = sead::DynamicCast<ksys::act::Actor>(mWeapon.getProc(nullptr, nullptr));
     if (weapon && accessor.getChemicalVoltage() > mMinVoltage)
-        return accessor.sub_7100D12FCC(weapon->getChemicalStuff());
+        return accessor.isElectrifiableBy(weapon->getChemicalStuff());
     return false;
 }
 

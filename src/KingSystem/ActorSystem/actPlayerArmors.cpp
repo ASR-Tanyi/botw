@@ -49,7 +49,7 @@ void PlayerArmors::deleteAll() {
 
         ActorLinkConstDataAccess accessor;
         acquireActor(&mLinks[i], &accessor);
-        if (!sub_7100D14250(accessor))
+        if (!accessor.isDoNotDeleteFlagSet())
             accessor.deleteLater(BaseProc::DeleteReason::_0);
         mLinks[i].reset();
     }
@@ -91,7 +91,7 @@ void PlayerArmors::updateRequestedArmors() {
         if (mHandles[i].isProcReady()) {
             ActorLinkConstDataAccess accessor;
             if (acquireActor(&mLinks[i], &accessor)) {
-                if (!sub_7100D14250(accessor))
+                if (!accessor.isDoNotDeleteFlagSet())
                     accessor.deleteLater(BaseProc::DeleteReason::_0);
                 mLinks[i].reset();
             }
@@ -176,7 +176,7 @@ void PlayerArmors::setArmor(s32 slot, ArmorBase* armor, bool sleep) {
         return;
 
     ActorLinkConstDataAccess accessor;
-    if (acquireActor(&mLinks[slot], &accessor) && !sub_7100D14250(accessor))
+    if (acquireActor(&mLinks[slot], &accessor) && !accessor.isDoNotDeleteFlagSet())
         accessor.deleteLater(BaseProc::DeleteReason::_0);
     mLinks[slot].reset();
 
@@ -221,7 +221,7 @@ void PlayerArmors::setArmor(s32 slot, ArmorBase* armor, bool sleep) {
 void PlayerArmors::createArmor(s32 slot, const char* name, s32 dye_color, sead::Heap* heap,
                                bool system_bits, bool sleep_after_init) {
     ActorLinkConstDataAccess accessor;
-    if (acquireActor(&mLinks[slot], &accessor) && !sub_7100D14250(accessor))
+    if (acquireActor(&mLinks[slot], &accessor) && !accessor.isDoNotDeleteFlagSet())
         accessor.deleteLater(BaseProc::DeleteReason::_0);
     mLinks[slot].reset();
 

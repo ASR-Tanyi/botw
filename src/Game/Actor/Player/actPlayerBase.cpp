@@ -307,7 +307,7 @@ bool PlayerBase::isRidingMotorcycle() {
     if (info && info->isRidingMaybe()) {
         ksys::act::ActorLinkConstDataAccess mount;
         if (ksys::act::acquireActor(&info->getMountLink(), &mount))
-            return getRiddenAnimalTypeFromAccess(mount) == 11;
+            return mount.getRiddenAnimalType().value == 11;
     }
     return false;
 }

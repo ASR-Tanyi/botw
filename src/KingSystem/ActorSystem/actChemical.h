@@ -18,6 +18,10 @@
 #include "KingSystem/Chemical/chmWorld.h"
 #include "KingSystem/Utils/Types.h"
 
+namespace ksys::phys {
+class RigidBody;
+}
+
 namespace ksys::act {
 
 class Actor;
@@ -84,6 +88,8 @@ public:
         return sead::Mathi::max(state->fire_level1, state->fire_level2);
     }
     f32 getVoltage() const { return mVoltage; }
+    f32 getRadius() const { return mRadius; }
+    bool isAttribute8000Enabled() const { return _bf.isOff(2) && hasMaterialAttribute(0x8000); }
 
     void set14c(f32 value) { _14c = value; }
     f32 getIceRatioMaybe() const { return mIceRatio; }
@@ -367,6 +373,8 @@ public:
     // 0x0000007100e381dc
     act::Chemical* sub_7100E381DC(const sead::SafeString& name);
     act::Chemical* sub_7100E3816C(s32 idx);
+    // 0x0000007100e382c4
+    s32 sub_7100E382C4(phys::RigidBody* body);
     /// Checks the state of every object that has rigid attribute 4.
     // TODO: figure out what the attribute is.
     bool isBurntOutMaybe();

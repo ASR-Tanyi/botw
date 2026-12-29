@@ -2093,7 +2093,7 @@ s32 DamageMgr::getElementAttackReactionType(SensorAttackInfo* info) {
     if (!param)
         return -1;
 
-    switch (accessor.sub_7100D131D0(-1)) {
+    switch (accessor.getChemicalState(-1)) {
     case 2:
         return param->mBurnable.ref() ? 9 : -1;
     case 1:

@@ -144,6 +144,9 @@ public:
     void setGravityFactor(f32 factor);
     bool isInWaterMaybe() const { return mFlags2.isOn(4); }
     f32 getDepthInWater() const { return mDepthInWater; }
+    s32 getFormIdxMaybe() const { return mFormIdxMaybe; }
+    // 0x0000007100f62e74
+    bool getFormRadiusMaybe(f32* radius, s32 form_idx) const;
     sead::BitFlag32& getFlags118() { return _118; }
 
 private:
@@ -159,6 +162,8 @@ private:
     sead::BitFlag32 _118;
     u8 _11c[0x210 - 0x11c];
     f32 mDepthInWater;
+    u8 _214[0x224 - 0x214];
+    s32 mFormIdxMaybe;
 };
 
 }  // namespace ksys::phys

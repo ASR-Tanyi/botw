@@ -4,6 +4,10 @@
 #include "KingSystem/Utils/Types.h"
 #include "KingSystem/World/worldJob.h"
 
+namespace ksys::act {
+class Chemical;
+}
+
 namespace ksys::world {
 
 // TODO
@@ -20,6 +24,9 @@ public:
         u8 _0[0xca];
         sead::BitFlag8 _ca;
     };
+
+    // 0x00000071010cbdcc
+    void sub_71010CBDCC(act::Chemical* chemical, void* a2, u8 a3);
 
     const Unk1* getUnk1() const { return _ae8; }
 

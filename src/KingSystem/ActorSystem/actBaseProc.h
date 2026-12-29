@@ -141,7 +141,9 @@ public:
 
     bool isInitialized() const { return mFlags.isOn(Flags::Initialized); }
     bool isDeleting() const { return mFlags.isOn(Flags::PreDeleteStarted); }
+    bool isDoNotDeleteFlagSet() const { return mFlags.isOn(Flags::DoNotDelete); }
     bool isDeleteRequested() const { return mStateFlags.isOn(StateFlags::RequestDelete); }
+    bool isSleepRequested() const { return mStateFlags.isOn(StateFlags::RequestSleep); }
 
 protected:
     friend class BaseProcLinkDataMgr;

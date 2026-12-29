@@ -706,7 +706,7 @@ void Actor::attentionStuff() {
         return;
     }
 
-    if (_598 && _598->_9.isOnBit(2))
+    if (_598 && _598->_8.isOnBit(10))
         return;
 
     if (!mActorFlags2.isOn(ActorFlag2::_40)) {
@@ -1481,7 +1481,7 @@ Actor* Actor::m31() {
 }
 
 bool Actor::sub_71011DB30C() const {
-    return _598 && _598->_9.isOnBit(3);
+    return _598 && _598->_8.isOnBit(11);
 }
 
 void Actor::setModelDrawDisabled(bool disabled) {
@@ -1507,5 +1507,31 @@ phys::RigidBody* Actor::setTgtBody(phys::RigidBody* body) {
 }
 
 void Actor::nullsub_4649() {}
+
+using MessageProcList = sead::FixedPtrArray<BaseProc, 256>;
+sead::SafeArray<MessageProcList, 3> sMessageProcLists;
+
+bool addProcToMessageListMaybe(BaseProc* proc, s32 list_idx) {
+    auto& list = sMessageProcLists[list_idx];
+    if (list.indexOf(proc) >= 0)
+        return false;
+    list.pushBack(proc);
+    return true;
+}
+
+void Actor::sendMessageToLinkedActors(s32 list_idx, MessageTransceiverBase* sender, u32 link_arrays,
+                                      u32 directions, MessageType type, void* user_data,
+                                      const sead::SafeString* name) {
+    if (!mMapObject || !mMapObject->getLinkData())
+        return;
+    if (!addProcToMessageListMaybe(this, list_idx))
+        return;
+
+    if (!name || *name == getName())
+        sender->sendMessage(*getMesTransceiverId(), type, user_data, true);
+
+    mMapObject->getLinkData()->sendMessageToLinkedActors(list_idx, sender, link_arrays, directions,
+                                                         type, user_data, name);
+}
 
 }  // namespace ksys::act
