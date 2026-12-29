@@ -29,7 +29,7 @@ void AssassinBossBattle::loadParams_() {
     getStaticParam(&mReturnHeight_s, "ReturnHeight");
 }
 
-bool AssassinBossBattle::handleMessage_(const ksys::Message& message) {
+bool AssassinBossBattle::handleMessage_(const ksys::Message* message) {
     return false;
 }
 

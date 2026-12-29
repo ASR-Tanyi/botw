@@ -13,7 +13,7 @@ void FireObserveBase::calc_() {
     act::ChemicalElementObserver::calc();
 }
 
-bool FireObserveBase::handleMessage_(const ksys::Message& message) {
+bool FireObserveBase::handleMessage_(const ksys::Message* message) {
     return act::ChemicalElementObserver::handleMessage(message);
 }
 

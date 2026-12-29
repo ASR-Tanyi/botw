@@ -93,7 +93,7 @@ public:
     void postCalc() override;
     void postSensorCalc() override;
     void preCalcBegin(ksys::VFR::ScopedDeltaSetter* setter) override;
-    bool handleActorMessage(const ksys::Message& message) override;
+    bool handleActorMessage(const ksys::Message* message) override;
     s32* getLife() override { return &mLife; }
     ksys::act::HeldState* getHeldState() override { return &mHeldState; }
     s32 getExtraHeapSize() override;

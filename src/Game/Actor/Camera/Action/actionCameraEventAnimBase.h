@@ -18,7 +18,7 @@ public:
     explicit CameraEventAnimBase(const InitArg& arg);
 
 protected:
-    bool handleMessage_(const ksys::Message& message) override;
+    bool handleMessage_(const ksys::Message* message) override;
     bool shouldSetCameraFlag4000() override { return false; }
     void enterEventImpl_() override;
     void calcEventImpl_() override;

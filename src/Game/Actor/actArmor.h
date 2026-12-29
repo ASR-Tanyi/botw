@@ -12,7 +12,7 @@ public:
 
     explicit Armor(const CreateArg& arg) : ArmorBase(arg) {}
 
-    bool handleActorMessage(const ksys::Message& message) override;
+    bool handleActorMessage(const ksys::Message* message) override;
     void syncWithWearer() override;
 
 private:

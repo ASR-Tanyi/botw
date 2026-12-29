@@ -227,7 +227,7 @@ Action* ActionBase::getCurrentAction() {
 
 bool ActionBase::handleMessage(const Message& message) {
     auto* action = this;
-    while (!action->handleMessage_(message)) {
+    while (!action->handleMessage_(&message)) {
         action = action->getCurrentChild();
         if (!action)
             return false;

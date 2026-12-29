@@ -26,7 +26,7 @@ void LargeCannonRoot::loadParams_() {
     getStaticParam(&mSearchDistMargin_s, "SearchDistMargin");
 }
 
-bool LargeCannonRoot::handleMessage_(const ksys::Message& message) {
+bool LargeCannonRoot::handleMessage_(const ksys::Message* message) {
     return false;
 }
 

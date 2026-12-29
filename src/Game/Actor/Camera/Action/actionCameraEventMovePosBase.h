@@ -32,7 +32,7 @@ protected:
         const bool* use{};
     };
 
-    bool handleMessage_(const ksys::Message& message) override;
+    bool handleMessage_(const ksys::Message* message) override;
     void enterEventImpl_() override;
     void calcEventImpl_() override;
     void loadEventParamsImpl_() override;

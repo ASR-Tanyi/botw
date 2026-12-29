@@ -13,7 +13,7 @@ public:
     void leave_() override;
     void loadParams_() override;
     bool isChangeable() const override { return false; }
-    bool handleMessage_(const ksys::Message& message) override { return true; }
+    bool handleMessage_(const ksys::Message* message) override { return true; }
 
 protected:
     void calc_() override;

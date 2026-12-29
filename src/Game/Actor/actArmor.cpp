@@ -56,8 +56,8 @@ void Armor::syncWithWearer() {
 }
 
 // NON_MATCHING: order of two instructions
-bool Armor::handleActorMessage(const ksys::Message& message) {
-    switch (u32(message.getType())) {
+bool Armor::handleActorMessage(const ksys::Message* message) {
+    switch (u32(message->getType())) {
     case 0x8000035: {
         auto* wearer = getWearerActor();
         if (!wearer)

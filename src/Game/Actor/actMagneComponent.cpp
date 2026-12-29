@@ -826,8 +826,8 @@ void MagneComponent::killMagneMarkerEffects(MagneMgr::GrabState* state) {
     ksys::xlink::killHandle(state->marker_line_2_handle);
 }
 
-bool MagneComponent::handleActorMessage(const ksys::Message& message) {
-    if (message.getType() == ksys::MessageType(0x80000b4)) {
+bool MagneComponent::handleActorMessage(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x80000b4)) {
         if (auto* mgr = MagneMgr::instance()) {
             if (!mgr->isGrabbedComponent(this))
                 return false;
@@ -844,7 +844,7 @@ bool MagneComponent::handleActorMessage(const ksys::Message& message) {
         return false;
 
     auto& state = mgr->getGrabState();
-    if (state.follow_ratio_receiver.receive(message)) {
+    if (state.follow_ratio_receiver.receive(*message)) {
         setFollowRatio(state.follow_ratio_receiver.mRatio);
         state.follow_ratio_receiver.reset();
     }

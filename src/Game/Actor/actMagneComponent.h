@@ -44,7 +44,7 @@ public:
     virtual ~MagneComponent();
 
     void cancelMagneGrabIfTarget();
-    bool handleActorMessage(const ksys::Message& message);
+    bool handleActorMessage(const ksys::Message* message);
 
 private:
     class AtomicFlags {

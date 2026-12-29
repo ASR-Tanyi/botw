@@ -32,9 +32,9 @@ void Move2HomePos::calc_() {
     MoveHomePosBase::calc_();
 }
 
-bool Move2HomePos::handleMessage_(const ksys::Message& message) {
-    if (message.getType() == ksys::MessageType(0x2000001))
-        mVibHandleMaybe = *static_cast<s32*>(message.getUserData());
+bool Move2HomePos::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x2000001))
+        mVibHandleMaybe = *static_cast<s32*>(message->getUserData());
     return true;
 }
 

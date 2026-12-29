@@ -19,7 +19,7 @@ void EnemyFortressChatLookBase::leave_() {
     ksys::act::ai::Action::leave_();
 }
 
-bool EnemyFortressChatLookBase::handleMessage_(const ksys::Message& message) {
+bool EnemyFortressChatLookBase::handleMessage_(const ksys::Message* message) {
     return false;
 }
 

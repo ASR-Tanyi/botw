@@ -13,7 +13,7 @@ void AreaActionBase::calc_() {
     act::ActorObserver::calc();
 }
 
-bool AreaActionBase::handleMessage_(const ksys::Message& message) {
+bool AreaActionBase::handleMessage_(const ksys::Message* message) {
     return act::ActorObserver::handleMessage(message);
 }
 

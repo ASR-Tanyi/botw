@@ -583,29 +583,29 @@ ksys::act::IDropData* DynamicActor::getDropData() {
 }
 
 // NON_MATCHING: the address of the link is recomputed
-bool DynamicActor::handleActorMessage(const ksys::Message& message) {
-    if (message.getType() == ksys::MessageType(0x800000b)) {
+bool DynamicActor::handleActorMessage(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x800000b)) {
         mDynamicActorFlags.set(2);
         return true;
     }
-    if (message.getType() == ksys::MessageType(0x80000ad)) {
+    if (message->getType() == ksys::MessageType(0x80000ad)) {
         mDynamicActorFlags.set(4);
         return true;
     }
-    if (message.getType() == ksys::MessageType(0x80000ae)) {
+    if (message->getType() == ksys::MessageType(0x80000ae)) {
         mDynamicActorFlags.reset(4);
         return true;
     }
-    if (message.getType() == ksys::MessageType(0x80000bc)) {
+    if (message->getType() == ksys::MessageType(0x80000bc)) {
         ++_a69;
         return true;
     }
-    if (message.getType() == ksys::MessageType(0x80000bd)) {
+    if (message->getType() == ksys::MessageType(0x80000bd)) {
         if (_a69 > 0)
             --_a69;
         return true;
     }
-    if (message.getType() == ksys::MessageType(0x80000c2)) {
+    if (message->getType() == ksys::MessageType(0x80000c2)) {
         if (auto* physics = mPhysics) {
             for (s32 i = 0, num = physics->getNum100(); i < num; ++i) {
                 if (auto* x = physics->sub_7100FC00EC(i))
@@ -613,7 +613,7 @@ bool DynamicActor::handleActorMessage(const ksys::Message& message) {
             }
         }
     }
-    if (message.getType() == ksys::MessageType(0x80000c3)) {
+    if (message->getType() == ksys::MessageType(0x80000c3)) {
         if (auto* physics = mPhysics) {
             for (s32 i = 0, num = physics->getNum100(); i < num; ++i) {
                 if (auto* x = physics->sub_7100FC00EC(i))
@@ -622,18 +622,18 @@ bool DynamicActor::handleActorMessage(const ksys::Message& message) {
         }
     }
 
-    if (mDamageMgr && mDamageMgr->handleMessage(message))
+    if (mDamageMgr && mDamageMgr->handleMessage(*message))
         return true;
     if (mMagneComponent && mMagneComponent->handleActorMessage(message))
         return true;
 
-    if (mSetParentActorReceiver.receive(message)) {
+    if (mSetParentActorReceiver.receive(*message)) {
         mParentActorLink = mSetParentActorReceiver.mPayload.getData();
-    } else if (mUnsetParentActorReceiver.receive(message)) {
+    } else if (mUnsetParentActorReceiver.receive(*message)) {
         mParentActorLink.reset();
-    } else if (mSetActorFlag13Receiver.receive(message)) {
+    } else if (mSetActorFlag13Receiver.receive(*message)) {
         setFlag(ActorFlag::_13, true);
-    } else if (mOnBoardReceiver.receive(message)) {
+    } else if (mOnBoardReceiver.receive(*message)) {
         if (_598) {
             auto& flags = _598->_26;
             flags = mOnBoardReceiver.mPayload.getData().is_on_board ? flags.getDirect() | 8 :

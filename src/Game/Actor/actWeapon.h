@@ -405,7 +405,7 @@ public:
     void setWakeUpState() override;
     void onEnterCalcInit() override;
     void updateMtxFromPhysics() override;
-    bool handleActorMessage(const ksys::Message& message) override;
+    bool handleActorMessage(const ksys::Message* message) override;
     void postCalc() override;
     void getEquipRotOffset(sead::Vector3f* offset) override;
     void getEquipTransOffset(sead::Vector3f* offset) override;

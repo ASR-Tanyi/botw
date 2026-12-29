@@ -21,8 +21,8 @@ void PlayerClimbRest::calc_() {
     PlayerAction::calc_();
 }
 
-bool PlayerClimbRest::handleMessage_(const ksys::Message& message) {
-    return message.getType() == ksys::MessageType(0x7800005);
+bool PlayerClimbRest::handleMessage_(const ksys::Message* message) {
+    return message->getType() == ksys::MessageType(0x7800005);
 }
 
 }  // namespace uking::action

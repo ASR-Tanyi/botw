@@ -375,7 +375,7 @@ public:
     virtual void afterModelMatrixUpdate() {}
     virtual void m79() {}
     virtual bool m80() { return false; }
-    virtual bool handleActorMessage(const Message& message);
+    virtual bool handleActorMessage(const Message* message);
     virtual int getCalcTiming() { return 0; }
     virtual bool m83() { return true; }
     virtual void updateMtxFromPhysics();

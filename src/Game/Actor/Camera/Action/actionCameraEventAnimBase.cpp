@@ -5,7 +5,7 @@ namespace uking::action {
 
 CameraEventAnimBase::CameraEventAnimBase(const InitArg& arg) : CameraEvent(arg) {}
 
-bool CameraEventAnimBase::handleMessage_(const ksys::Message& message) {
+bool CameraEventAnimBase::handleMessage_(const ksys::Message* message) {
     return CameraEvent::handleMessage_(message);
 }
 

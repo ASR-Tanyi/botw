@@ -101,17 +101,17 @@ bool ForkAI::isChangeable() const {
     return true;
 }
 
-bool ForkAI::handleMessage_(const Message& message) {
+bool ForkAI::handleMessage_(const Message* message) {
     const int num_children = getNumChildren();
 
     bool ok = false;
     for (int i = 0; i < num_children - 1; ++i)
-        ok |= getChild(i)->handleMessage(message);
+        ok |= getChild(i)->handleMessage(*message);
 
     if (!ok)
         return false;
 
-    getChild(num_children - 1)->handleMessage(message);
+    getChild(num_children - 1)->handleMessage(*message);
     return true;
 }
 

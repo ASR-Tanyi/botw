@@ -73,7 +73,7 @@ public:
 
     void enterAndResetContactLayersSent();
     void calc();
-    bool handleMessage(const ksys::Message& message);
+    bool handleMessage(const ksys::Message* message);
 
 protected:
     void reportMissingAreaColLink();

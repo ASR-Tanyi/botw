@@ -4,7 +4,7 @@ namespace uking::action {
 
 CameraEventMove::CameraEventMove(const InitArg& arg) : CameraEvent(arg) {}
 
-bool CameraEventMove::handleMessage_(const ksys::Message& message) {
+bool CameraEventMove::handleMessage_(const ksys::Message* message) {
     return CameraEvent::handleMessage_(message);
 }
 

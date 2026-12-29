@@ -18,7 +18,7 @@ public:
     void leave_() override;
     void loadParams_() override;
     void calc_() override;
-    bool handleMessage_(const ksys::Message& message) override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
     bool isTerrorDetected() const;

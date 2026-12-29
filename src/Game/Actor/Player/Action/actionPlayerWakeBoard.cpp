@@ -19,8 +19,8 @@ void PlayerWakeBoard::calc_() {
     PlayerAction::calc_();
 }
 
-bool PlayerWakeBoard::handleMessage_(const ksys::Message& message) {
-    const auto type = message.getType();
+bool PlayerWakeBoard::handleMessage_(const ksys::Message* message) {
+    const auto type = message->getType();
     if (type == ksys::MessageType(0x8000025) || type == ksys::MessageType(0x8000026)) {
         mReceivedMessage = true;
         return true;

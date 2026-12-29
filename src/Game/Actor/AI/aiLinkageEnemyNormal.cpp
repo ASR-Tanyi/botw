@@ -41,8 +41,8 @@ void LinkageEnemyNormal::changeToLinkage(const ksys::act::BaseProcLink& target) 
     changeChild("連携", &params);
 }
 
-bool LinkageEnemyNormal::handleMessage_(const ksys::Message& message) {
-    if (isChangeable() && mTargetNoticeReceiver.receive(message))
+bool LinkageEnemyNormal::handleMessage_(const ksys::Message* message) {
+    if (isChangeable() && mTargetNoticeReceiver.receive(*message))
         return true;
     return EnemyNormal::handleMessage_(message);
 }

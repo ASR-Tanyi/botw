@@ -21,10 +21,10 @@ void AttackGrave::leave_() {
 
 void AttackGrave::loadParams_() {}
 
-bool AttackGrave::handleMessage_(const ksys::Message& message) {
-    if (_38.receive(message))
+bool AttackGrave::handleMessage_(const ksys::Message* message) {
+    if (_38.receive(*message))
         return true;
-    if (!_70.receive(message))
+    if (!_70.receive(*message))
         return false;
     mActor->getActorFlags2().reset(ksys::act::Actor::ActorFlag2::_2000000);
     return true;

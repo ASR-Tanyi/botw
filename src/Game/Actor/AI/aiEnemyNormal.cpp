@@ -1133,8 +1133,8 @@ bool EnemyNormal::updateNoticedSound() {
 }
 
 // NON_MATCHING: the address of the actor link payload is computed twice in the original
-bool EnemyNormal::handleMessage_(const ksys::Message& message) {
-    if (mRequestShareAwarenessReceiver.receive(message)) {
+bool EnemyNormal::handleMessage_(const ksys::Message* message) {
+    if (mRequestShareAwarenessReceiver.receive(*message)) {
         if (auto* links = getEnemyOrNpcNoticedActorLinks(mActor))
             links->addFlags(mRequestShareAwarenessReceiver.mPayload.getData(), 0x40);
         mRequestShareAwarenessReceiver.reset();
@@ -1144,7 +1144,7 @@ bool EnemyNormal::handleMessage_(const ksys::Message& message) {
     if (mEnemyNoticeReceiver.isReceived() || shouldIgnoreNoticeMessagesMaybe())
         return false;
 
-    if (mEnemyNoticeReceiver.receive(message)) {
+    if (mEnemyNoticeReceiver.receive(*message)) {
         auto& data = mEnemyNoticeReceiver.mPayload.getData();
         sead::Vector3f center_pos;
         getTerritoryCenterPos(&center_pos);
@@ -1163,7 +1163,7 @@ bool EnemyNormal::handleMessage_(const ksys::Message& message) {
         return !data._34.isOn(2);
     }
 
-    if (!mAttackerNoticeReceiver.isReceived() && mAttackerNoticeReceiver.receive(message)) {
+    if (!mAttackerNoticeReceiver.isReceived() && mAttackerNoticeReceiver.receive(*message)) {
         if (!mEnemyNoticeReceiver.isReceived()) {
             mNoticeDelay = sead::GlobalRandom::instance()->getF32Range(8, 20);
             mAllyReceiver.reset();
@@ -1173,7 +1173,7 @@ bool EnemyNormal::handleMessage_(const ksys::Message& message) {
     }
 
     if (mActor->getParam()->getRes().mGParamList->getEnemy()->mIsMindFriend.ref() &&
-        !mAllyReceiver.isReceived() && mAllyReceiver.receive(message)) {
+        !mAllyReceiver.isReceived() && mAllyReceiver.receive(*message)) {
         if (!mEnemyNoticeReceiver.isReceived() && !mAttackerNoticeReceiver.isReceived()) {
             mNoticeDelay = sead::GlobalRandom::instance()->getF32Range(18, 40);
             disableFlag2();

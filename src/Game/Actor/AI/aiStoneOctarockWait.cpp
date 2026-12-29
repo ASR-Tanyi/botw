@@ -95,8 +95,8 @@ void StoneOctarockWait::calc_() {
     }
 }
 
-bool StoneOctarockWait::handleMessage_(const ksys::Message& message) {
-    if (message.getType() == ksys::MessageType(0x3000003) &&
+bool StoneOctarockWait::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000003) &&
         (isCurrentChild("ガード開始") || isCurrentChild("高速ガード開始"))) {
         _48._24 = false;
     }

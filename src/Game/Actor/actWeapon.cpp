@@ -898,23 +898,23 @@ void Weapon::updateMtxFromPhysics() {
     nullsub_4648();
 }
 
-bool Weapon::handleActorMessage(const ksys::Message& message) {
+bool Weapon::handleActorMessage(const ksys::Message* message) {
     if (mMagneComponent && mMagneComponent->handleActorMessage(message))
         return true;
 
-    if (message.getType() == ksys::MessageType(0x3000007))
+    if (message->getType() == ksys::MessageType(0x3000007))
         return hasParentActor();
 
-    if (message.getType() == ksys::MessageType(0x800002c)) {
+    if (message->getType() == ksys::MessageType(0x800002c)) {
         if (auto* chemical = getChemicalStuff())
             chemical->sub_7100D90B78();
         return true;
     }
 
-    if (mRepairReceiver.receive(message))
+    if (mRepairReceiver.receive(*message))
         return true;
 
-    if (_eb0.receive(message)) {
+    if (_eb0.receive(*message)) {
         if (isShield() && !isHeldMaybe()) {
             mIsFireGuarding = true;
             return true;
@@ -922,10 +922,10 @@ bool Weapon::handleActorMessage(const ksys::Message& message) {
         return false;
     }
 
-    if (mHitNoDamageReceiver.receive(message))
+    if (mHitNoDamageReceiver.receive(*message))
         return true;
 
-    if (mArrowHitShieldReceiver.receive(message))
+    if (mArrowHitShieldReceiver.receive(*message))
         return true;
 
     return false;

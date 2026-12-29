@@ -460,12 +460,12 @@ void CombatActor::fixupLinkedActorArray(sead::PtrArray<ksys::act::Actor>* actors
         actors->swap(new_idx, idx);
 }
 
-bool CombatActor::handleActorMessage(const ksys::Message& message) {
+bool CombatActor::handleActorMessage(const ksys::Message* message) {
     if (DynamicActor::handleActorMessage(message))
         return true;
 
     auto* status = getElementState();
-    return status && status->receiveMessage(message);
+    return status && status->receiveMessage(*message);
 }
 
 bool CombatActor::isCombatActor(const ksys::act::ActorLinkConstDataAccess& accessor) {

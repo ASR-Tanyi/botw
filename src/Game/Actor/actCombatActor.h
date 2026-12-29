@@ -44,7 +44,7 @@ public:
     void preCalc() override;
     void postSensorCalc() override;
     void preCalcBegin(ksys::VFR::ScopedDeltaSetter* setter) override;
-    bool handleActorMessage(const ksys::Message& message) override;
+    bool handleActorMessage(const ksys::Message* message) override;
     void updateASKeys() override;
     void forwardEventJoinRequest(void* arg) override;
     void fixupLinkedActorArray(sead::PtrArray<ksys::act::Actor>* actors) override;

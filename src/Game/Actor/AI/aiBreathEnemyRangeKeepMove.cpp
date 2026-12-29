@@ -164,8 +164,8 @@ bool BreathEnemyRangeKeepMove::isBreathActorActive() {
     return accessor.isStateCalc();
 }
 
-bool BreathEnemyRangeKeepMove::handleMessage_(const ksys::Message& message) {
-    if (message.getType() == ksys::MessageType(0x3000003) && isBreathActorActive()) {
+bool BreathEnemyRangeKeepMove::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000003) && isBreathActorActive()) {
         sleepBreathActor();
         mIsBreathInterrupted = true;
     }

@@ -59,24 +59,24 @@ bool DgnObj_DLC_CogWheel2::updateAfterWorldMatrix(ksys::act::Actor* actor) {
 }
 
 // NON_MATCHING: the original also checks whether the message is null
-bool DgnObj_DLC_CogWheel2::handleMessage_(const ksys::Message& message) {
+bool DgnObj_DLC_CogWheel2::handleMessage_(const ksys::Message* message) {
     auto* mgr = GearMgr::instance();
     if (!mgr || !mActor)
         return false;
 
     if (mgr->isActorRegistered(mActor)) {
-        if (message.getType() == ksys::MessageType(0x3000003)) {
+        if (message->getType() == ksys::MessageType(0x3000003)) {
             mgr->setStopped(true);
             ksys::xlink::xlinkSetProperty(mActor, 3, 0.0f, false);
-        } else if (message.getType() == ksys::MessageType(0x3000004)) {
+        } else if (message->getType() == ksys::MessageType(0x3000004)) {
             mgr->setStopped(false);
             return true;
         }
     } else {
-        if (message.getType() == ksys::MessageType(0x3000003)) {
+        if (message->getType() == ksys::MessageType(0x3000003)) {
             requestRegisterToGearMgr();
             ksys::xlink::xlinkSetProperty(mActor, 3, 0.0f, false);
-        } else if (message.getType() == ksys::MessageType(0x3000004)) {
+        } else if (message->getType() == ksys::MessageType(0x3000004)) {
             cancelGearMgrRegisterRequest();
             return true;
         }

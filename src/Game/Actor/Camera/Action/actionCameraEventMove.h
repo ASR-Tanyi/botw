@@ -15,7 +15,7 @@ public:
     explicit CameraEventMove(const InitArg& arg);
 
 protected:
-    bool handleMessage_(const ksys::Message& message) override;
+    bool handleMessage_(const ksys::Message* message) override;
     void enterEventImpl_() override;
     void calcEventImpl_() override;
     void leaveEventImpl_() override;

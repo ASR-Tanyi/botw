@@ -18,7 +18,7 @@ void HorseLoopTargetAndWaitAI::leave_() {
     HorseLoopTarget::leave_();
 }
 
-bool HorseLoopTargetAndWaitAI::handleMessage_(const ksys::Message& message) {
+bool HorseLoopTargetAndWaitAI::handleMessage_(const ksys::Message* message) {
     return false;
 }
 
