@@ -97,7 +97,7 @@ void DropData::setFlagsFromDamage(ksys::act::IDamageManager* damage_mgr, bool x)
     changeFlag(Flag_Burnout, cause.getType() == ksys::act::DamageCause::Type::Fire);
     changeFlag(Flag_Iced, cause.getType() == ksys::act::DamageCause::Type::Ice);
     changeFlag(Flag_Electronic, cause.isElectric());
-    changeFlag(Flag_Boiled, cause.getType() == ksys::act::DamageCause::Type::Boiled);
+    changeFlag(Flag_Boiled, cause.getType() == ksys::act::DamageCause::Type::Hot);
 }
 
 bool DropData::getDropVelocity(const sead::SafeString& item_name, sead::Vector3f* velocity,

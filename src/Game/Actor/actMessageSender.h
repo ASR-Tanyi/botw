@@ -193,6 +193,8 @@ public:
         : MessageSender(actor, ksys::MessageType(0x800006e)), mPayload(actor) {}
     void* getUserData() override { return &mPayload; }
 
+    void setSender(ksys::act::BaseProc* sender) { mPayload.acquire(sender); }
+
     MessageLinkPayload mPayload;
 };
 

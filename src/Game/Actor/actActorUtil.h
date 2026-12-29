@@ -496,10 +496,23 @@ bool isDamageType6To8(s32 damage_type);
 bool isFallDamageTypeMaybe(s32 damage_type);
 
 bool getAttackTypeName(const sead::BitFlag32& attack_type, sead::SafeString* name);
+bool getAttackTypeName(const SensorAttackInfo* info, sead::SafeString* name);
 bool isDamageManagerField54_1_2_5(ksys::act::Actor* actor);
 bool getImpactSizeName(const sead::BitFlag32& impact_flags, sead::SafeString* name);
+bool getImpactSizeName(const SensorAttackInfo* info, sead::SafeString* name);
 ksys::act::DamageCause getDamageCause(ksys::act::Actor* actor);
 
+/// @return false if the actor doesn't have any damage parameters.
+bool getDamageReactionFromDamageParam(f32* rate, s32* reaction, ksys::act::Actor* actor,
+                                      const sead::SafeString& attack_type,
+                                      const sead::SafeString& impact_size);
+void calcAttackDamageFromImpactMaybe(s32* damage, s32* f48, s32* reaction, ksys::act::Actor* actor,
+                                     SensorAttackInfo* info);
+// 0x0000007100737000
+bool isAttackSpHitTarget(ksys::act::Actor* actor, ksys::act::BaseProcLink* attacker,
+                         bool is_weak_point);
+// 0x0000007100734228
+void applyAttackImpulseFromAttackInfo0(ksys::act::Actor* actor);
 f32 getAttackSpHitDamageRatio(ksys::act::Actor* actor, ksys::act::BaseProcLink* attacker);
 s32 getAttackSpHitDamage(ksys::act::Actor* actor);
 

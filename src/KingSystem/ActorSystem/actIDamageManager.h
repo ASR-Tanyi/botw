@@ -21,18 +21,39 @@ class DamageCause {
 public:
     enum class Type : u16 {
         None = 0,
-        Boiled = 1,
+        Hot = 1,
+        Cold = 2,
         Ice = 3,
+        Poison = 4,
         Fire = 5,
         Electric = 6,
         Thunder = 7,
+        Drown = 8,
+        Fall = 9,
+    };
+    enum class AttackerType : u16 {
+        None = 0,
+        Player = 1,
+        Bomb = 2,
+        GuardianBeam = 3,
+        PressureObj = 4,
     };
 
-    DamageCause() : mType(0), mAttackerType(0) {}
+    DamageCause() : DamageCause(Type::None) {}
+    explicit DamageCause(Type type) : mType(u16(type)), mAttackerType(0) {}
 
     Type getType() const { return Type(mType); }
-    s32 getAttackerType() const { return mAttackerType; }
+    AttackerType getAttackerType() const { return AttackerType(mAttackerType); }
     bool isElectric() const { return getType() == Type::Electric || getType() == Type::Thunder; }
+
+    void setType(Type type) {
+        if (getType() < type)
+            mType = u16(type);
+    }
+    void setAttackerType(AttackerType type) {
+        if (getAttackerType() < type)
+            mAttackerType = u16(type);
+    }
 
 private:
     u32 mType : 16;

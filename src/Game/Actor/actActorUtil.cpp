@@ -1751,7 +1751,30 @@ bool isDamageManagerField54_1_2_5(ksys::act::Actor* actor) {
            damage_mgr->getField54() == 5;
 }
 
-// NON_MATCHING: the constructors of the strings are inlined differently
+bool getAttackTypeName(const SensorAttackInfo* info, sead::SafeString* name) {
+    if (!info)
+        return false;
+    const sead::BitFlag32 type = info->type;
+    return getAttackTypeName(type, name);
+}
+
+bool getImpactSizeName(const SensorAttackInfo* info, sead::SafeString* name) {
+    if (!info)
+        return false;
+
+    if (info->attr.isOnBit(29))
+        *name = "SuperBlow";
+    else if (info->attr.isOnBit(2))
+        *name = "Huge";
+    else if (info->attr.isOnBit(1))
+        *name = "Large";
+    else if (info->attr.isOnBit(0))
+        *name = "Middle";
+    else
+        *name = "Small";
+    return true;
+}
+
 bool getImpactSizeName(const sead::BitFlag32& impact_flags, sead::SafeString* name) {
     if (impact_flags.isOnBit(29))
         *name = "SuperBlow";

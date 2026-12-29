@@ -27,6 +27,11 @@ private:
 
 // 0x00000071002c802c
 bool isMotorcycleFromAccess(const ksys::act::ActorLinkConstDataAccess& accessor);
+// 0x00000071002c8444
+bool getMotorcycleLinearVelocityFromAccess(const ksys::act::ActorLinkConstDataAccess& accessor,
+                                           sead::Vector3f* velocity);
+// 0x00000071002c8548
+bool isMotorcycleHitByGiantOrGolemFromAccess(const ksys::act::ActorLinkConstDataAccess& accessor);
 // 0x00000071002c8330
 bool getMotorcycleVec1178AndFlagFromAccessMaybe(const ksys::act::ActorLinkConstDataAccess& accessor,
                                                 sead::Vector3f* vec);

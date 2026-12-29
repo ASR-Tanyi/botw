@@ -129,6 +129,7 @@ bool StasisDamageRecords::push(DamageMgr* damage_mgr, ksys::act::Actor* actor) {
     return true;
 }
 
+// NON_MATCHING: the checks of the bools are compiled differently
 void StasisDamageRecords::updateFlashColor(gsys::Model* model, bool start) {
     const f32 max = StasisMgr::getFlashColorMaxMaybe();
     f32 value;

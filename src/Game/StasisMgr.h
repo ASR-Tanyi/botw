@@ -34,6 +34,9 @@ public:
     // 0x0000007100681588
     /// @return nullptr if the actor isn't affected by Stasis
     act::StasisDamageRecords* getStasisDamageRecordByActor(ksys::act::Actor* actor);
+    // 0x00000071006815f4
+    /// Sets the pointer to null.
+    void sub_71006815F4(act::StasisDamageRecords** records);
     // 0x00000071006815fc
     void emitLockedVectorEffectForRecord(ksys::act::Actor* actor,
                                          act::StasisDamageRecords* records);

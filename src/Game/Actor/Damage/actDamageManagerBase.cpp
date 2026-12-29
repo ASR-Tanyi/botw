@@ -286,6 +286,7 @@ bool DamageManagerBase::checkDamageFlag2AtLevel(s32 level) {
     return checkDamageItemFlag(level, 2) && !isDamageItemFlagCheckDisabled();
 }
 
+// NON_MATCHING: different order of the branches
 bool DamageManagerBase::checkDamageFlag8AtCurrentLevel() {
     const auto* info_mgr = DamageInfoMgr::instance();
     if (!info_mgr)

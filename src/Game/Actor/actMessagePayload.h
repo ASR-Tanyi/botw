@@ -76,7 +76,9 @@ protected:
 class MessageLinkPayload : public MessagePayload<ksys::act::BaseProcLink> {
 public:
     MessageLinkPayload() = default;
-    explicit MessageLinkPayload(ksys::act::BaseProc* proc) {
+    explicit MessageLinkPayload(ksys::act::BaseProc* proc) { acquire(proc); }
+
+    void acquire(ksys::act::BaseProc* proc) {
         mLock.lock();
         mData.acquire(proc, false);
         mLock.unlock();

@@ -80,7 +80,7 @@ public:
     bool getAttackInfoFlagFC() override;
     bool isDamageItemFlagCheckDisabled() override { return checkDamageFlags(14); }
     void applyAttackInfoStateChangeDamage() override;
-    void applyRequestedDamage(const StatusDamage& damage) override;
+    void applyRequestedDamage(const StatusDamage& status_damage) override;
     void handleDamageForPlayer(u32* a2, u32* a3, u32* a4, u32* a5, u32* a6) override;
     void onApplyDamage() override;
     s32 getDamageFromTypeIndex(s32 type) override;
@@ -89,9 +89,9 @@ public:
                                     s32* f40);
     virtual bool shouldIgnoreAttackFrom(ksys::act::BaseProcLink* attacker);
     virtual s32 m52() { return 0x28; }
-    virtual bool m53() { return false; }
-    virtual void applyRequestedAttackDamage(const StatusDamage& damage);
-    virtual void applyRequestedImpulseDamage(const StatusDamage& damage);
+    virtual bool shouldIgnoreImpulseDamage(ksys::act::BaseProcLink* attacker) { return false; }
+    virtual void applyBurnDamage(const StatusDamage& status_damage);
+    virtual void applyElectricDamage(const StatusDamage& status_damage);
     virtual bool isIceBreakableByAtk();
 
     ksys::phys::RigidBody* getDamageRigidBody();
@@ -127,6 +127,16 @@ protected:
     bool calcImpulseDamage(s32* damage, s32* f48, s32* min_damage, s32* f50, s32* f54, s32* f40);
     s32 getImpulse2Damage();
     bool calcFallDamage(s32* damage, s32* f48, s32* min_damage, s32* f50, s32* f54, s32* f40);
+    void calcReactionOnlyAttack(SensorAttackInfo* info, s32* damage, s32* f48, s32* min_damage,
+                                s32* f50, s32* f54);
+    void calcNormalAttackDamage(ksys::act::Actor* actor, SensorAttackInfo* info, s32* damage,
+                                s32* f48, s32* f50, s32* f54);
+    s32 reduceAttackDamage(SensorAttackInfo* info, s32 damage);
+    bool checkWeakPointHit(SensorAttackInfo* info, const ksys::res::DamageParam* param,
+                           bool* no_ui);
+    void applyWeakPointDamage(SensorAttackInfo* info, const ksys::res::DamageParam* param,
+                              s32* damage, s32* f54);
+    s32 getStatusDamageAmount(const StatusDamage& status_damage) const;
     bool checkAttackInfoStateChange(s32* damage, s32* f48, s32* min_damage, s32* f50, s32* f54,
                                     s32* f40);
     void callDamageCallbacksForType(s32 event, s32 type, u32* damage, s32* f48, u32* min_damage,
@@ -135,10 +145,12 @@ protected:
     /// @param type See mDamageType.
     bool applyDamageOfType(s32 type, s32 callback_event, bool a3, u32 damage, s32 f48,
                            u32 min_damage, u32 f50, u32 f54, s32 f40);
-    s32 getImpulseDamageLevel(s32 damage);
+    s8 getImpulseDamageLevel(s32 damage);
     void applyIceBreakDamageRatio(s32 type, s32* damage, s32* f48, s32* min_damage, s32* f50,
                                   s32* f54);
-    void dispatchDamageByCauseFlags(const StatusDamage& damage);
+    void applyIceDamage(const StatusDamage& status_damage);
+    /// Sets which attack has caused the status damage.
+    void setStatusAttackInfo(const StatusDamage& status_damage);
     bool getWeakPointTransform(sead::Vector3f* pos, sead::Vector3f* calc_offset,
                                sead::Vector3f* offset, const ksys::res::DamageParam* param,
                                s32 idx);

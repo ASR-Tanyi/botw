@@ -68,6 +68,8 @@ public:
     u8 getFireResistantLevel() const { return mFireProofLevel; }
     u8 getC0() const { return mState; }
     bool checkFlagsBC(u16 mask) const { return _bc.isOn(mask); }
+    /// The direction of the wind that is blowing on the actor?
+    const sead::Vector3f& get12c() const { return _12c; }
     bool isFlag2Set() const { return _8.isOn(2); }
     void set190(f32 value) { mWetRatio = value; }
     void setFlag800000(bool on) {
