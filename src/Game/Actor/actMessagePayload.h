@@ -5,7 +5,9 @@
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
+#include <prim/seadSafeString.h>
 #include <thread/seadAtomic.h>
+#include <type_traits>
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 
 namespace uking::act {
@@ -31,44 +33,60 @@ private:
     sead::Atomic<u32> mState = 0;
 };
 
+/// The lock can be stored in the tail padding of the data if the data is a base class.
+// Links do not have any padding, and functions that copy them only match if they are a member.
+template <typename T, bool UseBaseClass = std::is_class<T>::value &&
+                                          !std::is_same<T, ksys::act::BaseProcLink>::value>
+struct MessagePayloadData : T {
+    MessagePayloadData() : T{} {}
+    T& getData() { return *this; }
+    const T& getData() const { return *this; }
+};
+
+template <typename T>
+struct MessagePayloadData<T, false> {
+    T& getData() { return data; }
+    const T& getData() const { return data; }
+
+    T data{};
+};
+
 /// Data that is sent along with a message.
 template <typename T>
-class MessagePayload {
+class MessagePayload : protected MessagePayloadData<T> {
 public:
     MessagePayload() = default;
 
     // NON_MATCHING: the address of BaseProcLink data is computed after the lock was taken
     void get(T* data) {
         mLock.lock();
-        *data = mData;
+        *data = getData();
         mLock.unlock();
     }
 
     void set(const T& data) {
         mLock.lock();
-        mData = data;
+        getData() = data;
         mLock.unlock();
     }
 
     void reset() {
         mLock.lock();
-        mData.reset();
+        getData().reset();
         mLock.unlock();
     }
 
     template <typename... Args>
     void setData(Args&&... args) {
         mLock.lock();
-        mData.set(std::forward<Args>(args)...);
+        getData().set(std::forward<Args>(args)...);
         mLock.unlock();
     }
 
     /// Access the data without locking.
-    T& getData() { return mData; }
-    const T& getData() const { return mData; }
+    using MessagePayloadData<T>::getData;
 
 protected:
-    T mData{};
     MessagePayloadLock mLock;
 };
 
@@ -80,9 +98,44 @@ public:
 
     void acquire(ksys::act::BaseProc* proc) {
         mLock.lock();
-        mData.acquire(proc, false);
+        getData().acquire(proc, false);
         mLock.unlock();
     }
+};
+
+/// The payload of the messages that are sent when a weapon is caught.
+class MessageCatchWeaponPayload {
+public:
+    MessageCatchWeaponPayload();
+    void get(MessageCatchWeaponPayload* other);
+    void set(ksys::act::BaseProc* proc);
+
+private:
+    ksys::act::BaseProcLink mLink;
+    MessagePayloadLock mLock;
+};
+
+/// The payload of the messages that are sent when something is pulled out of the ground.
+class MessagePullOutPayload {
+public:
+    MessagePullOutPayload();
+    void get(MessagePullOutPayload* other);
+    void set(ksys::act::BaseProc* proc);
+    const ksys::act::BaseProcLink& getLink() const { return mLink; }
+
+private:
+    ksys::act::BaseProcLink mLink;
+    MessagePayloadLock mLock;
+};
+
+class MessagePriestBossIronBallStatePayload {
+public:
+    void get(MessagePriestBossIronBallStatePayload* other);
+
+private:
+    MessagePayloadLock mLock;
+    s32 _4 = 0;
+    s32 _8 = 0;
 };
 
 struct MessageBlowOffSpinData {
@@ -230,6 +283,12 @@ struct MessageBallOperateDataMaybe {
 };
 
 struct MessagePriestBossBananaModeData {
+    MessagePriestBossBananaModeData& operator=(const MessagePriestBossBananaModeData& other) {
+        _0 = other._0;
+        _4 = other._4;
+        return *this;
+    }
+
     bool _0 = true;
     s32 _4 = 0;
 };
@@ -238,10 +297,17 @@ struct MessageBossBattleRoomRotateData {
     struct Rotation {
         f32 _0;
         f32 _4;
-        f32 _8;
     };
 
+    MessageBossBattleRoomRotateData& operator=(const MessageBossBattleRoomRotateData& other) {
+        _0 = other._0;
+        _8 = other._8;
+        _c = other._c;
+        return *this;
+    }
+
     Rotation _0{};
+    f32 _8 = 0.0f;
     bool _c = false;
 };
 
@@ -249,6 +315,168 @@ struct MessageBossBattleRoomRotateData {
 struct MessagePriestBossStateData {
     s32 state = 0;
     ksys::act::BaseProcLink sender;
+};
+
+struct MessagePriestBossIronBallCtrlData {
+    MessagePriestBossIronBallCtrlData& operator=(const MessagePriestBossIronBallCtrlData& other) {
+        _0 = other._0;
+        _4 = other._4;
+        _8 = other._8;
+        _c = other._c;
+        return *this;
+    }
+
+    s32 _0 = 0;
+    s32 _4 = 0;
+    s32 _8 = 0;
+    s32 _c = 0;
+};
+
+class MessagePriestBossIronBallCtrlPayload
+    : public MessagePayload<MessagePriestBossIronBallCtrlData> {
+public:
+    void get(MessagePriestBossIronBallCtrlPayload* other) {
+        mLock.lock();
+        other->getData() = getData();
+        other->_14 = _14;
+        other->mSender = mSender;
+        mLock.unlock();
+    }
+
+    const ksys::act::BaseProcLink& getSender() const { return mSender; }
+
+private:
+    s32 _14 = 0;
+    ksys::act::BaseProcLink mSender;
+};
+
+struct MessagePriestBossPhaseEndStateData {
+    MessagePriestBossPhaseEndStateData& operator=(const MessagePriestBossPhaseEndStateData& other) {
+        _0 = other._0;
+        _4 = other._4;
+        sender = other.sender;
+        return *this;
+    }
+
+    s32 _0 = 0;
+    s32 _4 = 0;
+    ksys::act::BaseProcLink sender;
+};
+
+struct MessagePriestBossCloneCtrlData {
+    MessagePriestBossCloneCtrlData& operator=(const MessagePriestBossCloneCtrlData& other) {
+        _0 = other._0;
+        _18 = other._18;
+        sender = other.sender;
+        return *this;
+    }
+
+    s32 _0 = 0;
+    ksys::act::BaseProcLink sender;
+    bool _18 = false;
+};
+
+struct MessagePriestBossCloneBulletThrowData {
+    MessagePriestBossCloneBulletThrowData&
+    operator=(const MessagePriestBossCloneBulletThrowData& other) {
+        _0 = other._0;
+        sender = other.sender;
+        _18 = other._18;
+        _28 = other._28;
+        _2c = other._2c;
+        _30 = other._30;
+        return *this;
+    }
+
+    s32 _0 = 0;
+    ksys::act::BaseProcLink sender;
+    ksys::act::BaseProcLink _18;
+    s32 _28 = 0;
+    s32 _2c = 0;
+    s32 _30 = 0;
+};
+
+class MessagePriestBossCloneBulletThrowPayload
+    : public MessagePayload<MessagePriestBossCloneBulletThrowData> {
+public:
+    void get(MessagePriestBossCloneBulletThrowPayload* other) {
+        mLock.lock();
+        other->getData() = getData();
+        other->_38 = _38;
+        mLock.unlock();
+    }
+
+private:
+    s32 _38 = 0;
+};
+
+struct MessageLaunchUpData {
+    MessageLaunchUpData& operator=(const MessageLaunchUpData& other) {
+        sender = other.sender;
+        _10 = other._10;
+        _14 = other._14;
+        _18 = other._18;
+        return *this;
+    }
+
+    ksys::act::BaseProcLink sender;
+    f32 _10 = 0.0f;
+    f32 _14 = 0.0f;
+    f32 _18 = 0.0f;
+};
+
+struct MessageFortressDanceData {
+    ksys::act::BaseProcLink sender;
+    s32 _10 = 0;
+};
+
+/// The parameters of the rings that follow Thunderblight Ganon.
+struct MessageFollowRingCtrlDataMaybe {
+    MessageFollowRingCtrlDataMaybe& operator=(const MessageFollowRingCtrlDataMaybe& other) {
+        _0 = other._0;
+        _8 = other._8;
+        _18 = other._18;
+        _28 = other._28;
+        _58 = other._58;
+        _5c = other._5c;
+        _60 = other._60;
+        _64 = other._64;
+        _68 = other._68;
+        _6c = other._6c;
+        _70 = other._70;
+        _74 = other._74;
+        _78 = other._78;
+        _7c = other._7c;
+        _80 = other._80;
+        _84 = other._84;
+        _88 = other._88;
+        _8c = other._8c;
+        _90 = other._90;
+        _98 = other._98;
+        return *this;
+    }
+
+    s32 _0 = 0;
+    ksys::act::BaseProcLink _8;
+    sead::SafeString _18;
+    sead::Matrix34f _28 = sead::Matrix34f::ident;
+    s32 _58 = 0;
+    f32 _5c = 0.0f;
+    f32 _60 = 0.0f;
+    f32 _64 = 0.0f;
+    f32 _68 = 0.0f;
+    f32 _6c = 0.0f;
+    f32 _70 = 0.0f;
+    f32 _74 = 0.0f;
+    f32 _78 = 0.0f;
+    f32 _7c = 0.0f;
+    f32 _80 = 0.0f;
+    f32 _84 = 0.0f;
+    f32 _88 = 0.0f;
+    f32 _8c = 0.0f;
+    f32 _90 = 0.0f;
+    s32 _94;
+    bool _98 = false;
 };
 
 }  // namespace uking::act

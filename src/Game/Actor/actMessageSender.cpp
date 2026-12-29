@@ -60,4 +60,45 @@ bool MessageSender::handleAck(const ksys::MessageAck& ack) {
     return true;
 }
 
+MessageSenderCatchWeapon::MessageSenderCatchWeapon(ksys::act::Actor* actor)
+    : MessageSender(actor, ksys::MessageType(0x800001e)) {}
+
+MessageCatchWeaponPayload::MessageCatchWeaponPayload() = default;
+
+void MessageCatchWeaponPayload::get(MessageCatchWeaponPayload* other) {
+    mLock.lock();
+    other->mLink = mLink;
+    mLock.unlock();
+}
+
+void MessageCatchWeaponPayload::set(ksys::act::BaseProc* proc) {
+    mLock.lock();
+    mLink.acquire(proc, false);
+    mLock.unlock();
+}
+
+void MessagePriestBossIronBallStatePayload::get(MessagePriestBossIronBallStatePayload* other) {
+    mLock.lock();
+    other->_4 = _4;
+    other->_8 = _8;
+    mLock.unlock();
+}
+
+MessageSenderPullOut::MessageSenderPullOut(ksys::act::Actor* actor)
+    : MessageSender(actor, ksys::MessageType(0x800001b)) {}
+
+MessagePullOutPayload::MessagePullOutPayload() = default;
+
+void MessagePullOutPayload::get(MessagePullOutPayload* other) {
+    mLock.lock();
+    other->mLink = mLink;
+    mLock.unlock();
+}
+
+void MessagePullOutPayload::set(ksys::act::BaseProc* proc) {
+    mLock.lock();
+    mLink.acquire(proc, false);
+    mLock.unlock();
+}
+
 }  // namespace uking::act

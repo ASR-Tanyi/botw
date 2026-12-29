@@ -293,6 +293,139 @@ public:
     MessagePayload<ksys::act::BaseProcLink> mPayload;
 };
 
+class MessageReceiverCatchWeapon : public MessageReceiver {
+public:
+    MessageReceiverCatchWeapon();
+    ~MessageReceiverCatchWeapon() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessageCatchWeaponPayload mPayload;
+};
+
+class MessageReceiverFollowRingCtrlMaybe : public MessageReceiver {
+public:
+    ~MessageReceiverFollowRingCtrlMaybe() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessageFollowRingCtrlDataMaybe mPayload;
+};
+
+class MessageReceiverFortressDance : public MessageReceiver {
+public:
+    ~MessageReceiverFortressDance() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePayload<MessageFortressDanceData> mPayload;
+};
+
+class MessageReceiverPriestBossBananaMode : public MessageReceiver {
+public:
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePayload<MessagePriestBossBananaModeData> mPayload;
+};
+
+class MessageReceiverPriestBossSearchSlotState : public MessageReceiver {
+public:
+    ~MessageReceiverPriestBossSearchSlotState() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePayload<MessagePriestBossStateData> mPayload;
+};
+
+class MessageReceiverPriestBossIronBallCtrl : public MessageReceiver {
+public:
+    ~MessageReceiverPriestBossIronBallCtrl() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePriestBossIronBallCtrlPayload mPayload;
+};
+
+class MessageReceiverPriestBossModeChanged : public MessageReceiver {
+public:
+    ~MessageReceiverPriestBossModeChanged() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePayload<MessagePriestBossStateData> mPayload;
+};
+
+class MessageReceiverPriestBossPhaseEndState : public MessageReceiver {
+public:
+    ~MessageReceiverPriestBossPhaseEndState() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePayload<MessagePriestBossPhaseEndStateData> mPayload;
+};
+
+class MessageReceiverPriestBossCloneCtrl : public MessageReceiver {
+public:
+    ~MessageReceiverPriestBossCloneCtrl() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePayload<MessagePriestBossCloneCtrlData> mPayload;
+};
+
+class MessageReceiverPriestBossCloneBulletThrow : public MessageReceiver {
+public:
+    ~MessageReceiverPriestBossCloneBulletThrow() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePriestBossCloneBulletThrowPayload mPayload;
+};
+
+class MessageReceiverBossBattleRoomRotate : public MessageReceiver {
+public:
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePayload<MessageBossBattleRoomRotateData> mPayload;
+};
+
+class MessageReceiverPriestBossIronBallStateMaybe : public MessageReceiver {
+public:
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePriestBossIronBallStatePayload mPayload;
+};
+
+class MessageReceiverPullOut : public MessageReceiver {
+public:
+    MessageReceiverPullOut();
+    ~MessageReceiverPullOut() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePullOutPayload mPayload;
+};
+
+class MessageReceiverLaunchUp : public MessageReceiver {
+public:
+    ~MessageReceiverLaunchUp() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePayload<MessageLaunchUpData> mPayload;
+};
+
+class MessageReceiverWolfLinkWarp : public MessageReceiver {
+public:
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    s32 mWarpType = 0;
+};
+
 /// Attaches the actor to the sender of the message that was received.
 /// @return false if the sender does not exist anymore.
 bool attachToLinkedActorAsParent(MessageReceiver* receiver, ksys::act::Actor* actor);

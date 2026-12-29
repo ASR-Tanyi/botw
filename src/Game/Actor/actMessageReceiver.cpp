@@ -23,6 +23,7 @@ bool MessageReceiverBlowOffSpin::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000021, &mPayload);
 }
 
+// NON_MATCHING: see MessagePayload::get
 bool MessageReceiverNestSwarmMaybe::receive(const ksys::Message& message) {
     if (message.getType() != ksys::MessageType(0x8000010))
         return false;
@@ -39,6 +40,7 @@ bool MessageReceiverNestSwarmMaybe::receive(const ksys::Message& message) {
     return true;
 }
 
+// NON_MATCHING: see MessagePayload::get
 bool MessageReceiverPreyDead::receive(const ksys::Message& message) {
     if (message.getType() != ksys::MessageType(0x80000a4))
         return false;
@@ -53,6 +55,7 @@ bool MessageReceiverPreyDead::receive(const ksys::Message& message) {
     return true;
 }
 
+// NON_MATCHING: see MessagePayload::get
 bool MessageReceiverEnemyNotice::receive(const ksys::Message& message) {
     if (message.getType() != ksys::MessageType(0x8000006))
         return false;
@@ -69,10 +72,12 @@ bool MessageReceiverEnemyNotice::receive(const ksys::Message& message) {
     return true;
 }
 
+// NON_MATCHING: see MessagePayload::get
 bool MessageReceiverTargetNotice::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000007, &mPayload);
 }
 
+// NON_MATCHING: see MessagePayload::get
 bool MessageReceiverCallCancelMaybe::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000008, &mPayload);
 }
@@ -145,6 +150,7 @@ bool MessageReceiverCancelBomb::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000004);
 }
 
+// NON_MATCHING: see MessagePayload::get
 bool MessageReceiverAttackerNotice::receive(const ksys::Message& message) {
     if (message.getType() != ksys::MessageType(0x8000017))
         return false;
@@ -160,10 +166,12 @@ bool MessageReceiverAttackerNotice::receive(const ksys::Message& message) {
     return true;
 }
 
+// NON_MATCHING: see MessagePayload::get
 bool MessageReceiverTrapActivateOrder::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000029, &mPayload);
 }
 
+// NON_MATCHING: see MessagePayload::get
 bool MessageReceiverBroadCast::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000040, &mPayload);
 }
@@ -189,10 +197,12 @@ bool MessageReceiverBombRegisterMaybe::receive(const ksys::Message& message) {
     return true;
 }
 
+// NON_MATCHING: see MessagePayload::get
 bool MessageReceiverRepairParts::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x800001f, &mPayload);
 }
 
+// NON_MATCHING: see MessagePayload::get
 bool MessageReceiverBallOperateMaybe::receive(const ksys::Message& message) {
     if (message.getType() != ksys::MessageType(0x8000037))
         return false;
@@ -210,6 +220,229 @@ bool MessageReceiverBallOperateMaybe::receive(const ksys::Message& message) {
 
 bool MessageReceiverCreateAtMtx::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x800005d, &mPayload);
+}
+
+MessageReceiverCatchWeapon::MessageReceiverCatchWeapon() = default;
+
+bool MessageReceiverCatchWeapon::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x800001e))
+        return false;
+
+    auto* data = static_cast<MessageCatchWeaponPayload*>(message.getUserData());
+    if (!data)
+        return false;
+
+    data->get(&mPayload);
+    setReceived(message);
+    return true;
+}
+
+bool MessageReceiverFollowRingCtrlMaybe::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000df))
+        return false;
+
+    const auto* data = static_cast<const MessageFollowRingCtrlDataMaybe*>(message.getUserData());
+    if (!data)
+        return false;
+
+    mPayload = *data;
+    return true;
+}
+
+// NON_MATCHING: see MessagePayload::get
+bool MessageReceiverFortressDance::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000a5))
+        return false;
+
+    auto* data = static_cast<MessagePayload<MessageFortressDanceData>*>(message.getUserData());
+    if (!data)
+        return false;
+
+    data->get(&mPayload.getData());
+    auto* actor =
+        sead::DynamicCast<ksys::act::Actor>(data->getData().sender.getProc(nullptr, nullptr));
+    mSender.acquire(actor, false);
+    setReceived(message);
+    return true;
+}
+
+bool MessageReceiverDamageField::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x8000084))
+        return false;
+
+    const auto* data = static_cast<const s32*>(message.getUserData());
+    if (!data)
+        return false;
+
+    mFieldType = *data;
+    setReceived(message);
+    return true;
+}
+
+bool MessageReceiverPriestBossBananaMode::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000d8))
+        return false;
+
+    auto* data =
+        static_cast<MessagePayload<MessagePriestBossBananaModeData>*>(message.getUserData());
+    data->get(&mPayload.getData());
+    setReceived(message);
+    return true;
+}
+
+bool MessageReceiverPriestBossSearchSlotState::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000d3))
+        return false;
+
+    auto* data = static_cast<MessagePayload<MessagePriestBossStateData>*>(message.getUserData());
+    if (!data)
+        return false;
+
+    data->get(&mPayload.getData());
+    mSender = data->getData().sender;
+    setReceived(message);
+    return true;
+}
+
+// NON_MATCHING: see MessagePayload::get
+bool MessageReceiverPriestBossIronBallCtrl::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000da))
+        return false;
+
+    auto* data = static_cast<MessagePriestBossIronBallCtrlPayload*>(message.getUserData());
+    if (!data)
+        return false;
+
+    data->get(&mPayload);
+    mSender = data->getSender();
+    setReceived(message);
+    return true;
+}
+
+bool MessageReceiverPriestBossModeChanged::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000db))
+        return false;
+
+    auto* data = static_cast<MessagePayload<MessagePriestBossStateData>*>(message.getUserData());
+    if (!data)
+        return false;
+
+    data->get(&mPayload.getData());
+    mSender = data->getData().sender;
+    setReceived(message);
+    return true;
+}
+
+// NON_MATCHING: see MessagePayload::get
+bool MessageReceiverPriestBossPhaseEndState::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000dc))
+        return false;
+
+    auto* data =
+        static_cast<MessagePayload<MessagePriestBossPhaseEndStateData>*>(message.getUserData());
+    if (!data)
+        return false;
+
+    data->get(&mPayload.getData());
+    mSender = data->getData().sender;
+    setReceived(message);
+    return true;
+}
+
+// NON_MATCHING: see MessagePayload::get
+bool MessageReceiverPriestBossCloneCtrl::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000d5))
+        return false;
+
+    auto* data =
+        static_cast<MessagePayload<MessagePriestBossCloneCtrlData>*>(message.getUserData());
+    if (!data)
+        return false;
+
+    data->get(&mPayload.getData());
+    mSender = data->getData().sender;
+    setReceived(message);
+    return true;
+}
+
+// NON_MATCHING: see MessagePayload::get
+bool MessageReceiverPriestBossCloneBulletThrow::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000d4))
+        return false;
+
+    auto* data = static_cast<MessagePriestBossCloneBulletThrowPayload*>(message.getUserData());
+    if (!data)
+        return false;
+
+    data->get(&mPayload);
+    mSender = data->getData().sender;
+    setReceived(message);
+    return true;
+}
+
+bool MessageReceiverBossBattleRoomRotate::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000d7))
+        return false;
+
+    auto* data =
+        static_cast<MessagePayload<MessageBossBattleRoomRotateData>*>(message.getUserData());
+    data->get(&mPayload.getData());
+    setReceived(message);
+    return true;
+}
+
+bool MessageReceiverPriestBossIronBallStateMaybe::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000de))
+        return false;
+
+    auto* data = static_cast<MessagePriestBossIronBallStatePayload*>(message.getUserData());
+    data->get(&mPayload);
+    setReceived(message);
+    return true;
+}
+
+MessageReceiverPullOut::MessageReceiverPullOut() = default;
+
+bool MessageReceiverPullOut::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x800001b))
+        return false;
+
+    auto* data = static_cast<MessagePullOutPayload*>(message.getUserData());
+    if (!data)
+        return false;
+
+    data->get(&mPayload);
+    auto* actor = sead::DynamicCast<ksys::act::Actor>(data->getLink().getProc(nullptr, nullptr));
+    mSender.acquire(actor, false);
+    setReceived(message);
+    return true;
+}
+
+// NON_MATCHING: see MessagePayload::get
+bool MessageReceiverLaunchUp::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000a9))
+        return false;
+
+    auto* data = static_cast<MessagePayload<MessageLaunchUpData>*>(message.getUserData());
+    if (!data)
+        return false;
+
+    data->get(&mPayload.getData());
+    auto* actor =
+        sead::DynamicCast<ksys::act::Actor>(data->getData().sender.getProc(nullptr, nullptr));
+    mSender.acquire(actor, false);
+    setReceived(message);
+    return true;
+}
+
+bool MessageReceiverWolfLinkWarp::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000a8))
+        return false;
+
+    auto* data = static_cast<const s32*>(message.getUserData());
+    mWarpType = *data;
+    setReceived(message);
+    return true;
 }
 
 }  // namespace uking::act
