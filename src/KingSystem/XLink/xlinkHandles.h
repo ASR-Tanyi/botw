@@ -45,6 +45,8 @@ public:
 
     // 0x00000071012302d0
     void toggle(s32 x);
+    // 0x000000710123051c
+    void setAssetInfoReader(aal::IAssetInfoReadable* reader);
     // 0x0000007101230c88
     void sleep(s32 x);
     void setFlag800() { mFlags.set(0x800); }

@@ -13,38 +13,59 @@ namespace al {
 class ByamlIter;
 }
 
+namespace ksys::xlink {
+class XLink;
+}
+
 namespace ksys::evt {
 
 class Event;
 
-// TODO: incomplete
+/// Loads the effects and sounds of an event and creates an actor that plays them.
 class EventXlinkInfo {
 public:
-    // 0x0000007100dc8ca8
     EventXlinkInfo();
     virtual ~EventXlinkInfo();
 
-    // 0x0000007100dc8ee8
+    /// Loads the effects and sounds asynchronously.
     void init(bool x, const al::ByamlIter& event_info, sead::Heap* heap, res::Handle* pack_handle);
-    // 0x0000007100dc9208
+    /// @return whether the load has finished.
     bool finishLoad(bool x);
-    // 0x0000007100dc9828
-    void sub_7100DC9828(sead::Heap* heap, const al::ByamlIter& event_info,
-                        const sead::SafeString& event_name, const sead::SafeString& entry_point);
+    /// Initializes the lists of effects and sounds that are hidden during the event.
+    void initHiddenAssets(sead::Heap* heap, const al::ByamlIter& event_info,
+                          const sead::SafeString& event_name, const sead::SafeString& entry_point);
 
-    // 0x0000007100dc96a0
     void onEventStart(Event* event);
-    // 0x0000007100dc9780
     void reset();
+
+    xlink::XLink* getXLink();
+
+    bool isSoundHidden(const sead::SafeString& actor_name, const sead::SafeString& key) const;
+    s32 getNumHiddenEffects() const { return mHiddenEffects.size(); }
+    const sead::SafeString& getHiddenEffectActor(s32 idx) const;
+    const sead::SafeString& getHiddenEffectInstance(s32 idx) const;
+    const sead::SafeString& getHiddenEffectKey(s32 idx) const;
 
     bool isLoading() const { return mIsLoadingEffects || mIsLoadingSounds; }
 
 private:
+    struct HiddenAsset {
+        sead::SafeString actor;
+        sead::SafeString instance;
+        sead::SafeString key;
+    };
+
+    bool requestCreateActor();
+    /// @return whether the lock-on effects of remains cannons need to be hidden.
+    bool shouldHideCannonLockOn(const sead::SafeString& event_name,
+                                const sead::SafeString& entry_point) const;
+
     act::BaseProcHandle mActorHandle;
     act::BaseProcLink mActorLink;
-    u8 _28[0x48 - 0x28];
+    sead::Buffer<HiddenAsset> mHiddenEffects;
+    sead::Buffer<HiddenAsset> mHiddenSounds;
     sead::FixedSafeString<64> mSLinkUser;
-    u8 _a0[0xc0 - 0xa0];
+    snd::SoundResHandle mSoundResHandle;
     bool mIsLoadingSounds = false;
     sead::FixedSafeString<64> mELinkUser;
     res::Handle mEffectResHandle;
@@ -52,7 +73,7 @@ private:
     sead::Heap* mHeap = nullptr;
     bool _180 = false;
     bool _181 = false;
-    bool _182 = false;
+    bool mIsActorRequested = false;
 };
 KSYS_CHECK_SIZE_NX150(EventXlinkInfo, 0x188);
 

@@ -1,12 +1,97 @@
 #pragma once
 
+#include <aal/aalAssetInfo.h>
 #include <basis/seadTypes.h>
+#include <container/seadBuffer.h>
 #include <heap/seadDisposer.h>
+#include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
+#include "KingSystem/Resource/resHandle.h"
+#include "KingSystem/Utils/Types.h"
 
 namespace ksys::snd {
 
 class BgmGroup;
+
+/// Holds the sound resources (bars) of an SLink user.
+// TODO: incomplete
+class SoundResHandle : public aal::IAssetInfoReadable {
+public:
+    SoundResHandle() = default;
+    // 0x0000007101056cac
+    bool readAssetInfo(aal::AssetInfo* info, const sead::SafeString& name) const override;
+    // 0x0000007101056bc8
+    ~SoundResHandle() override;
+
+    // 0x0000007101057258
+    bool finishLoad(const sead::SafeString& user, void* x);
+
+    bool isLoaded() const { return mFlags.isOn(1); }
+
+private:
+    sead::Buffer<res::Handle> mHandles;
+    sead::BitFlag8 mFlags;
+};
+KSYS_CHECK_SIZE_NX150(SoundResHandle, 0x20);
+
+// FIXME: figure out what this is.
+class SoundResMgrUnk828 {
+public:
+    // 0x000000710105c96c
+    void sub_710105C96C(const sead::SafeString& event_name);
+
+private:
+    u8 _0[0x10];
+};
+
+// TODO: incomplete
+class SoundResourceMgr {
+public:
+    // 0x0000007101058c44
+    bool loadBars(const sead::SafeString& user, SoundResHandle* handle, sead::Heap* heap, bool a4,
+                  bool a5, res::Handle* pack_handle);
+
+    SoundResMgrUnk828& get828() { return _828; }
+
+private:
+    u8 _0[0x828];
+    SoundResMgrUnk828 _828;
+};
+
+/// Loads the sounds of timeline events.
+// TODO: incomplete
+class EventSoundLoader {
+public:
+    // 0x000000710105b0c8
+    void load(const sead::SafeString& event_name, res::Handle* pack_handle, void* x);
+    // 0x000000710105b224
+    bool finishLoad(const sead::SafeString& event_name);
+
+private:
+    u8 _0[0x40];
+};
+
+// FIXME: figure out what this is.
+struct SoundMgrUnk98 {
+    void loadEventSound(const sead::SafeString& event_name, res::Handle* pack_handle) {
+        event_sound_loader.load(event_name, pack_handle, nullptr);
+    }
+
+    u8 _0[0x5e0];
+    EventSoundLoader event_sound_loader;
+};
+
+/// Keeps track of the music that is used by events.
+// TODO: incomplete
+class EventBgmMgr {
+public:
+    // 0x000000710100754c
+    bool load(const sead::SafeString& name);
+    // 0x0000007101007818
+    bool finishLoad(const sead::SafeString& name);
+    // 0x000000710100787c
+    void unload(const sead::SafeString& name);
+};
 
 // TODO: incomplete
 struct MusicMgrMaybe {
@@ -18,7 +103,7 @@ struct MusicMgrMaybe {
     /// Depends on the current stage.
     BgmGroup* bgm_group;
     u8 _50[0x78 - 0x50];
-    void* _78;
+    EventBgmMgr* event_bgm_mgr;
 };
 
 // FIXME: figure out what this is.
@@ -36,12 +121,17 @@ class SoundMgr {
 public:
     MusicMgrMaybe* getMusicMgr() const { return mMusicMgr; }
     SoundMgrUnk58* get58() const { return _58; }
+    SoundResourceMgr* getResourceMgr() const { return mResourceMgr; }
+    SoundMgrUnk98* get98() const { return _98; }
 
 private:
     /* 0x28 */ void* _28;
     /* 0x30 */ MusicMgrMaybe* mMusicMgr;
     /* 0x38 */ u8 _38[0x58 - 0x38];
     /* 0x58 */ SoundMgrUnk58* _58;
+    /* 0x60 */ SoundResourceMgr* mResourceMgr;
+    /* 0x68 */ u8 _68[0x98 - 0x68];
+    /* 0x98 */ SoundMgrUnk98* _98;
 };
 
 }  // namespace ksys::snd

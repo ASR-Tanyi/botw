@@ -23,6 +23,7 @@ target_sources(uking PRIVATE
   evtDemoInfo.h
   evtEvent.cpp
   evtEvent.h
+  evtEventBgmInfo.cpp
   evtEventBgmInfo.h
   evtEventFactory.cpp
   evtEventFactory.h
@@ -43,6 +44,7 @@ target_sources(uking PRIVATE
   evtEventResource.h
   evtEventTimeline.cpp
   evtEventTimeline.h
+  evtEventXlinkInfo.cpp
   evtEventXlinkInfo.h
   evtIGameEventSystem.h
   evtInfoData.cpp

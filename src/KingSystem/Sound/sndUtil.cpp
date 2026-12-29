@@ -37,7 +37,7 @@ void* getMusicMgrField18() {
 }
 
 void* getMusicMgrField78() {
-    return SoundMgr::instance()->getMusicMgr()->_78;
+    return SoundMgr::instance()->getMusicMgr()->event_bgm_mgr;
 }
 
 BgmGroup* getBgmGroup() {

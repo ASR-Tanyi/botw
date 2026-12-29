@@ -75,8 +75,8 @@ void EventResource::loadCommon(const sead::SafeString& event_name, const al::Bya
 
     mXlinkInfo = new (mHeap) EventXlinkInfo;
     mXlinkInfo->init(x, event_info, mHeap, pack_handle);
-    mXlinkInfo->sub_7100DC9828(mHeap, event_info, event_name,
-                               mFlowchart ? mFlowchart->getEntryPoint() : event_name);
+    mXlinkInfo->initHiddenAssets(mHeap, event_info, event_name,
+                                 mFlowchart ? mFlowchart->getEntryPoint() : event_name);
 
     if (ui::needsHorseLayout(event_name)) {
         mUsesHorseLayout = true;
