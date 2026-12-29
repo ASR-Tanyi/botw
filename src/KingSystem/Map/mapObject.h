@@ -39,6 +39,7 @@ public:
         _80 = 0x80,
         _100 = 0x100,
         ActorCreated = 0x200,
+        _200 = 0x200,
         _400 = 0x400,
         _800 = 0x800,
         _2000 = 0x2000,
@@ -61,7 +62,7 @@ public:
         _500400 = _400400 | _100000,
         _80002106 = _2 | _4 | _100 | _2000 | _80000000,
         ResetOnFreed = ResetOnUnlink | _500400 | _20 | _40 | _4000 | _2000000 | _4000000 |
-                       _40000000 | _80000000,
+            _40000000 | _80000000,
     };
 
     enum class Flag {
@@ -78,6 +79,7 @@ public:
         HasTraversePos = 0x400,
         HasUniqueName = 0x800,
         IsCreateSharpWeapon = 0x1000,
+        _2000 = 0x2000,
         // TODO: rename this. This name is too long...
         IsTurnActorBowChargeAndHasBasicSigLink = 0x8000,
     };

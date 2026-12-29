@@ -115,7 +115,7 @@ void SpeedTerrorEmitter::updateRegistration(bool force) {
     if (!holder)
         return;
 
-    if ((mActor->m128() && mActor->m128()->isMagneGrabbed()) ||
+    if ((mActor->getMagneComponent() && mActor->getMagneComponent()->isMagneGrabbed()) ||
         mActor->getActorFlags2().isOn(ksys::act::Actor::ActorFlag2::_40000000) ||
         mActor->getModelBindInfo() || isHeldWeapon(mActor)) {
         unregister();

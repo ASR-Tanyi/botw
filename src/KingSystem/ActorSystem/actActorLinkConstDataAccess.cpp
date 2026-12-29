@@ -481,7 +481,7 @@ bool ActorLinkConstDataAccess::isMagneGrabbed() const {
     auto* actor = getActorFromProc(mProc);
     if (!actor)
         return false;
-    auto* magne = actor->m128();
+    auto* magne = actor->getMagneComponent();
     return magne && magne->isMagneGrabbed();
 }
 
@@ -489,7 +489,7 @@ bool ActorLinkConstDataAccess::isMagneGrabBlockedByContact() const {
     auto* actor = getActorFromProc(mProc);
     if (!actor)
         return false;
-    auto* magne = actor->m128();
+    auto* magne = actor->getMagneComponent();
     return magne && magne->isMagneGrabBlockedByContact();
 }
 

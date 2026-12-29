@@ -77,8 +77,16 @@ public:
     using CheckEventFn = bool (ASPlayer::*)(ASEventInfo* info, s32 event_id,
                                             bool check_speed) const;
 
+    /// Used by actors that do not have any animation.
+    static ASList sDummyInstance;
+
+    // 0x000000710115b070
     void startAnimationMaybe(f32 a2, f32 a3, const sead::SafeString& animation, int a5, int a6,
                              bool a7);
+    // 0x000000710115c92c
+    void sub_710115C92C();
+    // 0x000000710115ca28
+    void sub_710115CA28();
     // 0x000000710115aa68
     bool hasAnimationMaybe(const sead::SafeString& animation) const;
     bool goLimpFromHeadShotMaybe(u32 a1, const sead::SafeString& a2, u32 a3);  // x_8

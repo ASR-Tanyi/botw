@@ -71,6 +71,7 @@ public:
     /// The direction of the wind that is blowing on the actor?
     const sead::Vector3f& get12c() const { return _12c; }
     bool isFlag2Set() const { return _8.isOn(2); }
+    chm::ObjectHolder* getHolder() const { return mHolder; }
     void set190(f32 value) { mWetRatio = value; }
     void setFlag800000(bool on) {
         _c = on ? _c.getDirect() | 0x800000 : _c.getDirect() & ~0x800000;
@@ -358,7 +359,13 @@ public:
 
     Body* getBody(s32 idx);
     act::Chemical* getObject(s32 idx);
+    // 0x0000007100e398dc
+    void sub_7100E398DC();
+    // 0x0000007100e37788
+    act::Chemical* sub_7100E37788(s32 idx);
     act::Chemical* sub_7100E380FC(s32 idx);
+    // 0x0000007100e381dc
+    act::Chemical* sub_7100E381DC(const sead::SafeString& name);
     act::Chemical* sub_7100E3816C(s32 idx);
     /// Checks the state of every object that has rigid attribute 4.
     // TODO: figure out what the attribute is.

@@ -10,6 +10,7 @@
 #include <thread/seadCriticalSection.h>
 #include <xlink2/xlink2HandleSLink.h>
 #include "Game/Actor/actActorAtk.h"
+#include "Game/Actor/actDieInfo.h"
 #include "Game/Actor/actMagneComponent.h"
 #include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/Profiles/actWeaponBase.h"
@@ -307,13 +308,6 @@ struct MimicMaterialRequest {
 class Weapon : public ksys::act::WeaponBase {
     SEAD_RTTI_OVERRIDE(Weapon, ksys::act::WeaponBase)
 public:
-    struct DieInfo {
-        bool _0 = false;
-        s32 _4 = 0;
-        s32 _8 = 0;
-        u8 _c = 0;
-    };
-
     explicit Weapon(const CreateArg& arg);
     ~Weapon() override;
 
@@ -435,8 +429,8 @@ public:
         return mContactCollector;
     }
     ksys::act::IDamageManager* getDamageMgr() override;
-    MagneComponent* m128() override { return mMagneComponent; }
-    void* m135() override { return &mDieInfo; }
+    MagneComponent* getMagneComponent() override { return mMagneComponent; }
+    DieInfo* getDieInfo() override { return &mDieInfo; }
     bool m137() override { return m138(); }
     bool m138() override {
         return hasParent() && mRequest.data.type == RequestType::None && !mRequest.data._e1;
@@ -669,7 +663,9 @@ private:
     /* 0x0ff0 */ xlink2::HandleSLink mSoundHandle;
     /* 0x1000 */ f32 _1000 = 0.0f;
     /* 0x1004 */ f32 _1004 = 0.0f;
-    /* 0x1008 */ DieInfo mDieInfo{};
+    /* 0x1008 */ DieInfo mDieInfo;
+    /* 0x1010 */ s32 _1010 = 0;
+    /* 0x1014 */ u8 _1014 = 0;
     /* 0x1018 */ sead::Color4f mModelColor{0, 0, 0, 0};
     /* 0x1028 */ f32 mModelIceRatio = 0.0f;
     /* 0x102c */ f32 _102c = 0.0f;

@@ -73,9 +73,19 @@ public:
     SystemGroupHandler* getOwnGroupHandler(ContactLayerType type) const { return _178[int(type)]; }
     CharacterController* getCharacterController() const { return mCharacterController; }
     ClothSet* getClothSet() const { return mClothSet; }
+    NavMeshCharacter* getNavMeshCharacter() const { return mNavMeshCharacter; }
 
     void setFlag2();
     void clothVisibleStuff();
+    // 0x0000007100fb9c54
+    void calcMaybe(bool a1, bool a2);
+    // 0x0000007100fbbec4
+    void sub_7100FBBEC4(const sead::Matrix34f& mtx, f32 scale);
+    // 0x0000007100fbde90
+    bool sub_7100FBDE90(RigidBody* body) const;
+    bool setModel(gsys::Model* model, sead::Heap* heap, f32 scale);
+    // 0x0000007100fb9f30
+    void clearFlag400000(bool clear);
     void setInDemo();
     void resetInDemo();
     void clothVisibleStuff_0(s32 setting);
@@ -131,6 +141,10 @@ public:
     // 0x0000007100fc0300
     SphereRigidBody* sub_7100FC0300(SphereParam* param, sead::Heap* heap);
     void sub_7100FC0600(RigidBody* body);
+    // 0x0000007100fbb374
+    bool sub_7100FBB374(RigidBody* body) const;
+    // 0x0000007100fbe184
+    bool sub_7100FBE184(RigidBody* body) const;
     // 0x0000007100fbe0a0
     void linkGroupHandlerMaybe(SystemGroupHandler* handler, ContactLayerType type);
     // 0x0000007100fbdf08
@@ -139,6 +153,7 @@ public:
     NavMeshCutMaybe* sub_7100FC00EC(s32 idx) const;
     s32 getNum100() const { return _100.size(); }
     bool isFlagOn(Flag flag) const { return mFlags.isOn(flag); }
+    void setFlag100000(bool on) { _24.change(0x100000, on); }
     void setFlag20000(bool on) { mFlags.change(Flag::_20000, on); }
 
 private:
@@ -149,8 +164,7 @@ private:
     sead::SafeString mName;
     const ParamSet* mParamSet;
     sead::TypedBitFlag<Flag> mFlags;
-    u16 _24{};
-    u16 _26{};
+    sead::BitFlag32 _24;
     gsys::Model* mModel;
     f32 mScale;
     UserTag* mUserTag;

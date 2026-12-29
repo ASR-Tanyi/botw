@@ -14,6 +14,13 @@ namespace ksys::evt {
 class Event;
 class Metadata;
 
+// TODO: incomplete
+class EventFlowMgr {
+public:
+    // 0x0000007100dbf5dc
+    void* findFreeStruct3A(act::Actor* actor);
+};
+
 // TODO
 class Manager {
     SEAD_SINGLETON_DISPOSER(Manager)
@@ -45,12 +52,20 @@ public:
     void setNoDeleteCurrentActor(bool no_delete);
 
     sead::BitFlag32& getFlags1d2f4() { return _1d2f4; }
+    s32 get1d2f8() const { return _1d2f8; }
+    EventFlowMgr* getEventFlowMgr() const { return mEventFlowMgr; }
+
+    // 0x0000007100db2b1c
+    bool someWeirdHardcodedCheck_KorokOrGanonOrBowling(act::Actor* actor);
 
 private:
     u8 pad_20[0x1d178 - 0x20];
     sead::Heap* mEventHeap;
-    u8 pad_1d188[0x1d2f4 - 0x1d188];
+    u8 pad_1d188[0x1d2e0 - 0x1d188];
+    EventFlowMgr* mEventFlowMgr;
+    u8 pad_1d2e8[0x1d2f4 - 0x1d2e8];
     sead::BitFlag32 _1d2f4;
+    s32 _1d2f8;
 };
 
 }  // namespace ksys::evt

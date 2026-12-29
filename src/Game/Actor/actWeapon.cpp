@@ -579,10 +579,10 @@ void Weapon::breakIfNeeded() {
         return;
 
     if (mDamageMgr && mDamageMgr->getField50() == 9 && mDamageMgr->getField54() == 30) {
-        static_cast<DieInfo*>(m135())->_4 = 4;
+        getDieInfo()->_4 = 4;
     } else {
         ksys::xlink::xlinkSearchAndEmit(this, "Break", ksys::xlink::LinkType::Both, nullptr);
-        static_cast<DieInfo*>(m135())->_4 = 2;
+        getDieInfo()->_4 = 2;
     }
 
     if (mDropData)
@@ -2740,7 +2740,7 @@ bool Weapon::x_1(const ksys::act::ActorLinkConstDataAccess& accessor) {
     auto* weapon = sead::DynamicCast<Weapon>(accessor.getActor());
     if (!weapon)
         return false;
-    return weapon->mDieInfo._c < 5;
+    return weapon->_1014 < 5;
 }
 
 bool Weapon::isTrueFormMasterSword(const ksys::act::ActorLinkConstDataAccess& accessor) {

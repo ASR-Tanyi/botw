@@ -32,6 +32,13 @@ public:
     void setGravity(const sead::Vector3f& gravity);
     // 0x0000007100f5f598
     void getLinearVelocity(sead::Vector3f* velocity) const;
+    // 0x0000007100f635bc
+    void getAngularVelocity(sead::Vector3f* velocity) const;
+    sead::Vector3f getLinearVelocity() const {
+        sead::Vector3f velocity;
+        getLinearVelocity(&velocity);
+        return velocity;
+    }
     // 0x0000007100f5fc8c
     void setRotationMaybe(const sead::Matrix34f& mtx);
     void sub_7100F62B70(f32 value);
@@ -88,6 +95,13 @@ public:
     const sead::Vector3f& sub_7100F609C0() const;
     // 0x0000007100f5f6e0
     void getPosition(sead::Vector3f* pos) const;
+    sead::Vector3f getPosition() const {
+        sead::Vector3f pos;
+        getPosition(&pos);
+        return pos;
+    }
+    // 0x0000007100f626cc
+    void getTransform(sead::Matrix34f* mtx) const;
     /// @return the direction opposite to gravity.
     sead::Vector3f getUpDir() const {
         sead::Vector3f up = -getGravity();
@@ -129,6 +143,7 @@ public:
     // 0x0000007100f5eeb8
     void setGravityFactor(f32 factor);
     bool isInWaterMaybe() const { return mFlags2.isOn(4); }
+    f32 getDepthInWater() const { return mDepthInWater; }
     sead::BitFlag32& getFlags118() { return _118; }
 
 private:
@@ -142,6 +157,8 @@ private:
     u16 mFlags;
     sead::BitFlag8 mFlags2;
     sead::BitFlag32 _118;
+    u8 _11c[0x210 - 0x11c];
+    f32 mDepthInWater;
 };
 
 }  // namespace ksys::phys

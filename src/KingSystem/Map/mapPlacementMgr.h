@@ -44,6 +44,8 @@ class PlacementMgr {
 
 public:
     void releaseTree();
+    // 0x00000071011eb46c
+    void auto19(map::Object* obj);
     void x_3();
     void reset7F0();
     void initClusteredRenderer();

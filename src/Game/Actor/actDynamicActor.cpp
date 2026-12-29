@@ -578,18 +578,6 @@ ksys::act::Actor* DynamicActor::m48() {
     return nullptr;
 }
 
-ksys::act::ActorAtkBase* DynamicActor::getAtk() {
-    return mAtk;
-}
-
-ksys::act::ActorContactCollectorBase* DynamicActor::getContactCollector() {
-    return mContactCollector;
-}
-
-ksys::act::IDamageManager* DynamicActor::getDamageMgr() {
-    return mDamageMgr;
-}
-
 ksys::act::IDropData* DynamicActor::getDropData() {
     return mDropData;
 }
@@ -678,9 +666,9 @@ void DynamicActor::initLife() {
         *life = max_life;
 }
 
-void DynamicActor::m53() {
-    if (auto* status = getElementState())
-        status->isStatusUpdateSuspended();
+bool DynamicActor::m53() {
+    auto* status = getElementState();
+    return status && status->isStatusUpdateSuspended();
 }
 
 void DynamicActor::setDamageFromNpcFlag(bool on) {

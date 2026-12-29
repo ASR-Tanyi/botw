@@ -21,6 +21,11 @@ public:
     void sub_7100F1D638(gsys::Model* model, f32 a2, f32 a3);
     void sub_7100F1D6BC(gsys::ModelUnit* unit, f32 a2, f32 a3);
 
+    // 0x0000007100f1c77c
+    void sub_7100F1C77C(gsys::Model* model, const void* x);
+    // 0x0000007100f1d058
+    void sub_7100F1D058(gsys::Model* model, u32 flags);
+
     void setOpacity(gsys::Model* model, f32 opacity, bool x);
     void setOpacity(gsys::ModelUnit* unit, f32 opacity, bool x);
     void setMaterialOpacity(gsys::ModelUnit* unit, s32 material_idx, f32 opacity, bool x);

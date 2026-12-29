@@ -32,6 +32,9 @@ class BaseProcAccessor;
 class BaseProcLink;
 class WeaponBase;
 
+// 0x0000007100d39454
+bool isAreaOrLinkTagOrOtherTag(const sead::SafeString& profile);
+
 enum class ArrowType {
     /// Wooden arrows.
     Normal = 0,

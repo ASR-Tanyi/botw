@@ -56,6 +56,7 @@ public:
     enum class Mode : u8 {
         _0 = 0,
     };
+    Mode getMode() const { return mMode; }
 
     enum class ProcFilter {
         Sleeping = 1 << 0,

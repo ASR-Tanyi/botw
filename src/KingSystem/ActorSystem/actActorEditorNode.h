@@ -11,9 +11,9 @@ class RootAi;
 class ActorEditorNode {
 public:
     struct ConnectArg {
-        ai::RootAi* root_ai;
+        ai::RootAi* root_ai = nullptr;
         sead::SafeString actor_name;
-        u32 actor_id;
+        u32 actor_id = 0;
     };
 
     ActorEditorNode();

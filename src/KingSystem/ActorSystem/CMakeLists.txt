@@ -169,6 +169,8 @@ target_sources(uking PRIVATE
     actPhysicsConstraints.h
     actPhysicsUserTag.cpp
     actPhysicsUserTag.h
+    actActorReactions.h
+    actPlayerArmors.h
     actPlayerLink.h
     actTag.h
 

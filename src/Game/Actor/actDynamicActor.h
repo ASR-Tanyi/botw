@@ -5,6 +5,10 @@
 #include <prim/seadBitFlag.h>
 #include <prim/seadDelegate.h>
 #include <thread/seadCriticalSection.h>
+#include "Game/Actor/Damage/actDamageManagerBase.h"
+#include "Game/Actor/actActorAtk.h"
+#include "Game/Actor/actActorContactCollector.h"
+#include "Game/Actor/actDieInfo.h"
 #include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
@@ -22,9 +26,6 @@ class MagneComponent;
 
 namespace uking::act {
 
-class ActorAtk;
-class ActorContactCollector;
-class DamageManagerBase;
 class DamageStatus;
 class DropData;
 class RagdollHelper;
@@ -85,7 +86,7 @@ public:
     void applyImpulse(const sead::Vector3f& impulse, const sead::Vector3f& pos, bool a3, bool a4,
                       bool a5) override;
     ksys::act::Actor* m48() override;
-    void m53() override;
+    bool m53() override;
     void enterCalcSetup() override;
     void onEnterCalcInit() override;
     void preCalc() override;
@@ -96,12 +97,14 @@ public:
     s32* getLife() override { return &mLife; }
     ksys::act::HeldState* getHeldState() override { return &mHeldState; }
     s32 getExtraHeapSize() override;
-    ksys::act::ActorAtkBase* getAtk() override;
-    ksys::act::ActorContactCollectorBase* getContactCollector() override;
-    ksys::act::IDamageManager* getDamageMgr() override;
-    MagneComponent* m128() override { return mMagneComponent; }
+    ksys::act::ActorAtkBase* getAtk() override { return mAtk; }
+    ksys::act::ActorContactCollectorBase* getContactCollector() override {
+        return mContactCollector;
+    }
+    ksys::act::IDamageManager* getDamageMgr() override { return mDamageMgr; }
+    MagneComponent* getMagneComponent() override { return mMagneComponent; }
     ksys::act::IDropData* getDropData() override;
-    void* m135() override { return &_9f0; }
+    DieInfo* getDieInfo() override { return &mDieInfo; }
 
     virtual f32 getFallHighestPosY() { return mFallHighestPosY; }
     virtual void clearElementState(s32 type) {}
@@ -172,8 +175,7 @@ protected:
     /* 0xa68 */ sead::BitFlag8 mDynamicActorFlags;
     /* 0xa69 */ u8 _a69 = 0;
     /* 0xa70 */ sead::IDelegate1<AttackImpulseParams*>* mImpulseModifier = nullptr;
-    /* 0xa78 */ bool _a78 = false;
-    /* 0xa7c */ s32 _a7c = 0;
+    /* 0xa78 */ DieInfo mDieInfo;
     /* 0xa80 */ ksys::act::BaseProcLink mParentActorLink;
     /* 0xa90 */ MessageReceiverSetParentActor mSetParentActorReceiver;
     /* 0xae0 */ MessageReceiverUnsetParentActor mUnsetParentActorReceiver;

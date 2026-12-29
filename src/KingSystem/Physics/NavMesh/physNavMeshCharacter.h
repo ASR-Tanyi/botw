@@ -85,6 +85,7 @@ public:
     /// Lets the character ignore another character.
     void setIgnoredCharacterMaybe(NavMeshCharacter* other);
     void clearIgnoredCharacterMaybe();
+    void setFlag1000000(bool on) { on ? setFlags(0x1000000) : resetFlags(0x1000000); }
 
     const sead::Vector3f& get248() const { return _248; }
     bool hasHavokAI() const { return mHavokAI != nullptr; }

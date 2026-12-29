@@ -52,6 +52,8 @@ public:
 
     BoneAccessKey searchBone(const sead::SafeString& bone_name) const;
 
+    void destroyAnimation();
+
     bool isVisible(int view_idx) const;
     void updateWorldMatrix();
     // TODO: figure out the name

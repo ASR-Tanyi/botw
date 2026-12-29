@@ -12,7 +12,7 @@ bool SystemFadeOutSleep::init_(sead::Heap* heap) {
 }
 
 void SystemFadeOutSleep::enter_(ksys::act::ai::InlineParamPack* params) {
-    mActor->fadeOutSleep(false);
+    mActor->fadeOutSleep(ksys::act::BaseProc::SleepWakeReason::_0);
 }
 
 void SystemFadeOutSleep::leave_() {

@@ -51,6 +51,14 @@ public:
     /// @param force Whether to set the value even if the property is not assigned
     // 0x0000007101231468
     void setProperty(u32 property_idx, f32 value, bool force);
+    // 0x00000071012311e4
+    void prepareAIChangeMaybe();
+    // 0x0000007101231500
+    void calcMaybe();
+    // 0x00000071012311d8
+    void sub_71012311D8(bool a1);
+    void setFlag8(bool on) { mFlags.change(8, on); }
+    void setFlag80000(bool on) { mFlags.change(0x80000, on); }
     void setFlag4(bool on) {
         mFlags.setDirect(on ? mFlags.getDirect() | 4 : mFlags.getDirect() & ~4);
     }
