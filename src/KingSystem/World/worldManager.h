@@ -28,6 +28,10 @@ namespace sead {
 class WorkerMgr;
 }
 
+namespace ksys::chm {
+class World;
+}
+
 namespace ksys::world {
 
 struct ClimateInfo {
@@ -183,6 +187,9 @@ public:
     void setIgnitedLevel(int level, float radius, sead::Vector3f center);
 
     void onEventFlowEnd();
+
+    chm::World* getChemicalWorld();
+    const chm::World* getChemicalWorld() const;
 
     bool isTemperatureSet() const;
     sead::Vector3f getPlayerPos() const { return mPlayerPos; }

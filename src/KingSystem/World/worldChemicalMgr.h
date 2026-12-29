@@ -8,9 +8,15 @@ namespace ksys::act {
 class Chemical;
 }
 
-namespace ksys::phys {
-class SystemGroupHandler;
+namespace ksys::chm {
+class World;
 }
+
+namespace ksys::phys {
+class CollisionInfo;
+class ContactPointInfo;
+class SystemGroupHandler;
+}  // namespace ksys::phys
 
 namespace ksys::world {
 
@@ -24,25 +30,27 @@ public:
     void initBeforeStageGen();
     void unload2();
 
-    struct Unk1 {
-        u8 _0[0xca];
-        sead::BitFlag8 _ca;
-    };
-
     // 0x00000071010cbdcc
     void sub_71010CBDCC(act::Chemical* chemical, void* a2, u8 a3);
     // 0x00000071010cbeac
     void removeObject(act::Chemical* object);
 
-    const Unk1* getUnk1() const { return _ae8; }
+    chm::World* getWorld() const { return mWorld; }
     phys::SystemGroupHandler* getGroupHandler() const { return mGroupHandler; }
+    phys::ContactPointInfo* getElementContactPoints() const { return mElementContactPoints; }
+    phys::ContactPointInfo* getWaterContactPoints() const { return mWaterContactPoints; }
+    phys::CollisionInfo* getElementCollisions() const { return mElementCollisions; }
 
 private:
     u8 _20[0xa8 - 0x20];
     /* 0x0a8 */ phys::SystemGroupHandler* mGroupHandler;
     u8 _b0[0xae8 - 0xb0];
-    /* 0xae8 */ Unk1* _ae8;
-    u8 _af0[0xdc0 - 0xaf0];
+    /* 0xae8 */ chm::World* mWorld;
+    /* 0xaf0 */ phys::ContactPointInfo* _af0;
+    /* 0xaf8 */ phys::ContactPointInfo* mElementContactPoints;
+    /* 0xb00 */ phys::ContactPointInfo* mWaterContactPoints;
+    /* 0xb08 */ phys::CollisionInfo* mElementCollisions;
+    u8 _b10[0xdc0 - 0xb10];
 };
 KSYS_CHECK_SIZE_NX150(ChemicalMgr, 0xdc0);
 

@@ -65,6 +65,8 @@ public:
     f32 getElectricityExtraRadiusRate() const;
     f32 getElectricWaterExtraRadiusRate() const;
     f32 getMinIceSize() const;
+    // 0x0000007100d9a02c
+    f32 sub_7100D9A02C() const;
     // 0x0000007100d9a068
     f32 sub_7100D9A068() const;
     f32 getBurnSpeedRate() const;
@@ -79,6 +81,8 @@ public:
     f32 getCharacterIgnitionCount() const;
     f32 getObjectIgnitionCount() const;
     f32 getOffensiveRigidRadius() const;
+    // 0x0000007100d9a1b8
+    f32 sub_7100D9A1B8() const;
     // 0x0000007100d9a1c4
     s32 getFireLevelMaybe() const;
 

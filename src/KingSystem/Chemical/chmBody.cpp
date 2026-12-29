@@ -206,7 +206,6 @@ void Body::resetLinkedRigidBodies() {
         rigid.body->resetLinkedRigidBody();
 }
 
-// NON_MATCHING: store order
 void Body::getMtx(sead::Matrix34f* mtx, const act::Chemical* object) const {
     if (mRigids.size() > 0) {
         if (auto* body = mRigids(0).body) {
@@ -216,9 +215,7 @@ void Body::getMtx(sead::Matrix34f* mtx, const act::Chemical* object) const {
             *mtx = *mtx * center_mtx;
         }
     } else if (mActor) {
-        sead::Vector3f pos;
-        mActor->getMtx().getTranslation(pos);
-        mtx->makeT(pos);
+        mtx->makeST({1, 1, 1}, mActor->getMtx().getTranslation());
     } else {
         *mtx = sead::Matrix34f(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
@@ -238,12 +235,6 @@ f32 Body::getRigidBodyMass() const {
 
 bool Body::m20() const {
     return mFlags.isOff(0x30);
-}
-
-inline phys::SystemGroupHandler* Body::getGroupHandler() const {
-    if (!mActor)
-        return nullptr;
-    return mActor->getPhysics()->getGroupHandler(phys::ContactLayerType::Entity);
 }
 
 bool Body::m26() const {

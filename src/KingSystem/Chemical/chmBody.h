@@ -3,9 +3,11 @@
 #include <container/seadBuffer.h>
 #include <math/seadBoundBox.h>
 #include <prim/seadBitFlag.h>
+#include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actChemical.h"
 #include "KingSystem/Chemical/chmObjectHolder.h"
 #include "KingSystem/Chemical/chmRoot.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
 
 namespace ksys::act {
 class Actor;
@@ -81,12 +83,16 @@ public:
     void resetLinkedRigidBodies();
 
     act::Actor* getActor() const { return mActor; }
+    phys::SystemGroupHandler* getGroupHandler() const;
     act::Chemical* getObject() { return &mObject; }
     bool isRigidAttribute4Set() const { return mRoot->isRigidAttribute4Set(mIdx); }
     bool isRigidAttribute6Or14Set() const { return mRoot->isRigidAttribute6Or14Set(mIdx); }
     void setFlag400(bool on) { mFlags.change(0x400, on); }
 
 private:
+    friend class Element;
+    friend class ElementFollowBody;
+
     struct Rigid {
         phys::RigidBody* body;
         phys::RigidBody* original_body;
@@ -100,7 +106,6 @@ private:
     };
     KSYS_CHECK_SIZE_NX150(Rigid, 0x40);
 
-    phys::SystemGroupHandler* getGroupHandler() const;
     bool isEffectActive(s32 idx) const;
 
     // 0x0000007100e3ae40
@@ -146,5 +151,11 @@ private:
     /* 0x2d4 */ u32 _2d4 = 0;
 };
 KSYS_CHECK_SIZE_NX150(Body, 0x2d8);
+
+inline phys::SystemGroupHandler* Body::getGroupHandler() const {
+    if (!mActor)
+        return nullptr;
+    return mActor->getPhysics()->getGroupHandler(phys::ContactLayerType::Entity);
+}
 
 }  // namespace ksys::chm

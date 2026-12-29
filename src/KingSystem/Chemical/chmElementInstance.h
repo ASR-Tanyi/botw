@@ -2,6 +2,7 @@
 
 #include <heap/seadHeap.h>
 #include <math/seadMathCalcCommon.h>
+#include <math/seadMatrix.h>
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
 #include <prim/seadRuntimeTypeInfo.h>
@@ -40,10 +41,12 @@ enum class ElementType {
 class ElementBase {
     SEAD_RTTI_BASE(ElementBase)
 public:
+    explicit ElementBase(sead::Heap* heap) : mHeap(heap) {}
+
     virtual void updatePosition() {}
     virtual void calc(f32 count) {}
-    virtual void m4() {}
-    virtual void m5() {}
+    virtual void setTransform(const sead::Matrix34f& mtx) {}
+    virtual void getTransform(sead::Matrix34f* mtx) const {}
     virtual const sead::Vector3f& getPosition() const { return sead::Vector3f::zero; }
     virtual f32 m7() const { return 0.0f; }
     virtual void preCalc() {}
@@ -158,6 +161,8 @@ public:
     u32 getId() const { return mId; }
 
 private:
+    friend class Element;
+    friend class ElementFollowBody;
     friend class World;
 
     void notifyDebugMaybe() const;

@@ -4,6 +4,8 @@ target_sources(uking PRIVATE
   chmBodyUtil.cpp
   chmBodyUtil.h
   chmChemicalStateAccum.h
+  chmElement.cpp
+  chmElement.h
   chmElementBase.cpp
   chmElementInstance.cpp
   chmElementInstance.h

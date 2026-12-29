@@ -20,6 +20,8 @@
 
 namespace ksys::chm {
 class Body;
+class Element;
+class ElementFollowBody;
 }
 
 namespace ksys::phys {
@@ -188,6 +190,8 @@ public:
 private:
     friend class chm::Body;
     friend class chm::ChemicalStateAccum;
+    friend class chm::Element;
+    friend class chm::ElementFollowBody;
     friend class chm::ElementInstance;
     friend class chm::World;
 

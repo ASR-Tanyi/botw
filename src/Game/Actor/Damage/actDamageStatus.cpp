@@ -5,6 +5,7 @@
 #include "Game/Actor/actHitInfo.h"
 #include "Game/Actor/actSensorUtil.h"
 #include "KingSystem/Chemical/chmObjectSet.h"
+#include "KingSystem/Chemical/chmWorld.h"
 #include "KingSystem/World/worldChemicalMgr.h"
 #include "KingSystem/World/worldManager.h"
 
@@ -131,8 +132,8 @@ bool isWorldChemicalFlag10SetMaybe() {
     auto* chemical_mgr = world->getChemicalMgr();
     if (!chemical_mgr)
         return false;
-    const auto* unk = chemical_mgr->getUnk1();
-    return unk && unk->_ca.isOn(0x10);
+    const auto* chemical_world = chemical_mgr->getWorld();
+    return chemical_world && chemical_world->getFlags().isOn(0x100000);
 }
 
 }  // namespace uking::act
