@@ -40,6 +40,10 @@ namespace as {
 class ASList;
 }  // namespace as
 
+namespace chm {
+class ObjectSet;
+}  // namespace chm
+
 namespace map {
 class Object;
 struct ObjectLink;
@@ -197,7 +201,7 @@ public:
     as::ASList* getASList() const { return mASList; }
     ActorAttention* getAttention() const { return mAttention; }
     ActorBoneControl* getBoneControl() const { return mBoneControl; }
-    Chemical* getChemical() const { return mChemical; }
+    chm::ObjectSet* getChemical() const { return mChemical; }
     bool isFadeOutDeleting() const { return mFadeOutDeleteType != 0; }
 
     const sead::Matrix34f& getMtx() const { return mMtx; }
@@ -684,7 +688,7 @@ protected:
     /* 0x694 */ sead::Atomic<int> mFadeOutDeleteType = 0;
     /* 0x698 */ sead::Atomic<u32> mFadeOutSleepFlags;
     /* 0x6a0 */ void* _6a0 = nullptr;
-    /* 0x6a8 */ Chemical* mChemical = nullptr;
+    /* 0x6a8 */ chm::ObjectSet* mChemical = nullptr;
     /* 0x6b0 */ phys::Reaction* mReaction = nullptr;
     /* 0x6b8 */ void* _6b8 = nullptr;
     /* 0x6c0 */ UMiiModelLink mUMiiModelLink{this};

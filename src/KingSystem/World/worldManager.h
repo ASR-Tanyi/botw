@@ -202,6 +202,7 @@ public:
 
     bool isDemo() const { return mIsDemo; }
     StageType getStageType() const { return mStageType; }
+    RemainsType getRemainsType() const { return mRemainsType; }
     FieldType getFieldType() const { return mFieldType; }
     ScalingMode getScalingMode() const { return mScalingMode; }
     CalcType getCalcType() const { return mCalcType; }

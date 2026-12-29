@@ -2,223 +2,373 @@
 
 #include <basis/seadTypes.h>
 #include <container/seadBuffer.h>
+#include <math/seadMathCalcCommon.h>
+#include <math/seadMatrix.h>
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
 #include <thread/seadCriticalSection.h>
+#include "KingSystem/Chemical/chmChemicalStateAccum.h"
+#include "KingSystem/Chemical/chmElementInstance.h"
+#include "KingSystem/Chemical/chmEnvInfo.h"
+#include "KingSystem/Chemical/chmObjectHolder.h"
+#include "KingSystem/Chemical/chmRoot.h"
+#include "KingSystem/Chemical/chmShape.h"
+#include "KingSystem/Chemical/chmSystem.h"
+#include "KingSystem/Chemical/chmSystemConfig.h"
+#include "KingSystem/Chemical/chmWorld.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::act {
 
-// TODO: incomplete
+class Actor;
+
+/// An object that reacts to chemical elements (fire, water, electricity...).
+// This is most likely ksys::chm::Object.
 class Chemical {
 public:
-    // TODO: chm::Object?
-    class HeatSource {
-    public:
-        struct Name {
-            virtual void m0();
-            virtual const sead::SafeString& get() const;
-        };
-
-        struct Object {
-            u8 _0[0x28];
-            /* 0x28 */ Name* name;
-        };
-
-        // 0x0000007100d8d1e0
-        const sead::Vector3f& getPosition() const;
-        Object* getObject() const { return mObject; }
-
-    private:
-        u8 _0[0x80];
-        /* 0x80 */ Object* mObject;
+    // These are the names that are used by the debug display.
+    enum State : u8 {
+        Neutral = 0,
+        Frozen = 1,
+        Burn = 2,
+        BurnOut = 3,
+        Explosion = 4,
+        Destroy = 5,
+        IceMagic = 6,
+        BFFailure = 7,
     };
 
-    struct HeatSourceRef {
-        /* 0x00 */ HeatSource* source;
-        /* 0x08 */ u8 _8[0x16 - 0x8];
-        // FIXME: figure out the difference
-        /* 0x16 */ u8 level1;
-        /* 0x17 */ u8 level2;
-    };
-
+    Chemical();
     virtual ~Chemical();
 
-    s32 getNumObjects() const { return mObjects.size() + mNumExtraObjects; }
+    void init(const chm::IShape* shape, chm::ObjectHolder* holder);
+    void allocStateBuffer(sead::Heap* heap);
+    bool finalize();
+    void removeFromWorld();
+    void resetAll();
+    bool addToWorld(chm::World* world);
+    void requestRemoveFromWorld();
+    void onWorldChanged(chm::World* world, bool removed);
+    void updateAddedState();
+    void updateState(bool notify_holder);
+    void removeElements();
+    void updatePhysicalProperties();
+    void removeFire();
+    void explode();
+    bool isAnimal() const;
 
-    /// Checks the state of every object that has rigid attribute 4.
-    // TODO: figure out what the attribute and the state are. The name is a guess based on
-    // uking::act::isActorDeadOrDying.
-    bool isBurntOutMaybe();
     void sub_7100D91098(bool on);
 
     bool isLightningStrikeTarget() const;
-    // 0x0000007100d9155c
     sead::Vector3f getPositionMaybe() const;
     bool isOnFire() const { return _b8 & 4; }
     bool isFlag10Set() const { return _b8 & 0x10; }
-    // 0x0000007100d914c0
     s32 sub_7100D914C0() const;
-    // 0x0000007100d91508
     bool sub_7100D91508() const;
-    u8 getFireResistantLevel() const { return mFireResistantLevel; }
-    u8 getC0() const { return _c0; }
+    u8 getFireResistantLevel() const { return mFireProofLevel; }
+    u8 getC0() const { return mState; }
     bool checkFlagsBC(u16 mask) const { return _bc.isOn(mask); }
     bool isFlag2Set() const { return _8.isOn(2); }
-    void set190(f32 value) { _190 = value; }
-    s32 get68() const { return _68; }
+    void set190(f32 value) { mWetRatio = value; }
     void setFlag800000(bool on) {
         _c = on ? _c.getDirect() | 0x800000 : _c.getDirect() & ~0x800000;
     }
     sead::BitFlag32& getFlagsC() { return _c; }
     bool isFlag40Set() const { return _b8 & 0x40; }
-    HeatSource* getHeatSource() const { return mHeatSource->source; }
+    chm::ElementInstance* getHeatSource() const { return mStateAccum.getState()->fire; }
     s32 getHeatLevelMaybe() const {
-        return sead::Mathi::max(mHeatSource->level1, mHeatSource->level2);
+        const auto* state = mStateAccum.getState();
+        return sead::Mathi::max(state->fire_level1, state->fire_level2);
     }
     f32 getVoltage() const { return mVoltage; }
 
     void set14c(f32 value) { _14c = value; }
-    f32 getIceRatioMaybe() const { return mIceRatioMaybe; }
+    f32 getIceRatioMaybe() const { return mIceRatio; }
 
     bool isIgnitable() const {
-        return mParam->mAttribute.isOn(1) && mDisabledAttributesMaybe.isOff(1);
+        return hasMaterialAttribute(1) && mDisabledAttributesMaybe.isOff(1);
     }
     bool isElectrifiable() const {
-        return mParam->mAttribute.isOnAll(0x88) && mDisabledAttributesMaybe.isOff(4);
+        return hasMaterialAttributes(0x88) && mDisabledAttributesMaybe.isOff(4);
     }
     bool isElectrifiable2() const {
-        return mParam->mAttribute.isOnAll(0x108) && mDisabledAttributesMaybe.isOff(4);
+        return hasMaterialAttributes(0x108) && mDisabledAttributesMaybe.isOff(4);
     }
     bool isConductiveMaybe() const {
-        return mParam->mAttribute.isOn(8) && mDisabledAttributesMaybe.isOff(4);
+        return hasMaterialAttribute(8) && mDisabledAttributesMaybe.isOff(4);
     }
-    // 0x0000007100d91080
     bool sub_7100D91080() const;
-    // 0x0000007100d91158
     void sub_7100D91158(bool on);
-    // 0x0000007100d91958
     f32 getTemperatureMaybe() const;
-    // 0x0000007100d8eee0
     void sub_7100D8EEE0();
-    // 0x0000007100d90a40
     void freeze();
-    // 0x0000007100d93b84
     void resetVoltageMaybe();
-    // 0x0000007100d90858
-    void ignite(int a1, int a2, int a3, bool a4, int a5);
-    // 0x0000007100d90b78
+    void ignite(bool a1, s32 fire_level, bool a3, bool update_state, bool a5);
     void sub_7100D90B78();
-    // 0x0000007100d90c2c
     void setIgniteDisabledMaybe(bool disabled);
-    // 0x0000007100d90cd8
     void setFreezeDisabledMaybe(bool disabled);
-    // 0x0000007100d8eab4
     void sub_7100D8EAB4(s32 x);
-    // 0x0000007100d90d7c
     void setElectricityDisabledMaybe(bool disabled);
-    // 0x0000007100d90e40
     void sub_7100D90E40(bool on);
-    // 0x0000007100d90f60
     void sub_7100D90F60(bool on);
-    // 0x0000007100d945ac
     f32 sub_7100D945AC() const;
-    // 0x0000007100d945bc
-    void sub_7100D945BC(f32 a1, f32 a2, f32 a3);
-    s32 get182() const { return _182; }
-    f32 get1bc() const { return _1bc; }
-    void set1b4(f32 value) { _1b4 = value; }
-    f32 getWetRatioMaybe() const { return _c.isOn(0x1000000) ? 0.0f : _190; }
-    f32 getEnvWetRatioMaybe() const { return _c.isOn(0x1000000) ? 0.0f : _18c; }
+    f32 sub_7100D945BC(f32 a1, f32 a2, f32 a3);
+    s32 get182() const { return mFireLevel; }
+    f32 get1bc() const { return mCurrent; }
+    void set1b4(f32 value) { mCharge = value; }
+    f32 getWetRatioMaybe() const { return _c.isOn(0x1000000) ? 0.0f : mWetRatio; }
+    f32 getEnvWetRatioMaybe() const { return _c.isOn(0x1000000) ? 0.0f : mEnvWetRatio; }
     bool isFlag200Set() const { return _b8 & 0x200; }
     void setPowerEnabledMaybe(bool enabled);
     void setVoltage(f32 voltage);
 
+    void sub_7100D90ED0(bool on);
+    void sub_7100D90FF0(bool on);
+    bool sub_7100D9108C() const;
+    /// @return a value between 0 and 1.
+    f32 getIgnitionProgress() const;
+    f32 getBurnRatioMaybe() const;
+    s32 getFireLevel() const;
+    void setBurnTime(f32 time);
+    bool sub_7100D913A8() const;
+    /// @return whether electricity can be transferred from the other object.
+    bool isElectrifiableBy(const Chemical* other) const;
+    void getMtx(sead::Matrix34f* mtx) const;
+    bool isLightningTargetMaybe() const;
+    void copyState(const Chemical& other);
+    bool sub_7100D91898() const;
+    /// @param air_type  1 or 2 for warm air, 3 for cool air
+    f32 calcEnvTemperature(s32 air_type, s32 air_level) const;
+    f32 calcTemperature(s32 air_type, s32 air_level) const;
+
+    // The following functions are called when an element touches the object.
+    void applyFire(chm::ElementInstance* element, f32 count, bool force, s32 level, bool from_env);
+    void applyAir(chm::ElementInstance* element, f32 count);
+    // TODO: there is another argument (a pointer) that is not used.
+    void applyWater(chm::ElementInstance* element, f32 count, f32 depth_maybe,
+                    const sead::Vector3f& flow);
+    bool applyElectricity(chm::ElementInstance* element);
+    bool sub_7100D93B90(chm::ElementInstance* element);
+    void applyShockWave(chm::ElementInstance* element);
+    void applyIceMagic(chm::ElementInstance* element);
+    void sub_7100D94094(chm::ElementInstance* element, s32 level);
+    void sub_7100D9427C(chm::ElementInstance* element);
+    /// Overrides the temperature of the environment.
+    void setEnvOverride(f32 a, f32 b, f32 ratio, u8 type);
+    void sub_7100D944DC();
+
+    bool sub_7100D94628(f32 value);
+    bool requestLightningStrikeMaybe(bool force);
+    void applyEnvFire(f32 count);
+    void sub_7100D94848(f32 count);
+    void updateFromEnv();
+    void sub_7100D9784C(s32 x);
+
+    const chm::IShape* getShape() const { return mShape; }
+    u32 getId() const { return mId; }
+    chm::World* getWorld() const { return mWorld; }
+
 private:
-    // TODO: chm::Object
-    struct Object {
-        struct Unk {
-            virtual void m0();
-            virtual void m1();
-            virtual void m2();
-            virtual void m3();
-            virtual void m4();
-            virtual void m5();
-            virtual void m6();
-            virtual void m7();
-            virtual void m8();
-            virtual void m9();
-            virtual void m10();
-            virtual void m11();
-            virtual void m12();
-            virtual void m13();
-            virtual void m14();
-            virtual bool m15(s32 idx);
-        };
+    friend class chm::ChemicalStateAccum;
 
-        bool isUnk18Active() const { return _18->m15(_288); }
+    bool hasMaterialAttribute(u32 mask) const { return mMaterial->attribute.ref() & mask; }
+    bool hasMaterialAttributes(u32 mask) const {
+        return (mMaterial->attribute.ref() & mask) == mask;
+    }
 
-        u8 _0[0x18];
-        Unk* _18;
-        u8 _20[0x198 - 0x20];
-        bool mLightningStrikeEnabled;
-        u8 _199[0x1b0 - 0x199];
-        Chemical* mLightningStrikeTarget;
-        u8 _1b8[0x288 - 0x1b8];
-        s32 _288;
-        u8 _28c[0x2d8 - 0x28c];
-    };
-    KSYS_CHECK_SIZE_NX150(Object, 0x2d8);
+    void notifyDebugMaybe() const {
+        if (mWorld->isDebugTargetMaybe(this))
+            chm::System::notifyDebugMaybe(this);
+    }
 
-public:
-    // 0x0000007100e380fc, on another class?
-    Chemical* sub_7100E380FC(s32 idx);
-    // 0x0000007100e3816c, on another class?
-    Chemical* sub_7100E3816C(s32 idx);
-    s32 getNumExtraObjects() const { return mNumExtraObjects; }
-    // 0x0000007100e37fa8, on the base class
-    Object* getObject(s32 idx);
+    static void removeElement(chm::ElementInstance*& element, bool immediately) {
+        if (element) {
+            element->requestDelete(immediately);
+            element = nullptr;
+        }
+    }
 
-private:
-    // TODO: chm::Rigid?
-    struct Param {
-        u8 _0[0x1f0];
-        sead::BitFlag32 mAttribute;
-    };
+    bool isElectricSword() const;
+    void burnOut();
+    void addIceMeltRatioForFire(s32 level);
+    f32 calcAirTemperature(chm::ElementInstance* element, const sead::Vector3f& pos,
+                           const chm::EnvInfo* env_info) const;
 
-    /* 0x08 */ sead::BitFlag8 _8;
-    /* 0x0c */ sead::BitFlag32 _c;
-    /* 0x10 */ s32 _10;
-    u8 _14[0x20 - 0x14];
-    /* 0x20 */ Param* mParam;
-    u8 _28[0x58 - 0x28];
-    sead::Buffer<Object> mObjects;
-    /* 0x68 */ s32 _68;
-    sead::Buffer<Object> mExtraObjects;
-    s32 mNumExtraObjects;
-    /* 0x084 */ u8 _84[0x90 - 0x84];
-    /* 0x090 */ HeatSourceRef* mHeatSource;
-    /* 0x098 */ u8 _98[0xb8 - 0x98];
-    /* 0x0b8 */ u32 _b8;
+    f32 getMaxIgnitionCount() const {
+        return hasMaterialAttribute(0x10000) ? mWorld->getCharacterIgnitionCount() :
+                                               mWorld->getObjectIgnitionCount();
+    }
+
+    void resetEnvOverride() {
+        _c8 = 0.0f;
+        _cc = 0.0f;
+        mEnvOverrideRatio = 0.0f;
+        mEnvOverrideType = 0;
+    }
+
+    void resetMotion() {
+        _d8.set(0, 0, 0);
+        _e4.set(0, 0, 0);
+        _f0.set(0, 0, 0);
+        _fc.set(0, 0, 0);
+        _108.set(0, 0, 0);
+        _114.set(0, 0, 0);
+        _120.set(0, 0, 0);
+    }
+
+    /// Checks whether an element can affect this object.
+    bool canBeAffectedBy(const chm::ElementInstance* element) const;
+
+    sead::Vector3f getPosition() const {
+        if (mHolder)
+            return mHolder->getPosition();
+        return sead::Vector3f::zero;
+    }
+
+    /* 0x008 */ sead::BitFlag8 _8;
+    /* 0x00c */ sead::BitFlag32 _c;
+    /* 0x010 */ u32 mId = 0;
+    /* 0x018 */ chm::ObjectHolder* mHolder = nullptr;
+    /* 0x020 */ const chm::SystemConfig::Material* mMaterial = nullptr;
+    /* 0x028 */ const chm::IShape* mShape = nullptr;
+    /* 0x030 */ f32 _30 = 0.0f;
+    /* 0x034 */ f32 mRadius = 0.0f;
+    /* 0x038 */ f32 mCrossSectionArea = 0.0f;
+    /* 0x03c */ f32 mSurfaceArea = 0.0f;
+    /* 0x040 */ f32 mVolume = 0.0f;
+    /* 0x044 */ f32 mOccupiedVolume = 0.0f;
+    /* 0x048 */ f32 mHeatCapacity = 0.0f;
+    /* 0x04c */ f32 mSurfaceHeatCapacity = 0.0f;
+    /* 0x050 */ f32 mMaxWaterMass = 0.0f;
+    /* 0x054 */ f32 mBurnTimeOverride = 0.0f;
+    /* 0x058 */ f32 mCapacitance = 0.0f;
+    /* 0x05c */ f32 mResistance = 0.0f;
+    /* 0x060 */ chm::World* mWorld = nullptr;
+    /* 0x068 */ chm::EnvInfo* mEnvInfo = nullptr;
+    /* 0x070 */ chm::ChemicalStateAccum mStateAccum;
+    /* 0x0b8 */ u32 _b8 = 0;
     /* 0x0bc */ sead::BitFlag16 _bc;
     /* 0x0be */ sead::BitFlag8 mDisabledAttributesMaybe;
-    /* 0x0bf */ u8 _bf;
-    /* 0x0c0 */ u8 _c0;
-    /* 0x0c1 */ u8 _c1[0x14c - 0xc1];
-    /* 0x14c */ f32 _14c;
-    /* 0x150 */ u8 _150[0x180 - 0x150];
-    /* 0x180 */ u8 mFireResistantLevel;
-    /* 0x181 */ u8 _181;
-    /* 0x182 */ u8 _182;
-    /* 0x183 */ u8 _183[0x18c - 0x183];
-    /* 0x18c */ f32 _18c;
-    /* 0x190 */ f32 _190;
-    /* 0x194 */ u8 _194[0x19c - 0x194];
-    /* 0x19c */ f32 mIceRatioMaybe;
-    /* 0x1a0 */ u8 _1a0[0x1b4 - 0x1a0];
-    /* 0x1b4 */ f32 _1b4;
-    /* 0x1b8 */ f32 mVoltage;
-    /* 0x1bc */ f32 _1bc;
+    /* 0x0bf */ sead::BitFlag8 _bf;
+    /* 0x0c0 */ u8 mState = Neutral;
+    /* 0x0c1 */ u8 mNextState = Neutral;
+    /* 0x0c2 */ u8 mPrevState = Neutral;
+    /* 0x0c3 */ u8 mStateFrames = 0;
+    /* 0x0c4 */ f32 _c4 = 1.0f;
+    /* 0x0c8 */ f32 _c8 = 0.0f;
+    /* 0x0cc */ f32 _cc = 0.0f;
+    /* 0x0d0 */ f32 mEnvOverrideRatio = 0.0f;
+    /* 0x0d4 */ u8 mEnvOverrideType = 0;
+    /* 0x0d5 */ u8 mAirLevel = 1;
+    /* 0x0d8 */ sead::Vector3f _d8 = sead::Vector3f::zero;
+    /* 0x0e4 */ sead::Vector3f _e4;
+    /* 0x0f0 */ sead::Vector3f _f0;
+    /* 0x0fc */ sead::Vector3f _fc;
+    /* 0x108 */ sead::Vector3f _108{0, 0, 0};
+    /* 0x114 */ sead::Vector3f _114{0, 0, 0};
+    /* 0x120 */ sead::Vector3f _120 = sead::Vector3f::zero;
+    /* 0x12c */ sead::Vector3f _12c = sead::Vector3f::zero;
+    /* 0x138 */ u32 _138 = 0;
+    /* 0x13c */ f32 _13c = 0.0f;
+    /* 0x140 */ sead::Vector3f _140 = sead::Vector3f::zero;
+    /* 0x14c */ f32 _14c = 1.0f;
+    /* 0x150 */ f32 _150 = 1.0f;
+    /* 0x154 */ f32 _154 = 0.0f;
+    /* 0x158 */ sead::Vector3f _158 = sead::Vector3f::zero;
+    /* 0x164 */ f32 mMaxAirTemperatureDiff = 0.0f;
+    /* 0x168 */ f32 mMinAirTemperatureDiff = 0.0f;
+    /* 0x16c */ f32 mEnvTemperature = 0.0f;
+    /* 0x170 */ f32 mOuterTemperature = 0.0f;
+    /* 0x174 */ f32 mTemperature = 30.0f;
+    /* 0x178 */ f32 _178 = 30.0f;
+    /* 0x17c */ f32 _17c = 30.0f;
+    /* 0x180 */ u8 mFireProofLevel = 0;
+    /* 0x181 */ u8 _181 = 0;
+    /* 0x182 */ u8 mFireLevel = 2;
+    /* 0x184 */ f32 mBurnTime = 0.0f;
+    /* 0x188 */ f32 mIgnitionCount = 0.0f;
+    /* 0x18c */ f32 mEnvWetRatio = 0.0f;
+    /* 0x190 */ f32 mWetRatio = 0.0f;
+    /* 0x194 */ f32 mWaterMass = 0.0f;
+    /* 0x198 */ f32 mIceMass = 0.0f;
+    /* 0x19c */ f32 mIceRatio = 0.0f;
+    /* 0x1a0 */ f32 _1a0 = 0.0f;
+    /* 0x1a4 */ u8 mElectricityLevel = 0xff;
+    /* 0x1a8 */ u32 mChargeId = 0;
+    /* 0x1ac */ u32 _1ac = 0;
+    /* 0x1b0 */ u32 mChargeSourceId = 0;
+    /* 0x1b4 */ f32 mCharge = 0.0f;
+    /* 0x1b8 */ f32 mVoltage = 0.0f;
+    /* 0x1bc */ f32 mCurrent = 0.0f;
+    /* 0x1c0 */ u32 mLightningId = 0;
+    /* 0x1c4 */ f32 _1c4 = 0.0f;
+    /* 0x1c8 */ chm::ElementInstance* mFire = nullptr;
+    /* 0x1d0 */ chm::ElementInstance* mFireWarmAir = nullptr;
+    /* 0x1d8 */ chm::ElementInstance* mExplosion0 = nullptr;
+    /* 0x1e0 */ chm::ElementInstance* mExplosion1 = nullptr;
+    /* 0x1e8 */ chm::ElementInstance* mElectricity = nullptr;
+    /* 0x1f0 */ chm::ElementInstance* _1f0 = nullptr;
+    /* 0x1f8 */ chm::ElementInstance* _1f8 = nullptr;
+    /* 0x200 */ chm::ElementInstance* mIceMagic = nullptr;
+    /* 0x208 */ chm::ElementInstance* mLightningShockWave = nullptr;
+    /* 0x210 */ chm::ElementInstance* mLightningFire = nullptr;
+    /* 0x218 */ chm::ElementInstance* mWarmAir = nullptr;
+    /* 0x220 */ chm::ElementInstance* mCoolAir = nullptr;
+    /* 0x228 */ f32 _228;
+    /* 0x22c */ f32 _22c;
+    /* 0x230 */ f32 _230 = 0.0f;
 };
+KSYS_CHECK_SIZE_NX150(Chemical, 0x238);
 
 }  // namespace ksys::act
+
+namespace ksys::chm {
+
+/// A chemical object that belongs to an actor.
+// TODO: incomplete
+class Body : public ObjectHolder {
+public:
+    act::Chemical* getObject() { return &mObject; }
+    bool isRigidAttribute4Set() const { return mRoot->isRigidAttribute4Set(mIdx); }
+    bool isRigidAttribute6Or14Set() const { return mRoot->isRigidAttribute6Or14Set(mIdx); }
+
+private:
+    /* 0x008 */ act::Actor* mActor;
+    u8 _10[0x18 - 0x10];
+    /* 0x018 */ const IRoot* mRoot;
+    u8 _20[0x40 - 0x20];
+    /* 0x040 */ act::Chemical mObject;
+    u8 _278[0x288 - 0x278];
+    /* 0x288 */ s32 mIdx;
+    u8 _28c[0x2d8 - 0x28c];
+};
+KSYS_CHECK_SIZE_NX150(Body, 0x2d8);
+
+/// The chemical objects of an actor.
+// TODO: incomplete
+class ObjectSet {
+public:
+    virtual ~ObjectSet();
+
+    s32 getNumObjects() const { return mBodies.size() + mNumExtraObjects; }
+    s32 getNumExtraObjects() const { return mNumExtraObjects; }
+    s32 get68() const { return _68; }
+
+    Body* getBody(s32 idx);
+    act::Chemical* getObject(s32 idx);
+    act::Chemical* sub_7100E380FC(s32 idx);
+    act::Chemical* sub_7100E3816C(s32 idx);
+    /// Checks the state of every object that has rigid attribute 4.
+    // TODO: figure out what the attribute is.
+    bool isBurntOutMaybe();
+
+private:
+    /* 0x08 */ sead::CriticalSection mCS;
+    u8 _48[0x58 - 0x48];
+    /* 0x58 */ sead::Buffer<Body> mBodies;
+    /* 0x68 */ s32 _68;
+    /* 0x70 */ sead::Buffer<Body> mExtraBodies;
+    /* 0x80 */ s32 mNumExtraObjects;
+};
+
+}  // namespace ksys::chm

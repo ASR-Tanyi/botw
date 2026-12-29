@@ -1040,8 +1040,8 @@ bool PlayerBase::isTouchingRemainsFireMaybe(const ksys::act::ActorLinkConstDataA
     if (chemical->getPositionMaybe().y < source_height)
         return false;
 
-    auto* object = source->getObject();
-    return object && object->name->get() == "RemainsFire";
+    auto* source_chemical = source->getOwner();
+    return source_chemical && source_chemical->getShape()->getName() == "RemainsFire";
 }
 
 bool PlayerBase::reserveParashawlStart(const ksys::act::ActorLinkConstDataAccess& accessor) {

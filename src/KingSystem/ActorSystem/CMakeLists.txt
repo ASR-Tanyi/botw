@@ -136,6 +136,8 @@ target_sources(uking PRIVATE
     actBoneHandleBase.cpp
     actBoneHandleBase.h
     actCCAccessor.h
+    actChemical.cpp
+    actChemical.h
     actClusteredRenderer.cpp
     actClusteredRenderer.h
     actDebug.cpp
