@@ -33,6 +33,8 @@ target_sources(uking PRIVATE
     actPlayerDamageStatus.h
     actSiteBossDamageStatus.cpp
     actSiteBossDamageStatus.h
+    actStasisDamageRecords.cpp
+    actStasisDamageRecords.h
     actStruct20.h
     actSwarmDamageStatus.cpp
     actSwarmDamageStatus.h

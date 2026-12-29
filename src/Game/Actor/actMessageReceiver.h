@@ -274,4 +274,14 @@ public:
     void resetPayload() override {}
 };
 
+class MessageReceiverAttackHadNoEffect : public MessageReceiver {
+public:
+    bool receive(const ksys::Message& message) override {
+        return receiveImpl(message, 0x800006e, &mPayload);
+    }
+    void resetPayload() override {}
+
+    MessagePayload<ksys::act::BaseProcLink> mPayload;
+};
+
 }  // namespace uking::act

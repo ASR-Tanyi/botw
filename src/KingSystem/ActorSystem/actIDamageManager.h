@@ -51,6 +51,11 @@ public:
     u32 mEventId = 0;
 };
 
+/// Extra data that is passed to damage callbacks.
+class DamageCallbackDataBase {
+    SEAD_RTTI_BASE(DamageCallbackDataBase)
+};
+
 class Struct20Base {
     SEAD_RTTI_BASE(Struct20Base)
 
@@ -82,7 +87,10 @@ public:
     virtual bool getStasisBlowVelocity(sead::Vector3f* velocity) = 0;
     virtual bool applyDamage(s32& life) = 0;
     virtual bool handleMessage(const Message& message) = 0;
-    virtual void accumulateStasisBlowVelocity() = 0;
+    /// See uking::act::StasisDamageRecords.
+    virtual void accumulateStasisBlowVelocity(const sead::Vector3f& velocity,
+                                              const sead::Vector3f& pos, bool a3, bool a4, bool a5,
+                                              s32 attack_type) = 0;
     virtual s32 getNumCallbacks() = 0;
     virtual bool initCallbacks(sead::Heap* heap) = 0;
     virtual void resetDamage() = 0;

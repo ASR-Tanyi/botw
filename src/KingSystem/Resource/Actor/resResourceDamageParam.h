@@ -1,3 +1,5 @@
+#pragma once
+
 #include <container/seadBuffer.h>
 #include <prim/seadEnum.h>
 #include <utility/aglParameter.h>

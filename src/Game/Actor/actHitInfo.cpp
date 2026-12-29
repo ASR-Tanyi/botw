@@ -17,8 +17,4 @@ HitInfoBaseMaybe& HitInfoBaseMaybe::operator=(HitInfoBaseMaybe& other) {
     return *this;
 }
 
-bool SensorAttackInfo::hasAttackType(u32 types) const {
-    return type.isOn(types);
-}
-
 }  // namespace uking::act

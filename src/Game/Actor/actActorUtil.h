@@ -447,6 +447,9 @@ bool isGuardDamageType9_10_14Maybe(s32 damage_type);
 bool isMasterSword(ksys::act::BaseProcLink* link);
 
 // 0x00000071006d7038
+// 0x00000071006d8de8
+/// @return how much farther an actor is blown away because of the weapon of the attacker.
+f32 getAttackerWeaponImpactScale(DamageManagerBase* damage_mgr);
 bool isSilentKillAttack(ksys::act::Actor* actor, SensorAttackInfo* info);
 // 0x00000071007324e0
 void getEquippedShieldOrSelfAccess(ksys::act::ActorLinkConstDataAccess* accessor,
@@ -461,6 +464,8 @@ bool isSilentKillable(ksys::act::Actor* attacker,
 bool isSilentKillable(const ksys::act::ActorLinkConstDataAccess& attacker,
                       ksys::act::Actor* target);
 bool isSilentKillable(ksys::act::BaseProcLink* attacker, ksys::act::Actor* target);
+// 0x0000007100735d2c
+bool canSilentKillFromLink(ksys::act::BaseProcLink* attacker, ksys::act::Actor* target);
 
 /// Returns 0 if the actor is not an enemy.
 s32 getEnemyPower(ksys::act::Actor* actor);

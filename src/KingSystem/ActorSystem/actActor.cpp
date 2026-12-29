@@ -6,6 +6,8 @@
 #include "KingSystem/Graphics/gfxUkingModelRenderOptionsMgr.h"
 #include "KingSystem/Map/mapObject.h"
 #include "KingSystem/Map/mapObjectLink.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodySet.h"
 #include "KingSystem/Physics/System/physInstanceSet.h"
 
@@ -90,6 +92,27 @@ phys::CharacterController* Actor::getCharacterController() {
     if (!mPhysics)
         return nullptr;
     return mPhysics->getCharacterController();
+}
+
+f32 Actor::getMass() {
+    if (auto* controller = getCharacterController()) {
+        if (auto* body = controller->getRigidBody())
+            return body->getMass();
+    }
+    if (auto* body = getMainBody())
+        return body->getMass();
+    return 0.0f;
+}
+
+void Actor::setBodyVelocityMaybe(const sead::Vector3f& vel, const sead::Vector3f& ang_vel) {
+    if (auto* body = getMainBody()) {
+        body->setLinearVelocity(vel);
+        body->setAngularVelocity(ang_vel);
+    }
+    if (auto* controller = getCharacterController()) {
+        controller->sub_7100F5F6FC(vel);
+        controller->sub_7100F5FB24(ang_vel);
+    }
 }
 
 const phys::RigidBody* Actor::findPhysicsBody(const char* group_name,

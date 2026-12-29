@@ -131,6 +131,7 @@ public:
     f32 getRagdollImpulseTimeSecMaybe();
     void setRagdollMode(bool on);
     void setDamageFromNpcFlag(bool on);
+    RagdollHelper* getRagdollHelper() const { return mRagdollHelper; }
 
 protected:
     bool startPreparingForPreDelete_() override;

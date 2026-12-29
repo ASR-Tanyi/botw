@@ -6,12 +6,35 @@
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
 #include "KingSystem/ActorSystem/actLifeRecoveryInfo.h"
+#include "KingSystem/Resource/Actor/resResourceDamageParam.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectGeneral.h"
 
 namespace uking::act {
 
 DamageManagerBase::DamageManagerBase(ksys::act::Actor* actor) : IDamageManager(actor) {}
+
+void DamageManagerBase::resetDamage() {
+    resetDamageInfo();
+
+    if (!mActor->getParam())
+        return;
+    const auto* param = mActor->getParam()->getRes().mDamageParam;
+    if (!param)
+        return;
+    if (auto* info_mgr = DamageInfoMgr::instance())
+        mDamageReactionTableStuff = info_mgr->getReactionTable().findItem(param->mKeyString.ref());
+}
+
+void DamageManagerBase::resetDamageInfo() {
+    mField_40 = 0;
+    mField_50 = -1;
+    mDamage = 0;
+    mField_48 = 0;
+    mMinDmg = 0;
+    mField_54 = -1;
+    mDamageType = 0;
+}
 
 u32 DamageManagerBase::getDamage() {
     u32 result;
@@ -167,7 +190,7 @@ void DamageManagerBase::handleDamageForPlayer(u32* a2, u32* a3, u32* a4, u32* a5
     *a4 = currentStruct->mField_10;
 }
 
-bool DamageManagerBase::addDamage(s64, s32 damage, s32 df48, s32 minDmg, s32 f50, s32 f54,
+bool DamageManagerBase::addDamage(s32 type, s32 damage, s32 df48, s32 minDmg, s32 f50, s32 f54,
                                   s32 f40) {
     mDamage += damage;
     mField_48 += df48;
@@ -227,6 +250,88 @@ bool DamageManagerBase::getDamageDirNormalized(sead::Vector3f* dir) {
             return true;
     }
     return getDamageDir(dir);
+}
+
+inline bool DamageManagerBase::checkDamageItemFlag(s32 level, u8 flag) const {
+    const auto* info_mgr = DamageInfoMgr::instance();
+    if (!info_mgr)
+        return false;
+    if (mDamageReactionTableStuff < 0)
+        return false;
+    const auto& items = info_mgr->getDamagesArray();
+    if (!items.isBufferReady())
+        return false;
+    return items[mDamageReactionTableStuff].mCanTakeDamageFromType[level] & flag;
+}
+
+bool DamageManagerBase::checkDamageFlag32AtLevel(s32 level) {
+    return checkDamageItemFlag(level, 0x20);
+}
+
+bool DamageManagerBase::checkDamageFlag1AtLevel(s32 level) {
+    return checkDamageItemFlag(level, 1);
+}
+
+bool DamageManagerBase::checkDamageFlag2AtCurrentLevel() {
+    if (!DamageInfoMgr::instance())
+        return false;
+    if (mDamageReactionTableStuff < 0)
+        return false;
+    if (!DamageInfoMgr::instance()->getDamagesArray().isBufferReady())
+        return false;
+    return checkDamageFlag2AtLevel(getDamageFromTypeIndex(getField50()));
+}
+
+bool DamageManagerBase::checkDamageFlag2AtLevel(s32 level) {
+    return checkDamageItemFlag(level, 2) && !isDamageItemFlagCheckDisabled();
+}
+
+bool DamageManagerBase::checkDamageFlag8AtCurrentLevel() {
+    const auto* info_mgr = DamageInfoMgr::instance();
+    if (!info_mgr)
+        return false;
+    if (mDamageReactionTableStuff < 0)
+        return false;
+    if (!info_mgr->getDamagesArray().isBufferReady())
+        return false;
+
+    const auto& item = info_mgr->getDamagesArray()[mDamageReactionTableStuff];
+    const s32 level = getDamageFromTypeIndex(getField50());
+    return item.mCanTakeDamageFromType[level] & 8 && !isDamageItemFlagCheckDisabled();
+}
+
+bool DamageManagerBase::checkDamageFlag8AtLevel(s32 level) {
+    return checkDamageItemFlag(level, 8) && !isDamageItemFlagCheckDisabled();
+}
+
+bool DamageManagerBase::checkDamageFlag4AtCurrentLevel() {
+    return checkDamageFlag4AtLevel(getDamageFromTypeIndex(getField50()));
+}
+
+bool DamageManagerBase::checkDamageFlag4AtLevel(s32 level) {
+    if (mField_64.isOn(1))
+        return true;
+    if (mField_64.isOn(2))
+        return false;
+    return checkDamageItemFlag(level, 4);
+}
+
+// NON_MATCHING: the check is duplicated for every level in the original
+bool DamageManagerBase::checkDamageFlag16AtCurrentLevel() {
+    return checkDamageFlag16AtLevel(getDamageFromTypeIndex(getField50()));
+}
+
+bool DamageManagerBase::checkDamageFlag16AtLevel(s32 level) {
+    if (mField_64.isOn(4))
+        return true;
+    if (mField_64.isOn(8))
+        return false;
+    return checkDamageItemFlag(level, 0x10);
+}
+
+const ksys::res::DamageParam* DamageManagerBase::getActorDamageParam() const {
+    auto* param = mActor->getParam();
+    return param ? param->getRes().mDamageParam : nullptr;
 }
 
 }  // namespace uking::act

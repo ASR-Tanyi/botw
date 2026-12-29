@@ -149,6 +149,7 @@ target_sources(uking PRIVATE
     actHeldState.h
     actIDamageManager.cpp
     actIDamageManager.h
+    actImpulseBaseProcLink.h
     actInfoCommon.cpp
     actInfoCommon.h
     actInfoData.cpp

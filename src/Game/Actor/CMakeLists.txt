@@ -113,6 +113,7 @@ target_sources(uking PRIVATE
   actRideable.h
   actSensorAttackHitList.cpp
   actSensorAttackHitList.h
+  actSensorAttackInfo.cpp
   actSensorUserTag.cpp
   actSensorUserTag.h
   actSensorUtil.cpp

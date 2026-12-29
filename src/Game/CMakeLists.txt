@@ -29,6 +29,7 @@ target_sources(uking PRIVATE
   NXArgs.cpp
   NXArgs.h
   RuneMgr.h
+  StasisMgr.h
   SystemPauseMgr.cpp
   SystemPauseMgr.h
 )

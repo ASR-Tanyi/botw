@@ -1,6 +1,7 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <math/seadVector.h>
 #include <prim/seadRuntimeTypeInfo.h>
 
 #include "KingSystem/ActorSystem/actIDamageManager.h"
@@ -31,7 +32,6 @@ public:
     s32 mField_10 = 0;
     s32 mField_14 = -1;
     s32 mField_18 = -1;
-    u32 mField_1C;  // Flag of some kind
 };
 KSYS_CHECK_SIZE_NX150(Struct20, 0x20);
 
@@ -47,16 +47,16 @@ class Struct20_2 : public Struct20 {
     SEAD_RTTI_OVERRIDE(Struct20_2, Struct20)
 
 public:
+    Struct20_2();
     ~Struct20_2() override { ; }
 
     void reset() override;
     void combineMaybe(ksys::act::Struct20Base* other) override;
 
-    f32 mField_20;
-    f32 mField_24;
-    f32 mField_28;
-    f32 mField_2C;
-    bool mField_30;
+    u32 mField_1C = 0;  // Flag of some kind
+    sead::Vector3f mField_20 = sead::Vector3f::ey;
+    f32 mField_2C = 1.0f;
+    bool mField_30 = false;
 };
 KSYS_CHECK_SIZE_NX150(Struct20_2, 0x38);
 

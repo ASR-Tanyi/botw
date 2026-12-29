@@ -8,6 +8,7 @@
 
 #include "Game/Actor/Damage/actDamageInfoMgr.h"
 #include "Game/Actor/Damage/actStruct20.h"
+#include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actIDamageManager.h"
 
@@ -20,8 +21,13 @@ class Actor;
 class ActorParam;
 }  // namespace ksys::act
 
+namespace ksys::res {
+class DamageParam;
+}
+
 namespace ksys::phys {
 class MaterialMask;
+class RigidBody;
 }
 
 namespace uking::act {
@@ -53,7 +59,8 @@ public:
     bool getStasisBlowVelocity(sead::Vector3f* velocity) override { return false; }
     bool applyDamage(s32& life) override;
     bool handleMessage(const ksys::Message&) override { return false; }
-    void accumulateStasisBlowVelocity() override {}
+    void accumulateStasisBlowVelocity(const sead::Vector3f& velocity, const sead::Vector3f& pos,
+                                      bool a3, bool a4, bool a5, s32 attack_type) override {}
     s32 getNumCallbacks() override;
     bool initCallbacks(sead::Heap* heap) override;
     void resetDamage() override;
@@ -73,29 +80,30 @@ public:
     virtual bool getDamageDirection(sead::Vector3f* dir);
 
     virtual bool getHitDirection(sead::Vector3f* dir) { return false; }
-    virtual s32 getDamageImpulse(sead::Vector3f* impulse) { return 0; }
+    virtual bool getDamageImpulse(sead::Vector3f* impulse) { return false; }
     virtual const ksys::phys::MaterialMask* getAttackOtherMaterialMask() { return nullptr; }
-    virtual s64 tgSensorMaterialOnHitMaybe() { return 0; }
+    virtual const ksys::phys::MaterialMask* tgSensorMaterialOnHitMaybe() { return nullptr; }
     virtual bool getAttackSourceMtx(sead::Matrix34f* mtx) { return false; }
 
-    // FIXME: incomplete. Return dummy Base Proc Link
-    virtual ksys::act::BaseProcLink* getAttacker();
+    /// Gets the actor that is responsible for the damage (i.e. the wielder of a weapon).
+    virtual ksys::act::BaseProcLink* getAttacker() { return &ksys::act::getDummyBaseProcLink(); }
+    /// Gets the actor that has caused the damage (e.g. a weapon).
+    virtual ksys::act::BaseProcLink* getDamageSourceProcLink() {
+        return &ksys::act::getDummyBaseProcLink();
+    }
 
-    // FIXME: incomplete. Same as getAttacker, but return different Actor ProcLink I assume.
-    virtual ksys::act::BaseProcLink* getDamageSourceProcLink();
-
-    virtual s32 isDamageSourceObjectMaybe() { return 0; }
+    virtual bool isDamageSourceObjectMaybe(const ksys::phys::RigidBody* body) { return false; }
 
     virtual bool isSlowTime();
 
-    virtual s32 getAttackDirType(s32* type) { return 0; }
+    virtual bool getAttackDirType(s32* type) { return false; }
     virtual bool getAttackInfoFlagFC() { return false; }
-    virtual s32 isDamageItemFlagCheckDisabled() { return 0; }
+    virtual bool isDamageItemFlagCheckDisabled() { return false; }
     virtual void applyAttackInfoStateChangeDamage() {}
     virtual bool canTakeDamage();
     virtual void applyRequestedDamage(const StatusDamage& damage) {}
     virtual void handleDamageForPlayer(u32* a2, u32* a3, u32* a4, u32* a5, u32* a6);
-    virtual bool addDamage(s64 a2, s32 damage, s32 df48, s32 minDmg, s32 f50, s32 f54, s32 f40);
+    virtual bool addDamage(s32 type, s32 damage, s32 df48, s32 minDmg, s32 f50, s32 f54, s32 f40);
     virtual void onApplyDamage() {}
 
     virtual s32 getDamageFromTypeIndex(s32 damageTypeMaybe);
@@ -103,10 +111,18 @@ public:
     void setOwnedByPlayer(bool owned) { mIsOwnedByPlayer = owned; }
     void resetDamageInfo();
     s64 calcMaybe();
-    // 0x00000071006e11f4
     bool checkDamageFlag16AtLevel(s32 level);
-    // 0x00000071006e1050
+    bool checkDamageFlag16AtCurrentLevel();
+    bool checkDamageFlag32AtLevel(s32 level);
+    bool checkDamageFlag1AtLevel(s32 level);
+    bool checkDamageFlag2AtLevel(s32 level);
+    bool checkDamageFlag2AtCurrentLevel();
+    bool checkDamageFlag8AtLevel(s32 level);
+    bool checkDamageFlag8AtCurrentLevel();
     bool checkDamageFlag4AtLevel(s32 level);
+    bool checkDamageFlag4AtCurrentLevel();
+    /// @return nullptr if the actor doesn't have any damage parameters.
+    const ksys::res::DamageParam* getActorDamageParam() const;
     // 0x00000071006ee2b0
     s32 getField40() const { return mField_40; }
 
@@ -114,6 +130,8 @@ public:
     inline void tryApplyDamageRecovery(s32& damage);
 
 protected:
+    bool checkDamageItemFlag(s32 level, u8 flag) const;
+
     s32 mField_40 = 0;
     s32 mDamage = 0;
     s32 mField_48 = 0;
@@ -123,7 +141,7 @@ protected:
     ksys::act::DamageCause mCause;
     s32 mDamageType = 0;
     s32 mDamageReactionTableStuff = -1;
-    u8 mField_64 = 0;
+    sead::BitFlag8 mField_64;
     bool mIsOwnedByPlayer;
 };
 KSYS_CHECK_SIZE_NX150(DamageManagerBase, 0x68);

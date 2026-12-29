@@ -275,6 +275,9 @@ public:
     // 0x00000071011c7444
     /// @param vel,ang_vel Optional
     void setVelocity(const sead::Vector3f* vel, const sead::Vector3f* ang_vel);
+    // 0x00000071011dae64
+    /// Sets the velocity of the main body and of the character controller.
+    void setBodyVelocityMaybe(const sead::Vector3f& vel, const sead::Vector3f& ang_vel);
     // 0x00000071011c88f8
     /// @param rotate,scale Optional
     void setTransformMaybe(const sead::Vector3f& translate, const sead::Vector3f* rotate,
@@ -294,7 +297,7 @@ public:
     virtual void applyImpulse(const sead::Vector3f& impulse, const sead::Vector3f& pos, bool a3,
                               bool a4, bool a5);
     virtual f32 getGuardableAngle();
-    virtual void m38();
+    virtual f32 getMass();
     virtual void m39();
     virtual void m40();
     virtual void m41();
@@ -414,6 +417,8 @@ public:
     }
     bool get690() const { return _690; }
     float get6f0() const { return _6f0; }
+    void set686(s8 value) { _686 = value; }
+    ImpulseBaseProcLink* getImpulseBaseProcLink() const { return mImpulseBaseProcLink; }
 
     /// Finds a link that has this actor as its destination.
     map::ObjectLink* findPlacementLinkWithType(map::MapLinkDefType type) const;

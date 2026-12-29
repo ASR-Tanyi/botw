@@ -67,7 +67,7 @@ public:
     T& getData() { return mData; }
     const T& getData() const { return mData; }
 
-private:
+protected:
     T mData{};
     MessagePayloadLock mLock;
 };
@@ -76,6 +76,11 @@ private:
 class MessageLinkPayload : public MessagePayload<ksys::act::BaseProcLink> {
 public:
     MessageLinkPayload() = default;
+    explicit MessageLinkPayload(ksys::act::BaseProc* proc) {
+        mLock.lock();
+        mData.acquire(proc, false);
+        mLock.unlock();
+    }
 };
 
 struct MessageBlowOffSpinData {

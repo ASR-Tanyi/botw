@@ -173,4 +173,34 @@ public:
     MessagePayload<MessageBossBattleRoomRotateData> mPayload;
 };
 
+class MessageSenderAttackJustGuarded : public MessageSender {
+public:
+    explicit MessageSenderAttackJustGuarded(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x800003e)) {}
+    void* getUserData() override { return nullptr; }
+};
+
+class MessageSenderAttackGuarded : public MessageSender {
+public:
+    explicit MessageSenderAttackGuarded(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x800003f)) {}
+    void* getUserData() override { return nullptr; }
+};
+
+class MessageSenderAttackHadNoEffect : public MessageSender {
+public:
+    explicit MessageSenderAttackHadNoEffect(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x800006e)), mPayload(actor) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessageLinkPayload mPayload;
+};
+
+class MessageSenderWeaponHitNoDamage : public MessageSender {
+public:
+    explicit MessageSenderWeaponHitNoDamage(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x80000b5)) {}
+    void* getUserData() override { return nullptr; }
+};
+
 }  // namespace uking::act

@@ -66,4 +66,13 @@ bool DamageInfoMgr::isTrueFormMasterSword() const {
     return mMasterSwordDetectedEvil;
 }
 
+s32 DamageInfoMgr::ReactionTable::findItem(const sead::SafeString& name) const {
+    const u32 hash = agl::utl::ParameterBase::calcHash(name);
+    for (s32 i = 0; i < items.size(); ++i) {
+        if (items[i].mNameHash == hash)
+            return i;
+    }
+    return -1;
+}
+
 }  // namespace uking::act

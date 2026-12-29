@@ -29,6 +29,8 @@ public:
     void setShadowAlpha(gsys::Model* model, f32 alpha);
     void setProcDiscard(gsys::Model* model, f32 value);
     void setDamageColor(gsys::Model* model, const sead::Color4f& color);
+    // 0x0000007100f1d9b4
+    void setSpecialEffectA(gsys::Model* model, f32 value, bool negative);
     void setSpecialEffectB(gsys::Model* model, f32 value);
     void setTextureArrayIndex(gsys::Model* model, f32 index);
     void setTextureArrayIndex(gsys::ModelUnit* unit, f32 index);

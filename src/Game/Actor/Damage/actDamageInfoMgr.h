@@ -20,11 +20,20 @@ class DamageInfoMgr {
     virtual ~DamageInfoMgr();
 
 public:
-    // FIXME: incomplete
     class DamageItem {
     public:
-        s32 mField_0;  // unknown
+        /// The hash of the name of the damage reaction.
+        u32 mNameHash;
+        /// Flags for every type. See DamageManagerBase::getDamageFromTypeIndex.
         sead::SafeArray<u8, 3> mCanTakeDamageFromType;
+    };
+
+    struct ReactionTable {
+        /// @return the index of the item or -1
+        s32 findItem(const sead::SafeString& name) const;
+
+        ksys::res::Handle res_handle;
+        sead::Buffer<DamageItem> items;
     };
 
     /// Boomerang remote bombs are a scrapped feature.
@@ -38,8 +47,9 @@ public:
     BattleTensionMgr& getBattleTensionMgr() { return mBattleTensionMgr; }
     BossBgmMgr& getBossBgmMgr() { return mBossBgmMgr; }
     EnemyNoticeLimitMgr& getEnemyNoticeLimitMgr() { return mEnemyNoticeLimitMgr; }
-    sead::Buffer<DamageItem>& getDamagesArray() { return mDamagesArray; }
-    const sead::Buffer<DamageItem>& getDamagesArray() const { return mDamagesArray; }
+    sead::Buffer<DamageItem>& getDamagesArray() { return mReactionTable.items; }
+    const sead::Buffer<DamageItem>& getDamagesArray() const { return mReactionTable.items; }
+    const ReactionTable& getReactionTable() const { return mReactionTable; }
     f32 getMasterSwordSearchEvilDist() const { return mMasterSwordSearchEvilDist; }
     bool isMasterSwordDetectedEvil() const { return mMasterSwordDetectedEvil; }
     bool isMasterSwordDisableTrueForm() const { return mMasterSwordDisableTrueForm; }
@@ -50,8 +60,7 @@ private:
     /* 0x0028 */ BattleTensionMgr mBattleTensionMgr;
     /* 0x0450 */ BossBgmMgr mBossBgmMgr;
     /* 0x04f8 */ EnemyNoticeLimitMgr mEnemyNoticeLimitMgr;
-    /* 0x05d0 */ ksys::res::Handle mReactionTable;
-    /* 0x0620 */ sead::Buffer<DamageItem> mDamagesArray;
+    /* 0x05d0 */ ReactionTable mReactionTable;
     /* 0x0630 */ u8 TEMP_630[0xd00 - 0x630];
     /* 0x0d00 */ sead::ReadWriteLock mLock;
     /* 0x0db8 */ u8 TEMP_db8[0x11e4 - 0xdb8];

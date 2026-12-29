@@ -113,6 +113,8 @@ public:
     const sead::SafeString& getAttackSpHitActor() const;
     const sead::SafeString& getAttackSpHitTag() const;
     const sead::SafeString& getAttackWeakHitTag() const;
+    // 0x0000007100d14114
+    f32 getMass() const;
     f32 getAttackSpHitRatio() const;
     s32 getAttackPower() const;
 
