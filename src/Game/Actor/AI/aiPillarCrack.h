@@ -18,7 +18,7 @@ public:
     void loadParams_() override;
 
 protected:
-    uking::act::PillarCrackDamageCallback _38;
+    uking::act::PillarCrackDamageCallback mDamageCallback;
 };
 
 }  // namespace uking::ai

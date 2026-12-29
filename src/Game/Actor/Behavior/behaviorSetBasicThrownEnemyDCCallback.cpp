@@ -29,7 +29,8 @@ void SetBasicThrownEnemyDCCallback::leave() {
 void SetBasicThrownEnemyDCCallback::loadParams() {}
 
 void SetBasicThrownEnemyDCCallback::DamageCallbackA::call(u32* a1, s32* a2, u32* a3, u32* a4,
-                                                          u32* a5, u64 a6) {
+                                                          u32* a5,
+                                                          ksys::act::DamageCallbackDataBase* data) {
     if (*a5 >= 6 && *a5 <= 8)
         *a5 = 22;
     else if (*a5 == 25)
@@ -37,7 +38,8 @@ void SetBasicThrownEnemyDCCallback::DamageCallbackA::call(u32* a1, s32* a2, u32*
 }
 
 void SetBasicThrownEnemyDCCallback::DamageCallbackB::call(u32* a1, s32* a2, u32* a3, u32* a4,
-                                                          u32* a5, u64 a6) {
+                                                          u32* a5,
+                                                          ksys::act::DamageCallbackDataBase* data) {
     if (*a5 == 25)
         *a5 = 26;
 }

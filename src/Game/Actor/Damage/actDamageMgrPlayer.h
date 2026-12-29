@@ -12,7 +12,8 @@ public:
     class DamageCallback : public ksys::act::DamageCallback {
         SEAD_RTTI_OVERRIDE(DamageCallback, ksys::act::DamageCallback)
     public:
-        void call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) override;
+        void call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5,
+                  ksys::act::DamageCallbackDataBase* data) override;
     };
 
     explicit DamageMgrPlayer(ksys::act::Actor* actor);
@@ -32,6 +33,7 @@ public:
     bool isIceBreakableByAtk() override;
 
     f32 get22c() const { return _22c; }
+    void set232(bool value) { _232 = value; }
 
 private:
     /* 0x22c */ f32 _22c = 0;

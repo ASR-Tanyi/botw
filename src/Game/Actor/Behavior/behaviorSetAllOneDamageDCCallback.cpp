@@ -27,7 +27,7 @@ void SetAllOneDamageDCCallback::loadParams() {
 }
 
 void SetAllOneDamageDCCallback::DamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5,
-                                                     u64 a6) {
+                                                     ksys::act::DamageCallbackDataBase* data) {
     if (s32(*a1) > 1)
         *a1 = 1;
 }

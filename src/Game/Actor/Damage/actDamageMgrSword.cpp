@@ -51,7 +51,7 @@ void DamageMgrSword::calcDamage() {
     if (mIsOwnedByPlayer && calcWeaponDamage(&damage, &f48, &min_damage, &f50, &f54, &f40)) {
         callDamageCallbacks(0, reinterpret_cast<u32*>(&damage), &f48,
                             reinterpret_cast<u32*>(&min_damage), reinterpret_cast<u32*>(&f50),
-                            reinterpret_cast<u32*>(&f54), 0);
+                            reinterpret_cast<u32*>(&f54), nullptr);
         if (addDamage(1, damage, f48, min_damage, f50, f54, f40))
             mDamageType = 1;
     }
@@ -79,7 +79,7 @@ void DamageMgrSword::calcDamage() {
 
     callDamageCallbacks(1, reinterpret_cast<u32*>(&mDamage), &mField_48,
                         reinterpret_cast<u32*>(&mMinDmg), reinterpret_cast<u32*>(&mField_50),
-                        reinterpret_cast<u32*>(&mField_54), 0);
+                        reinterpret_cast<u32*>(&mField_54), nullptr);
 }
 
 bool DamageMgrSword::calcWeaponDamage(s32* damage, s32* f48, s32* min_damage, s32* f50, s32* f54,

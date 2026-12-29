@@ -356,7 +356,7 @@ void DamageMgr::calcDamage() {
         data.damage_flags = mDamageFlags;
         callDamageCallbacks(4, reinterpret_cast<u32*>(&mDamage), &mField_48,
                             reinterpret_cast<u32*>(&mMinDmg), reinterpret_cast<u32*>(&mField_50),
-                            reinterpret_cast<u32*>(&mField_54), reinterpret_cast<u64>(&data));
+                            reinterpret_cast<u32*>(&mField_54), &data);
         mDamageFlags = data.damage_flags;
     }
     mDamage = s32(f32(mDamage));
@@ -452,7 +452,7 @@ inline void DamageMgr::callDamageCallbacksForType(s32 event, s32 type, u32* dama
     mDamageType = type;
     DamageCallbackData data;
     data.damage_flags = mDamageFlags;
-    callDamageCallbacks(event, damage, f48, min_damage, f50, f54, reinterpret_cast<u64>(&data));
+    callDamageCallbacks(event, damage, f48, min_damage, f50, f54, &data);
     mDamageFlags = data.damage_flags;
     mDamageType = prev_type;
 }

@@ -97,12 +97,12 @@ void IDamageManager::freeCallbacks() {
 }
 
 void IDamageManager::callDamageCallbacks(s32 event_id, u32* a1, s32* a2, u32* a3, u32* a4, u32* a5,
-                                         u64 a6) {
+                                         DamageCallbackDataBase* data) {
     if (!mCallbacks.isBufferReady())
         return;
 
     for (auto* callback = mCallbacks[event_id]; callback; callback = callback->mNext)
-        callback->call(a1, a2, a3, a4, a5, a6);
+        callback->call(a1, a2, a3, a4, a5, data);
 }
 
 }  // namespace ksys::act

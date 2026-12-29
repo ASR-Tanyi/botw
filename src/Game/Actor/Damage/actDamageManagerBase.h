@@ -123,6 +123,7 @@ public:
     bool checkDamageFlag4AtCurrentLevel();
     /// @return nullptr if the actor doesn't have any damage parameters.
     const ksys::res::DamageParam* getActorDamageParam() const;
+    s32 getDamageType() const { return mDamageType; }
     // 0x00000071006ee2b0
     s32 getField40() const { return mField_40; }
 

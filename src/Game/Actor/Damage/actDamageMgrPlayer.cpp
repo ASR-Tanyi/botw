@@ -244,7 +244,8 @@ bool DamageMgrPlayer::isIceBreakableByAtk() {
     return DamageMgr::isIceBreakableByAtk();
 }
 
-void DamageMgrPlayer::DamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5, u64 a6) {
+void DamageMgrPlayer::DamageCallback::call(u32* a1, s32* a2, u32* a3, u32* a4, u32* a5,
+                                           ksys::act::DamageCallbackDataBase* data) {
     if (!mDamageManager)
         return;
     auto* actor = mDamageManager->mActor;

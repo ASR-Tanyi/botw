@@ -74,7 +74,7 @@ void DamageMgrShield::calcDamage() {
 
     callDamageCallbacks(0, reinterpret_cast<u32*>(&mDamage), &mField_48,
                         reinterpret_cast<u32*>(&mMinDmg), reinterpret_cast<u32*>(&mField_50),
-                        reinterpret_cast<u32*>(&mField_54), 0);
+                        reinterpret_cast<u32*>(&mField_54), nullptr);
 }
 
 bool DamageMgrShield::calcSurfDamage(s32* damage, s32* f48, s32* min_damage, s32* f50, s32* f54,
