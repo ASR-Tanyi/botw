@@ -1,6 +1,7 @@
 #include "Game/Actor/AI/aiWindGenerator.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actAiInlineParam.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -45,5 +46,23 @@ void WindGenerator::changeToWindControl() {
 }
 
 void WindGenerator::loadParams_() {}
+
+bool WindGenerator::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000003)) {
+        if (isCurrentChild("待機"))
+            return false;
+        changeToWait();
+        return true;
+    }
+    if (message->getType() == ksys::MessageType(0x3000004)) {
+        if (mActor->hasPlacementLinkForBasicSig())
+            return false;
+        if (!isCurrentChild("待機"))
+            return false;
+        changeToWindControl();
+        return true;
+    }
+    return false;
+}
 
 }  // namespace uking::ai

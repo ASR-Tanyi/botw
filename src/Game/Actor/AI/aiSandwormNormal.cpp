@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiSandwormNormal.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -24,6 +25,12 @@ void SandwormNormal::leave_() {
 
 void SandwormNormal::loadParams_() {
     AwnSeal::loadParams_();
+}
+
+bool SandwormNormal::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x8000006))
+        return true;
+    return EnemyNormal::handleMessage_(message);
 }
 
 }  // namespace uking::ai

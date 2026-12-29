@@ -17,6 +17,7 @@ public:
     void leave_() override;
     void loadParams_() override;
     bool updateForPreDelete() override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
     bool update(ksys::act::Actor* actor) override { return false; }

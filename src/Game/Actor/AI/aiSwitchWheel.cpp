@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiSwitchWheel.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -25,6 +26,14 @@ void SwitchWheel::loadParams_() {
     getStaticParam(&mReverseStartRad_s, "ReverseStartRad");
     getStaticParam(&mIsAbleToReverse_s, "IsAbleToReverse");
     getMapUnitParam(&mRotAxis_m, "RotAxis");
+}
+
+bool SwitchWheel::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000003) && !isCurrentChild("待機")) {
+        changeChild("待機");
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::ai

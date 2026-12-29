@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiReuseBulletPartsRoot.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -23,5 +24,17 @@ void ReuseBulletPartsRoot::leave_() {
 }
 
 void ReuseBulletPartsRoot::loadParams_() {}
+
+bool ReuseBulletPartsRoot::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000007)) {
+        disappearAndSleepOrDelete();
+        return true;
+    }
+    if (_38.receive(*message)) {
+        _88 = true;
+        return true;
+    }
+    return false;
+}
 
 }  // namespace uking::ai

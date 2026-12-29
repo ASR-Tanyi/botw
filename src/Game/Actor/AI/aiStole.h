@@ -12,6 +12,7 @@ public:
     bool isChangeable() const override { return true; }
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void calc_() override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
 };

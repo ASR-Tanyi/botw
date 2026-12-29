@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiMessageReceiveCheckBasic.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -23,5 +24,13 @@ void MessageReceiveCheckBasic::leave_() {
 }
 
 void MessageReceiveCheckBasic::loadParams_() {}
+
+bool MessageReceiveCheckBasic::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x8000004)) {
+        mIsMessageReceived = true;
+        return true;
+    }
+    return false;
+}
 
 }  // namespace uking::ai

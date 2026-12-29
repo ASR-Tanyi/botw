@@ -14,4 +14,13 @@ bool AttentionBinder::receive(const ksys::Message& message) {
     return true;
 }
 
+bool AttentionBinder::receiveAnyPlayerAttentionMessageMaybe(const ksys::Message& message) {
+    if (s32(message.getType()) >= 0x1800000 && s32(message.getType()) < 0x180002a) {
+        mSender = getPlayerLink();
+        setReceived(message);
+        return true;
+    }
+    return false;
+}
+
 }  // namespace uking::act

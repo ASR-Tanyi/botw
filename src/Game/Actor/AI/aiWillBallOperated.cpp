@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiWillBallOperated.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -26,6 +28,15 @@ void WillBallOperated::loadParams_() {
     getStaticParam(&mWarpDist_s, "WarpDist");
     getStaticParam(&mAttakedChangeDist_s, "AttakedChangeDist");
     getStaticParam(&mIsAttackedTimeAffect_s, "IsAttackedTimeAffect");
+}
+
+bool WillBallOperated::handleMessage_(const ksys::Message* message) {
+    if (!_78.isReceived() && _78.receive(*message)) {
+        mActor->getActorFlags2().reset(ksys::act::Actor::ActorFlag2::_1000000);
+        _70 = _78.mPayload.getData()._44;
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::ai

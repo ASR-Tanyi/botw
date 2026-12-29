@@ -16,6 +16,9 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
+    // 0x0000007100614194
+    void updateCandidateTargetIfCloser(const ksys::act::BaseProcLink& target);
 
 protected:
     // aitree_variable at offset 0x38

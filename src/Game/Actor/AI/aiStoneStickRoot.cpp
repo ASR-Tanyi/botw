@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiStoneStickRoot.h"
+#include "Game/GearMgr.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -20,6 +22,22 @@ void StoneStickRoot::leave_() {
 
 void StoneStickRoot::loadParams_() {
     getStaticParam(&mFixPoint_s, "FixPoint");
+}
+
+bool StoneStickRoot::handleMessage_(const ksys::Message* message) {
+    if (!message || !_48)
+        return false;
+    auto* gear_mgr = GearMgr::instance();
+    if (!gear_mgr)
+        return false;
+
+    if (message->getType() == ksys::MessageType(0x3000003)) {
+        gear_mgr->setStopped(true);
+    } else if (message->getType() == ksys::MessageType(0x3000004)) {
+        gear_mgr->setStopped(false);
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::ai

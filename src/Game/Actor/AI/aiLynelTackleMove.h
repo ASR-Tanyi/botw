@@ -18,6 +18,11 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
+    // 0x000000710049b8f0
+    void enablePlayerAndRagdollContact();
+    // 0x000000710049bec4
+    void disablePlayerAndRagdollContact();
 
 protected:
     // static_param at offset 0x38

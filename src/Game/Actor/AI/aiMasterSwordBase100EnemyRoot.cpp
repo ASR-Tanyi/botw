@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiMasterSwordBase100EnemyRoot.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -21,6 +22,10 @@ void MasterSwordBase100EnemyRoot::leave_() {
 
 void MasterSwordBase100EnemyRoot::loadParams_() {
     getStaticParam(&mKillAttentionWaitFrame_s, "KillAttentionWaitFrame");
+}
+
+bool MasterSwordBase100EnemyRoot::handleMessage_(const ksys::Message* message) {
+    return _40.receiveAnyPlayerAttentionMessageMaybe(*message);
 }
 
 }  // namespace uking::ai

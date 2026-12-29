@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionBowChildDeviceGaleArrow.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::action {
 
@@ -31,6 +32,20 @@ void BowChildDeviceGaleArrow::loadParams_() {
 
 void BowChildDeviceGaleArrow::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+bool BowChildDeviceGaleArrow::handleMessage_(const ksys::Message* message) {
+    if (message && message->getBrokerId() == u32(-1)) {
+        if (message->getType() == ksys::MessageType(0x8000052)) {
+            _60 = 1;
+            return true;
+        }
+        if (message->getType() == ksys::MessageType(0x8000051)) {
+            _64 = true;
+            return true;
+        }
+    }
+    return false;
 }
 
 }  // namespace uking::action

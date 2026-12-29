@@ -343,6 +343,9 @@ bool isEnemyRaceTargetByTag(ksys::act::Actor* actor,
                             const ksys::act::ActorLinkConstDataAccess& accessor);
 
 /// Ignores the vertical axis.
+// 0x0000007100023358
+bool isNpcWithFlagBit40000(const ksys::act::ActorLinkConstDataAccess& accessor);
+
 inline f32 getHorizontalDistance(const sead::Vector3f& a, const sead::Vector3f& b) {
     return (sead::Vector2f(a.x, a.z) - sead::Vector2f(b.x, b.z)).length();
 }

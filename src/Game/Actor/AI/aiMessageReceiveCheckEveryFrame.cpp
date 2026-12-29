@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiMessageReceiveCheckEveryFrame.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -22,6 +23,14 @@ void MessageReceiveCheckEveryFrame::leave_() {
 void MessageReceiveCheckEveryFrame::loadParams_() {
     MessageReceiveCheckBasic::loadParams_();
     getStaticParam(&mMsgType_s, "MsgType");
+}
+
+bool MessageReceiveCheckEveryFrame::handleMessage_(const ksys::Message* message) {
+    if (*mMsgType_s == 0 && message->getType() == ksys::MessageType(0x3000009)) {
+        mIsMessageReceived = true;
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::ai

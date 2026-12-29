@@ -1,12 +1,21 @@
 #include "Game/Actor/Camera/Action/actionCameraEventAnimBase.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::action {
 
 CameraEventAnimBase::CameraEventAnimBase(const InitArg& arg) : CameraEvent(arg) {}
 
 bool CameraEventAnimBase::handleMessage_(const ksys::Message* message) {
-    return CameraEvent::handleMessage_(message);
+    if (!message)
+        return true;
+    if (message->getType() != ksys::MessageType(0x8800007))
+        return false;
+
+    resolveTargetActorLink();
+    if (_90 == 2)
+        updateTargetActorMtx();
+    return true;
 }
 
 void CameraEventAnimBase::loadEventParamsImpl_() {

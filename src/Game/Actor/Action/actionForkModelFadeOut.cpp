@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionForkModelFadeOut.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::action {
 
@@ -24,6 +25,14 @@ void ForkModelFadeOut::loadParams_() {
 
 void ForkModelFadeOut::calc_() {
     Fork::calc_();
+}
+
+bool ForkModelFadeOut::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000010)) {
+        setEndState();
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::action

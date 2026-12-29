@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionDragonItemInCarryBox.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::action {
 
@@ -25,6 +26,14 @@ void DragonItemInCarryBox::loadParams_() {
 
 void DragonItemInCarryBox::calc_() {
     InCarryBox::calc_();
+}
+
+bool DragonItemInCarryBox::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000009)) {
+        *mIsInsideObserverArea_a = true;
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::action

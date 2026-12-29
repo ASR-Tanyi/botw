@@ -1,4 +1,7 @@
 #include "Game/Actor/Action/actionHorseDie.h"
+#include "Game/Actor/actDieInfo.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::action {
 
@@ -24,6 +27,21 @@ void HorseDie::loadParams_() {
 
 void HorseDie::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+bool HorseDie::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x380001c)) {
+        auto* die_info = mActor->getDieInfo();
+        const bool delete_directly = die_info ? die_info->_0 : true;
+        if (!delete_directly) {
+            mActor->deleteAndEmit(0);
+        } else {
+            mActor->deleteEx(ksys::act::Actor::DeleteType::_4,
+                             ksys::act::BaseProc::DeleteReason::_0);
+        }
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::action

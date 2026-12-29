@@ -1,4 +1,7 @@
 #include "Game/Actor/AI/aiWarpActivateTerminal.h"
+#include <cmath>
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -23,6 +26,24 @@ void WarpActivateTerminal::loadParams_() {
     getStaticParam(&mIsRejectMsgForRemains_s, "IsRejectMsgForRemains");
     getMapUnitParam(&mRemainsTerminalType_m, "RemainsTerminalType");
     getMapUnitParam(&mRemainsTerminalIndex_m, "RemainsTerminalIndex");
+}
+
+inline f32 WarpActivateTerminal::getAngleFromVertical() const {
+    const sead::Vector3f up = sead::Vector3f::ey;
+    sead::Matrix34f home_mtx;
+    mActor->getHomeMtx(&home_mtx);
+    return std::acos(up.dot(home_mtx.getBase(1)));
+}
+
+bool WarpActivateTerminal::handleMessage_(const ksys::Message* message) {
+    if (*mIsRejectMsgForRemains_s && isBlockedByRemainsRotation())
+        return true;
+
+    if (!*mIsCheckLimit_s || !(getAngleFromVertical() >= *mDoLimitAngle_s)) {
+        if (_68.receiveAnyPlayerAttentionMessageMaybe(*message))
+            return true;
+    }
+    return false;
 }
 
 }  // namespace uking::ai

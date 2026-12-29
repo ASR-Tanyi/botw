@@ -63,6 +63,7 @@ public:
         DisableDraw = 1 << 2,
         _8 = 1 << 3,
         _10 = 1 << 4,
+        _800 = 1 << 11,
         _20000 = 1 << 17,
         _200000 = 1 << 21,
         Cloth1 = 1 << 22,
@@ -162,6 +163,7 @@ public:
     const sead::Buffer<NavMeshCutMaybe>* getNavMeshCuts() const;
     s32 getNum100() const { return mNavMeshCuts.size(); }
     bool isFlagOn(Flag flag) const { return mFlags.isOn(flag); }
+    void setFlag800() { mFlags.set(Flag::_800); }
     void setFlag100000(bool on) { _24.change(0x100000, on); }
     void setFlag20000(bool on) {
         if (on)

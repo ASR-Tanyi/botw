@@ -14,6 +14,9 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
+    // 0x00000071004473a8
+    void releaseBlockFromFixed();
 
 protected:
     // FIXME: remove this

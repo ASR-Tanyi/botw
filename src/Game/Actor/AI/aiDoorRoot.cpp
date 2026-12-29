@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiDoorRoot.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -28,6 +29,13 @@ void DoorRoot::loadParams_() {
     getMapUnitParam(&mNpcCanOpenFlag_m, "NpcCanOpenFlag");
     getAITreeVariable(&mIsOpenDoor_a, "IsOpenDoor");
     getAITreeVariable(&mIsOpenToInside_a, "IsOpenToInside");
+}
+
+bool DoorRoot::handleMessage_(const ksys::Message* message) {
+    if (_a8.isReceived())
+        return false;
+    const bool can_open = isCurrentChild("Wait") && !*mIsOpenDoor_a;
+    return can_open ? _a8.receive(*message) : false;
 }
 
 }  // namespace uking::ai

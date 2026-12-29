@@ -14,6 +14,11 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
+    // 0x00000071005eabf4
+    bool isBlockedByRemainsRotation() const;
+    /// Returns the angle between the terminal and the vertical axis (in radians).
+    f32 getAngleFromVertical() const;
 
 protected:
     // static_param at offset 0x38

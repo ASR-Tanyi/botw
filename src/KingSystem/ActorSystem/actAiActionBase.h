@@ -100,7 +100,7 @@ protected:
     virtual void leave_() {}
     virtual void loadParams_() {}
     virtual bool handleMessage_(const Message* message) { return false; }
-    virtual bool handleAck_(const MessageAck& message) { return false; }
+    virtual bool handleAck_(const MessageAck* message) { return false; }
 
 public:
     virtual bool updateForPreDelete() { return true; }

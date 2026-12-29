@@ -16,6 +16,10 @@ class CameraEventAnimBase : public CameraEvent {
     SEAD_RTTI_OVERRIDE(CameraEventAnimBase, CameraEvent)
 public:
     explicit CameraEventAnimBase(const InitArg& arg);
+    // 0x0000007100757a78
+    void resolveTargetActorLink();
+    // 0x0000007100757c24
+    void updateTargetActorMtx();
 
 protected:
     bool handleMessage_(const ksys::Message* message) override;

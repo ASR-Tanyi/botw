@@ -2,6 +2,7 @@
 #include <gsys/gsysModel.h>
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -50,5 +51,15 @@ bool DgnObj_DLC_SliderBlock::updateAfterWorldMatrix(ksys::act::Actor* actor) {
 }
 
 void DgnObj_DLC_SliderBlock::loadParams_() {}
+
+bool DgnObj_DLC_SliderBlock::handleMessage_(const ksys::Message* message) {
+    if (message && message->getType() == ksys::MessageType(0x3000003)) {
+        if (auto* body = mActor->getMainBody()) {
+            body->setMaxLinearVelocity(1.0f);
+            body->setMaxAngularVelocity(1.0f);
+        }
+    }
+    return false;
+}
 
 }  // namespace uking::ai

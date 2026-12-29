@@ -115,17 +115,17 @@ bool ForkAI::handleMessage_(const Message* message) {
     return true;
 }
 
-bool ForkAI::handleAck_(const MessageAck& message) {
+bool ForkAI::handleAck_(const MessageAck* message) {
     const int num_children = getNumChildren();
 
     bool ok = false;
     for (int i = 0; i < num_children - 1; ++i)
-        ok |= getChild(i)->handleAck(message);
+        ok |= getChild(i)->handleAck(*message);
 
     if (!ok)
         return false;
 
-    getChild(num_children - 1)->handleAck(message);
+    getChild(num_children - 1)->handleAck(*message);
     return true;
 }
 

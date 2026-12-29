@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiItemOnTree.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -26,6 +27,15 @@ void ItemOnTree::loadParams_() {
     getStaticParam(&mFallCheckSpeedTh_s, "FallCheckSpeedTh");
     getStaticParam(&mAttOnTree_s, "AttOnTree");
     getStaticParam(&mAttOnGround_s, "AttOnGround");
+}
+
+bool ItemOnTree::handleMessage_(const ksys::Message* message) {
+    if (isCurrentChild("通常") && message->getType() == ksys::MessageType(0x800001c)) {
+        if (message->getUserData())
+            _a8 = *static_cast<const s32*>(message->getUserData());
+        _b4 = true;
+    }
+    return false;
 }
 
 }  // namespace uking::ai

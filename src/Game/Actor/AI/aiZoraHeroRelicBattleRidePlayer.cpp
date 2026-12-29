@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiZoraHeroRelicBattleRidePlayer.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -21,6 +22,19 @@ void ZoraHeroRelicBattleRidePlayer::leave_() {
 
 void ZoraHeroRelicBattleRidePlayer::loadParams_() {
     getAITreeVariable(&mZoraHeroShowMsgUnit_a, "ZoraHeroShowMsgUnit");
+}
+
+bool ZoraHeroRelicBattleRidePlayer::handleMessage_(const ksys::Message* message) {
+    if (!_70.isReceived() && _70.receive(*message)) {
+        updateCandidateTargetIfCloser(_70.mPayload.getData());
+        _70.reset();
+        return true;
+    }
+    if (message->getType() == ksys::MessageType(0x800006a)) {
+        _c0 = true;
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::ai

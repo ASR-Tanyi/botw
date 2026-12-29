@@ -17,6 +17,9 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
+    // 0x000000710023a4c8
+    void releaseHorseRideFlag();
 
 protected:
     void calc_() override;

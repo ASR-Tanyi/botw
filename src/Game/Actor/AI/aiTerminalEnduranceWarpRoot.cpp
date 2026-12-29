@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiTerminalEnduranceWarpRoot.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -19,5 +20,9 @@ void TerminalEnduranceWarpRoot::leave_() {
 }
 
 void TerminalEnduranceWarpRoot::loadParams_() {}
+
+bool TerminalEnduranceWarpRoot::handleMessage_(const ksys::Message* message) {
+    return _38.receiveAnyPlayerAttentionMessageMaybe(*message);
+}
 
 }  // namespace uking::ai

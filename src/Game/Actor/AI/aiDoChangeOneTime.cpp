@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiDoChangeOneTime.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -19,5 +20,9 @@ void DoChangeOneTime::leave_() {
 }
 
 void DoChangeOneTime::loadParams_() {}
+
+bool DoChangeOneTime::handleMessage_(const ksys::Message* message) {
+    return _38.receiveAnyPlayerAttentionMessageMaybe(*message);
+}
 
 }  // namespace uking::ai

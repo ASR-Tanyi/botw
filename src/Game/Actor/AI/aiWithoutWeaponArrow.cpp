@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiWithoutWeaponArrow.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -47,6 +48,20 @@ void WithoutWeaponArrow::loadParams_() {
     getStaticParam(&mTransOffset_s, "TransOffset");
     getMapUnitParam(&mAtMinDamage_m, "AtMinDamage");
     getMapUnitParam(&mAttackPower_m, "AttackPower");
+}
+
+bool WithoutWeaponArrow::handleMessage_(const ksys::Message* message) {
+    if (message && message->getBrokerId() == u32(-1) &&
+        message->getType() == ksys::MessageType(0x800003a)) {
+        if (!message->getUserData())
+            return false;
+        const auto* data = static_cast<const ShotInfo*>(message->getUserData());
+        _118 = data->pos;
+        mAtAttr = data->at_attr;
+        _114 = true;
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::ai

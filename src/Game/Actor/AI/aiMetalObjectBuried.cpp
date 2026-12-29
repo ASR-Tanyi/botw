@@ -1,4 +1,6 @@
 #include "Game/Actor/AI/aiMetalObjectBuried.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -26,6 +28,19 @@ void MetalObjectBuried::loadParams_() {
     getStaticParam(&mIsCheckSelfY_s, "IsCheckSelfY");
     getMapUnitParam(&mIsInGround_m, "IsInGround");
     getMapUnitParam(&mEnableRevival_m, "EnableRevival");
+}
+
+bool MetalObjectBuried::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000007)) {
+        const bool* become_pre_actor = mEnableRevival_m;
+        auto* actor = mActor;
+        if (*become_pre_actor)
+            actor->becomePreActor(true, false);
+        else
+            actor->sleep(ksys::act::BaseProc::SleepWakeReason::_0);
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::ai

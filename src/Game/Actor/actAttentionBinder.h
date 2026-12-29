@@ -12,6 +12,9 @@ public:
     bool receive(const ksys::Message& message) override;
     void resetPayload() override { _38 = false; }
 
+    /// Handles any message that is sent by the attention system.
+    bool receiveAnyPlayerAttentionMessageMaybe(const ksys::Message& message);
+
 protected:
     u32 mActionCode;
     bool _38 = false;

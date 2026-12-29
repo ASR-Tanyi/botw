@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionCameraVibrate.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::action {
 
@@ -29,6 +30,12 @@ void CameraVibrate::loadParams_() {
 
 void CameraVibrate::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+bool CameraVibrate::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x2000001))
+        _64 = *static_cast<const s32*>(message->getUserData());
+    return true;
 }
 
 }  // namespace uking::action

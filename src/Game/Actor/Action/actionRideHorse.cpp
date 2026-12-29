@@ -1,4 +1,6 @@
 #include "Game/Actor/Action/actionRideHorse.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::action {
 
@@ -32,6 +34,14 @@ void RideHorse::loadParams_() {
 
 void RideHorse::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+bool RideHorse::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000003)) {
+        mActor->resetModelBindInfo(&mModelBindInfo);
+        releaseHorseRideFlag();
+    }
+    return false;
 }
 
 }  // namespace uking::action

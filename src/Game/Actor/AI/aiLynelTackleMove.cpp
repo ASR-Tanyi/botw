@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiLynelTackleMove.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -35,6 +36,14 @@ bool LynelTackleMove::isFailed() const {
 }
 
 bool LynelTackleMove::isChangeable() const {
+    return false;
+}
+
+bool LynelTackleMove::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000003))
+        disablePlayerAndRagdollContact();
+    else if (message->getType() == ksys::MessageType(0x3000004))
+        enablePlayerAndRagdollContact();
     return false;
 }
 

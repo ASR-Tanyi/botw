@@ -1,5 +1,6 @@
 #include "Game/Actor/AI/aiEnemyWarnNoticeSelect.h"
 #include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -38,6 +39,15 @@ void EnemyWarnNoticeSelect::loadParams_() {
 
 void EnemyWarnNoticeSelect::finishWarn() {
     setFinished();
+}
+
+bool EnemyWarnNoticeSelect::handleMessage_(const ksys::Message* message) {
+    if (_b8.receive(*message) && _b8.mPayload.getData().target == *mTargetActor_d &&
+        _b8.mPayload.getData()._24 == 2) {
+        _138 = true;
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::ai

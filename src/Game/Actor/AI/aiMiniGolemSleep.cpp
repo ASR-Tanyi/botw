@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiMiniGolemSleep.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -25,6 +26,10 @@ void MiniGolemSleep::leave_() {
 void MiniGolemSleep::loadParams_() {
     SleepNormal::loadParams_();
     getAITreeVariable(&mGolemChemicalController_a, "GolemChemicalController");
+}
+
+bool MiniGolemSleep::handleMessage_(const ksys::Message* message) {
+    return _68.receive(*message);
 }
 
 }  // namespace uking::ai

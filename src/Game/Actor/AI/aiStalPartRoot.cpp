@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiStalPartRoot.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -20,6 +21,12 @@ void StalPartRoot::leave_() {
 
 void StalPartRoot::loadParams_() {
     getStaticParam(&mInvincibleTime_s, "InvincibleTime");
+}
+
+bool StalPartRoot::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000003))
+        setInvincible(false);
+    return false;
 }
 
 }  // namespace uking::ai

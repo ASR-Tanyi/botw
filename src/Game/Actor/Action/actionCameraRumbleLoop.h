@@ -12,6 +12,7 @@ public:
     bool hasPreDeleteCb() override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
     // dynamic2_param at offset 0x20

@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionHorseReturnToSafePos.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::action {
 
@@ -26,6 +27,14 @@ void HorseReturnToSafePos::loadParams_() {
 
 void HorseReturnToSafePos::calc_() {
     ksys::act::ai::Action::calc_();
+}
+
+bool HorseReturnToSafePos::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000010)) {
+        _40 = 0.0f;
+        return true;
+    }
+    return false;
 }
 
 }  // namespace uking::action

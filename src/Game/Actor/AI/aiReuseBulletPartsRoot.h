@@ -16,6 +16,9 @@ public:
     void calc_() override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
+    // 0x0000007100551dac
+    void disappearAndSleepOrDelete();
 
 protected:
 protected:
