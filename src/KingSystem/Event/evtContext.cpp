@@ -61,14 +61,14 @@ void Context::setActorBeingDeleted() {
     mIsActorBeingDeleted = true;
 }
 
-Actor* Context::getActorByPointer(act::Actor* actor) const {
-    auto* actor_mgr = getCurrentEventUnchecked()->getActorManager();
-    return actor_mgr ? actor_mgr->sub_7100DA2E84(actor) : nullptr;
+ActorBase* Context::getActorByPointer(act::Actor* actor) const {
+    const auto* actor_mgr = getCurrentEventUnchecked()->getActorManager();
+    return actor_mgr ? actor_mgr->getActorByPointer(actor) : nullptr;
 }
 
-Actor* Context::getActorByName(const sead::SafeString& name,
-                               const sead::SafeString& unique_name) const {
-    auto* actor_mgr = getCurrentEventUnchecked()->getActorManager();
+ActorBase* Context::getActorByName(const sead::SafeString& name,
+                                   const sead::SafeString& unique_name) const {
+    const auto* actor_mgr = getCurrentEventUnchecked()->getActorManager();
     if (!actor_mgr)
         return nullptr;
 
@@ -84,8 +84,8 @@ void Context::sub_7100DBA274() {
         mEvents.unsafeAt(i)->setFlag1000000000();
 }
 
-bool Context::sub_7100DBA2AC(const sead::SafeString& name) {
-    return getCurrentEvent()->sub_7100DB7A1C(name);
+bool Context::shouldHideActor(act::Actor* actor) {
+    return getCurrentEvent()->shouldHideActor(actor);
 }
 
 void Context::setNoDeleteCurrentActor(bool no_delete) {

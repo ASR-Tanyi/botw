@@ -278,9 +278,9 @@ void Actor::sub_71011C75D4() {
         _4f8 = 10.0f;
 }
 
-void Actor::initEventStruct3A() {
-    if (!_1a8)
-        _1a8 = evt::Manager::instance()->getEventFlowMgr()->findFreeStruct3A(this);
+void Actor::registerToEventFlowMgr() {
+    if (!mEventFlowActorSlot)
+        mEventFlowActorSlot = evt::Manager::instance()->getEventFlowMgr()->registerActor(this);
 }
 
 void Actor::afterUpdateState_() {

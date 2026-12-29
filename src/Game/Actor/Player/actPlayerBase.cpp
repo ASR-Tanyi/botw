@@ -1931,7 +1931,7 @@ f32 PlayerBase::getSpinAttackAngleMaybe(const ksys::act::ActorLinkConstDataAcces
     return player->mSpinAttackAngleMaybe;
 }
 
-ksys::act::BaseProc* PlayerBase::getProcChecked() {
+ksys::act::Actor* PlayerBase::getActor() {
     ksys::act::BaseProcMgr::instance()->isAccessingProcSafe(this, nullptr);
     return this;
 }

@@ -47,6 +47,10 @@ namespace chm {
 class ObjectSet;
 }  // namespace chm
 
+namespace evt {
+class EventFlowActorSlot;
+}
+
 namespace map {
 class Object;
 struct ObjectLink;
@@ -223,6 +227,8 @@ public:
     const char* getUniqueName() const;
 
     ai::RootAi* getRootAi() const { return mRootAi; }
+    bool isVillager() const { return mVillagerListNode.isLinked(); }
+    void set7d0(const sead::Matrix34f* mtx) { _7d0 = mtx; }
     const ActorParam* getParam() const { return mActorParam; }
     map::Object* getMapObject() const { return mMapObject; }
     const map::MubinIter& getMapObjIter() const { return mMapObjIter; }
@@ -682,7 +688,7 @@ public:
     // 0x00000071011ccc68
     void deleteIfPlacementStuff();
     // 0x00000071011c7948
-    void initEventStruct3A();
+    void registerToEventFlowMgr();
     void setMtxAndScale(const u32& hash_id, const sead::Matrix34f& mtx, const sead::Vector3f& scale,
                         phys::StaticCompoundRigidBodyGroup* const& field_body_group);
     // 0x0000007100ee6974
@@ -795,7 +801,7 @@ protected:
     /* 0x190 */ sead::Atomic<phys::RigidBody*> mMainBody = nullptr;
     /* 0x198 */ sead::Atomic<phys::RigidBody*> mTgtBody = nullptr;
     /* 0x1a0 */ void* _1a0 = nullptr;
-    /* 0x1a8 */ void* _1a8 = nullptr;
+    /* 0x1a8 */ evt::EventFlowActorSlot* mEventFlowActorSlot = nullptr;
     /* 0x1b0 */ Unk1 mUnk1;
     /* 0x1c0 */ u32 _1c0 = 3;
 
@@ -941,7 +947,7 @@ protected:
     /* 0x7b8 */ sead::ListNode mCreatorActorListNode;
     /* 0x7c8 */ map::Object* mMapObject{};
 
-    /* 0x7d0 */ void* _7d0 = nullptr;
+    /* 0x7d0 */ const sead::Matrix34f* _7d0 = nullptr;
     /* 0x7d8 */ bool _7d8 = false;
 
     /* 0x7e0 */ ActorEditorNode mActorEditorNode;

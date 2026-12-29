@@ -15,7 +15,7 @@ class Actor;
 
 namespace ksys::evt {
 
-class Actor;
+class ActorBase;
 class ActorManager;
 class Event;
 class EventFlow;
@@ -36,10 +36,11 @@ public:
     void updateStatus();
     void setFlag4();
     void setActorBeingDeleted();
-    Actor* getActorByPointer(act::Actor* actor) const;
-    Actor* getActorByName(const sead::SafeString& name, const sead::SafeString& unique_name) const;
+    ActorBase* getActorByPointer(act::Actor* actor) const;
+    ActorBase* getActorByName(const sead::SafeString& name,
+                              const sead::SafeString& unique_name) const;
     void sub_7100DBA274();
-    bool sub_7100DBA2AC(const sead::SafeString& name);
+    bool shouldHideActor(act::Actor* actor);
     void setNoDeleteCurrentActor(bool no_delete);
     sead::SafeString getEventName() const;
     sead::SafeString getEntryPointName() const;

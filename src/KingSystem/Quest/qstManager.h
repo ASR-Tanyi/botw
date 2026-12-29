@@ -24,6 +24,7 @@ public:
     bool auto4(act::Actor* actor) const;
 
     void resetQuest(const sead::SafeString& quest_name);
+    Quest* getQuest(const sead::SafeString& quest_name) const;
     bool sub_7100FD78F8();
 
     bool sub_7100FD7B30(const sead::SafeString& quest_name, const sead::SafeString& step_name,

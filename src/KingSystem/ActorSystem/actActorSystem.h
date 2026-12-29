@@ -28,6 +28,7 @@ public:
     // 0x0000007100d5d80c
     MessageTransceiverBase& getMessageTransceiver();
 
+    Actor* getPlayer() const;
     bool getPlayer(ActorLinkConstDataAccess* accessor);
 
     bool getAutoPlacementActorPos(const sead::SafeString& name, sead::Vector3f* pos) const;

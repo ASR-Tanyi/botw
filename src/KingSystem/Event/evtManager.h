@@ -24,6 +24,7 @@ namespace ksys::evt {
 class Context;
 class Event;
 class EventPatroller;
+class IGameEventSystem;
 class EventSysActors;
 class Metadata;
 
@@ -119,6 +120,8 @@ public:
     sead::Heap* getEventHeap() const { return mEventHeap; }
     Context* getActiveContext() const { return mActiveContext; }
     const sead::BitFlag32& getFlags1d2f4() const { return _1d2f4; }
+    EventSysActors* getSysActors() const { return mSysActors; }
+    IGameEventSystem* getGameEventSystem() const { return mGameEventSystem; }
     sead::BitFlag32& getFlags1d2f4() { return _1d2f4; }
     s32 get1d2f8() const { return mNumFramesWithoutEvent; }
     EventFlowMgr* getEventFlowMgr() const { return mEventFlowMgr; }
@@ -190,7 +193,7 @@ private:
     sead::SafeArray<Context*, cNumContexts> mContexts;
     Context* mActiveContext;
     Context* mPreviousContextMaybe;
-    void* mEventHandlerFactory = nullptr;
+    IGameEventSystem* mGameEventSystem = nullptr;
     void* mTimerMgr;
     void* _1d2d8;
     EventFlowMgr* mEventFlowMgr;

@@ -70,6 +70,16 @@ void Manager::resetQuest(const sead::SafeString& quest_name) {
 }
 
 // NON_MATCHING: loops are nonmatching
+// NON_MATCHING: the pointer to the quest should be loaded twice
+Quest* Manager::getQuest(const sead::SafeString& quest_name) const {
+    const u32 hash = sead::HashCRC32::calcStringHash(quest_name.cstr());
+    for (s32 i = 0; i < mQuests.size(); ++i) {
+        if (mQuests.unsafeAt(i)->mNameHash == hash)
+            return mQuests[i];
+    }
+    return nullptr;
+}
+
 bool Manager::sub_7100FD78F8() {
     s32 size = mQuests.size();
     u32 data_count = 0;

@@ -543,7 +543,7 @@ public:
     bool isInUpdraftMaybe() override { return false; }
     virtual f32 getAtkMultiplier() { return 1.0f; }
     bool acquireAccessor(ksys::act::BaseProcAccessor* accessor) override;
-    ksys::act::BaseProc* getProcChecked() override;
+    ksys::act::Actor* getActor() override;
     virtual const sead::Vector3f& getPosCopy() { return mPos; }
     void* getControllerBaseMaybe() override { return mInputMaybe ? &mInputMaybe->_8 : nullptr; }
     virtual bool m359() { return false; }

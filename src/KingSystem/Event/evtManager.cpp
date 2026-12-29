@@ -2,7 +2,7 @@
 #include <prim/seadRuntimeTypeInfo.h>
 #include <prim/seadScopedLock.h>
 #include "KingSystem/ActorSystem/actActor.h"
-#include "KingSystem/Event/evtActionRequest.h"
+#include "KingSystem/Event/evtActionContext.h"
 #include "KingSystem/Event/evtActor.h"
 #include "KingSystem/Event/evtContext.h"
 #include "KingSystem/Event/evtEvent.h"
@@ -60,7 +60,7 @@ void Manager::residentMgrFinish() {
         if (context)
             context->cancel(false);
     }
-    mEventFlowMgr->sub_7100DBF2B4(false);
+    mEventFlowMgr->unloadAll(false);
     _1d3e8 = nullptr;
     _1d3e0 = nullptr;
     clearPendingEvents();
@@ -138,7 +138,7 @@ void Manager::handleAck(const MessageAck& ack) {
 
     const auto type = ack.getType();
     if (type == MessageType(0x800008) || type == MessageType(0x800006))
-        static_cast<ActionRequest*>(ack.getUserData())->onFailure();
+        static_cast<ActionContext*>(ack.getUserData())->onFailure();
 }
 
 int Manager::handleMessage(const Message* message) {
@@ -319,7 +319,7 @@ bool Manager::eventResidentMgrFinished() {
         if (mContexts.mBuffer[i])
             return false;
     }
-    return mEventFlowMgr->sub_7100DBF50C();
+    return mEventFlowMgr->areAllEventFlowsUnloaded();
 }
 
 bool Manager::loadAllEventResources(bool x) {

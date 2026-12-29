@@ -101,7 +101,7 @@ public:
     virtual void setPlayerStateToUnequipAndWait() = 0;
     virtual s32 getCharacterFormIdx() { return 0; }
     virtual s32 getCrouchingCharacterFormIdx() { return 0; }
-    virtual BaseProc* getProcChecked() = 0;
+    virtual Actor* getActor() = 0;
 };
 
 }  // namespace ksys::act

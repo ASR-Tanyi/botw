@@ -19,11 +19,14 @@ public:
 
     // FIXME: type
     void* getTravelerRouteMover() const { return mTravelerRouteMover; }
+    const sead::SafeString& get9d8() const { return _9d8; }
     s32 get_c74() const { return _c74; }
 
 protected:
     /* 0x840 */ void* mTravelerRouteMover = nullptr;
-    /* 0x848 */ u8 _848[0xc74 - 0x848];
+    /* 0x848 */ u8 _848[0x9d8 - 0x848];
+    /* 0x9d8 */ sead::SafeString _9d8;
+    /* 0x9e8 */ u8 _9e8[0xc74 - 0x9e8];
     /* 0xc74 */ s32 _c74;
 };
 KSYS_CHECK_SIZE_NX150(NPCBase, 0xc78);

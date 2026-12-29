@@ -13,6 +13,7 @@ namespace ksys::act {
 class Actor;
 class ClusteredRenderer;
 class InstParamPack;
+class VillagerMgr;
 }  // namespace ksys::act
 
 namespace ksys::tera {
@@ -44,6 +45,10 @@ class PlacementMgr {
 
 public:
     void releaseTree();
+    /// Hides or shows map objects.
+    // 0x00000071011ec6f0
+    void setActorsHidden(const sead::SafeArray<sead::FixedSafeString<64>, 8>& names, s32 num_names,
+                         bool hidden);
     // 0x00000071011eb46c
     void auto19(map::Object* obj);
     void x_3();
@@ -83,6 +88,7 @@ public:
     };
 
     bool isGrudgeMerge() const { return sFlags.isOn(MgrStaticFlags::GrudgeMerge); }
+    act::VillagerMgr* getVillagerMgr() const { return mVillagerMgr; }
 
     static sead::TypedBitFlag<MgrStaticFlags, u16> sFlags;
 
@@ -115,11 +121,13 @@ public:
     void* mDebugHeap;
     PlacementActors* mPlacementActors;
 
-    void* mVillagerManager;
+    void* _1f8;
 
     u32 mNumStaticObjs;
     u32 mActorDataMapSize;
-    u8 TEMP2[0x70];
+    u8 TEMP2[0x10];
+    act::VillagerMgr* mVillagerMgr;
+    u8 _220[0x58];
 
     u32 _278;
     sead::Vector3f _27c;

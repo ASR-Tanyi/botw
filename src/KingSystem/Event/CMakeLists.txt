@@ -1,6 +1,9 @@
 target_sources(uking PRIVATE
-  evtActionRequest.cpp
-  evtActionRequest.h
+  evtAction.cpp
+  evtAction.h
+  evtActionContext.cpp
+  evtActionContext.h
+  evtActor.cpp
   evtActor.h
   evtActorBinding.cpp
   evtActorBinding.h
@@ -19,10 +22,16 @@ target_sources(uking PRIVATE
   evtEvent.h
   evtEventFlow.cpp
   evtEventFlow.h
+  evtEventFlowActorSlot.cpp
+  evtEventFlowActorSlot.h
   evtEventFlowMgr.cpp
   evtEventFlowMgr.h
+  evtEventFlowSet.cpp
+  evtEventFlowSet.h
   evtEventResource.cpp
   evtEventResource.h
+  evtEventXlinkInfo.h
+  evtIGameEventSystem.h
   evtInfoData.cpp
   evtInfoData.h
   evtManager.cpp
@@ -31,6 +40,8 @@ target_sources(uking PRIVATE
   evtMetadata.h
   evtOrderParam.cpp
   evtOrderParam.h
+  evtQuery.cpp
+  evtQuery.h
   evtResidentEvent.cpp
   evtResidentEvent.h
   evtResourceFlowchart.cpp
