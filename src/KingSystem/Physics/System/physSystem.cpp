@@ -103,6 +103,11 @@ SystemGroupHandler* System::addSystemGroupHandler(ContactLayerType layer_type, i
     return getGroupFilter(layer_type)->addSystemGroupHandler(free_list_idx);
 }
 
+SystemGroupHandler* System::getStaticSystemGroupHandler(ContactLayerType layer_type,
+                                                        StaticGroupHandlerType type) const {
+    return mStaticGroupHandlers[int(layer_type)][type];
+}
+
 LayerContactPointInfo* System::allocLayerContactPointInfo(sead::Heap* heap, int num, int num2,
                                                           const sead::SafeString& name, int a,
                                                           int b, int c) const {

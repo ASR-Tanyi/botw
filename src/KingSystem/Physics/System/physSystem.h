@@ -2,8 +2,10 @@
 
 #include <basis/seadTypes.h>
 #include <container/seadPtrArray.h>
+#include <container/seadSafeArray.h>
 #include <heap/seadDisposer.h>
 #include <math/seadVector.h>
+#include <prim/seadEnum.h>
 #include <thread/seadCriticalSection.h>
 #include "KingSystem/Physics/physDefines.h"
 #include "KingSystem/Utils/Types.h"
@@ -37,6 +39,7 @@ enum class IsIndoorStage {
     Yes,
 };
 
+SEAD_ENUM(StaticGroupHandlerType, _0, _1, _2, _3)
 enum class LowPriority : bool { Yes = true, No = false };
 enum class OnlyLockIfNeeded : bool { Yes = true, No = false };
 
@@ -99,6 +102,9 @@ public:
     SystemGroupHandler* addSystemGroupHandler(ContactLayerType layer_type, int free_list_idx = 0);
     // 0x0000007101215b68
     void removeSystemGroupHandler(SystemGroupHandler* handler);
+    /// Returns a group handler that is shared by several actors.
+    SystemGroupHandler* getStaticSystemGroupHandler(ContactLayerType layer_type,
+                                                    StaticGroupHandlerType type) const;
 
     hkpWorld* getHavokWorld(ContactLayerType type) const;
 
@@ -177,7 +183,9 @@ private:
     sead::Heap* mDebugHeap{};
     sead::Heap* mPhysicsTempDefaultHeap{};
     sead::Heap* mPhysicsTempLowHeap{};
-    u8 _1c8[0x480 - 0x1c8];
+    u8 _1c8[0x2c0 - 0x1c8];
+    sead::SafeArray<sead::SafeArray<SystemGroupHandler*, 4>, 2> mStaticGroupHandlers;
+    u8 _300[0x480 - 0x300];
 };
 KSYS_CHECK_SIZE_NX150(System, 0x480);
 

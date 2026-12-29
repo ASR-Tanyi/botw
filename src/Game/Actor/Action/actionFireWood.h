@@ -15,13 +15,17 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
     void calc_() override;
+    void setBurning(bool burning) override;
+    /// @return whether the player can sit down at the fire to pass the time.
+    virtual bool canTriggerDemo();
 
-    void* _38{};
-    bool _40{};
-    bool _41;
+    // aitree_variable at offset 0x38
+    bool* mIsDrop_a{};
+    bool mIsDemoCalled{};
 };
 
 }  // namespace uking::action
