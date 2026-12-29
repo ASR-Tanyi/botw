@@ -57,7 +57,9 @@ struct PlayerRagdollMaybe {
         sead::BitFlag8 _74;
     };
 
-    u8 _0[0xb0];
+    u8 _0[0x10];
+    /* 0x010 */ ksys::phys::CharacterController* character_controller;
+    u8 _18[0xb0 - 0x18];
     /* 0x0b0 */ Unk1* _b0;
     /* 0x0b8 */ Unk2* _b8;
     u8 _c0[0x110 - 0xc0];

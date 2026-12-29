@@ -75,6 +75,7 @@ target_sources(uking PRIVATE
   actHorseMgr.h
   actLastBoss.h
   actListenerNode.h
+  actMagneComponent.cpp
   actMagneComponent.h
   actMessage3DText.h
   actMessagePayload.h
@@ -88,6 +89,8 @@ target_sources(uking PRIVATE
   actNpcShopData.h
   actNoticedActorLinks.cpp
   actNoticedActorLinks.h
+  actOffsetActorBind.cpp
+  actOffsetActorBind.h
   actNavMeshUtil.cpp
   actNavMeshUtil.h
   actNavSearchControl.cpp

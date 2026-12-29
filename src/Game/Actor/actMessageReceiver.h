@@ -61,6 +61,15 @@ public:
     MessagePayload<ksys::act::BaseProcLink> mPayload;
 };
 
+class MessageReceiverMagneFollowRatio : public MessageReceiver {
+public:
+    ~MessageReceiverMagneFollowRatio() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    f32 mRatio = 1.0f;
+};
+
 class MessageReceiverRepairWeapon : public MessageReceiver {
 public:
     ~MessageReceiverRepairWeapon() override { ; }

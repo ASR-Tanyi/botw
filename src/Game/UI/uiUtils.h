@@ -10,6 +10,7 @@ enum class CreateEquipmentSlot : u8;
 
 namespace uking::act {
 class NpcShopData;
+class PlayerBase;
 }
 
 namespace uking::ui {
@@ -29,6 +30,10 @@ struct WeaponStats {
 
 // 0x0000007100a96490
 void openPickUpScreen(ksys::act::Actor* actor);
+/// @param ui_index Index in the list of runes and apps of the Sheikah Slate (0: Magnesis).
+/// @param player Unused
+// 0x0000007100a9bd38
+bool isSelectedRuneEqualToItemType(s32 ui_index, act::PlayerBase* player = nullptr);
 // 0x0000007100a95924
 void showInfoOverlayWithString(s32 idx, const sead::SafeString& string);
 // 0x0000007100a9530c

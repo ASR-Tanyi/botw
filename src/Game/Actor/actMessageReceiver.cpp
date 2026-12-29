@@ -62,6 +62,19 @@ bool MessageReceiverCallCancelMaybe::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000008, &mPayload);
 }
 
+bool MessageReceiverMagneFollowRatio::receive(const ksys::Message& message) {
+    if (message.getType() != ksys::MessageType(0x80000b1))
+        return false;
+
+    auto* ratio = static_cast<const f32*>(message.getUserData());
+    if (!ratio)
+        return false;
+
+    mRatio = *ratio;
+    setReceived(message);
+    return true;
+}
+
 bool MessageReceiverRepairWeapon::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000022);
 }
