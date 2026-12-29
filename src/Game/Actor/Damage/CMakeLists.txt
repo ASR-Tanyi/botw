@@ -12,6 +12,7 @@ target_sources(uking PRIVATE
     actDamageMgr.h
     actDamageMgrBow.cpp
     actDamageMgrBow.h
+    actDamageMgrPlayer.cpp
     actDamageMgrPlayer.h
     actDamageMgrShield.cpp
     actDamageMgrShield.h

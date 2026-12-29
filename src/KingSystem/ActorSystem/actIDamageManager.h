@@ -30,6 +30,9 @@ public:
         Thunder = 7,
         Drown = 8,
         Fall = 9,
+        _10 = 10,
+        _11 = 11,
+        _12 = 12,
     };
     enum class AttackerType : u16 {
         None = 0,

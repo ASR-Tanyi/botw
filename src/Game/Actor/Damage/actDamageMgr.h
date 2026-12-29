@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Damage/actDamageManagerBase.h"
+#include "Game/Actor/Damage/actDamageStatus.h"
 #include "Game/Actor/Damage/actStasisDamageRecords.h"
 #include "Game/Actor/actMessageReceiver.h"
 #include "Game/Actor/actMessageSender.h"
@@ -50,7 +51,7 @@ public:
     };
 
     explicit DamageMgr(ksys::act::Actor* actor);
-    ~DamageMgr() override;
+    ~DamageMgr() override = default;
 
     bool checkDamageFlags(s32 flag) override;
     f32 getStasisBlowPowerRatio() override;
@@ -202,5 +203,18 @@ protected:
     /* 0x228 */ f32 mMotorcycleHitTimerMaybe = 0.0f;
 };
 KSYS_CHECK_SIZE_NX150(DamageMgr, 0x230);
+
+inline s32 DamageMgr::getStatusDamageAmount(const StatusDamage& status_damage) const {
+    s32 damage = status_damage.damage;
+    if (mNoDamageTypes.isOnBit(Status) && !status_damage.flags.isOn(StatusDamage::Continuous))
+        damage = 0;
+    return damage;
+}
+
+inline void DamageMgr::setStatusAttackInfo(const StatusDamage& status_damage) {
+    setFlag216(0x100, status_damage.flags.isOn(StatusDamage::Attack));
+    if (status_damage.flags.isOn(StatusDamage::Attack))
+        mStatusAttackInfoIdx = status_damage.attack_info_idx;
+}
 
 }  // namespace uking::act

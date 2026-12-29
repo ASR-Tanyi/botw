@@ -99,8 +99,6 @@ DamageMgr::DamageMgr(ksys::act::Actor* actor)
     _216.set(9);
 }
 
-DamageMgr::~DamageMgr() = default;
-
 // NON_MATCHING: the store that sets or clears flag 0x10 is not merged with the next one in the
 // original
 void DamageMgr::resetDamage() {
@@ -2307,19 +2305,6 @@ void DamageMgr::applyRequestedDamage(const StatusDamage& status_damage) {
         applyDamageOfType(Status, 5, false, getStatusDamageAmount(status_damage), 0, 0, 17,
                           reaction, 0);
     }
-}
-
-inline s32 DamageMgr::getStatusDamageAmount(const StatusDamage& status_damage) const {
-    s32 damage = status_damage.damage;
-    if (mNoDamageTypes.isOnBit(Status) && !status_damage.flags.isOn(StatusDamage::Continuous))
-        damage = 0;
-    return damage;
-}
-
-inline void DamageMgr::setStatusAttackInfo(const StatusDamage& status_damage) {
-    setFlag216(0x100, status_damage.flags.isOn(StatusDamage::Attack));
-    if (status_damage.flags.isOn(StatusDamage::Attack))
-        mStatusAttackInfoIdx = status_damage.attack_info_idx;
 }
 
 void DamageMgr::applyIceDamage(const StatusDamage& status_damage) {
