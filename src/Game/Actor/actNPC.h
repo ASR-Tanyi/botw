@@ -19,10 +19,12 @@ public:
 
     // FIXME: type
     void* getTravelerRouteMover() const { return mTravelerRouteMover; }
+    s32 get_c74() const { return _c74; }
 
 protected:
     /* 0x840 */ void* mTravelerRouteMover = nullptr;
-    /* 0x848 */ u8 _848[0xc78 - 0x848];
+    /* 0x848 */ u8 _848[0xc74 - 0x848];
+    /* 0xc74 */ s32 _c74;
 };
 KSYS_CHECK_SIZE_NX150(NPCBase, 0xc78);
 
@@ -40,6 +42,10 @@ public:
     void requestEquippedWeaponAction(s32 idx, const WeaponActionRequest& request);
     void setEquippedWeaponAttackRequest(s32 idx, const WeaponAttackRequest& request);
 
+    // 0x0000007100022aa4
+    bool canGuardWithShield();
+    // 0x0000007100022b54
+    bool isHoldingShield();
     // 0x0000007100022ed8
     static bool isConfrontAIMaybe(const ksys::act::ActorLinkConstDataAccess& accessor);
     static bool isFlagBit2000Set(const ksys::act::ActorLinkConstDataAccess& accessor);

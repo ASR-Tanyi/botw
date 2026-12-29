@@ -199,6 +199,7 @@ public:
     map::Object* getMapObject() const { return mMapObject; }
     const map::MubinIter& getMapObjIter() const { return mMapObjIter; }
     as::ASList* getASList() const { return mASList; }
+    mii::UMii* getUMii() const { return mUMii; }
     ActorAttention* getAttention() const { return mAttention; }
     ActorBoneControl* getBoneControl() const { return mBoneControl; }
     chm::ObjectSet* getChemical() const { return mChemical; }

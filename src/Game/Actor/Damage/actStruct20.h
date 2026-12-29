@@ -20,7 +20,7 @@ class Struct20 : public ksys::act::Struct20Base {
     SEAD_RTTI_OVERRIDE(Struct20, ksys::act::Struct20Base)
 
 public:
-    ~Struct20() override { ; }
+    ~Struct20() override = default;
 
     void reset() override;
 
@@ -48,7 +48,7 @@ class Struct20_2 : public Struct20 {
 
 public:
     Struct20_2();
-    ~Struct20_2() override { ; }
+    ~Struct20_2() override = default;
 
     void reset() override;
     void combineMaybe(ksys::act::Struct20Base* other) override;
