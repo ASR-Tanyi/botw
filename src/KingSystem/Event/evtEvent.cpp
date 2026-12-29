@@ -389,14 +389,14 @@ bool Event::sub_7100DB8B04() const {
 void Event::exit() {
     mFlags.set(Flag::_40);
     if (mResource)
-        mResource->sub_7100DC3698();
+        mResource->cancelLoad();
 }
 
 void Event::cancel(bool x) {
     mFlags.set(Flag::_20);
     mFlags.change(Flag::_80, x);
     if (mResource)
-        mResource->sub_7100DC3698();
+        mResource->cancelLoad();
 }
 
 bool Event::loadResource(bool x) {

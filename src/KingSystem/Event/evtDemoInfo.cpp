@@ -4,10 +4,10 @@
 namespace ksys::evt {
 
 DemoInfo::DemoInfo() {
-    init(nullptr);
+    init(nullptr, "");
 }
 
-bool DemoInfo::init(const res::Demo* resource) {
+bool DemoInfo::init(const res::Demo* resource, const sead::SafeString&) {
     mRes = resource;
 
     if (mRes) {

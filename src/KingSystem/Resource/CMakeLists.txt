@@ -107,12 +107,15 @@ target_sources(uking PRIVATE
   resMemoryTask.h
   resModelResourceDivide.cpp
   resModelResourceDivide.h
+  resModelResourceHandle.cpp
+  resModelResourceHandle.h
   resOffsetReadFileDevice.cpp
   resOffsetReadFileDevice.h
   resPlacement.cpp
   resPlacement.h
   resResourceMgrTask.cpp
   resResourceMgrTask.h
+  resResourceModel.h
   resSystem.cpp
   resSystem.h
   resTempResourceLoader.cpp

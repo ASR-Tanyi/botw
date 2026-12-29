@@ -35,6 +35,11 @@ public:
     /// @return whether the build was successful.
     bool buildTimeline(evfl::TimelineObj* obj, int idx, sead::Heap* heap);
 
+    bool hasLoadFailed() const { return mLoadFailed; }
+
+    const sead::SafeString& getName() const { return mName; }
+    void setName(const sead::SafeString& name) { mName = name; }
+
 private:
     struct Res {
         res::Handle handle;

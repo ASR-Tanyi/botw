@@ -29,6 +29,7 @@ public:
 
     /// @return whether the load has finished (succeeded or failed).
     bool finishLoad();
+    bool hasFailed() const { return mStatus == Status::Failed; }
 
 private:
     enum class Status {

@@ -44,6 +44,7 @@ public:
     Handle::Status getHandleStatus() const;
     sead::FileDevice* getHandleFileDevice() const;
     u32 getWorkHeapSize() const;
+    Handle* getHandle() { return &mHandle; }
 
 private:
     enum class Flag : u8 {

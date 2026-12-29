@@ -122,7 +122,7 @@ public:
     DemoInfo();
     virtual ~DemoInfo() = default;
 
-    bool init(const res::Demo* resource);
+    bool init(const res::Demo* resource, const sead::SafeString& name);
 
     bool isValid() const { return mRes != nullptr; }
 

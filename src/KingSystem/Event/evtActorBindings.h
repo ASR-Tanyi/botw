@@ -16,6 +16,11 @@ class ActorBinding;
 
 class ActorBindings {
 public:
+    enum class Type : s32 {
+        Timeline = 0,
+        Flowchart = 1,
+    };
+
     ActorBindings() = default;
     virtual ~ActorBindings();
 
@@ -24,14 +29,16 @@ public:
     void allocBindingsQueries(sead::Heap* heap);
     ActorBinding* bindActor(const evfl::ResActor* res_actor, sead::Heap* heap);
 
-    int isInitialized() const { return mInitialized; }
+    Type getType() const { return mType; }
+    void setType(Type type) { mType = type; }
+    bool isAllocated() const { return mBindings.isBufferReady(); }
     int getNumBindings() const { return mBindings.size(); }
     ActorBinding* getBinding(int i) const { return mBindings[i]; }
 
 private:
     sead::PtrArray<ActorBinding> mBindings;
     int mNumActorsToAlloc = 0;
-    int mInitialized = 0;
+    Type mType = Type::Timeline;
 };
 
 }  // namespace ksys::evt

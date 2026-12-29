@@ -219,7 +219,7 @@ void ActorManager::sub_7100DA34E8() {
         auto* event_actor = mActors[i];
         auto* actor = sead::DynamicCast<act::Actor>(event_actor->getLink().getProc(nullptr));
         if (actor) {
-            if (sub_7100DC36F4(actor, mResource->get1a8(), mResource->getModelRes(), false))
+            if (sub_7100DC36F4(actor, mResource->getASLoader(), mResource->getModelRes(), false))
                 event_actor->set1b2(true);
         } else if (!event_actor->isInvalid() && !event_actor->isState27() &&
                    !event_actor->isState6()) {

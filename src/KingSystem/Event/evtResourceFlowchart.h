@@ -19,6 +19,11 @@ public:
     ResourceFlowchart();
     virtual ~ResourceFlowchart();
 
+    void init(const sead::SafeString& name, const sead::SafeString& entry_point) {
+        mName = name;
+        mEntryPoint = entry_point;
+    }
+
     /// Loads event flowchart resource files asynchronously.
     void loadEventFlow(sead::Heap* heap, res::Handle* pack_handle);
 
@@ -30,6 +35,11 @@ public:
 
     /// @return whether the build was successful.
     bool buildFlowchart(evfl::FlowchartContext* context, sead::Heap* heap);
+
+    bool hasLoadFailed() const { return mLoadFailed; }
+
+    const sead::SafeString& getName() const { return mName; }
+    const sead::SafeString& getEntryPoint() const { return mEntryPoint; }
 
     bool isResourceLoaded(const sead::SafeString& path_substring) const;
 
