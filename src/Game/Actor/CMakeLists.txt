@@ -44,6 +44,10 @@ target_sources(uking PRIVATE
   actAttentionBinder.h
   actAwarenessFilters.cpp
   actAwarenessFilters.h
+  actBeam.cpp
+  actBeam.h
+  actBeamBase.cpp
+  actBeamBase.h
   actBeamHelper.cpp
   actBeamHelper.h
   actBodyHitList.cpp

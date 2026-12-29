@@ -157,12 +157,6 @@ void emitItemKirakira(bool x, sead::Vector3f pos);
 void weaponBroken(ksys::act::Actor* weapon);
 // 0x000000710073bef0
 void dropActorFromPorchCalculateMtx(sead::Matrix34f* mtx, ksys::act::Actor* actor);
-// 0x0000007100e2cbb8
-void getArmorAffectRotOffsetShield(const ksys::act::ActorLinkConstDataAccess& armor,
-                                   sead::Vector3f* offset);
-// 0x0000007100e2cd1c
-void getArmorAffectTransOffsetShield(const ksys::act::ActorLinkConstDataAccess& armor,
-                                     sead::Vector3f* offset);
 const sead::SafeString& getWeaponSubType(ksys::act::Actor* actor);
 const sead::SafeString& getWeaponSubType(ksys::act::BaseProcLink* link);
 const sead::SafeString& getWeaponSubType(const ksys::act::ActorLinkConstDataAccess& accessor);

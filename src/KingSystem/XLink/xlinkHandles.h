@@ -90,24 +90,24 @@ inline void killHandle(xlink2::HandleELink& handle) {
     handle.getEvent()->kill();
 }
 
-inline void fadeHandle(xlink2::HandleELink& handle) {
+inline void fadeHandle(xlink2::HandleELink& handle, s32 frames = -1) {
     if (!isHandleActive(handle))
         return;
     auto* user_instance = handle.getEvent()->getUserInstance();
     user_instance->checkAndErrorCallInCalc("HandleELink::fade(%s)", getHandleKeyName(handle));
     user_instance->printLogFadeOrKill(handle.getEvent(), "HandleELink::fade(%s)",
                                       getHandleKeyName(handle));
-    handle.getEvent()->fade(-1);
+    handle.getEvent()->fade(frames);
 }
 
-inline void fadeHandle(xlink2::HandleSLink& handle) {
+inline void fadeHandle(xlink2::HandleSLink& handle, s32 frames = -1) {
     if (!isHandleActive(handle))
         return;
     auto* user_instance = handle.getEvent()->getUserInstance();
     user_instance->checkAndErrorCallInCalc("HandleSLink::fade(%s)", getHandleKeyName(handle));
     user_instance->printLogFadeOrKill(handle.getEvent(), "HandleSLink::fade(%s)",
                                       getHandleKeyName(handle));
-    handle.getEvent()->fade(-1);
+    handle.getEvent()->fade(frames);
 }
 
 // `handles` is always optional. It is only used for the specified link type.

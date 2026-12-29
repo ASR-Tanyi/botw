@@ -5,6 +5,7 @@
 #include "Game/Actor/Damage/actDamageMgrWeapon.h"
 #include "Game/Actor/Player/actPlayerBase.h"
 #include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/actArmorBase.h"
 #include "Game/Actor/actBullet.h"
 #include "Game/Actor/actClothReactionUnit.h"
 #include "Game/Actor/actCombatActor.h"
@@ -2288,7 +2289,7 @@ void Weapon::getParentArmorAffectTransOffsetShield(sead::Vector3f* offset) {
         ksys::act::ActorLinkConstDataAccess armor;
         player->acquireArmorActor(&armor, 1);
         if (armor.hasProc()) {
-            getArmorAffectTransOffsetShield(armor, offset);
+            ArmorBase::getAffectTransOffsetShield(armor, offset);
             return;
         }
     }
@@ -2300,7 +2301,7 @@ void Weapon::getParentArmorAffectRotOffsetShield(sead::Vector3f* offset) {
         ksys::act::ActorLinkConstDataAccess armor;
         player->acquireArmorActor(&armor, 1);
         if (armor.hasProc()) {
-            getArmorAffectRotOffsetShield(armor, offset);
+            ArmorBase::getAffectRotOffsetShield(armor, offset);
             return;
         }
     }
