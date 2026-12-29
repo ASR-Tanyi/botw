@@ -2,6 +2,7 @@
 #include <container/seadSafeArray.h>
 #include <math/seadMathCalcCommon.h>
 #include <random/seadGlobalRandom.h>
+#include "Game/Actor/actArmorDefinitions.h"
 #include "KingSystem/ActorSystem/Attention/actActorAttention.h"
 #include "KingSystem/ActorSystem/Attention/actAttClient.h"
 #include "KingSystem/ActorSystem/Profiles/actRopeBase.h"
@@ -10,6 +11,7 @@
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
+#include "KingSystem/ActorSystem/actPlayerArmors.h"
 #include "KingSystem/ActorSystem/actTag.h"
 #include "KingSystem/Ecosystem/ecoSystem.h"
 #include "KingSystem/GameData/gdtManager.h"
@@ -675,6 +677,61 @@ bool getRandomAreaItem(sead::SafeString* item, const eco::AreaItemType& type,
 
 bool isInSatoriMountainArea(const sead::Vector3f& pos) {
     return eco::Ecosystem::instance()->getFieldMapArea(pos.x, pos.z) == 64;
+}
+
+static bool isArmorSeries(const sead::SafeString& name, uking::act::ArmorSeries series) {
+    return name == uking::act::ArmorSeriesNames[s32(series)];
+}
+
+void getArmorSetFlags(sead::TypedBitFlag<ArmorSetBonus>* flags, const sead::SafeString& series) {
+    using uking::act::ArmorSeries;
+
+    if (isArmorSeries(series, ArmorSeries::Zora)) {
+        flags->set(ArmorSetBonus::SwimDashStaminaUp);
+    } else if (isArmorSeries(series, ArmorSeries::Gerudo)) {
+        flags->set(ArmorSetBonus::_2);
+    } else if (isArmorSeries(series, ArmorSeries::GerudoCloth)) {
+        flags->set(ArmorSetBonus::ResistHot);
+    } else if (isArmorSeries(series, ArmorSeries::Rito)) {
+        flags->set(ArmorSetBonus::Unfreezable);
+    } else if (isArmorSeries(series, ArmorSeries::Goron)) {
+        flags->set(ArmorSetBonus::Fireproof);
+    } else if (isArmorSeries(series, ArmorSeries::Sheikah)) {
+        flags->set(ArmorSetBonus::NightSpeedUp);
+    } else if (isArmorSeries(series, ArmorSeries::Stalfos)) {
+        flags->set(ArmorSetBonus::BoneAttackUp);
+    } else if (isArmorSeries(series, ArmorSeries::Ancient)) {
+        flags->set(ArmorSetBonus::AncientProficiency);
+    } else if (isArmorSeries(series, ArmorSeries::Climb)) {
+        flags->set(ArmorSetBonus::ClimbJumpStaminaUp);
+    } else if (isArmorSeries(series, ArmorSeries::Rubber)) {
+        flags->set(ArmorSetBonus::Unshockable);
+    } else if (isArmorSeries(series, ArmorSeries::Power) ||
+               isArmorSeries(series, ArmorSeries::AmiiboMajorasMask)) {
+        flags->set(ArmorSetBonus::ChargeAttackStaminaUp);
+    } else if (isArmorSeries(series, ArmorSeries::Korok) ||
+               isArmorSeries(series, ArmorSeries::AmiiboOcarinaOfTime) ||
+               isArmorSeries(series, ArmorSeries::AmiiboWindWaker) ||
+               isArmorSeries(series, ArmorSeries::AmiiboTwilightPrincess) ||
+               isArmorSeries(series, ArmorSeries::AmiiboSkywardSword) ||
+               isArmorSeries(series, ArmorSeries::AmiiboFirstHero)) {
+        flags->set(ArmorSetBonus::MasterSwordBeamUp);
+    } else if (isArmorSeries(series, ArmorSeries::Black) ||
+               isArmorSeries(series, ArmorSeries::Tingle)) {
+        flags->set(ArmorSetBonus::NightSpeedUp);
+        flags->set(ArmorSetBonus::_1000);
+    } else if (isArmorSeries(series, ArmorSeries::Phantom)) {
+        flags->set(ArmorSetBonus::_1000);
+    } else if (isArmorSeries(series, ArmorSeries::PhantomGanon)) {
+        flags->set(ArmorSetBonus::BoneAttackUp);
+        flags->set(ArmorSetBonus::_1000);
+    } else if (isArmorSeries(series, ArmorSeries::RoyalGuard)) {
+        flags->set(ArmorSetBonus::ChargeAttackStaminaUp);
+        flags->set(ArmorSetBonus::SwimDashStaminaUp);
+        flags->set(ArmorSetBonus::ClimbJumpStaminaUp);
+    } else if (isArmorSeries(series, ArmorSeries::Collaboration)) {
+        flags->set(ArmorSetBonus::SwimDashStaminaUp);
+    }
 }
 
 namespace {

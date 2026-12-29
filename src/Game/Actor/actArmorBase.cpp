@@ -2,6 +2,7 @@
 #include <gsys/gsysModel.h>
 #include <gsys/gsysModelAnimation.h>
 #include <gsys/gsysModelUnit.h>
+#include "Game/Actor/actArmorDefinitions.h"
 #include "KingSystem/ActorSystem/AS/ASList.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
@@ -22,11 +23,106 @@
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectArmorUpper.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectSeriesArmor.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectShiekerStone.h"
+#include "KingSystem/Utils/InitTimeInfo.h"
 #include "KingSystem/World/worldManager.h"
 #include "KingSystem/World/worldTempMgr.h"
 #include "KingSystem/XLink/xlinkHandles.h"
 
 namespace uking::act {
+
+namespace {
+
+[[maybe_unused]] ksys::util::InitConstants sInitConstants;
+
+/// An effect that combines two other effects.
+struct CombinedArmorEffect {
+    CombinedArmorEffect(ArmorEffect effect_, ArmorEffect component1_, ArmorEffect component2_)
+        : effect(effect_), component1(component1_), component2(component2_) {}
+
+    ArmorEffect effect;
+    ArmorEffect component1;
+    ArmorEffect component2;
+};
+
+const sead::SafeArray<CombinedArmorEffect, 6> sCombinedArmorEffects{{
+    {ArmorEffect::ResistBurnAndResistAncient, ArmorEffect::ResistBurn, ArmorEffect::ResistAncient},
+    {ArmorEffect::ResistColdAndResistAncient, ArmorEffect::ResistCold, ArmorEffect::ResistAncient},
+    {ArmorEffect::ResistElectricAndResistAncient, ArmorEffect::ResistElectric,
+     ArmorEffect::ResistAncient},
+    {ArmorEffect::SwimSpeedAndResistAncient, ArmorEffect::SwimSpeed, ArmorEffect::ResistAncient},
+    {ArmorEffect::ResistHotAndWakeWind, ArmorEffect::ResistHot, ArmorEffect::WakeWind},
+    {ArmorEffect::ClimbSpeedAndBeamPowerUp, ArmorEffect::ClimbSpeedHorizontalOnly,
+     ArmorEffect::BeamPowerUp},
+}};
+
+}  // namespace
+
+sead::SafeString ArmorDefaultName = "Armor_Default";
+
+sead::SafeArray<sead::SafeString, 6> ArmorDefaultNames{{
+    "Armor_Default_Head",
+    "Armor_Default_Upper",
+    "Armor_Default_Lower",
+    "Armor_Default_Extra_00",
+    "Armor_Default_Extra_01",
+    "Item_Conductor",
+}};
+
+sead::SafeArray<sead::SafeString, 23> ArmorEffectNames{{
+    "None",
+    "ResistHot",
+    "ResistBurn",
+    "ResistCold",
+    "ResistElectric",
+    "ResistLightning",
+    "SwimSpeed",
+    "ClimbSpeed",
+    "AttackUp",
+    "Quietness",
+    "SandMove",
+    "SnowMove",
+    "ResistAncient",
+    "ResistBurnAndResistAncient",
+    "ResistColdAndResistAncient",
+    "ResistElectricAndResistAncient",
+    "SwimSpeedAndResistAncient",
+    "ResistFreeze",
+    "WakeWind",
+    "BeamPowerUp",
+    "ClimbSpeedHorizontalOnly",
+    "ResistHotAndWakeWind",
+    "ClimbSpeedAndBeamPowerUp",
+}};
+
+sead::SafeArray<sead::SafeString, 24> ArmorSeriesNames{{
+    "Zora",
+    "Gerudo",
+    "GerudoCloth",
+    "Rito",
+    "Goron",
+    "Sheikah",
+    "Stalfos",
+    "Ancient",
+    "Climb",
+    "Rubber",
+    "Power",
+    "Korok",
+    "AmiiboOcarinaOfTime",
+    "AmiiboWindWaker",
+    "AmiiboTwilightPrincess",
+    "AmiiboSkywardSword",
+    "AmiiboFirstHero",
+    "AmiiboMajorasMask",
+    "Black",
+    "Tingle",
+    "Phantom",
+    "Collaboration",
+    "PhantomGanon",
+    "RoyalGuard",
+}};
+
+sead::SafeString ArmorDyeColor = "ArmorDyeColor";
+sead::SafeString EnableDynamicColorChange = "EnableDynamicColorChange";
 
 ArmorBase::ArmorBase(const CreateArg& arg) : Actor(arg) {
     _1c0 = 0;
@@ -539,6 +635,36 @@ const char* ArmorBase::getEffectType(const ksys::act::ActorLinkConstDataAccess& 
         return ksys::act::getArmorEffectEffectType(ksys::act::InfoData::instance(), name);
     }
     return actor->getParam()->getRes().mGParamList->getArmorEffect()->mEffectType.ref().cstr();
+}
+
+static inline s32 getEffectLevelImpl(const ksys::act::ActorLinkConstDataAccess& accessor) {
+    auto* actor = accessor.getActor();
+    if (!actor)
+        return 0;
+
+    if (actor->getParam()->getActorName().isEmpty()) {
+        const char* name = actor->getName().getStringTop();
+        return ksys::act::getArmorEffectEffectLevel(ksys::act::InfoData::instance(), name);
+    }
+    return actor->getParam()->getRes().mGParamList->getArmorEffect()->mEffectLevel.ref();
+}
+
+s32 ArmorBase::getEffectLevel(const ksys::act::ActorLinkConstDataAccess& accessor,
+                              const sead::SafeString& effect) {
+    const sead::SafeString type = getEffectType(accessor);
+    if (type == effect)
+        return getEffectLevelImpl(accessor);
+
+    for (const auto& combined : sCombinedArmorEffects) {
+        if (type == ArmorEffectNames[s32(combined.effect)]) {
+            if (effect == ArmorEffectNames[s32(combined.component1)] ||
+                effect == ArmorEffectNames[s32(combined.component2)]) {
+                return getEffectLevelImpl(accessor);
+            }
+            break;
+        }
+    }
+    return 0;
 }
 
 bool ArmorBase::hasAncientPowUp(const ksys::act::ActorLinkConstDataAccess& accessor) {

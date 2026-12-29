@@ -68,6 +68,7 @@ public:
     /// @return the actor that is wearing this armor.
     ksys::act::Actor* getWearerActor();
     void setWearer(ksys::act::Actor* wearer);
+    void setArmors(ksys::act::PlayerArmors* armors) { mArmors = armors; }
     // 0x0000007100e2ad7c
     void bindPauseMenuPlayerModel();
 

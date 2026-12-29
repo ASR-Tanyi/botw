@@ -38,6 +38,7 @@ target_sources(uking PRIVATE
   actArmor.h
   actArmorBase.cpp
   actArmorBase.h
+  actArmorDefinitions.h
   actAttackHitList.cpp
   actAttackHitList.h
   actAttentionBinder.cpp

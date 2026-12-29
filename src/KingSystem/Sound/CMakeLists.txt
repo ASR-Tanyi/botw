@@ -7,6 +7,7 @@ target_sources(uking PRIVATE
   sndBgmCtrlBehavior.h
   sndBgmGroup.h
   sndBgmTypes.h
+  sndEquipSoundMgr.h
   sndInfoData.cpp
   sndInfoData.h
   sndMusicDefinition.cpp
