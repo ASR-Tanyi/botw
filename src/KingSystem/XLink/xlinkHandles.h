@@ -3,8 +3,10 @@
 #include <basis/seadTypes.h>
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include <xlink2/xlink2Event.h>
 #include <xlink2/xlink2HandleELink.h>
 #include <xlink2/xlink2HandleSLink.h>
+#include <xlink2/xlink2Util.h>
 
 namespace xlink2 {
 class UserInstanceELink;
@@ -46,6 +48,9 @@ public:
     // 0x0000007101230c88
     void sleep(s32 x);
     void setFlag800() { mFlags.set(0x800); }
+    /// @param force Whether to set the value even if the property is not assigned
+    // 0x0000007101231468
+    void setProperty(u32 property_idx, f32 value, bool force);
     void setFlag4(bool on) {
         mFlags.setDirect(on ? mFlags.getDirect() | 4 : mFlags.getDirect() & ~4);
     }
@@ -57,6 +62,45 @@ private:
     u8 _58[0xcc - 0x58];
     /* 0xcc */ sead::BitFlag32 mFlags;
 };
+
+inline bool isHandleActive(const xlink2::Handle& handle_) {
+    auto& handle = const_cast<xlink2::Handle&>(handle_);
+    return handle.getEvent() && s32(handle.getEvent()->getCreateId()) == handle.getCreateId();
+}
+
+inline const char* getHandleKeyName(xlink2::Handle& handle) {
+    return xlink2::solveOffset<const char>(handle.getEvent()->getAssetCallTable()->keyNamePos);
+}
+
+inline void killHandle(xlink2::HandleELink& handle) {
+    if (!isHandleActive(handle))
+        return;
+    auto* user_instance = handle.getEvent()->getUserInstance();
+    user_instance->checkAndErrorCallInCalc("HandleELink::kill(%s)", getHandleKeyName(handle));
+    user_instance->printLogFadeOrKill(handle.getEvent(), "HandleELink::kill(%s)",
+                                      getHandleKeyName(handle));
+    handle.getEvent()->kill();
+}
+
+inline void fadeHandle(xlink2::HandleELink& handle) {
+    if (!isHandleActive(handle))
+        return;
+    auto* user_instance = handle.getEvent()->getUserInstance();
+    user_instance->checkAndErrorCallInCalc("HandleELink::fade(%s)", getHandleKeyName(handle));
+    user_instance->printLogFadeOrKill(handle.getEvent(), "HandleELink::fade(%s)",
+                                      getHandleKeyName(handle));
+    handle.getEvent()->fade(-1);
+}
+
+inline void fadeHandle(xlink2::HandleSLink& handle) {
+    if (!isHandleActive(handle))
+        return;
+    auto* user_instance = handle.getEvent()->getUserInstance();
+    user_instance->checkAndErrorCallInCalc("HandleSLink::fade(%s)", getHandleKeyName(handle));
+    user_instance->printLogFadeOrKill(handle.getEvent(), "HandleSLink::fade(%s)",
+                                      getHandleKeyName(handle));
+    handle.getEvent()->fade(-1);
+}
 
 // `handles` is always optional. It is only used for the specified link type.
 

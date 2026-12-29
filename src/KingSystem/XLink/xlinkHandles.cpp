@@ -6,15 +6,6 @@
 
 namespace ksys::xlink {
 
-namespace {
-
-inline bool isHandleActive(const xlink2::Handle& handle_) {
-    auto& handle = const_cast<xlink2::Handle&>(handle_);
-    return handle.getEvent() && s32(handle.getEvent()->getCreateId()) == handle.getCreateId();
-}
-
-}  // namespace
-
 // NON_MATCHING: the unused handles do not share a stack slot in the original
 void xlinkSearchAndEmit(act::Actor* actor, const char* name, LinkType type, Handles* handles) {
     if (!actor)
@@ -132,6 +123,11 @@ bool Handles::isActive(LinkType type) const {
 
 bool Handles::isActive() const {
     return isHandleActive(elink) || isHandleActive(slink);
+}
+
+void Handles::fade() {
+    fadeHandle(elink);
+    fadeHandle(slink);
 }
 
 }  // namespace ksys::xlink

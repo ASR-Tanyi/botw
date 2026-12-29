@@ -150,7 +150,7 @@ bool MimicEnemyNormal::isHitByActor() const {
             continue;
         ksys::act::ActorLinkConstDataAccess accessor;
         ksys::act::acquireActor(&hit->actor_link, &accessor);
-        if (accessor.hasProc() && accessor.sub_7100D13BB8())
+        if (accessor.hasProc() && accessor.isMagneGrabbed())
             return true;
     }
     return false;

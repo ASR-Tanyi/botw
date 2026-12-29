@@ -19,6 +19,15 @@ public:
     ActorBind();
     virtual ~ActorBind() = default;
 
+    virtual bool update(Actor* actor) = 0;
+    virtual bool updateAfterWorldMatrix(Actor* actor) { return false; }
+    // These check the physics of the other actor.
+    virtual bool m6(Actor* actor);
+    virtual bool m7(Actor* actor);
+    virtual bool m8(Actor* actor);
+    virtual void m9(Actor* actor);
+    virtual void m10() {}
+
     /// Returns null if the actor is not in the right state.
     Actor* getActor(BaseProc* other_proc);
     gsys::Model* getModel(BaseProc* other_proc);

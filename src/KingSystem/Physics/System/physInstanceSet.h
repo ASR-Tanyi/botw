@@ -51,8 +51,9 @@ public:
     enum class Flag : u32 {
         _1 = 1 << 0,
         _2 = 1 << 1,
-        _8 = 1 << 3,
         DisableDraw = 1 << 2,
+        _8 = 1 << 3,
+        _10 = 1 << 4,
         _20000 = 1 << 17,
         _200000 = 1 << 21,
         Cloth1 = 1 << 22,
@@ -94,6 +95,7 @@ public:
     RagdollInstance* getRagdollInstance() const { return mRagdollInstance; }
     bool hasActiveBody() const;
     bool hasRagdollContactPointInfo() const;
+    s32 getNumRigidBodySets() const { return mRigidBodySets.size(); }
     RigidBodySet* getRigidBodySet(s32 idx) { return mRigidBodySets[idx]; }
     RigidBodySet* findRigidBodySet(const sead::SafeString& name);
     s32 findRigidBodySetIdx(const sead::SafeString& name) const;
@@ -136,6 +138,7 @@ public:
     // 0x0000007100fc00ec
     NavMeshCutMaybe* sub_7100FC00EC(s32 idx) const;
     s32 getNum100() const { return _100.size(); }
+    bool isFlagOn(Flag flag) const { return mFlags.isOn(flag); }
     void setFlag20000(bool on) { mFlags.change(Flag::_20000, on); }
 
 private:

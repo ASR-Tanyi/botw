@@ -59,6 +59,9 @@ public:
 
     const MesTransceiverId* getMessageTransceiverId() const;
     const sead::Matrix34f& getActorMtx();
+    // These get the actor matrix (and return false) if the body does not exist.
+    bool getMainBodyMtx(sead::Matrix34f* mtx) const;
+    bool getBodyMtx(sead::Matrix34f* mtx, const sead::SafeString& name) const;
 
     bool linkAcquire(BaseProcLink* link) const;
     bool linkAcquireImmediately(BaseProcLink* link) const;
@@ -157,8 +160,8 @@ public:
     bool sub_7100D1463C() const;
     // 0x0000007100d13654
     bool sub_7100D13654(s32 idx) const;
-    // 0x0000007100d13bb8
-    bool sub_7100D13BB8() const;
+    bool isMagneGrabbed() const;
+    bool isMagneGrabBlockedByContact() const;
     // 0x0000007100d12fcc
     bool sub_7100D12FCC(Chemical* chemical) const;
     bool isRidingMaybe() const;
@@ -185,6 +188,8 @@ public:
     f32 getHorseMoveRadius() const;
     f32 getHorseAvoidOffset() const;
     bool horseTargetedIsCircularMoveAlways() const;
+
+    xlink::XLink* getXLink() const;
 
     /// Checks Actor::_4f8.
     // 0x0000007100d0f048

@@ -3,9 +3,13 @@
 #include "KingSystem/ActorSystem/actActorBind.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
+namespace ksys::phys {
+class Constraint;
+}
+
 namespace uking::ai {
 
-class DgnObj_DLC_CogWheel2 : public ksys::act::ai::Ai {
+class DgnObj_DLC_CogWheel2 : public ksys::act::ai::Ai, public ksys::act::ActorBind {
     SEAD_RTTI_OVERRIDE(DgnObj_DLC_CogWheel2, ksys::act::ai::Ai)
 public:
     explicit DgnObj_DLC_CogWheel2(const InitArg& arg);
@@ -18,7 +22,16 @@ public:
     void loadParams_() override;
 
 protected:
-    ksys::act::ActorBind mActorBind;
+    bool handleMessage_(const ksys::Message& message) override;
+
+    virtual void registerToGearMgr();
+    virtual void unregisterFromGearMgr();
+    virtual void requestRegisterToGearMgr();
+    virtual void cancelGearMgrRegisterRequest();
+
+    bool update(ksys::act::Actor* actor) override { return false; }
+    bool updateAfterWorldMatrix(ksys::act::Actor* actor) override;
+
     // static_param at offset 0x60
     const bool* mCorrectConstraint_s{};
     // map_unit_param at offset 0x68
@@ -29,7 +42,7 @@ protected:
     const bool* mJoinSystemGroup_m{};
     // aitree_variable at offset 0x80
     float* mRotationOffset_a{};
-    void* _88 = nullptr;
+    ksys::phys::Constraint* mConstraint = nullptr;
     f32 _90[3];
     s32 _9c = 0;
 };

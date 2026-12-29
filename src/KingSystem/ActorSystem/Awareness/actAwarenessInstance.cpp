@@ -14,6 +14,7 @@
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorSystem.h"
 #include "KingSystem/ActorSystem/actLODMgr.h"
+#include "KingSystem/ActorSystem/actPlayerLink.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Physics/System/physRayCastBodyQuery.h"
 #include "KingSystem/Utils/MathUtil.h"
@@ -328,8 +329,9 @@ void AwarenessInstance::updateEyePos() {
         }
 
         if (mFlags.isOff(Flag::FixedEyePos)) {
-            if (ActorSystem::instance() && ActorSystem::instance()->getC0())
-                ground_pos.y = ActorSystem::instance()->getC0()->m70().y;
+            if (ActorSystem::instance() && ActorSystem::instance()->getPlayerLink())
+                ground_pos.y =
+                    ActorSystem::instance()->getPlayerLink()->getPlayerPosForPostCalc().y;
 
             // XXX: this is probably supposed to change the end position.
             sead::Vector3f start = ground_pos;

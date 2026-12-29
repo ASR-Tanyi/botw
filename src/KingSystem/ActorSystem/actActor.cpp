@@ -144,6 +144,20 @@ bool Actor::checkLinkSignal(map::MapLinkDefType type) const {
     return links && links->mLinksOther.checkLink(type, true);
 }
 
+void Actor::setStasisFlag(StasisFlag flags) {
+    if (mStasisFlags.isOn(flags))
+        return;
+    mStasisFlags.set(flags);
+    mActorFlags2.set(ActorFlag2::_400000);
+}
+
+void Actor::resetStasisFlag(StasisFlag flags) {
+    if (!mStasisFlags.isOn(flags))
+        return;
+    mStasisFlags.reset(flags);
+    mActorFlags2.set(ActorFlag2::_400000);
+}
+
 void Actor::setWarpEffectValueMaybe(f32 value) {
     if (_4f4 != value) {
         _4f4 = value;

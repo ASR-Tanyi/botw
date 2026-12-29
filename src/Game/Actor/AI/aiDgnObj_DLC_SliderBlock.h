@@ -5,7 +5,7 @@
 
 namespace uking::ai {
 
-class DgnObj_DLC_SliderBlock : public ksys::act::ai::Ai {
+class DgnObj_DLC_SliderBlock : public ksys::act::ai::Ai, public ksys::act::ActorBind {
     SEAD_RTTI_OVERRIDE(DgnObj_DLC_SliderBlock, ksys::act::ai::Ai)
 public:
     explicit DgnObj_DLC_SliderBlock(const InitArg& arg);
@@ -19,11 +19,11 @@ public:
     bool updateForPreDelete() override;
 
 protected:
-    virtual bool update() { return false; }
-    virtual void updateAfterWorldMatrix();
+    bool update(ksys::act::Actor* actor) override { return false; }
+    bool updateAfterWorldMatrix(ksys::act::Actor* actor) override;
 
-    ksys::act::ActorBind mActorBind;
-    f32 _60 = 0.0f;
+    /// Distance from the home position.
+    f32 mDistance = 0.0f;
 };
 
 }  // namespace uking::ai

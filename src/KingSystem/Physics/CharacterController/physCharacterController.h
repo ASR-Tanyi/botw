@@ -119,6 +119,8 @@ public:
 
     // 0x0000007100f5eee0
     void sub_7100F5EEE0(f32 value);
+    // 0x0000007100f6337c
+    bool sub_7100F6337C() const;
     // 0x0000007100f635e4
     ContactPointInfo* getContactPointInfo() const;
 

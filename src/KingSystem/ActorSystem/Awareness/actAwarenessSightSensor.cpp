@@ -5,6 +5,7 @@
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorSystem.h"
+#include "KingSystem/ActorSystem/actPlayerLink.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
 #include "KingSystem/Physics/System/physRayCastBodyQuery.h"
 #include "KingSystem/Terrain/teraSystem.h"
@@ -234,10 +235,10 @@ bool AwarenessSightSensor::isInSubView(AwarenessSource* source, f32 dot, f32 dis
 // NON_MATCHING: loop counters
 void AwarenessSightSensor::onCalc() {
     auto* actor_system = ActorSystem::instance();
-    if (!actor_system || !actor_system->getC0())
+    if (!actor_system || !actor_system->getPlayerLink())
         return;
 
-    mPlayerPos.e = actor_system->getC0()->m70().e;
+    mPlayerPos.e = actor_system->getPlayerLink()->getPlayerPosForPostCalc().e;
     if (mRayLength == 0.0f || !mShouldClearSources)
         return;
 

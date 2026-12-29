@@ -149,6 +149,7 @@ public:
         _200 = 0x200,
         _2000 = 0x2000,
         _10000 = 0x10000,
+        _400000 = 0x400000,
         _1000000 = 0x1000000,
         _2000000 = 0x2000000,
         Alive = 0x4000000,
@@ -232,6 +233,7 @@ public:
     PhysicsUserTag& getPhysicsUserTag() { return mPhysicsUserTag; }
     AwarenessInstance* getAwareness() const { return mAwareness; }
     Unk3* get598() const { return _598; }
+    const sead::BoundBox3f& getAabb() const { return mAabb; }
     f32 get4f8() const { return _4f8; }
     AwarenessSourceHolder* getAwarenessSourceHolder() const { return mAwarenessSourceHolder; }
 
@@ -401,6 +403,11 @@ public:
     virtual void fixupLinkedActorArray(sead::PtrArray<Actor>* actors);
 
     bool get68f() const { return _68f; }
+    s32 get720() const { return _720; }
+    BaseProcLink& get738() { return _738; }
+    const sead::BitFlag8& getSpecialJobTypesMaskOverride() const {
+        return mSpecialJobTypesMaskOverride;
+    }
     bool get690() const { return _690; }
     float get6f0() const { return _6f0; }
 
@@ -496,6 +503,13 @@ public:
     BoneControlSpine* getBoneControlSpine() const;
     xlink::XLink* getXLink() const { return mXLink; }
 
+    void setStasisFlag(StasisFlag flags);
+    void resetStasisFlag(StasisFlag flags);
+
+    void setMtxDirect(const sead::Matrix34f& mtx) {
+        mMtx = mtx;
+        nullsub_4648();
+    }
     // 0x00000071011c88bc
     void nullsub_4648();
     void nullsub_4649();  // Some kind of logging which has been excluded from the build?
@@ -690,7 +704,7 @@ protected:
     /* 0x714 */ float mLodLoadDistanceMultiplier = 1.0;
     /* 0x718 */ float _718 = 0.0;
     /* 0x71c */ sead::BitFlag32 mSignals;
-    /* 0x720 */ sead::BitFlag32 _720;
+    /* 0x720 */ s32 _720 = 0;
     /* 0x728 */ void* _728 = nullptr;
     /* 0x730 */ u16 _730 = 0;
     /* 0x732 */ sead::BitFlag16 mDrawDistanceFlags;

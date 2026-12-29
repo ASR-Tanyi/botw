@@ -8,6 +8,7 @@ namespace ksys::act {
 
 class Actor;
 class ActorLinkConstDataAccess;
+class PlayerLink;
 
 // TODO: incomplete
 class ActorSystem {
@@ -22,12 +23,12 @@ public:
     bool getAutoPlacementActorPos(const sead::SafeString& name, sead::Vector3f* pos) const;
 
     sead::Heap* getEmergencyHeap() const { return mEmergencyHeap; }
-    Actor* getC0() const { return _c0; }
+    PlayerLink* getPlayerLink() const { return mPlayerLink; }
     const sead::Vector3f& getPlayerPos() const { return mPlayerPos; }
 
 private:
     u8 temp_0x20[0xc0 - 0x20];
-    /* 0xc0 */ Actor* _c0;
+    /* 0xc0 */ PlayerLink* mPlayerLink;
     /* 0xc8 */ u8 _c8[0xd0 - 0xc8];
     sead::Heap* mEmergencyHeap;
     sead::Vector3f mPlayerPos;

@@ -1,4 +1,7 @@
 #include "Game/Actor/AI/aiDgnObj_DLC_SliderBlock.h"
+#include <gsys/gsysModel.h>
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::ai {
 
@@ -19,6 +22,30 @@ void DgnObj_DLC_SliderBlock::leave_() {
 }
 
 bool DgnObj_DLC_SliderBlock::updateForPreDelete() {
+    return true;
+}
+
+// Makes sure that the model only moves along the X axis.
+bool DgnObj_DLC_SliderBlock::updateAfterWorldMatrix(ksys::act::Actor* actor) {
+    auto* body = mActor->getMainBody();
+    auto* model = mActor->getModel();
+    if (!body || !model)
+        return false;
+
+    sead::Matrix34f mtx;
+    mActor->getHomeMtx(&mtx);
+    sead::Vector3f axis;
+    mtx.getBase(axis, 0);
+    sead::Vector3f home_pos;
+    mtx.getTranslation(home_pos);
+    if (mActor->getActorFlags2().isOff(ksys::act::Actor::ActorFlag2::_40)) {
+        sead::Vector3f pos;
+        body->getPosition(&pos);
+        mDistance = axis.dot(pos - home_pos);
+    }
+    mtx.setTranslation(home_pos + axis * mDistance);
+    model->setMatrix(mtx);
+    model->updateWorldMatrix();
     return true;
 }
 

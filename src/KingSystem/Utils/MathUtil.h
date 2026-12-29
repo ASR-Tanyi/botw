@@ -99,6 +99,11 @@ void projectOnDir(sead::Vector3f* out, const sead::Vector3f& vec, const sead::Ve
 void makeMtxFromFrontAndUpMaybe(sead::Matrix34f* mtx, const sead::Vector3f& front,
                                 const sead::Vector3f& up, const sead::Vector3f& translation,
                                 bool x);
+/// The front direction always has priority over the up direction.
+/// @param x Unused
+// 0x00000071011f0260
+void makeMtxFromFrontAndUp(sead::Matrix34f* mtx, const sead::Vector3f& front,
+                           const sead::Vector3f& up, const sead::Vector3f& translation, bool x);
 
 /// Calculates the axis and the angle of the rotation from one direction to another.
 /// @param default_axis Used when the directions are parallel.

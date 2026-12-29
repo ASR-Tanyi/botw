@@ -1,5 +1,6 @@
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include <prim/seadRuntimeTypeInfo.h>
+#include "Game/Actor/actMagneComponent.h"
 #include "Game/Actor/actRideInfo.h"
 #include "KingSystem/ActorSystem/Awareness/actAwarenessSource.h"
 #include "KingSystem/ActorSystem/actActor.h"
@@ -9,6 +10,7 @@
 #include "KingSystem/ActorSystem/actChemical.h"
 #include "KingSystem/ActorSystem/aiRootAi.h"
 #include "KingSystem/Map/mapObject.h"
+#include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectAttack.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectEnemy.h"
@@ -445,6 +447,52 @@ const sead::Matrix34f& ActorLinkConstDataAccess::getActorMtx() {
 }
 
 // NON_MATCHING: tail call
+bool ActorLinkConstDataAccess::getMainBodyMtx(sead::Matrix34f* mtx) const {
+    if (auto* actor = getActorFromProc(mProc)) {
+        if (auto* body = actor->getMainBody()) {
+            body->getRigidBodyAccessor().getTransform(mtx);
+            return true;
+        }
+    }
+    auto* actor = getActorFromProc(mProc);
+    *mtx = actor ? actor->getMtx() : sead::Matrix34f::ident;
+    return false;
+}
+
+bool ActorLinkConstDataAccess::getBodyMtx(sead::Matrix34f* mtx,
+                                          const sead::SafeString& name) const {
+    if (auto* actor = getActorFromProc(mProc)) {
+        if (auto* body = actor->findPhysicsBody("Body", name.cstr())) {
+            body->getRigidBodyAccessor().getTransform(mtx);
+            return true;
+        }
+    }
+    auto* actor = getActorFromProc(mProc);
+    *mtx = actor ? actor->getMtx() : sead::Matrix34f::ident;
+    return false;
+}
+
+xlink::XLink* ActorLinkConstDataAccess::getXLink() const {
+    auto* actor = getActorFromProc(mProc);
+    return actor ? actor->getXLink() : nullptr;
+}
+
+bool ActorLinkConstDataAccess::isMagneGrabbed() const {
+    auto* actor = getActorFromProc(mProc);
+    if (!actor)
+        return false;
+    auto* magne = actor->m128();
+    return magne && magne->isMagneGrabbed();
+}
+
+bool ActorLinkConstDataAccess::isMagneGrabBlockedByContact() const {
+    auto* actor = getActorFromProc(mProc);
+    if (!actor)
+        return false;
+    auto* magne = actor->m128();
+    return magne && magne->isMagneGrabBlockedByContact();
+}
+
 uking::act::Rideable* ActorLinkConstDataAccess::getRideable() const {
     auto* actor = getActor();
     return actor ? actor->getRideable() : nullptr;

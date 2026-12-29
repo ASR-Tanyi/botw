@@ -23,6 +23,7 @@ target_sources(uking PRIVATE
   E3Mgr.h
   HorseColorInfoMgr.h
   IceMakerMgr.h
+  GearMgr.h
   MagneMgr.h
   MotorcycleMgr.h
   NXArgs.cpp

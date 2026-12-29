@@ -15,13 +15,10 @@ class ModelBindInfo : public ActorBind {
 public:
     ModelBindInfo();
 
-    virtual bool updateMaybe(Actor* actor);
-    virtual bool m5();
-    virtual bool m6(Actor* actor);
-    virtual bool m7(Actor* actor);
-    virtual bool m8(Actor* actor);
-    virtual void m9(Actor* actor);
-    virtual void resetBoneKeyMaybe() { mBoneKey.getKey().reset(); }
+    bool update(Actor* actor) override;
+    bool updateAfterWorldMatrix(Actor* actor) override;
+    /// Makes sure that the bone is searched again.
+    void m10() override { mBoneKey.getKey().reset(); }
 
 protected:
     const char* mBoneName = nullptr;

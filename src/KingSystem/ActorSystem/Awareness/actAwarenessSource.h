@@ -146,6 +146,11 @@ public:
     bool init();
 
     void setDisabled(bool disabled) { mSource.setDisabled(disabled); }
+    void requestLevel(s32 type, f32 level, u32 layer_mask) {
+        AwarenessSourceBase* source = &mSource;
+        source->requestLevel(type, level);
+        mSource._3c.set(layer_mask);
+    }
 
 private:
     /* 0x18 */ AwarenessSource mSource;
