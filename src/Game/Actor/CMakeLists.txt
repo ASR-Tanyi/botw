@@ -34,6 +34,10 @@ target_sources(uking PRIVATE
   actActorOption.h
   actAreaActor.cpp
   actAreaActor.h
+  actArmor.cpp
+  actArmor.h
+  actArmorBase.cpp
+  actArmorBase.h
   actAttackHitList.cpp
   actAttackHitList.h
   actAttentionBinder.cpp

@@ -12,8 +12,11 @@
 
 namespace gsys {
 
+class ModelAnimation;
+
 class IModelAccesssHandle;
 struct BoneAccessKey;
+struct MaterialAccessKey;
 class ModelBone;
 class ModelUnit;
 
@@ -46,6 +49,10 @@ public:
         mMatrix = matrix;
     }
     const sead::Vector3f& getScale() const { return _88; }
+    void setScale(const sead::Vector3f& scale) {
+        _a0.set(1);
+        _88 = scale;
+    }
 
     void setBoneLocalMatrix(const BoneAccessKey& key, const sead::Matrix34f& matrix,
                             const sead::Vector3f& scale);
@@ -53,6 +60,11 @@ public:
     BoneAccessKey searchBone(const sead::SafeString& bone_name) const;
 
     void destroyAnimation();
+    MaterialAccessKey searchMaterial(const sead::SafeString& material_name) const;
+    int countBoneNum() const;
+    void setXluZPrePassID(u32 id);
+    void applyAnimationTo(Model* model, u32 flags);
+    ModelAnimation* getAnimation() const { return mAnimation; }
 
     bool isVisible(int view_idx) const;
     void updateWorldMatrix();
@@ -77,7 +89,9 @@ private:
     bool _a2 = true;
     bool _a3 = false;
     u16 mNumModels = 0;
-    u8 _a6[0x140 - 0xa6];
+    u8 _a6[0xd0 - 0xa6];
+    ModelAnimation* mAnimation;
+    u8 _d8[0x140 - 0xd8];
     mutable sead::CriticalSection mCS;
     sead::OffsetList<IModelAccesssHandle> mHandleList;
     sead::FixedSafeString<256> mName{"名称未設定"};

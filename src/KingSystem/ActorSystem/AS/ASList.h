@@ -115,6 +115,11 @@ public:
     /// Returns an empty string if there is no such slot or bank.
     const sead::SafeString& getCurrentASName(s32 slot, s32 seq_bank) const;
 
+    const sead::Buffer<ASSlot>& getSlots() const { return mSlots; }
+    /// Copies the state of an animation of another actor.
+    // 0x000000710115f158
+    void syncWithMaybe(ASList* other, s32 slot, s32 other_slot, s32 seq_bank, s32 other_seq_bank);
+
     s32 getNumSeqBanks(s32 slot) const {
         return slot < mSlots.size() ? mSlots[slot].players.size() : 0;
     }
@@ -138,5 +143,8 @@ private:
     u8 _8[0xb8 - 0x8];
     sead::Buffer<ASSlot> mSlots;
 };
+
+// 0x000000710115f0b4
+s32 getNumSlotsMaybe(const sead::Buffer<ASSlot>& slots);
 
 }  // namespace ksys::as

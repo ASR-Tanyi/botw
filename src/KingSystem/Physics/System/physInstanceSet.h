@@ -154,7 +154,12 @@ public:
     s32 getNum100() const { return _100.size(); }
     bool isFlagOn(Flag flag) const { return mFlags.isOn(flag); }
     void setFlag100000(bool on) { _24.change(0x100000, on); }
-    void setFlag20000(bool on) { mFlags.change(Flag::_20000, on); }
+    void setFlag20000(bool on) {
+        if (on)
+            mFlags.set(Flag::_20000);
+        else
+            mFlags.reset(Flag::_20000);
+    }
 
 private:
     struct Unk1 {

@@ -14,6 +14,7 @@ public:
 
     void reset();
     void setInstantTemperature();
+    float get40() const { return _40; }
     void x();
 
 protected:

@@ -29,8 +29,19 @@ protected:
     sead::ListNode mListNode;
 };
 
+struct MaterialAccessKey {
+    MaterialAccessKey() = default;
+
+    bool isValid() const { return model_unit_index != -1 && material_index != -1; }
+
+    s16 model_unit_index = -1;
+    s16 material_index = -1;
+};
+
 struct BoneAccessKey {
     BoneAccessKey() { reset(); }
+    BoneAccessKey(int model_unit_index_, int bone_index_)
+        : model_unit_index(model_unit_index_), bone_index(bone_index_) {}
 
     void reset() {
         model_unit_index = -1;

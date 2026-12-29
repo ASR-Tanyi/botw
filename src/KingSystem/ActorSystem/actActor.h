@@ -237,6 +237,7 @@ public:
     const sead::Vector3f& getVelocity() const { return mVelocity; }
     const sead::Vector3f& getAngVelocity() const { return mAngVelocity; }
     const sead::Vector3f& getScale() const { return mScale; }
+    void setScale(const sead::Vector3f& scale) { mScale = scale; }
     const sead::Vector3f& getPreviousPos() const;
     const sead::Vector3f& getPreviousPos2() const { return mPreviousPos2; }
     const sead::Vector3f& get448() const { return _448; }
@@ -404,7 +405,7 @@ public:
     int handleMessage(const Message& message) override;
     virtual bool m106() { return true; }
     virtual void m107();
-    virtual void m108();
+    virtual void initMaterialAnim(void* arg);
     virtual s32 m109() { return 8; }
     virtual void m110(f32* a1, s32* a2);
     virtual void m111(f32* a1, s32* a2);

@@ -131,6 +131,8 @@ target_sources(uking PRIVATE
     actBoneControlEyeball.h
     actBoneControlSpine.cpp
     actBoneControlSpine.h
+    actBoneCopyActorBind.cpp
+    actBoneCopyActorBind.h
     actBoneHandle.cpp
     actBoneHandle.h
     actBoneHandleBase.cpp

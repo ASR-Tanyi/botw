@@ -136,6 +136,9 @@ public:
     }
 
         PROXY_GET_SET_IMPL_(getBool, setBool, bool)
+        bool getBool2(bool* value, const sead::SafeString& name, bool x = true) const {
+            return getBuffer()->getBool2(value, name, mRef.mCheckPermissions, x);
+        }
         PROXY_GET_SET_IMPL_(getS32, setS32, s32)
         PROXY_GET_SET_IMPL_(getF32, setF32, f32)
         PROXY_GET_SET_IMPL_(getStr, setStr, char const*)
