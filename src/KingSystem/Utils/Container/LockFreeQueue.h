@@ -25,16 +25,31 @@ public:
         mBuffer.fill(nullptr);
     }
 
+    void init(int capacity, sead::Heap* heap) {
+        alloc(capacity, heap);
+        clear();
+    }
+
     void freeBuffer() { mBuffer.freeBuffer(); }
 
+    /// Remove all elements from the queue.
+    /// @warning Not thread safe!
+    void clear() {
+        mWriteIdx = 0;
+        mReadIdx = 0;
+        if (mBuffer.isBufferReady())
+            mBuffer.fill(nullptr);
+    }
+
     int getSize() const { return mWriteIdx - mReadIdx; }
+    bool isEmpty() const { return getSize() <= 0; }
     int getCapacity() const { return mBuffer.size(); }
 
     /// Pop an element from the front of the queue. Non-blocking.
-    /// @returns a non-null pointer to an element or nullptr if the queue is empty.
-    // NON_MATCHING: control flow is a total mess
+    /// @warning The queue must not be empty.
+    /// @returns a non-null pointer to an element or nullptr if there is no valid element.
     T* pop() {
-        while (getSize() > 0) {
+        do {
             // No need to check if mWriteIdx has changed: the only thing that *could*
             // happen is mWriteIdx being incremented by a producer. In that situation
             // mWriteIdx - read_idx > 0 still holds.
@@ -49,7 +64,7 @@ public:
             get(mReadIdx++) = nullptr;
             if (uintptr_t(value) != uintptr_t(-1))
                 return value;
-        }
+        } while (!isEmpty());
         return nullptr;
     }
 

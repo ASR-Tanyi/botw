@@ -2,28 +2,47 @@
 
 #include <container/seadPtrArray.h>
 #include <heap/seadDisposer.h>
+#include <hostio/seadHostIONode.h>
 #include <prim/seadBitFlag.h>
+#include <thread/seadAtomic.h>
 #include <thread/seadCriticalSection.h>
 #include <thread/seadThread.h>
 #include "KingSystem/Utils/Types.h"
+
+namespace agl {
+class DrawContext;
+}
 
 namespace ksys::chm {
 
 class World;
 
-class System {
+class System : public sead::hostio::Node {
     SEAD_SINGLETON_DISPOSER(System)
-    System();
+    System() = default;
     virtual ~System();
 
 public:
-    // 0x0000007100d9938c
     void init(sead::Heap* heap);
-    // 0x0000007100d9979c
+
+    void preCalc();
+    void calcObjects();
+    void calcElements();
+    /// Updates some of the objects. This allows the work to be split between several threads.
+    /// @param start  Start of the range of objects (between 0 and 1)
+    /// @param end  End of the range (between 0 and 1)
+    void updateObjects(f32 start, f32 end);
+    void draw(agl::DrawContext* context);
+
+    void addWorld(World* world);
+    void removeWorld(World* world);
     u32 issueId();
 
+    sead::Heap* getHeap() const { return mHeap; }
+
     // The purpose of this is unclear: it looks like the remains of a debug log.
-    static void notifyDebugMaybe(const void* source) {
+    // The line number is not used, but some calls that only differ by it were not merged.
+    static void notifyDebugMaybe(const void* source, [[maybe_unused]] s32 line = 0) {
         if (instance()->_84.isOff(1))
             return;
         sead::ThreadMgr::instance()->getCurrentThread();
@@ -34,10 +53,10 @@ public:
 private:
     /* 0x28 */ sead::CriticalSection _28;
     /* 0x68 */ sead::PtrArray<World> mWorlds;
-    /* 0x78 */ sead::Heap* mHeap;
-    /* 0x80 */ u32 mNextId;
+    /* 0x78 */ sead::Heap* mHeap = nullptr;
+    /* 0x80 */ sead::Atomic<u32> mNextId = 1;
     /* 0x84 */ sead::BitFlag8 _84;
-    /* 0x85 */ u8 _85;
+    /* 0x85 */ u8 _85 = 0;
     /* 0x88 */ sead::CriticalSection _88;
 };
 KSYS_CHECK_SIZE_NX150(System, 0xc8);

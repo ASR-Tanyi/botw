@@ -155,15 +155,14 @@ public:
     // The following functions are called when an element touches the object.
     void applyFire(chm::ElementInstance* element, f32 count, bool force, s32 level, bool from_env);
     void applyAir(chm::ElementInstance* element, f32 count);
-    // TODO: there is another argument (a pointer) that is not used.
     void applyWater(chm::ElementInstance* element, f32 count, f32 depth_maybe,
-                    const sead::Vector3f& flow);
-    bool applyElectricity(chm::ElementInstance* element);
-    bool sub_7100D93B90(chm::ElementInstance* element);
-    void applyShockWave(chm::ElementInstance* element);
-    void applyIceMagic(chm::ElementInstance* element);
-    void sub_7100D94094(chm::ElementInstance* element, s32 level);
-    void sub_7100D9427C(chm::ElementInstance* element);
+                    const sead::Vector3f& contact_pos, const sead::Vector3f& direction);
+    bool applyElectricity(chm::ElementInstance* element, f32 count);
+    bool sub_7100D93B90(chm::ElementInstance* element, f32 count);
+    void applyShockWave(chm::ElementInstance* element, f32 count);
+    void applyIceMagic(chm::ElementInstance* element, f32 count);
+    void sub_7100D94094(chm::ElementInstance* element, f32 count, s32 level);
+    void sub_7100D9427C(chm::ElementInstance* element, f32 count);
     /// Overrides the temperature of the environment.
     void setEnvOverride(f32 a, f32 b, f32 ratio, u8 type);
     void sub_7100D944DC();
@@ -172,6 +171,8 @@ public:
     bool requestLightningStrikeMaybe(bool force);
     void applyEnvFire(f32 count);
     void sub_7100D94848(f32 count);
+    // 0x0000007100d948d0
+    void sub_7100D948D0(f32 count);
     void updateFromEnv();
     void sub_7100D9784C(s32 x);
 
@@ -181,6 +182,8 @@ public:
 
 private:
     friend class chm::ChemicalStateAccum;
+    friend class chm::ElementInstance;
+    friend class chm::World;
 
     bool hasMaterialAttribute(u32 mask) const { return mMaterial->attribute.ref() & mask; }
     bool hasMaterialAttributes(u32 mask) const {

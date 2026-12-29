@@ -7,6 +7,7 @@
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
+#include "KingSystem/Chemical/chmUtil.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::act {
@@ -16,10 +17,6 @@ class Chemical;
 namespace ksys::chm {
 
 class ElementInstance;
-
-/// Adds a vector to another one. For components that have the same sign, the maximum is used.
-// 0x0000007100d997b4
-void addMaxVector(sead::Vector3f* out, const sead::Vector3f& value);
 
 /// Everything that affected a chemical object since its last update.
 struct ChemicalState {

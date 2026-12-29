@@ -19,11 +19,11 @@ struct EnvInfo {
     }
 
     /* 0x08 */ sead::BitFlag32 flags;
-    /* 0x0c */ f32 temperature;
-    /* 0x10 */ f32 rain_ratio_maybe;
-    /* 0x14 */ f32 wind_speed;
-    /* 0x18 */ sead::Vector3f wind_direction;
-    /* 0x24 */ u8 fire_level;
+    /* 0x0c */ f32 temperature = 30.0f;
+    /* 0x10 */ f32 rain_ratio_maybe = 0.0f;
+    /* 0x14 */ f32 wind_speed = 0.0f;
+    /* 0x18 */ sead::Vector3f wind_direction = sead::Vector3f::ex;
+    /* 0x24 */ u8 fire_level = 0;
 };
 KSYS_CHECK_SIZE_NX150(EnvInfo, 0x28);
 

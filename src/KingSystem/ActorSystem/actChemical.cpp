@@ -298,7 +298,7 @@ void Chemical::onWorldChanged(chm::World* world, bool removed) {
             updateAddedState();
             mStateAccum.setName(mHolder->getName());
             updateState(true);
-            mHolder->onAddedToWorld();
+            mHolder->onUpdated();
             return;
         }
         _8 = flags;
@@ -1376,7 +1376,7 @@ void Chemical::applyAir(chm::ElementInstance* element, f32 count) {
 
 // NON_MATCHING: one instruction is scheduled differently
 void Chemical::applyWater(chm::ElementInstance* element, f32 count, f32 depth_maybe,
-                          const sead::Vector3f& flow) {
+                          const sead::Vector3f& contact_pos, const sead::Vector3f& direction) {
     notifyDebugMaybe();
     if (!canBeAffectedBy(element))
         return;
@@ -1400,11 +1400,11 @@ void Chemical::applyWater(chm::ElementInstance* element, f32 count, f32 depth_ma
     mStateAccum.addTemperature(temperature);
 
     const f32 power = rate * (speed * speed * 50.0f);
-    mStateAccum.add70(flow, power);
+    mStateAccum.add70(contact_pos, power);
 }
 
 // NON_MATCHING: the print flags have internal linkage
-bool Chemical::applyElectricity(chm::ElementInstance* element) {
+bool Chemical::applyElectricity(chm::ElementInstance* element, f32 count) {
     notifyDebugMaybe();
     if (!canBeAffectedBy(element)) {
         notifyDebugMaybe();
@@ -1452,16 +1452,16 @@ void Chemical::resetVoltageMaybe() {
     mVoltage = 0.0f;
 }
 
-bool Chemical::sub_7100D93B90(chm::ElementInstance* element) {
+bool Chemical::sub_7100D93B90(chm::ElementInstance* element, f32 count) {
     notifyDebugMaybe();
     if (!canBeAffectedBy(element))
         return false;
     if (_c.isOn(0x10000000))
         return false;
-    return applyElectricity(element);
+    return applyElectricity(element, count);
 }
 
-void Chemical::applyShockWave(chm::ElementInstance* element) {
+void Chemical::applyShockWave(chm::ElementInstance* element, f32 count) {
     notifyDebugMaybe();
     if (!canBeAffectedBy(element))
         return;
@@ -1472,7 +1472,7 @@ void Chemical::applyShockWave(chm::ElementInstance* element) {
     mStateAccum.addShockWave(direction * speed);
 }
 
-void Chemical::applyIceMagic(chm::ElementInstance* element) {
+void Chemical::applyIceMagic(chm::ElementInstance* element, f32 count) {
     notifyDebugMaybe();
     if (!canBeAffectedBy(element))
         return;
@@ -1485,7 +1485,7 @@ void Chemical::applyIceMagic(chm::ElementInstance* element) {
         mStateAccum.setFlags(0x8000);
 }
 
-void Chemical::sub_7100D94094(chm::ElementInstance* element, s32 level) {
+void Chemical::sub_7100D94094(chm::ElementInstance* element, f32 count, s32 level) {
     notifyDebugMaybe();
     if (!canBeAffectedBy(element))
         return;
@@ -1495,7 +1495,7 @@ void Chemical::sub_7100D94094(chm::ElementInstance* element, s32 level) {
         mStateAccum.setFlags(0x200000);
 }
 
-void Chemical::sub_7100D9427C(chm::ElementInstance* element) {
+void Chemical::sub_7100D9427C(chm::ElementInstance* element, f32 count) {
     notifyDebugMaybe();
     if (!canBeAffectedBy(element))
         return;

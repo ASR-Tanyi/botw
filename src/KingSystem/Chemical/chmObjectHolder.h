@@ -22,7 +22,7 @@ public:
     virtual const sead::Vector3f& m4() const { return sead::Vector3f::zero; }
     virtual void m5() {}
     virtual void onStateUpdated(act::Chemical* object) {}
-    virtual void onAddedToWorld() {}
+    virtual void onUpdated() {}
     virtual void onRemovedFromWorld() {}
     virtual void m9(s32 x) {}
     virtual void m10() {}

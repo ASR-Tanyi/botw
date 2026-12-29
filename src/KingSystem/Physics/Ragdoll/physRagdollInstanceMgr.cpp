@@ -30,7 +30,11 @@ void RagdollInstanceMgr::calc() {
 
     RagdollInstance* first_processed = nullptr;
 
-    while (auto* instance = mInstances.pop()) {
+    while (!mInstances.isEmpty()) {
+        auto* instance = mInstances.pop();
+        if (!instance)
+            break;
+
         mInstances.push(instance);
 
         // If we have processed the entire buffer and wrapped around, stop.

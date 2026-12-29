@@ -98,7 +98,11 @@ void RigidBodyRequestMgr::calc1(ContactLayerType layer_type, bool paused) {
 }
 
 void RigidBodyRequestMgr::processImpulseEntries() {
-    while (auto* impulse = mImpulseEntries.pop()) {
+    while (!mImpulseEntries.isEmpty()) {
+        auto* impulse = mImpulseEntries.pop();
+        if (!impulse)
+            break;
+
         if (auto* tag = impulse->body_a->getUserTag())
             tag->onImpulse(impulse->body_a, impulse->body_b, impulse->impulse_a);
         else
@@ -108,7 +112,11 @@ void RigidBodyRequestMgr::processImpulseEntries() {
 }
 
 void RigidBodyRequestMgr::processOobRigidBodyEntries(ContactLayerType layer_type) {
-    while (auto* body = mOobRigidBodies[int(layer_type)].pop()) {
+    while (!mOobRigidBodies[int(layer_type)].isEmpty()) {
+        auto* body = mOobRigidBodies[int(layer_type)].pop();
+        if (!body)
+            break;
+
         if (auto* tag = body->getUserTag())
             tag->onMaxPositionExceeded(body);
         else
