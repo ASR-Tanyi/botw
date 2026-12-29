@@ -9,6 +9,7 @@
 #include "KingSystem/Event/evtEventFlowMgr.h"
 #include "KingSystem/Event/evtEventResource.h"
 #include "KingSystem/Event/evtEventXlinkInfo.h"
+#include "KingSystem/Event/evtIGameEventSystem.h"
 #include "KingSystem/Event/evtManager.h"
 #include "KingSystem/Event/evtOrderParam.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
@@ -25,7 +26,102 @@ namespace ksys::evt {
 
 Event* Event::sCurrentEvent;
 
-Event::Event() {}
+static s32 sNextEventId = 1;
+
+// NON_MATCHING: the order of the stores for the ActionDoneHandler members
+Event::Event(const InitArg& arg) {
+    mId = sNextEventId++;
+    sCurrentEvent = this;
+
+    mHeap = arg.heap;
+    mEventName = arg.event_name;
+    mEntryPointName = arg.entry_point_name;
+    auto* context = arg.context;
+    mContext = context;
+    mType = arg.type;
+    if (!context->getLink().getMetadata().isForceNoChild() && arg.next_event)
+        mNextEvent = arg.next_event;
+
+    mHandler = Manager::instance()->getGameEventSystem()->makeEventHandler(arg, this);
+    mMetadataBuffer = nullptr;
+
+    mFlags = Flag(0);
+    mFlags.change(Flag::ExistFadeIn, arg.exist_fade_in);
+    mFlags.change(Flag::ExistFlagControl, arg.exist_flag_control);
+    mFlags.change(Flag::AutoSave, arg.auto_save);
+    mFlags.change(Flag::_100000, arg._50);
+    mFlags.change(Flag::ExistGimmickReset, arg.exist_gimmick_reset);
+    mFlags.change(Flag::ExistEnableCameraInput, arg.exist_enable_camera_input);
+    mFlags.change(Flag::ExistDisableCameraInput, arg.exist_disable_camera_input);
+    mFlags.change(Flag::PauseNonDemoMember, arg.pause_non_demo_member);
+    mFlags.change(Flag::HideNonDemoMember, arg.hide_non_demo_member);
+    mFlags.change(Flag::HideNonDemoMemberCharacter, arg.hide_non_demo_member_character);
+    mFlags.change(Flag::DisableUnequip, arg.disable_unequip);
+    mFlags.change(Flag::DisableUnlift, arg.disable_unlift);
+    mFlags.change(Flag::DisableGetOffSunazarashi, arg.disable_get_off_sunazarashi);
+    mFlags.change(Flag::NotFoundMovie, arg.not_found_movie);
+    mFlags.change(Flag::EnableSquat, arg.enable_squat);
+    mFlags.change(Flag::BlackFadeIn, !arg.fade_in_color);
+    mFlags.change(Flag::BlackFadeOut, !arg.fade_out_color);
+    mFlags.change(Flag::DemoEvent, arg.demo_event);
+    mFlags.change(Flag::Async, arg.async);
+    mFlags.change(Flag::HasMovie, arg.has_movie);
+    mFlags.change(Flag::DisableEventStartInterval, arg.disable_event_start_interval);
+    mFlags.change(Flag::VanishMotorcycle, arg.vanish_motorcycle);
+    mFlags.change(Flag::ClothCenteredAtLocation, arg.cloth_centered_at_location);
+
+    mTransition = arg.transition;
+    if (arg.info)
+        mInfo = *arg.info;
+
+    if (sead::DynamicCast<act::Actor>(context->getLink().getLink().getProc(nullptr, nullptr)))
+        mFlags.reset(Flag::_10000000000);
+
+    mFrameRate = 1.0;
+    sCurrentEvent = nullptr;
+    _614 = sead::Vector2f::zero;
+    _60c = _614;
+    mEventFlow = nullptr;
+    mNumVisibleOffActors = 0;
+    mNumFrames = 9999;
+    mResource = nullptr;
+    mActorManager = nullptr;
+    mWaitFrame = arg.wait_frame;
+
+    if (mEventName == "Demo344_4")
+        mFlags.set(Flag::_400000000000);
+
+    if (context->getLink().getMetadata().is13() && !arg.movie && !arg.text_only_movie) {
+        if (mFlags.isOn(Flag::PauseNonDemoMember) && mFlags.isOff(Flag::CountedAsAlive)) {
+            Manager::instance()->incrementAliveEventFlowCount();
+            mFlags.set(Flag::CountedAsAlive);
+        }
+        initNoPauseActors();
+    }
+}
+
+// NON_MATCHING: mMetaDataPack should have a destructor
+Event::~Event() {
+    sCurrentEvent = this;
+
+    if (mFlags.isOff(Flag::_2) && mResource && !mResource->isFlag800Set())
+        delete mResource;
+    if (mFlags.isOff(Flag::_1) && mActorManager)
+        delete mActorManager;
+    if (mHandler)
+        delete mHandler;
+    if (mMetadataBuffer)
+        delete[] mMetadataBuffer;
+
+    sCurrentEvent = nullptr;
+
+    if (mFlags.isOn(Flag::CountedAsAlive)) {
+        Manager::instance()->decrementAliveEventFlowCount();
+        mFlags.reset(Flag::CountedAsAlive);
+    }
+    if (mFlags.isOn(Flag::_400000000000))
+        act::Awareness::instance()->setEventActive(false);
+}
 
 // NON_MATCHING: addressing of the static variables
 const char* getCurrentEventForReport() {
@@ -49,7 +145,7 @@ const char* getCurrentEventForReport() {
 bool Event::isEventTypeNotMovieWithNoPath() const {
     const s32 type = mType;
     const s32 type2 = Type(mType);
-    return type != Type::_3 && type2 != Type::_3;
+    return type != Type::Async && type2 != Type::Async;
 }
 
 void Event::createResourceAndActorManager(bool x) {
@@ -103,7 +199,7 @@ s32 Event::updateResourceLoad() {
 
 void Event::init() {
     mActorManager->sub_7100DA34E8();
-    m11();
+    init_();
 
     evfl::MetaDataPack::Builder builder;
     builder.SetNumEntries(64);
@@ -113,7 +209,7 @@ void Event::init() {
     builder.Build(&mMetaDataPack, {mMetadataBuffer, buffer_size});
     mHandler->init(&mMetaDataPack, getBaseProcLink());
 
-    if (mFlags.isOn(Flag::_1000000) && mFlags.isOff(Flag::CountedAsAlive)) {
+    if (mFlags.isOn(Flag::PauseNonDemoMember) && mFlags.isOff(Flag::CountedAsAlive)) {
         Manager::instance()->incrementAliveEventFlowCount();
         mFlags.set(Flag::CountedAsAlive);
     }
@@ -146,11 +242,11 @@ void Event::start() {
         xlink_info->onEventStart(this);
     if (snd::SoundMgr::instance() && snd::SoundMgr::instance()->get58())
         snd::SoundMgr::instance()->get58()->onEventStart(mEventName);
-    m13();
+    start_();
 }
 
 void Event::hideActors() {
-    if (mFlags.isOff(Flag::_1000000))
+    if (mFlags.isOff(Flag::PauseNonDemoMember))
         return;
 
     {
@@ -167,7 +263,7 @@ void Event::hideActors() {
         }
     }
 
-    if (mFlags.isOn(Flag::_2000000)) {
+    if (mFlags.isOn(Flag::HideNonDemoMember)) {
         phys::System::instance()->setEntityContactListenerField91(true);
         mNumVisibleOffActors = mActorManager->getVisibleOffActorNames(&mVisibleOffActors);
         if (mNumVisibleOffActors > 0) {
@@ -178,7 +274,7 @@ void Event::hideActors() {
 }
 
 void Event::showHiddenActors() {
-    if (mFlags.isOff(Flag::_1000000))
+    if (mFlags.isOff(Flag::PauseNonDemoMember))
         return;
 
     {
@@ -192,9 +288,9 @@ void Event::showHiddenActors() {
         }
     }
 
-    if (mFlags.isOn(Flag::_2000000)) {
+    if (mFlags.isOn(Flag::HideNonDemoMember)) {
         const s32 type = mType;
-        if ((type == Type::_0 || type == Type::_1) && mNumVisibleOffActors > 0) {
+        if ((type == Type::FullPackage || type == Type::Load) && mNumVisibleOffActors > 0) {
             map::PlacementMgr::instance()->setActorsHidden(mVisibleOffActors, mNumVisibleOffActors,
                                                            false);
         }
@@ -206,8 +302,8 @@ BaseProcLinkForEvent* Event::getBaseProcLink() const {
     return &mContext->getLink();
 }
 
-bool Event::isFlag1000000Set() const {
-    return mFlags.isOn(Flag::_1000000);
+bool Event::isPauseNonDemoMember() const {
+    return mFlags.isOn(Flag::PauseNonDemoMember);
 }
 
 bool Event::calc() {
@@ -219,9 +315,9 @@ bool Event::calc() {
 }
 
 bool Event::sub_7100DB6C64() const {
-    if (mFlags.isOn(Flag::_200000000))
-        return s32(Type(mType)) != Type::_3;
-    return mFlags.isOn(Flag::_1000000);
+    if (mFlags.isOn(Flag::DemoEvent))
+        return s32(Type(mType)) != Type::Async;
+    return mFlags.isOn(Flag::PauseNonDemoMember);
 }
 
 void Event::updateStatus() {
@@ -281,7 +377,7 @@ void Event::sub_7100DB8ABC() {
 }
 
 bool Event::sub_7100DB8B04() const {
-    if (mType == Type::_3)
+    if (mType == Type::Async)
         return false;
     if (mFlags.isOn(Flag::_20) || mFlags.isOn(Flag::_40))
         return false;

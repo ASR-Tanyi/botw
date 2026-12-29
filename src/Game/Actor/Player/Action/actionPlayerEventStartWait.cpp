@@ -17,7 +17,7 @@ void PlayerEventStartWait::enter_(ksys::act::ai::InlineParamPack* params) {
 void PlayerEventStartWait::leave_() {
     if (getPlayer()->isSquatting()) {
         const auto* event = ksys::evt::Manager::instance()->getActiveEvent();
-        if (!event || !event->hasFlag(ksys::evt::Event::Flag::_100000000)) {
+        if (!event || !event->hasFlag(ksys::evt::Event::Flag::EnableSquat)) {
             if (auto* controller = getPlayer()->getCharacterController())
                 controller->changeFormMaybe(getPlayer()->_1cd4);
             getPlayer()->getAwarenessSourceHolder()->getSource()->setFlag(0, false);

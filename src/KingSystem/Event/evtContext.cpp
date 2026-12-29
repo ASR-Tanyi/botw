@@ -26,7 +26,7 @@ void Context::loadChildrenEvents() {
             continue;
 
         auto* event = mEvents.at(i);
-        if (event->hasFlag(Event::Flag::_80000000000))
+        if (event->hasFlag(Event::Flag::HasMovie))
             continue;
         child.flow = Manager::instance()->getEventFlowMgr()->load(event->getEventName(),
                                                                   event->getEntryPointName());

@@ -4,6 +4,7 @@
 #include "KingSystem/ActorSystem/actBaseProcHeapMgr.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
 #include "KingSystem/ActorSystem/actInstParamPack.h"
+#include "KingSystem/ActorSystem/actTag.h"
 #include "KingSystem/Event/evtActorBinding.h"
 #include "KingSystem/Event/evtActorBindings.h"
 #include "KingSystem/Event/evtEventResource.h"
@@ -16,9 +17,6 @@ s32 getSceneStatus();
 }  // namespace ksys
 
 namespace ksys::evt {
-
-// The name of this tag is unknown.
-static constexpr u32 cTagNoPreload = 0x6cd89c18;
 
 EventFlow* EventFlow::sCurrentEventFlow;
 
@@ -151,7 +149,7 @@ void EventFlow::allocActorInfos() {
         if (Manager::instance()->getSysActors()->sub_7100DC7F58(name))
             continue;
 
-        if (!act::InfoData::instance()->hasTag(name.cstr(), cTagNoPreload))
+        if (!act::InfoData::instance()->hasTag(name.cstr(), act::tags::DisableResidentUnit))
             ++num_actors;
     }
 
@@ -172,7 +170,7 @@ void EventFlow::allocActorInfos() {
         if (Manager::instance()->getSysActors()->sub_7100DC7F58(name))
             continue;
 
-        if (!act::InfoData::instance()->hasTag(name.cstr(), cTagNoPreload)) {
+        if (!act::InfoData::instance()->hasTag(name.cstr(), act::tags::DisableResidentUnit)) {
             auto& info = mActorInfos[idx++];
             info.binding = binding;
             info.requested = false;

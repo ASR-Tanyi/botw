@@ -23,6 +23,8 @@ namespace ksys::evt {
 
 class ActorBindings;
 class EventXlinkInfo;
+class ResourceFlowchart;
+class ResourceTimeline;
 
 // TODO: incomplete
 class EventResource {
@@ -47,6 +49,8 @@ public:
     // 0x0000007100dc33d4
     bool processResourceLoad(bool x);
 
+    ResourceFlowchart* getFlowchart() const { return mFlowchart; }
+    ResourceTimeline* getTimeline() const { return mTimeline; }
     ActorBindings* getActorBindings() const { return mActorBindings; }
     void* get1a8() const { return _1a8; }
     EventXlinkInfo* getXlinkInfo() const { return mXlinkInfo; }
@@ -60,7 +64,8 @@ public:
     bool isFlagSet(u32 flag) const { return mFlags.isOn(flag); }
 
 private:
-    u8 _8[0x18 - 8];
+    ResourceFlowchart* mFlowchart;
+    ResourceTimeline* mTimeline;
     ActorBindings* mActorBindings;
     DemoInfo mDemoInfo;
     u8 _c0[0x1a8 - 0xc0];

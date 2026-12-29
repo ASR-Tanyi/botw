@@ -1,6 +1,7 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include "KingSystem/Event/evtEvent.h"
 
 namespace evfl {
 struct ResAction;
@@ -24,7 +25,7 @@ class Query;
 class IGameEventSystem {
 public:
     virtual void* makeMovieDemoState() = 0;
-    virtual void* makeEventPlayer(void* arg, void* event) = 0;
+    virtual IEventHandler* makeEventHandler(const Event::InitArg& arg, Event* event) = 0;
     virtual ActorBase* makeActor(ActorBinding* binding, ActorManager* manager,
                                  sead::Heap* heap) = 0;
     virtual ActionBase* makeAction(const evfl::ResAction* action, ActorBase* actor,
