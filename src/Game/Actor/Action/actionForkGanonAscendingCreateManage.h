@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Game/Actor/actActorPool.h"
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
@@ -11,10 +13,12 @@ public:
     ~ForkGanonAscendingCreateManage() override;
 
     bool hasUpdateForPreDeleteCb() override;
+    bool updateForPreDelete() override;
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
     void calc_() override;
@@ -23,6 +27,8 @@ protected:
     const int* mMaxNum_s{};
     // static_param at offset 0x28
     sead::SafeString mCreateGrudgeName_s{};
+    act::ActorPool mActorPool;
+    act::MessageReceiverCreateAtMtx mMessageReceiver;
 };
 
 }  // namespace uking::action

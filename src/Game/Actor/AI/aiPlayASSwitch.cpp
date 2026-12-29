@@ -1,4 +1,5 @@
 #include "Game/Actor/AI/aiPlayASSwitch.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -12,6 +13,24 @@ bool PlayASSwitch::init_(sead::Heap* heap) {
 
 void PlayASSwitch::enter_(ksys::act::ai::InlineParamPack* params) {
     SimpleLiftable::enter_(params);
+    mIsTriggered = false;
+    changeAS(mOffAS_s.cstr(), *mIsIgnoreSameOffAS_s, 0, 0);
+}
+
+void PlayASSwitch::calc_() {
+    SimpleLiftable::calc_();
+    if (mIsTriggered) {
+        changeAS(mOnAS_s.cstr(), *mIsIgnoreSameOnAS_s, 0, 0);
+        mIsTriggered = false;
+    } else {
+        changeAS(mOffAS_s.cstr(), *mIsIgnoreSameOffAS_s, 0, 0);
+    }
+}
+
+bool PlayASSwitch::handleMessage_(const ksys::Message* message) {
+    if (message->getType() == ksys::MessageType(0x3000009))
+        mIsTriggered = true;
+    return SimpleLiftable::handleMessage_(message);
 }
 
 void PlayASSwitch::leave_() {

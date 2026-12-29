@@ -15,8 +15,11 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
+    void calc_() override;
+
     // static_param at offset 0xc8
     const bool* mIsIgnoreSameOnAS_s{};
     // static_param at offset 0xd0
@@ -25,6 +28,8 @@ protected:
     sead::SafeString mOnAS_s{};
     // static_param at offset 0xe8
     sead::SafeString mOffAS_s{};
+    /// Set if the actor has received a signal. The "on" animation is only started once.
+    bool mIsTriggered = false;
 };
 
 }  // namespace uking::ai

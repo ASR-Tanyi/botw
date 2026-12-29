@@ -8,7 +8,8 @@ ForkGanonAscendingCreateManage::ForkGanonAscendingCreateManage(const InitArg& ar
 ForkGanonAscendingCreateManage::~ForkGanonAscendingCreateManage() = default;
 
 bool ForkGanonAscendingCreateManage::init_(sead::Heap* heap) {
-    return ksys::act::ai::Action::init_(heap);
+    act::createActorPool(&mActorPool, heap, mCreateGrudgeName_s.cstr(), *mMaxNum_s);
+    return true;
 }
 
 void ForkGanonAscendingCreateManage::enter_(ksys::act::ai::InlineParamPack* params) {
@@ -16,7 +17,9 @@ void ForkGanonAscendingCreateManage::enter_(ksys::act::ai::InlineParamPack* para
 }
 
 void ForkGanonAscendingCreateManage::leave_() {
-    ksys::act::ai::Action::leave_();
+    auto* entry = mActorPool.getBufferPtr();
+    for (s32 i = 0; i != mActorPool.size(); ++i, ++entry)
+        act::resetActorPoolEntry(entry);
 }
 
 void ForkGanonAscendingCreateManage::loadParams_() {
@@ -29,7 +32,21 @@ bool ForkGanonAscendingCreateManage::hasUpdateForPreDeleteCb() {
 }
 
 void ForkGanonAscendingCreateManage::calc_() {
-    ksys::act::ai::Action::calc_();
+    act::updateActorPool(&mActorPool);
+}
+
+bool ForkGanonAscendingCreateManage::updateForPreDelete() {
+    act::deleteActorPool(&mActorPool);
+    return true;
+}
+
+bool ForkGanonAscendingCreateManage::handleMessage_(const ksys::Message* message) {
+    if (!mMessageReceiver.receive(*message))
+        return false;
+    const auto& data = mMessageReceiver.mPayload.getData();
+    act::placeActorPoolEntryAtMtx(&mActorPool, data.mtx, data.time);
+    mMessageReceiver.reset();
+    return true;
 }
 
 }  // namespace uking::action

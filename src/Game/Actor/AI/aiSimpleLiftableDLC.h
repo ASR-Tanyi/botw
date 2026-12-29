@@ -15,14 +15,21 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
+    void calc_() override;
+    void changeToCarryStateChild();
+    inline void changeToCarriedChild();
+    void updateGrabAttClient();
+
     // static_param at offset 0x38
     const float* mScaleToLiftUp_s{};
-    act::MessageReceiverGrab _40;
-    act::MessageReceiverLifted _80;
-    bool _d0 = false;
-    bool _d1 = false;
+    act::MessageReceiverGrab mGrabReceiver;
+    act::MessageReceiverLifted mLiftedReceiver;
+    /// Whether the actor is small enough to be lifted.
+    bool mIsLiftable = false;
+    bool mIsDebugDrawEnabled = false;
 };
 
 }  // namespace uking::ai

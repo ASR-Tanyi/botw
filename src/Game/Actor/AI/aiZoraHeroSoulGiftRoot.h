@@ -15,8 +15,15 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
+    void calc_() override;
+    bool canActivate() override { return mCanActivate; }
+
+    bool mCanActivate = true;
+    /// The number of frames until the ability is activated automatically.
+    s32 mTimer = 0;
 };
 
 }  // namespace uking::ai

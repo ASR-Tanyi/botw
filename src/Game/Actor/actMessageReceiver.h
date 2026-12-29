@@ -118,6 +118,15 @@ public:
     s32 mFieldType = 2;
 };
 
+class MessageReceiverCreateAtMtx : public MessageReceiver {
+public:
+    ~MessageReceiverCreateAtMtx() override { ; }
+    bool receive(const ksys::Message& message) override;
+    void resetPayload() override {}
+
+    MessagePayload<MessageCreateAtMtxData> mPayload;
+};
+
 class MessageReceiverGerudoHeroShockMaybe : public MessageReceiver {
 public:
     bool receive(const ksys::Message& message) override { return receiveImpl(message, 0x800009b); }
@@ -283,5 +292,9 @@ public:
 
     MessagePayload<ksys::act::BaseProcLink> mPayload;
 };
+
+/// Attaches the actor to the sender of the message that was received.
+/// @return false if the sender does not exist anymore.
+bool attachToLinkedActorAsParent(MessageReceiver* receiver, ksys::act::Actor* actor);
 
 }  // namespace uking::act

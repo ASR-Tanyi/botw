@@ -1,5 +1,7 @@
 #include "Game/Actor/actAttentionBinder.h"
+#include "Game/Actor/AI/aiActorUtil.h"
 #include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/actMessageReceiver.h"
 #include "KingSystem/ActorSystem/Attention/actActorAttention.h"
 #include "KingSystem/ActorSystem/Attention/actAttClient.h"
 #include "KingSystem/ActorSystem/actActor.h"
@@ -96,6 +98,11 @@ bool RearmingAttentionBinder::handleGetItemDemo(const ksys::Message* message,
     if (triggerGetItemDemo(item, x, true))
         mIsDemoStarted = true;
     return true;
+}
+
+void attachToLinkedActorAndResetCarriedState(MessageReceiver* receiver, ksys::act::Actor* actor) {
+    attachToLinkedActorAsParent(receiver, actor);
+    ai::resetCarriedStateMaybe(actor);
 }
 
 }  // namespace uking::act

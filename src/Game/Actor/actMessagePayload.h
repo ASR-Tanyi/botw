@@ -104,6 +104,17 @@ struct MessageBlowOffSpinData {
     bool _10 = false;
 };
 
+struct MessageCreateAtMtxData {
+    MessageCreateAtMtxData& operator=(const MessageCreateAtMtxData& other) {
+        time = other.time;
+        mtx = other.mtx;
+        return *this;
+    }
+
+    sead::Matrix34f mtx = sead::Matrix34f::ident;
+    s32 time = 0;
+};
+
 struct MessageOnBoardDataMaybe {
     MessageOnBoardDataMaybe() {}
 

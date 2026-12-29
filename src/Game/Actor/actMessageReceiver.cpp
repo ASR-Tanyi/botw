@@ -1,8 +1,23 @@
 #include "Game/Actor/actMessageReceiver.h"
 #include <prim/seadRuntimeTypeInfo.h>
 #include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 
 namespace uking::act {
+
+bool attachToLinkedActorAsParent(MessageReceiver* receiver, ksys::act::Actor* actor) {
+    auto& sender = receiver->getSender();
+    if (!sender.hasProc())
+        return false;
+
+    if (actor->getConnectedCalcParent())
+        actor->resetConnectedCalcParent(false);
+
+    ksys::act::ActorLinkConstDataAccess accessor;
+    ksys::act::acquireActor(&sender, &accessor);
+    accessor.setThisActorAsParent(actor, false);
+    return true;
+}
 
 bool MessageReceiverBlowOffSpin::receive(const ksys::Message& message) {
     return receiveImpl(message, 0x8000021, &mPayload);
@@ -191,6 +206,10 @@ bool MessageReceiverBallOperateMaybe::receive(const ksys::Message& message) {
     mSender.acquire(actor, false);
     setReceived(message);
     return true;
+}
+
+bool MessageReceiverCreateAtMtx::receive(const ksys::Message& message) {
+    return receiveImpl(message, 0x800005d, &mPayload);
 }
 
 }  // namespace uking::act

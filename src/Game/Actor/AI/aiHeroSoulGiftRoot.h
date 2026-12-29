@@ -18,7 +18,17 @@ public:
     bool handleMessage_(const ksys::Message* message) override;
 
 protected:
+    void calc_() override;
+    /// Calculates the matrix that the offsets are applied to.
+    virtual bool calcBaseMtx(sead::Matrix34f* mtx) const;
+    /// @return false if the matrix of the actor should not be changed.
+    virtual bool calcMtx(sead::Matrix34f* mtx) const;
+    virtual void changeToExit();
+    /// @return whether the ability of the hero should be activated.
+    virtual bool canActivate() { return false; }
+
     void sleepOrChangeToExit();
+    void storePlayerMtx();
 
     // static_param at offset 0x38
     const bool* mUseInitMtxForBasePos_s{};
@@ -28,10 +38,8 @@ protected:
     const sead::Vector3f* mPosOffset_s{};
     // static_param at offset 0x50
     const sead::Vector3f* mRotOffset_s{};
-    sead::Matrix34f _58 = sead::Matrix34f::ident;
-    bool _88 = false;
-    bool _89;
-    f32 _8c;
+    sead::Matrix34f mInitMtx = sead::Matrix34f::ident;
+    bool mIsExitRequested = false;
 };
 
 }  // namespace uking::ai

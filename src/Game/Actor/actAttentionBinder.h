@@ -70,4 +70,7 @@ public:
     bool mIsSold = false;
 };
 
+/// Attaches the actor to the sender of the message that was received.
+void attachToLinkedActorAndResetCarriedState(MessageReceiver* receiver, ksys::act::Actor* actor);
+
 }  // namespace uking::act
