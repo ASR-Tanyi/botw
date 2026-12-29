@@ -4,4 +4,6 @@ target_sources(uking PRIVATE
   teraMesh.cpp
   teraMesh.h
   teraSystem.h
+  teraTreeMesh.cpp
+  teraTreeMesh.h
 )

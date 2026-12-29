@@ -36,7 +36,7 @@ public:
     // 0x00000071012eb4f0
     virtual void draw(agl::DrawContext* context, u32 index_offset, u32 num_indices,
                       u32 num_instances, u32 base_vertex) const;
-    virtual void m7();
+    virtual void m7(void* a1, void* a2) = 0;
     virtual s32 calcNumVertices() const = 0;
     virtual s32 calcNumIndices() const = 0;
 

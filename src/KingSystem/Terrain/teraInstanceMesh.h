@@ -64,7 +64,7 @@ public:
               sead::Heap* heap);
 
     // 0x00000071012d4d3c
-    void m7() override;
+    void m7(void* a1, void* a2) override;
 
     virtual s32 calcVertexBufferSize() const = 0;
     virtual s32 calcIndexBufferSize() const = 0;
