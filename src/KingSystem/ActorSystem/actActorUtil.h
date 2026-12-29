@@ -220,6 +220,17 @@ bool getRandomAreaItem(sead::SafeString* item, const eco::AreaItemType& type,
                        const sead::Vector3f& pos);
 /// Acquires an actor that is linked to `actor` on the map.
 void findLinkedActor(BaseProcAccessor* accessor, Actor* actor, const sead::SafeString& name);
+/// Stubbed function that has something to do with map objects. Always returns null.
+void* sub_7100EE2258(map::Object* object, bool a2);
+/// Acquires the actor that is linked to the specified actor with a SensorBlind link.
+void acquireSensorBlindActor(ActorLinkConstDataAccess* accessor, Actor* actor);
+/// Acquires the actor that owns the body.
+void acquireBodyActor(ActorLinkConstDataAccess* accessor, phys::RigidBody* body);
+/// @return whether the body belongs to a player and is not the sensor that is used for areas.
+bool isPlayerNonAreaSensorBody(phys::RigidBody* body);
+/// Gets the name and the unique name of the placement object of an actor (for debugging).
+void getPlacementNameAndUniqueName(Actor* actor, sead::BufferedSafeString* name,
+                                   sead::BufferedSafeString* unique_name);
 
 /// Gets the name of the actor that should be used at a position instead of an ecosystem actor.
 /// @return false if there is no such actor.

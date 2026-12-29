@@ -1,4 +1,5 @@
 #include "Game/Actor/Area/Action/actionAreaActorObserve.h"
+#include "Game/Actor/actAreaManagement.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/Utils/Thread/Message.h"
@@ -57,6 +58,21 @@ void AreaActorObserve::loadMapUnitParams() {}
 
 bool AreaActorObserve::isObserveTarget(const ksys::act::ActorLinkConstDataAccess& accessor) {
     return false;
+}
+
+void AreaActorObserve::postObserve() {
+    auto* area = sead::DynamicCast<act::AreaManagement>(mActor);
+    if (area && area->is843()) {
+        if (*mCount_m <= mObservedCount)
+            mActor->emitBasicSigOn();
+        else
+            mActor->emitBasicSigOff();
+    } else {
+        if (*mDefaultBasicSignal_m)
+            mActor->emitBasicSigOn();
+        else
+            mActor->emitBasicSigOff();
+    }
 }
 
 }  // namespace uking::action

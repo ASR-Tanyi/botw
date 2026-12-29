@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionAreaBase.h"
+#include "Game/Actor/actAreaActor.h"
 
 namespace uking::action {
 
@@ -9,7 +10,12 @@ void AreaBase::loadParams_() {
 }
 
 void AreaBase::calc_() {
-    ksys::act::ai::Action::calc_();
+    auto* area = sead::DynamicCast<act::AreaActor>(mActor);
+    if (!area)
+        return;
+
+    if (area->isCharacterStandingOnEnabled() != *mEnableCharacterOn_m)
+        area->setCharacterStandingOnEnabled(*mEnableCharacterOn_m);
 }
 
 }  // namespace uking::action

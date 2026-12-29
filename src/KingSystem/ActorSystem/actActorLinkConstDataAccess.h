@@ -61,6 +61,7 @@ public:
 
     const MesTransceiverId* getMessageTransceiverId() const;
     const sead::Matrix34f& getActorMtx();
+    void getHomeMtx(sead::Matrix34f* mtx) const;
     // These get the actor matrix (and return false) if the body does not exist.
     bool getMainBodyMtx(sead::Matrix34f* mtx) const;
     bool getBodyMtx(sead::Matrix34f* mtx, const sead::SafeString& name) const;

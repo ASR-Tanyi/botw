@@ -12,14 +12,16 @@ public:
     using ColBodySetup = sead::IDelegate1<ksys::phys::RigidBody*>;
     using MaterialMaskSetup = sead::IDelegate;
 
-    using AreaActor::AreaActor;
+    static ksys::act::BaseProc* construct(const CreateArg& arg, sead::Heap* heap);
+
+    explicit AirWall(const CreateArg& arg) : AreaActor(arg) {}
 
     /// @return null if the actor is null or not an air wall.
     static AirWall* fromActor(ksys::act::Actor* actor) {
         return actor ? sead::DynamicCast<AirWall>(actor) : nullptr;
     }
 
-    ~AirWall() override;
+    ~AirWall() override = default;
 
     /// @param setup Used for setting the ground hits and the contact layers of the body (can be
     /// null)

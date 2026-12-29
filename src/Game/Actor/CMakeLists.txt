@@ -32,8 +32,12 @@ target_sources(uking PRIVATE
   actAirWall.h
   actActorOption.cpp
   actActorOption.h
+  actArea.cpp
+  actArea.h
   actAreaActor.cpp
   actAreaActor.h
+  actAreaManagement.cpp
+  actAreaManagement.h
   actArmor.cpp
   actArmor.h
   actArmorBase.cpp
@@ -85,6 +89,7 @@ target_sources(uking PRIVATE
   actHitInfo.h
   actGravityUtil.h
   actGuardian.h
+  actHorseBase.h
   actHorseMgr.h
   actLastBoss.h
   actListenerNode.h
@@ -134,6 +139,8 @@ target_sources(uking PRIVATE
   actSpeedTerrorEmitter.h
   actSwarm.h
   actSwarmDeadActor.h
+  actSweepCollision.cpp
+  actSweepCollision.h
   actTimer.cpp
   actTimer.h
   actWaterExitReactionState.h

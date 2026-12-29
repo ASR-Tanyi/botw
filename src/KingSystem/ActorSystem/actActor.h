@@ -291,10 +291,10 @@ public:
     // 0x0000007100ee686c
     bool actorAIGetBool(const sead::SafeString& key, bool default_) const;
     // 0x0000007100ee6818
+    s32 actorAIGetInt(const sead::SafeString& key, s32 default_) const;
     bool getBoolParam(const sead::SafeString& key, bool default_) const;
     phys::RigidBody* getPhysicsMainBody() const;
-    const phys::RigidBody* findPhysicsBody(const char* group_name,
-                                           const char* body_name) const;
+    phys::RigidBody* findPhysicsBody(const char* group_name, const char* body_name) const;
     phys::RigidBodySet* getRigidBody(const char* name) const;
 
     void clearFlag(ActorFlag flag);
@@ -484,6 +484,8 @@ public:
     void emitGimmickSuccessSignalOff();
     bool checkBasicSig() const;
     bool checkLinkBasicSig() const;
+    /// @return -1 if the actor does not belong to any group.
+    s32 getFieldBodyGroupId() const;
     bool checkRemainsSignal() const;
     bool checkAxisXSignal() const;
     bool checkAxisYSignal() const;
@@ -608,7 +610,7 @@ public:
     // 0x00000071011da69c
     bool isInSameGenGroupMaybe(const Actor* other) const;
     // 0x00000071011da808
-    bool sub_71011DA808(ActorLinkConstDataAccess& accessor) const;
+    bool sub_71011DA808(const ActorLinkConstDataAccess& accessor) const;
     // 0x00000071011dabc0
     /// Adds the bodies that are selected by the flags to the physics world.
     void addBodiesToWorld(const sead::BitFlag8& flags);

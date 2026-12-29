@@ -155,6 +155,8 @@ bool Behavior::getAITreeVariable(void** value, const sead::SafeString& key) cons
     return mActor->getRootAi()->getAITreeVariable(value, key);
 }
 
+sead::Buffer<BehaviorFactory> Behaviors::sFactories;
+
 Behaviors::Behaviors() = default;
 
 Behaviors::~Behaviors() {

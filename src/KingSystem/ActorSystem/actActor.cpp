@@ -152,8 +152,7 @@ void Actor::setBodyVelocityMaybe(const sead::Vector3f& vel, const sead::Vector3f
     }
 }
 
-const phys::RigidBody* Actor::findPhysicsBody(const char* group_name,
-                                              const char* body_name) const {
+phys::RigidBody* Actor::findPhysicsBody(const char* group_name, const char* body_name) const {
     const phys::InstanceSet* physics = mPhysics;
     if (!physics)
         return nullptr;
@@ -1298,7 +1297,7 @@ bool Actor::isInSameGenGroupMaybe(const Actor* other) const {
     return mMapObject->getLinkData()->isInGenGroupMaybe(other->mMapObject);
 }
 
-bool Actor::sub_71011DA808(ActorLinkConstDataAccess& accessor) const {
+bool Actor::sub_71011DA808(const ActorLinkConstDataAccess& accessor) const {
     if (!mMapObject || !mMapObject->getLinkData())
         return false;
     return mMapObject->getLinkData()->sub_7100D4EF30(accessor);

@@ -100,7 +100,7 @@ public:
     bool sub_7100D4EC40(Object* src, ObjectLink* link, Object* dest);
     void sub_7100D4FB78(Object* obj);
     // 0x0000007100d4ef30
-    bool sub_7100D4EF30(act::ActorLinkConstDataAccess& accessor);
+    bool sub_7100D4EF30(const act::ActorLinkConstDataAccess& accessor);
     // 0x0000007100d4f9dc
     bool isInGenGroupMaybe(const Object* obj) const;
     // 0x0000007100d4f958
@@ -109,6 +109,10 @@ public:
     void x_5();
     bool checkCreateLinkObjRevival() const;
     bool checkDeleteLinkObjRevival() const;
+
+    /// @return the first linked object with the specified name.
+    // 0x0000007100d4efa4
+    Object* findLinkedObject(const sead::SafeString& name);
 
     ObjectLink* findLinkWithType(MapLinkDefType t);
     ObjectLink* findLinkWithType_0(MapLinkDefType t);

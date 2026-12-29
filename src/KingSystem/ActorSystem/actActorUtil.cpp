@@ -11,10 +11,13 @@
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
+#include "KingSystem/ActorSystem/actPhysicsUserTag.h"
 #include "KingSystem/ActorSystem/actPlayerArmors.h"
 #include "KingSystem/ActorSystem/actTag.h"
+#include "KingSystem/ActorSystem/aiRootAi.h"
 #include "KingSystem/Ecosystem/ecoSystem.h"
 #include "KingSystem/GameData/gdtManager.h"
+#include "KingSystem/Map/mapDebug.h"
 #include "KingSystem/Map/mapObject.h"
 #include "KingSystem/Map/mapObjectLink.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
@@ -677,6 +680,76 @@ bool getRandomAreaItem(sead::SafeString* item, const eco::AreaItemType& type,
 
 bool isInSatoriMountainArea(const sead::Vector3f& pos) {
     return eco::Ecosystem::instance()->getFieldMapArea(pos.x, pos.z) == 64;
+}
+
+void findLinkedActor(BaseProcAccessor* accessor, Actor* actor, const sead::SafeString& name) {
+    if (actor && actor->getMapObject() && actor->getMapObject()->getLinkData()) {
+        auto* object = actor->getMapObject()->getLinkData()->findLinkedObject(name);
+        if (object) {
+            object->getActorWithAccessor(*accessor);
+            return;
+        }
+    }
+    accessor->acquire(nullptr);
+}
+
+void* sub_7100EE2258(map::Object* object, bool a2) {
+    return nullptr;
+}
+
+void acquireSensorBlindActor(ActorLinkConstDataAccess* accessor, Actor* actor) {
+    auto* object = actor->getMapObject();
+    if (object && object->getLinkData()) {
+        auto* link = object->getLinkData()->findLinkWithType(map::MapLinkDefType::SensorBlind);
+        if (link) {
+            link->getObjectProcWithAccessor(*accessor);
+            return;
+        }
+    }
+    accessor->acquire(nullptr);
+}
+
+void acquireBodyActor(ActorLinkConstDataAccess* accessor, phys::RigidBody* body) {
+    if (!body || !body->getUserTag())
+        return;
+    if (auto* tag = sead::DynamicCast<PhysicsUserTag>(body->getUserTag()))
+        tag->acquireActor(accessor);
+}
+
+bool isPlayerNonAreaSensorBody(phys::RigidBody* body) {
+    if (!body->getUserTag())
+        return false;
+    auto* tag = sead::DynamicCast<PhysicsUserTag>(body->getUserTag());
+    if (!tag)
+        return false;
+
+    ActorLinkConstDataAccess accessor;
+    tag->acquireActor(&accessor);
+    if (!accessor.hasProc() || !accessor.isPlayerProfile())
+        return false;
+    return body->getHkBodyName() != "SensorForArea";
+}
+
+s32 Actor::actorAIGetInt(const sead::SafeString& key, s32 default_) const {
+    const s32* value = nullptr;
+    if (mRootAi && mRootAi->getMapUnitParam(&value, key) && value)
+        return *value;
+    return default_;
+}
+
+s32 Actor::getFieldBodyGroupId() const {
+    s32 id = -1;
+    if (!mMapObjIter.tryGetParamIntByKey(&id, "FieldBodyGroup"))
+        id = -1;
+    return id;
+}
+
+void getPlacementNameAndUniqueName(Actor* actor, sead::BufferedSafeString* name,
+                                   sead::BufferedSafeString* unique_name) {
+    name->clear();
+    unique_name->clear();
+    if (actor)
+        map::getNameAndUniqueName(actor->getMapObject(), name, unique_name);
 }
 
 static bool isArmorSeries(const sead::SafeString& name, uking::act::ArmorSeries series) {

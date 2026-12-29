@@ -23,4 +23,7 @@ public:
     void updateHiddenMaterials(gsys::Model* model, gsys::Model* other, bool reset);
 };
 
+// 0x0000007100f3a500
+bool sub_7100F3A500();
+
 }  // namespace ksys::gfx

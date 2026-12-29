@@ -18,7 +18,7 @@ bool Beam::prepareInit_(sead::Heap* heap, PrepareArg& arg) {
 void Beam::onEnterCalcInit() {
     BeamBase::onEnterCalcInit();
     mBody = mMainBody;
-    mAtkBody = const_cast<ksys::phys::RigidBody*>(findPhysicsBody("Atk", "AtkBody"));
+    mAtkBody = findPhysicsBody("Atk", "AtkBody");
 }
 
 void Beam::postCalc() {

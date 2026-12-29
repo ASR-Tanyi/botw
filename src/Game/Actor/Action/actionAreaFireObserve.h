@@ -11,7 +11,7 @@ public:
     explicit AreaFireObserve(const InitArg& arg);
 
     void preObserve() override;
-    bool observeElementMaybe(ksys::phys::RigidBody* body) override;
+    bool observeElement(ksys::chm::ElementInstance* element) override;
     void postObserve() override;
 
 protected:

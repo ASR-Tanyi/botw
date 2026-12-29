@@ -446,6 +446,13 @@ const sead::Matrix34f& ActorLinkConstDataAccess::getActorMtx() {
     return sead::Matrix34f::ident;
 }
 
+void ActorLinkConstDataAccess::getHomeMtx(sead::Matrix34f* mtx) const {
+    if (auto* actor = getActor())
+        actor->getHomeMtx(mtx);
+    else
+        mtx->makeIdentity();
+}
+
 // NON_MATCHING: tail call
 bool ActorLinkConstDataAccess::getMainBodyMtx(sead::Matrix34f* mtx) const {
     if (auto* actor = getActorFromProc(mProc)) {

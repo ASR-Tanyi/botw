@@ -20,8 +20,8 @@ public:
 
 protected:
     ContactLayers mContactLayers;
-    sead::SafeArray<s32, 4> _48{};
-    s32 _58{};
+    sead::SafeArray<s32, 4> mObservedObjectIndices{};
+    s32 mNumObservedObjects{};
 };
 
 }  // namespace uking::action

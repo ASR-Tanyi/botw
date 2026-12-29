@@ -15,11 +15,18 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void loadParams_() override;
 
+    bool observeActor(const ksys::act::ActorLinkConstDataAccess& accessor) override;
+    const ContactLayers* getContactLayers() const override { return &mContactLayers; }
+
 protected:
     void calc_() override;
 
     // map_unit_param at offset 0x38
     sead::SafeString mSaveFlag_m{};
+    ContactLayers mContactLayers;
+    bool mIsHorseInArea{};
+    /// The value that was last written to the save flag (0xff if nothing has been written yet).
+    u8 mPreviousFlagValue = 0xff;
 };
 
 }  // namespace uking::action

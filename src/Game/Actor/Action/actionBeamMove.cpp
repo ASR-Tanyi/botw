@@ -14,9 +14,8 @@ BeamMove::~BeamMove() = default;
 
 bool BeamMove::init_(sead::Heap* heap) {
     mMainBody = mActor->getMainBody();
-    mAtkBody = const_cast<ksys::phys::RigidBody*>(mActor->findPhysicsBody("Atk", "AtkBody"));
-    mAtkExplodeBody =
-        const_cast<ksys::phys::RigidBody*>(mActor->findPhysicsBody("Atk", "AtkExplode"));
+    mAtkBody = mActor->findPhysicsBody("Atk", "AtkBody");
+    mAtkExplodeBody = mActor->findPhysicsBody("Atk", "AtkExplode");
     if (!mMainBody || !mAtkBody)
         return false;
     mMainBody->enableContactLayer(ksys::phys::ContactLayer::EntityNPC);

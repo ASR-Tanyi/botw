@@ -47,6 +47,31 @@ protected:
     sead::TypedBitFlag<Flag, sead::Atomic<u32>> mFlags;
 };
 
+/// Links a rideable actor to its rider.
+class RideableProcLink {
+public:
+    explicit RideableProcLink();
+    virtual ~RideableProcLink();
+
+    u32 getRideState() const { return mRideState; }
+    u32 getC() const { return _c; }
+    u32 getFlags() const { return mFlags; }
+
+    // 0x0000007100e8bff4
+    bool isActiveHorse() const;
+    // 0x0000007100e8c03c
+    s32 getRiddenAnimalType() const;
+
+private:
+    /* 0x08 */ sead::Atomic<u32> mRideState;
+    /* 0x0c */ u32 _c = 0;
+    /* 0x10 */ sead::Atomic<u32> mFlags;
+    /* 0x18 */ ksys::act::Actor* mActor = nullptr;
+    /* 0x20 */ ksys::act::BaseProcLink mRiderLink;
+    /* 0x30 */ void* _30 = nullptr;
+    /* 0x38 */ u32 _38 = 0;
+};
+
 // TODO: incomplete
 class Rideable : public RideableBase {
     SEAD_RTTI_OVERRIDE(Rideable, RideableBase)
@@ -60,34 +85,15 @@ public:
     ~Rideable() override;
 
     ASController& getASController() { return mASController; }
-    bool isFlag400OnMaybe() const { return mRiderType & 0x400; }
-    RiderType getRiderType() const { return RiderType(mRiderType & 0xff); }
+    const RideableProcLink& getProcLink() const { return mProcLink; }
+    bool isFlag400OnMaybe() const { return mProcLink.getRideState() & 0x400; }
+    RiderType getRiderType() const { return RiderType(mProcLink.getRideState() & 0xff); }
 
 private:
     /* 0x00c */ u8 _c[0x18 - 0xc];
     /* 0x018 */ ASController mASController;
-    /* 0x070 */ u8 _70[0x188 - 0x70];
-    /* 0x188 */ sead::Atomic<u32> mRiderType;
-};
-
-/// Links a rideable actor to its rider.
-class RideableProcLink {
-public:
-    explicit RideableProcLink();
-    virtual ~RideableProcLink();
-
-    u32 getFlags() const { return mFlags; }
-    // 0x0000007100e8c03c
-    s32 getRiddenAnimalType() const;
-
-private:
-    /* 0x08 */ sead::Atomic<u32> mRideState;
-    /* 0x0c */ u32 _c = 0;
-    /* 0x10 */ sead::Atomic<u32> mFlags;
-    /* 0x18 */ ksys::act::Actor* mActor = nullptr;
-    /* 0x20 */ ksys::act::BaseProcLink mRiderLink;
-    /* 0x30 */ void* _30 = nullptr;
-    /* 0x38 */ u32 _38 = 0;
+    /* 0x070 */ u8 _70[0x180 - 0x70];
+    /* 0x180 */ RideableProcLink mProcLink;
 };
 
 /// The gait of an animal, for instance.

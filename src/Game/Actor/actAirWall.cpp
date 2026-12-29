@@ -10,6 +10,10 @@
 
 namespace uking::act {
 
+ksys::act::BaseProc* AirWall::construct(const CreateArg& arg, sead::Heap* heap) {
+    return new (heap, std::nothrow) AirWall(arg);
+}
+
 void AirWall::preDelete2_(const PreDeleteArg& arg) {
     AreaActor::preDelete2_(arg);
     mColBodySetup = nullptr;

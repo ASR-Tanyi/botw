@@ -43,6 +43,46 @@ private:
 
 class CollisionInfo : public CollisionInfoBase, public sead::INamable {
 public:
+    /// Keeps the collision info locked for as long as the iterator exists.
+    class Iterator {
+    public:
+        Iterator() = default;
+        explicit Iterator(CollisionInfo* info)
+            : mInfo(info), mBodies(info->mCollidingBodies.front()) {
+            mInfo->lock();
+        }
+        Iterator(const Iterator& other) : mInfo(other.mInfo), mBodies(other.mBodies) {
+            if (mInfo)
+                mInfo->lock();
+        }
+        Iterator& operator=(const Iterator&) = delete;
+        ~Iterator() {
+            if (mInfo)
+                mInfo->unlock();
+        }
+
+        Iterator& operator++() {
+            mBodies = mInfo->mCollidingBodies.next(mBodies);
+            return *this;
+        }
+
+        bool isValid() const { return mBodies != nullptr; }
+
+        const CollidingBodies& operator*() const { return *mBodies; }
+        const CollidingBodies* operator->() const { return mBodies; }
+
+        friend bool operator==(const Iterator& lhs, const Iterator& rhs) {
+            return lhs.mBodies == rhs.mBodies;
+        }
+        friend bool operator!=(const Iterator& lhs, const Iterator& rhs) {
+            return !operator==(lhs, rhs);
+        }
+
+    private:
+        CollisionInfo* mInfo = nullptr;
+        CollidingBodies* mBodies = nullptr;
+    };
+
     static CollisionInfo* make(sead::Heap* heap, const sead::SafeString& name);
     static void free(CollisionInfo* info);
 
@@ -51,6 +91,9 @@ public:
 
     sead::OffsetList<CollidingBodies>& getCollidingBodies() { return mCollidingBodies; }
     const sead::OffsetList<CollidingBodies>& getCollidingBodies() const { return mCollidingBodies; }
+
+    Iterator begin() { return Iterator(this); }
+    Iterator end() { return {}; }
 
     bool isLinked() const { return mListNode.isLinked(); }
     static constexpr size_t getListNodeOffset() { return offsetof(CollisionInfo, mListNode); }

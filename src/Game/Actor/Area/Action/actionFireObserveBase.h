@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Game/Actor/Area/actActorObserver.h"
+#include "Game/Actor/Area/actChemicalElementObserver.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
