@@ -22,6 +22,8 @@ target_sources(uking PRIVATE
     actDamageMgrSword.h
     actDamageMgrWeapon.cpp
     actDamageMgrWeapon.h
+    actDamageReactionTable.cpp
+    actDamageReactionTable.h
     actDamageStatus.cpp
     actDamageStatus.h
     actEnemyDamageStatus.cpp

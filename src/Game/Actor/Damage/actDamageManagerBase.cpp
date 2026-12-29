@@ -173,7 +173,7 @@ bool DamageManagerBase::canTakeDamage() {
         return false;
     }
 
-    DamageInfoMgr::DamageItem& item = DamageInfoMgr::instance()->getDamagesArray()[idx];
+    DamageReactionTable::Item& item = DamageInfoMgr::instance()->getDamagesArray()[idx];
     return item.mCanTakeDamageFromType[damageTypeMaybe] & 0x1;
 }
 
