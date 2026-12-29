@@ -48,6 +48,7 @@ class System {
 public:
     const sead::Vector3f& getGravity() const { return mGravity; }
     float get64() const { return _64; }
+    float get68() const { return _68; }
     float get6c() const { return _6c; }
     float getTimeFactor() const { return mTimeFactor; }
     ContactMgr* getContactMgr() const { return mContactMgr; }

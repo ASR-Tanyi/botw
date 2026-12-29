@@ -180,16 +180,16 @@ void RagdollHelper::startBlowFromDamage(const RagdollDamageInfo* info) {
     arg.level = getImpulseLevel(info);
     const bool is_in_air = info->is_in_air;
     const s32 dir = info->dir_type != 0 ? -1 : 0;
-    arg._5c = is_in_air ? 1 : dir;
+    arg.part_idx = is_in_air ? 1 : dir;
     arg.actor_mtx = mActor->getMtx();
     arg.source_mtx = info->source_mtx;
     arg.impulse = info->impulse;
     arg.pos = info->pos;
     arg._dc = info->_5f;
     arg.is_blow = true;
-    arg._cc = info->_58;
-    arg._de = info->_5c;
-    mImpulseHelper->start(arg);
+    arg.blow_scale = info->_58;
+    arg.use_impulse = info->_5c;
+    mImpulseHelper->start(&arg);
 
     mActor->getPhysics()->getRagdollInstance()->x_22(-1, 0.0f);
     _d0 = true;
@@ -240,15 +240,15 @@ void RagdollHelper::startPartialFromDamage(const RagdollDamageInfo* info) {
     arg.name.copy(getImpulseInfoName(info));
     mImpulseLevel = getImpulseLevel(info);
     arg.level = mImpulseLevel;
-    arg._5c = -1;
+    arg.part_idx = -1;
     arg.actor_mtx = mActor->getMtx();
     arg.source_mtx = info->source_mtx;
     arg.impulse = info->impulse;
     arg.pos = info->pos;
     arg._dc = info->_5f;
     arg.is_blow = false;
-    arg._de = info->_5c;
-    mImpulseHelper->start(arg);
+    arg.use_impulse = info->_5c;
+    mImpulseHelper->start(&arg);
 
     if (mPartialIdx >= 0) {
         mCurrentPartialIdx = mPartialIdx;
@@ -349,7 +349,7 @@ void RagdollHelper::calcBlend() {
 
     _d0 = false;
     if (mImpulseHelper)
-        mImpulseHelper->setDC(false);
+        mImpulseHelper->setStarted(false);
 }
 
 void RagdollHelper::end() {
@@ -468,11 +468,11 @@ bool RagdollHelper::getBoneMtxWithCustomYAxis(sead::Matrix34f* mtx,
 }
 
 void RagdollHelper::getImpulseValuesMaybe(sead::Vector3f* values) const {
-    *values = mImpulseHelper->getC4();
+    *values = mImpulseHelper->getImpulseDir();
 }
 
 f32 RagdollHelper::getImpulseTimeSecMaybe() const {
-    return mImpulseHelper->getD4() / 30.0f;
+    return mImpulseHelper->getSpeed() / 30.0f;
 }
 
 bool RagdollHelper::isAtRest() const {
@@ -509,7 +509,7 @@ void RagdollHelper::updateVibrateCheckRefPos(const sead::SafeString& bone_name) 
 }
 
 bool RagdollHelper::sub_71006EE274() const {
-    return mImpulseHelper->getDC();
+    return mImpulseHelper->isStarted();
 }
 
 void RagdollHelper::updateDamageIdx(const sead::SafeString& name) {
