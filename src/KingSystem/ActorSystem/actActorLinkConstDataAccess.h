@@ -57,6 +57,8 @@ public:
         return sead::IsDerivedFrom<T>(mProc);
     }
 
+    BaseProc* getProc() const { return mProc; }
+
     const MesTransceiverId* getMessageTransceiverId() const;
     const sead::Matrix34f& getActorMtx();
     // These get the actor matrix (and return false) if the body does not exist.

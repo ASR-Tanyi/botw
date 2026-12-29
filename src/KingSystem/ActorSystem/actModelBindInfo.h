@@ -18,12 +18,20 @@ public:
     bool update(Actor* actor) override;
     bool updateAfterWorldMatrix(Actor* actor) override;
     /// Makes sure that the bone is searched again.
-    void m10() override { mBoneKey.getKey().reset(); }
+    void m10(const BaseProcLink& link) override { mBoneKey.getKey().reset(); }
+
+    void setBone(const sead::SafeString& bone_name) {
+        mBoneName = bone_name.cstr();
+        mBoneKey.getKey().reset();
+    }
+    void setOffsetMtx(const sead::Vector3f& rotate, const sead::Vector3f& translate) {
+        mOffsetMtx.makeRT(rotate, translate);
+    }
 
 protected:
     const char* mBoneName = nullptr;
     gsys::BoneAccessKeyEx mBoneKey;
-    sead::Matrix34f _68 = sead::Matrix34f::ident;
+    sead::Matrix34f mOffsetMtx = sead::Matrix34f::ident;
     s32 _98 = 0;
 };
 KSYS_CHECK_SIZE_NX150(ModelBindInfo, 0xa0);

@@ -1304,12 +1304,12 @@ bool Actor::sub_71011DA808(ActorLinkConstDataAccess& accessor) const {
     return mMapObject->getLinkData()->sub_7100D4EF30(accessor);
 }
 
-void Actor::setModelBindInfo(ModelBindInfo* info) {
+void Actor::setModelBindInfo(ActorBind* info) {
     if (!mActorFlags.isOnBit(ActorFlag(5)))
         mModelBindInfo = info;
 }
 
-void Actor::resetModelBindInfo(ModelBindInfo* info) {
+void Actor::resetModelBindInfo(ActorBind* info) {
     if (!mActorFlags.isOnBit(ActorFlag(5)))
         mModelBindInfo = nullptr;
 }

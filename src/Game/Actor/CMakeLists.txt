@@ -30,6 +30,8 @@ target_sources(uking PRIVATE
   actActorUtil.h
   actAirWall.cpp
   actAirWall.h
+  actActorOption.cpp
+  actActorOption.h
   actAreaActor.cpp
   actAreaActor.h
   actAttackHitList.cpp

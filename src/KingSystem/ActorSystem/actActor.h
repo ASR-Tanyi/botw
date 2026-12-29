@@ -89,6 +89,7 @@ class RootAi;
 class LifeRecoverInfo;
 class Actor;
 class ActorAtkBase;
+class ActorBind;
 class ActorBoneControl;
 class BoneControl;
 class BoneControlSpine;
@@ -107,7 +108,6 @@ class HeldState;
 class ImpulseBaseProcLink;
 class IDamageManager;
 class IDropData;
-class ModelBindInfo;
 class PartsActorList;
 class PlayerArmors;
 class Schedule;
@@ -201,6 +201,7 @@ public:
         void* _0;
         u8 _8;
         sead::BitFlag8 _9;
+        u8 _a[0x10 - 0xa];
         sead::BitFlag32 _10;
         sead::BitFlag32 _14;
         s32 _18;
@@ -257,7 +258,7 @@ public:
     void setModelOpacity(f32 opacity);
     void applyModelOpacity();
     gsys::Model* getModel() const { return mModel; }
-    ModelBindInfo* getModelBindInfo() const { return mModelBindInfo; }
+    ActorBind* getModelBindInfo() const { return mModelBindInfo; }
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }
     phys::InstanceSet* getPhysics() const { return mPhysics; }
@@ -399,8 +400,8 @@ public:
     virtual PartsActorList* getPartsActorList() { return nullptr; }
     virtual int getExtraHeapSize() { return 0; }
     virtual void m103() {}
-    int handleMessage(const Message& message) override;
     void handleAck(const MessageAck& ack) override;
+    int handleMessage(const Message& message) override;
     virtual bool m106() { return true; }
     virtual void m107();
     virtual void m108();
@@ -525,8 +526,8 @@ public:
     void logForEditor(const sead::SafeString& system, const sead::SafeString& message) const;
     bool isEditorNodeConnected() const;
 
-    void setModelBindInfo(ModelBindInfo* info);
-    void resetModelBindInfo(ModelBindInfo* info);
+    void setModelBindInfo(ActorBind* info);
+    void resetModelBindInfo(ActorBind* info);
     bool isWaitRevivalForUsed() const;
     void setRevivalFlagForUsed(bool used);
     bool isWaitRevivalForDrop() const;
@@ -746,6 +747,10 @@ protected:
     bool startPreparingForPreDelete_() override;
     void onEnterDelete_() override;
     void preDelete1_() override {}
+    void finalizeInit_(InitContext* context) override;
+    void onEnterCalc_() override;
+    void onEnterSleep_() override;
+    void preDelete3_(const PreDeleteArg& arg) override;
     bool shouldClearStateFlag4000_() override;
     bool shouldSkipJobPush_(JobType type) override;
     void onJobPush1_(JobType type) override;
@@ -817,7 +822,7 @@ protected:
     /// The center of the AABB of the target body (or the position of the actor).
     /* 0x4c0 */ sead::Vector3f mTgtBodyCenter{0, 0, 0};
 
-    /* 0x4d0 */ ModelBindInfo* mModelBindInfo = nullptr;
+    /* 0x4d0 */ ActorBind* mModelBindInfo = nullptr;
     /* 0x4d8 */ BoneHandleBase* mBoneHandles = nullptr;
     /* 0x4e0 */ gsys::Model* mModel = nullptr;
     /* 0x4e8 */ float _4e8 = 1.0;

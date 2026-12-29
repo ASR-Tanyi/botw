@@ -26,7 +26,12 @@ public:
     virtual bool m7(Actor* actor);
     virtual bool m8(Actor* actor);
     virtual void m9(Actor* actor);
-    virtual void m10() {}
+    virtual void m10(const BaseProcLink& link) {}
+
+    void acquire(BaseProc* proc) {
+        mLink.acquire(proc, false);
+        m10(mLink);
+    }
 
     /// Returns null if the actor is not in the right state.
     Actor* getActor(BaseProc* other_proc);
