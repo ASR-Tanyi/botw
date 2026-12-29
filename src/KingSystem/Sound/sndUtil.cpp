@@ -1,8 +1,10 @@
 #include "KingSystem/Sound/sndUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/Sound/sndBgm.h"
 #include "KingSystem/Sound/sndBgmGroup.h"
 #include "KingSystem/Sound/sndBgmTypes.h"
 #include "KingSystem/Sound/sndSoundMgr.h"
+#include "KingSystem/XLink/xlinkHandles.h"
 
 namespace ksys::snd {
 
@@ -159,6 +161,16 @@ bool isBgmListField80Set() {
 bool isBgmListField81Set() {
     auto* group = getBgmGroup();
     return group && group->getBgms().get81();
+}
+
+void searchAndEmitSLink(act::Actor* actor, const char* name, xlink2::HandleSLink* handle) {
+    if (!handle)
+        return;
+    auto* xlink = actor->getXLink();
+    if (!xlink || xlink->isSoundDisabledMaybe())
+        return;
+    if (auto* slink = xlink->getSLink())
+        slink->searchAndEmit(name, handle);
 }
 
 }  // namespace ksys::snd

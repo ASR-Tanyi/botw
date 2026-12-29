@@ -6,6 +6,10 @@
 #include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
 
+namespace ksys {
+class Message;
+}
+
 namespace ksys::act {
 class Actor;
 class BaseProcHandle;
@@ -34,6 +38,7 @@ class MessageSender;
 class DamageManagerBase;
 struct NavSearchControl;
 class NoticedActorLinks;
+class RearmingAttentionBinder;
 class Weapon;
 struct WeaponActionRequest;
 struct WeaponAttackRequest;
@@ -347,5 +352,10 @@ bool getSecondCommaToken(sead::BufferedSafeString* token, const sead::SafeString
 act::NavSearchControl* getEnemyNavSearchControl(ksys::act::Actor* actor);
 /// The control is only created for enemies that have requested it.
 void requestEnemyNavSearchControl(ksys::act::Actor* actor);
+
+/// Handles the messages that are sent when the player takes an item.
+/// @param item  The actor is used if this is null.
+bool handleGetItemMessage(const ksys::Message* message, act::RearmingAttentionBinder* binder,
+                          ksys::act::Actor* actor, ksys::act::Actor* item);
 
 }  // namespace uking::ai

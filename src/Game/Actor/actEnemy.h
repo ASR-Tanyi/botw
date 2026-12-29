@@ -87,6 +87,9 @@ KSYS_CHECK_SIZE_NX150(RandomAttackInterval, 0x10);
 class Enemy : public CombatActor {
     SEAD_RTTI_OVERRIDE(Enemy, CombatActor)
 public:
+    s32 getE90() const { return _e90; }
+    void setE90(s32 value) { _e90 = value; }
+
     explicit Enemy(const CreateArg& arg);
     ~Enemy() override;
 
@@ -149,7 +152,9 @@ protected:
     /* 0x0e78 */ u8 _e78[0xe82 - 0xe78];
     /* 0x0e82 */ sead::BitFlag16 _e82;
     /* 0x0e84 */ sead::BitFlag32 mFlags;
-    /* 0x0e88 */ u8 _e88[0xf28 - 0xe88];
+    /* 0x0e88 */ u8 _e88[0xe90 - 0xe88];
+    /* 0x0e90 */ s32 _e90;
+    /* 0x0e94 */ u8 _e94[0xf28 - 0xe94];
     /* 0x0f28 */ RandomAttackInterval mAttackInterval;
     /* 0x0f38 */ u8 _f38[0xf4c - 0xf38];
     /* 0x0f4c */ f32 mForceTiredLODCountMaybe = 0;

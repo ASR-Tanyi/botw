@@ -63,6 +63,8 @@ public:
         mFlags.setDirect(on ? mFlags.getDirect() | 4 : mFlags.getDirect() & ~4);
     }
 
+    bool isSoundDisabledMaybe() const { return mFlags.isOn(0x100); }
+
 private:
     u8 _0[0x48];
     /* 0x48 */ xlink2::UserInstanceELink* mELink;

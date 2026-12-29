@@ -27,6 +27,22 @@ class EventPatroller;
 class EventSysActors;
 class Metadata;
 
+/// The types of the messages that can be sent to the event manager.
+class ManagerMessageType {
+public:
+    enum ValueType {
+        /// Starts the event that is described by a BaseProcLinkForEvent.
+        CallEvent = 0x800002,
+    };
+
+    ManagerMessageType() : mValue(CallEvent) {}
+    ManagerMessageType(ValueType value) : mValue(value) {}
+    operator int() const volatile { return mValue; }
+
+private:
+    s32 mValue;
+};
+
 class IManager {
 public:
     virtual ~IManager() = default;

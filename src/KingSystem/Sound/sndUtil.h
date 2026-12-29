@@ -1,7 +1,12 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <xlink2/xlink2HandleSLink.h>
 #include "KingSystem/Sound/sndBgm.h"
+
+namespace ksys::act {
+class Actor;
+}
 
 namespace ksys::snd {
 
@@ -62,6 +67,8 @@ CurseGanonBgm* getCurrentCurseGanonBgm();
 
 bool isBgmListField80Set();
 bool isBgmListField81Set();
+
+void searchAndEmitSLink(act::Actor* actor, const char* name, xlink2::HandleSLink* handle);
 
 // 0x000000710105df50
 void emitActorGetDemoSound(const sead::SafeString& actor_name);

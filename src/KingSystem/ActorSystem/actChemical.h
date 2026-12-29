@@ -127,6 +127,8 @@ public:
     void set1b4(f32 value) { mCharge = value; }
     f32 getWetRatioMaybe() const { return _c.isOn(0x1000000) ? 0.0f : mWetRatio; }
     f32 getEnvWetRatioMaybe() const { return _c.isOn(0x1000000) ? 0.0f : mEnvWetRatio; }
+    /// Returns the wind that is blowing on the object.
+    sead::Vector3f getWindMaybe() const { return _c.isOn(0x1000000) ? sead::Vector3f::zero : _f0; }
     bool isFlag200Set() const { return _b8 & 0x200; }
     void setPowerEnabledMaybe(bool enabled);
     void setVoltage(f32 voltage);

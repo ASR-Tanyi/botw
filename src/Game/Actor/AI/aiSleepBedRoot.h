@@ -1,6 +1,8 @@
 #pragma once
 
+#include "Game/Actor/actAttentionBinder.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/Event/evtBaseProcLinkForEvent.h"
 
 namespace uking::ai {
 
@@ -14,8 +16,13 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
+    void calc_() override;
+
+    act::ActionAttentionBinder<ksys::act::AttActionCode::Sleep> mAttentionBinder;
+    ksys::evt::BaseProcLinkForEvent mEvent;
 };
 
 }  // namespace uking::ai

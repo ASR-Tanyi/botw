@@ -83,6 +83,16 @@ public:
 };
 KSYS_CHECK_SIZE_NX150(MessageSenderEnemyNotice, 0x58);
 
+class MessageSenderBlowOffSpin : public MessageSender {
+public:
+    explicit MessageSenderBlowOffSpin(ksys::act::Actor* actor)
+        : MessageSender(actor, ksys::MessageType(0x8000021)) {}
+    void* getUserData() override { return &mPayload; }
+
+    MessagePayload<MessageBlowOffSpinData> mPayload;
+};
+KSYS_CHECK_SIZE_NX150(MessageSenderBlowOffSpin, 0x30);
+
 class MessageSenderBroadCast : public MessageSender {
 public:
     explicit MessageSenderBroadCast(ksys::act::Actor* actor)

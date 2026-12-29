@@ -151,6 +151,7 @@ bool launchPreparedBullet(ksys::act::BaseProcHandle* handle, Weapon* weapon,
 bool isChemicalFlag2Set(ksys::act::Chemical* chemical);
 // 0x00000071006f5a80
 void addChemicalToWorld(ksys::act::Chemical* chemical);
+void markChemicalForRemoval(ksys::act::Chemical* chemical);
 // 0x0000007100da0b00
 void emitItemKirakira(bool x, sead::Vector3f pos);
 // 0x000000710073bce4
@@ -595,5 +596,17 @@ struct GravityDisabler {
     f32 gravity_factor = 1.0f;
     State state = State::None;
 };
+
+/// @return whether the player can pick up the item (depending on whether there is space for it).
+// 0x000000710073ba0c
+bool itemCanGetPouch(ksys::act::Actor* item);
+// 0x000000710073ba74
+bool itemCanNotGetPouch(ksys::act::Actor* item);
+/// Starts the event that is played when the player gets an item for the first time.
+// 0x000000710073b870
+bool triggerGetItemDemo(ksys::act::Actor* item, bool x, bool play_sound);
+// 0x000000710073d1a4
+void sendMessageToForSaleLinkTarget(ksys::act::Actor* actor, ksys::act::Actor* item);
+void setActorStasisFlags10And4(ksys::act::Actor* actor);
 
 }  // namespace uking::act

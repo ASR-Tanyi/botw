@@ -1883,4 +1883,9 @@ void restoreSensorGroupHandler(ksys::act::Actor* actor) {
         physics->setGroupHandler(physics->getOwnGroupHandler(ksys::phys::ContactLayerType::Sensor));
 }
 
+void markChemicalForRemoval(ksys::act::Chemical* chemical) {
+    if (chemical)
+        chemical->requestRemoveFromWorld();
+}
+
 }  // namespace uking::act

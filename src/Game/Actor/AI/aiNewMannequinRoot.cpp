@@ -1,4 +1,8 @@
 #include "Game/Actor/AI/aiNewMannequinRoot.h"
+#include "Game/Actor/AI/aiActorUtil.h"
+#include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
+#include "KingSystem/Utils/Thread/Message.h"
 
 namespace uking::ai {
 
@@ -11,7 +15,33 @@ bool NewMannequinRoot::init_(sead::Heap* heap) {
 }
 
 void NewMannequinRoot::enter_(ksys::act::ai::InlineParamPack* params) {
-    ksys::act::ai::Ai::enter_(params);
+    auto* actor = mActor;
+    mAttentionBinder.selectActionCodeFromClients(actor);
+    const bool is_used = actor->isWaitRevivalForUsed();
+    actor = mActor;
+    if (is_used) {
+        ksys::act::disableAllAttClients(actor);
+        mAttentionBinder.reset();
+        changeChild("装備なし");
+    } else {
+        actor->emitBasicSigOff();
+        ksys::act::enableAllAttClients(actor);
+        mAttentionBinder.reset();
+        changeChild("装備あり");
+    }
+}
+
+void NewMannequinRoot::calc_() {
+    auto* child = getCurrentChild();
+    if (child->isFinished() || child->isFailed())
+        return;
+    child->isChangeable();
+}
+
+bool NewMannequinRoot::handleMessage_(const ksys::Message* message) {
+    if (isCurrentChild("装備あり"))
+        return handleGetItemMessage(message, &mAttentionBinder, mActor, nullptr);
+    return false;
 }
 
 void NewMannequinRoot::leave_() {

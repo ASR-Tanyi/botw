@@ -1,6 +1,8 @@
 #pragma once
 
+#include <gsys/gsysModelAccessKey.h>
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actBoneHandle.h"
 
 namespace uking::action {
 
@@ -13,12 +15,13 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
     void calc_() override;
 
-    // FIXME: remove this
-    u8 pad_0x20[0xe0];
+    gsys::BoneAccessKeyEx mBoneKey;
+    ksys::act::BoneHandle mBoneHandle;
     // static_param at offset 0x100
     const float* mSwRadTh_s{};
     // static_param at offset 0x108
@@ -29,6 +32,8 @@ protected:
     const float* mMaxRotSpeed_s{};
     // static_param at offset 0x120
     sead::SafeString mTargetNodeName_s{};
+    f32 _130 = 0.0f;
+    f32 mRotSpeed = 0.0f;
 };
 
 }  // namespace uking::action

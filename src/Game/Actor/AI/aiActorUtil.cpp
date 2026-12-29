@@ -2,6 +2,7 @@
 #include "Game/Actor/Damage/actDamageMgr.h"
 #include "Game/Actor/Player/actPlayerBase.h"
 #include "Game/Actor/actActorUtil.h"
+#include "Game/Actor/actAttentionBinder.h"
 #include "Game/Actor/actCombatActor.h"
 #include "Game/Actor/actEnemy.h"
 #include "Game/Actor/actMessageSender.h"
@@ -1184,6 +1185,23 @@ bool isPlayerFartherThan100(ksys::act::Actor* actor) {
             return true;
     }
     return false;
+}
+
+bool handleGetItemMessage(const ksys::Message* message, act::RearmingAttentionBinder* binder,
+                          ksys::act::Actor* actor, ksys::act::Actor* item) {
+    if (message->getType() != ksys::MessageType(0x8000071))
+        return binder->receiveItemMessage(message, actor, item);
+
+    if (!item)
+        item = actor;
+    if (act::itemCanGetPouch(item) || act::itemCanNotGetPouch(item)) {
+        binder->mIsSold = false;
+        if (act::triggerGetItemDemo(item, binder->_38 == 1, false))
+            binder->mIsDemoStarted = true;
+        else
+            binder->setReceived(*message);
+    }
+    return true;
 }
 
 bool willHitGroundThisFrame(ksys::act::Actor* actor) {

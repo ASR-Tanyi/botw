@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Actor/actAttentionBinder.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
@@ -14,12 +15,16 @@ public:
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;
     void loadParams_() override;
+    bool handleMessage_(const ksys::Message* message) override;
 
 protected:
+    void calc_() override;
+
     // map_unit_param at offset 0x38
     const int* mArmorDyeColor_m{};
     // map_unit_param at offset 0x40
     const int* mShopSellType_m{};
+    act::RearmingAttentionBinder mAttentionBinder{u32(ksys::act::AttActionCode::Dummy)};
 };
 
 }  // namespace uking::ai
