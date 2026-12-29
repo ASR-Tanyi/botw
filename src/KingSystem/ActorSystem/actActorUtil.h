@@ -220,7 +220,7 @@ void findLinkedActor(BaseProcAccessor* accessor, Actor* actor, const sead::SafeS
 
 /// Gets the name of the actor that should be used at a position instead of an ecosystem actor.
 /// @return false if there is no such actor.
-bool getEcosystemActorName(sead::BufferedSafeString* name, const sead::SafeString& actor_name,
+bool getEcosystemActorName(sead::SafeString* name, const sead::SafeString& actor_name,
                            const sead::Vector3f& pos);
 bool isInSatoriMountainArea(const sead::Vector3f& pos);
 

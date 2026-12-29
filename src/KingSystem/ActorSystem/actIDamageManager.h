@@ -16,6 +16,29 @@ namespace ksys::act {
 class Actor;
 class IDamageManager;
 
+/// What caused the last damage. A cause only replaces a less important one.
+class DamageCause {
+public:
+    enum class Type : u16 {
+        None = 0,
+        Boiled = 1,
+        Ice = 3,
+        Fire = 5,
+        Electric = 6,
+        Thunder = 7,
+    };
+
+    DamageCause() : mType(0), mAttackerType(0) {}
+
+    Type getType() const { return Type(mType); }
+    s32 getAttackerType() const { return mAttackerType; }
+    bool isElectric() const { return getType() == Type::Electric || getType() == Type::Thunder; }
+
+private:
+    u32 mType : 16;
+    u32 mAttackerType : 16;
+};
+
 class DamageCallback {
     SEAD_RTTI_BASE(DamageCallback)
 public:
@@ -52,7 +75,7 @@ public:
     virtual s32 getField50() = 0;
     virtual s32 getField54() = 0;
     virtual bool checkDamageFlags(s32 flag) = 0;
-    virtual sead::BitFlag32 getFlags2() = 0;
+    virtual DamageCause getCause() = 0;
     virtual void addDamageCallback(s32 eventId, DamageCallback* callback);
     virtual void removeDamageCallback(DamageCallback* callback);
     virtual f32 getStasisBlowPowerRatio() = 0;

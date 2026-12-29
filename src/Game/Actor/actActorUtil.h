@@ -13,6 +13,7 @@ class Chemical;
 class Actor;
 class ActorLinkConstDataAccess;
 class BaseProcLink;
+class DamageCause;
 }  // namespace ksys::act
 
 namespace ksys::as {
@@ -492,7 +493,7 @@ bool isFallDamageTypeMaybe(s32 damage_type);
 bool getAttackTypeName(const sead::BitFlag32& attack_type, sead::SafeString* name);
 bool isDamageManagerField54_1_2_5(ksys::act::Actor* actor);
 bool getImpactSizeName(const sead::BitFlag32& impact_flags, sead::SafeString* name);
-sead::BitFlag32 getDamageFlags2(ksys::act::Actor* actor);
+ksys::act::DamageCause getDamageCause(ksys::act::Actor* actor);
 
 f32 getAttackSpHitDamageRatio(ksys::act::Actor* actor, ksys::act::BaseProcLink* attacker);
 s32 getAttackSpHitDamage(ksys::act::Actor* actor);

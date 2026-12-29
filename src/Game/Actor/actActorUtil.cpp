@@ -1766,11 +1766,11 @@ bool getImpactSizeName(const sead::BitFlag32& impact_flags, sead::SafeString* na
     return true;
 }
 
-sead::BitFlag32 getDamageFlags2(ksys::act::Actor* actor) {
+ksys::act::DamageCause getDamageCause(ksys::act::Actor* actor) {
     auto* damage_mgr = actor->getDamageMgr();
     if (!damage_mgr)
         return {};
-    return damage_mgr->getFlags2();
+    return damage_mgr->getCause();
 }
 
 f32 getAttackSpHitDamageRatio(ksys::act::Actor* actor, ksys::act::BaseProcLink* attacker) {

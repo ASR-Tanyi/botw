@@ -48,7 +48,7 @@ public:
     s32 getField50() override { return mField_50; }
     s32 getField54() override { return mField_54; }
     bool checkDamageFlags(s32 flag) override { return false; }
-    sead::BitFlag32 getFlags2() override { return mFlags2; }
+    ksys::act::DamageCause getCause() override { return mCause; }
     f32 getStasisBlowPowerRatio() override { return 0.0f; }
     bool getStasisBlowVelocity(sead::Vector3f* velocity) override { return false; }
     bool applyDamage(s32& life) override;
@@ -120,7 +120,7 @@ protected:
     s32 mMinDmg = 0;
     s32 mField_50 = -1;
     s32 mField_54 = -1;
-    s32 mFlags2 = 0;
+    ksys::act::DamageCause mCause;
     s32 mDamageType = 0;
     s32 mDamageReactionTableStuff = -1;
     u8 mField_64 = 0;

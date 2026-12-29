@@ -21,6 +21,11 @@ public:
     // 0x00000071006d8130
     s32 getAttackChemicalLinkIndexMaybe();
 
+    // 0x00000071006d82d4
+    bool hasStasisDamageQueued() const;
+    // 0x00000071006d83b8
+    bool checkQueuedStasisDamageFlag(s32 flag) const;
+
     s32 getAttackInfoIdx() const { return mAttackInfoIdx; }
     bool checkFlag210(s32 bit) const { return _210.isOnBit(bit); }
     s32 getDefenceAddLevel() const { return mDefenceAddLevel; }

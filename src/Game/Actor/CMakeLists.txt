@@ -58,6 +58,8 @@ target_sources(uking PRIVATE
   actClothReactionUnit.h
   actDragon.cpp
   actDragon.h
+  actDropData.cpp
+  actDropData.h
   actDynamicActor.cpp
   actDynamicActor.h
   actEnemy.cpp

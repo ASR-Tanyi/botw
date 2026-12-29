@@ -1,4 +1,5 @@
 target_sources(uking PRIVATE
+  mapActorPreLoadMgr.h
   mapTypes.h
   mapDebug.cpp
   mapDebug.h
