@@ -116,6 +116,8 @@ target_sources(uking PRIVATE
   resResourceMgrTask.cpp
   resResourceMgrTask.h
   resResourceModel.h
+  resResourceParameterArchive.cpp
+  resResourceParameterArchive.h
   resSystem.cpp
   resSystem.h
   resTempResourceLoader.cpp
@@ -133,6 +135,8 @@ target_sources(uking PRIVATE
   resResource.h
   resResourceArchive.cpp
   resResourceArchive.h
+  resResourceCameraAnim.cpp
+  resResourceCameraAnim.h
   resResourceGameData.cpp
   resResourceGameData.h
   resResourceGameSaveData.cpp

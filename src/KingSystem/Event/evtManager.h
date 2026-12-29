@@ -141,6 +141,20 @@ public:
     // 0x0000007100db2b1c
     bool someWeirdHardcodedCheck_KorokOrGanonOrBowling(act::Actor* actor);
 
+    // TODO: figure out what this is. Probably related to the player camera.
+    struct Unk3 {
+        virtual ~Unk3();
+        virtual void m2();
+        virtual void m3();
+        virtual void m4();
+        virtual void m5();
+        virtual void m6();
+        virtual void m7();
+        virtual void m8();
+        virtual void setCameraAnim(void* player, const sead::Matrix34f& mtx);
+        virtual void* getCameraAnim();
+    };
+
     sead::Heap* getEventHeap() const { return mEventHeap; }
     Context* getActiveContext() const { return mActiveContext; }
     const sead::BitFlag32& getFlags1d2f4() const { return _1d2f4; }
@@ -148,6 +162,8 @@ public:
     EventSysActors* getSysActors() const { return mSysActors; }
     IGameEventSystem* getGameEventSystem() const { return mGameEventSystem; }
     sead::BitFlag32& getFlags1d2f4() { return _1d2f4; }
+    Unk3* get1d100() const { return _1d100; }
+    bool is1d118() const { return _1d118; }
     s32 get1d2f8() const { return mNumFramesWithoutEvent; }
     EventFlowMgr* getEventFlowMgr() const { return mEventFlowMgr; }
 
@@ -226,7 +242,7 @@ private:
     ActorMessageTransceiver mMessageTransceiver;
     mutable sead::CriticalSection mPendingEventsCS;
     sead::FixedObjList<BaseProcLinkForEvent, cNumPendingEvents> mPendingEvents;
-    void* _1d100 = nullptr;
+    Unk3* _1d100 = nullptr;
     Unk1* _1d108 = nullptr;
     EventMgrDebug* mDebug = nullptr;
     bool _1d118 = false;

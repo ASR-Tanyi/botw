@@ -16,6 +16,7 @@ target_sources(uking PRIVATE
   evtBaseProcLinkForEvent.cpp
   evtBaseProcLinkForEvent.h
   evtCallArg.h
+  evtCameraSystem.cpp
   evtCameraSystem.h
   evtContext.cpp
   evtContext.h

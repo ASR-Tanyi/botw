@@ -2,6 +2,7 @@ project(gsys CXX ASM)
 
 add_library(gsys OBJECT
   include/gsys/gsysApplicationPackageInfo.h
+  include/gsys/gsysCameraAnimation.h
   include/gsys/gsysMaskedProjLight.h
   include/gsys/gsysMaskedProjLight.h
   include/gsys/gsysMaskedSpotLight.h
@@ -9,6 +10,7 @@ add_library(gsys OBJECT
   include/gsys/gsysModel.h
   include/gsys/gsysModelAccessKey.h
   include/gsys/gsysModelNW.h
+  include/gsys/gsysModelResource.h
   include/gsys/gsysModelSceneConfig.h
   include/gsys/gsysModelUnit.h
   include/gsys/gsysModelUnitDrawArray.h
@@ -19,6 +21,7 @@ add_library(gsys OBJECT
   include/gsys/gsysSpotLight.h
 
   src/gsys/gsysApplicationPackageInfo.cpp
+  src/gsys/gsysCameraAnimation.cpp
   src/gsys/gsysMemBuffer.cpp
   src/gsys/gsysModelAccessKey.cpp
   src/gsys/gsysModelSceneConfig.cpp
