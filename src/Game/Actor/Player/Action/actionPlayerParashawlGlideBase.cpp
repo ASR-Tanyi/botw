@@ -1,5 +1,5 @@
 #include "Game/Actor/Player/Action/actionPlayerParashawlGlideBase.h"
-#include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/Chemical/chmObjectSet.h"
 #include "KingSystem/Physics/CharacterController/physCharacterController.h"
 
 namespace uking::action {

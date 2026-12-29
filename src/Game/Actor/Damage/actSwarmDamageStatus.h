@@ -2,7 +2,7 @@
 
 #include "Game/Actor/Damage/actDamageStatus.h"
 #include "Game/Actor/actMessageReceiver.h"
-#include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/Chemical/chmObjectSet.h"
 
 namespace uking::act {
 

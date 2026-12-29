@@ -6,8 +6,8 @@
 #include "KingSystem/ActorSystem/AS/ASList.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
-#include "KingSystem/ActorSystem/actChemical.h"
 #include "KingSystem/ActorSystem/actImpulseBaseProcLink.h"
+#include "KingSystem/Chemical/chmObjectSet.h"
 #include "KingSystem/Mii/miiUMii.h"
 #include "KingSystem/Resource/Actor/resResourceDamageParam.h"
 

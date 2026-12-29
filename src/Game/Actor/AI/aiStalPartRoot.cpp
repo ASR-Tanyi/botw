@@ -5,7 +5,7 @@
 #include "Game/Actor/actEnemy.h"
 #include "Game/Actor/actSensorUtil.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
-#include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/Chemical/chmObjectSet.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Utils/Thread/Message.h"
 

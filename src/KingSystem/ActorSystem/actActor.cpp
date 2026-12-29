@@ -15,11 +15,11 @@
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actBaseProcMgr.h"
 #include "KingSystem/ActorSystem/actBoneHandleBase.h"
-#include "KingSystem/ActorSystem/actChemical.h"
 #include "KingSystem/ActorSystem/actIDropData.h"
 #include "KingSystem/ActorSystem/actModelBindInfo.h"
 #include "KingSystem/ActorSystem/actPlayerArmors.h"
 #include "KingSystem/ActorSystem/aiRootAi.h"
+#include "KingSystem/Chemical/chmObjectSet.h"
 #include "KingSystem/Event/evtManager.h"
 #include "KingSystem/Graphics/gfxUkingModelRenderOptionsMgr.h"
 #include "KingSystem/Map/mapObject.h"
@@ -1244,7 +1244,7 @@ void Actor::m118(bool on) {
     if (auto* character = getNavMeshCharacter())
         character->setFlag1000000(on);
     if (on && mChemical)
-        mChemical->sub_7100E398DC();
+        mChemical->stopEffects();
 }
 
 void Actor::m107() {

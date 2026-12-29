@@ -1,7 +1,7 @@
 #include "Game/Actor/Action/actionChemicalAttack.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
-#include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/Chemical/chmObjectSet.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectAttack.h"
 

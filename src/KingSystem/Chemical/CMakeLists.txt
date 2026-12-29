@@ -1,4 +1,8 @@
 target_sources(uking PRIVATE
+  chmBody.cpp
+  chmBody.h
+  chmBodyUtil.cpp
+  chmBodyUtil.h
   chmChemicalStateAccum.h
   chmElementBase.cpp
   chmElementInstance.cpp
@@ -8,6 +12,7 @@ target_sources(uking PRIVATE
   chmEnvInfo.h
   chmObjectHolder.h
   chmObjectSet.cpp
+  chmObjectSet.h
   chmRigid.cpp
   chmRigid.h
   chmRoot.cpp

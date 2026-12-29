@@ -11,9 +11,9 @@
 #include "KingSystem/ActorSystem/AS/ASList.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
-#include "KingSystem/ActorSystem/actChemical.h"
 #include "KingSystem/ActorSystem/actPhysicsUserTag.h"
 #include "KingSystem/ActorSystem/actTag.h"
+#include "KingSystem/Chemical/chmObjectSet.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
 
 namespace uking::act {

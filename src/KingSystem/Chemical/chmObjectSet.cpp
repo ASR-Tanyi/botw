@@ -1,5 +1,4 @@
-#include <thread/seadCriticalSection.h>
-#include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/Chemical/chmObjectSet.h"
 
 namespace ksys::chm {
 
@@ -63,6 +62,31 @@ bool ObjectSet::isBurntOutMaybe() {
         burnt_out = true;
     }
     return burnt_out;
+}
+
+void ObjectSet::sub_7100E39614(bool on) {
+    sead::ScopedLock<sead::CriticalSection> lock(&mCS);
+
+    for (s32 i = 0; i < getNumObjects(); ++i) {
+        if (auto* object = getObject(i))
+            object->sub_7100D91098(on);
+    }
+}
+
+void ObjectSet::setFlag400(bool on) {
+    sead::ScopedLock<sead::CriticalSection> lock(&mCS);
+
+    for (s32 i = 0; i < getNumObjects(); ++i) {
+        if (auto* body = getBody(i))
+            body->setFlag400(on);
+    }
+}
+
+void ObjectSet::stopEffects() {
+    for (s32 i = 0; i < getNumObjects(); ++i) {
+        if (auto* body = getBody(i))
+            body->stopEffects();
+    }
 }
 
 }  // namespace ksys::chm

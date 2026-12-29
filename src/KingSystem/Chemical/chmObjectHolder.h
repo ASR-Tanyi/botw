@@ -16,7 +16,7 @@ namespace ksys::chm {
 class ObjectHolder {
     SEAD_RTTI_BASE(ObjectHolder)
 public:
-    virtual ~ObjectHolder() = default;
+    virtual ~ObjectHolder() { ; }
     virtual void getMtx(sead::Matrix34f* mtx, const act::Chemical* object) const {}
     virtual const sead::Vector3f& getPosition() const { return sead::Vector3f::zero; }
     virtual const sead::Vector3f& m4() const { return sead::Vector3f::zero; }
@@ -27,7 +27,8 @@ public:
     virtual void m9(s32 x) {}
     virtual void m10() {}
     virtual const sead::SafeString& getName() const { return sead::SafeString::cEmptyString; }
-    virtual void m12() {}
+    /// Appends debug information to the string.
+    virtual void m12(sead::BufferedSafeString* str) const {}
     virtual bool m13() const { return false; }
     virtual bool m14() const { return false; }
     virtual bool m15() const { return false; }

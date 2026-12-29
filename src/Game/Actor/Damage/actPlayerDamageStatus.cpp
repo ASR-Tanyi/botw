@@ -3,7 +3,7 @@
 #include "Game/Actor/actHitInfo.h"
 #include "Game/Actor/actSensorUtil.h"
 #include "Game/gameConfig.h"
-#include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/Chemical/chmObjectSet.h"
 #include "KingSystem/Map/mapObject.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectPlayer.h"

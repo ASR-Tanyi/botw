@@ -6,7 +6,7 @@
 #include "Game/Actor/actSensorUtil.h"
 #include "Game/Actor/actSwarm.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
-#include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/Chemical/chmObjectSet.h"
 
 namespace uking::act {
 

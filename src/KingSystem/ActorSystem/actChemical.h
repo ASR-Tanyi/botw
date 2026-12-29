@@ -18,6 +18,10 @@
 #include "KingSystem/Chemical/chmWorld.h"
 #include "KingSystem/Utils/Types.h"
 
+namespace ksys::chm {
+class Body;
+}
+
 namespace ksys::phys {
 class RigidBody;
 }
@@ -176,11 +180,13 @@ public:
     void updateFromEnv();
     void sub_7100D9784C(s32 x);
 
+    const chm::SystemConfig::Material* getMaterial() const { return mMaterial; }
     const chm::IShape* getShape() const { return mShape; }
     u32 getId() const { return mId; }
     chm::World* getWorld() const { return mWorld; }
 
 private:
+    friend class chm::Body;
     friend class chm::ChemicalStateAccum;
     friend class chm::ElementInstance;
     friend class chm::World;
@@ -335,62 +341,3 @@ private:
 KSYS_CHECK_SIZE_NX150(Chemical, 0x238);
 
 }  // namespace ksys::act
-
-namespace ksys::chm {
-
-/// A chemical object that belongs to an actor.
-// TODO: incomplete
-class Body : public ObjectHolder {
-public:
-    act::Chemical* getObject() { return &mObject; }
-    bool isRigidAttribute4Set() const { return mRoot->isRigidAttribute4Set(mIdx); }
-    bool isRigidAttribute6Or14Set() const { return mRoot->isRigidAttribute6Or14Set(mIdx); }
-
-private:
-    /* 0x008 */ act::Actor* mActor;
-    u8 _10[0x18 - 0x10];
-    /* 0x018 */ const IRoot* mRoot;
-    u8 _20[0x40 - 0x20];
-    /* 0x040 */ act::Chemical mObject;
-    u8 _278[0x288 - 0x278];
-    /* 0x288 */ s32 mIdx;
-    u8 _28c[0x2d8 - 0x28c];
-};
-KSYS_CHECK_SIZE_NX150(Body, 0x2d8);
-
-/// The chemical objects of an actor.
-// TODO: incomplete
-class ObjectSet {
-public:
-    virtual ~ObjectSet();
-
-    s32 getNumObjects() const { return mBodies.size() + mNumExtraObjects; }
-    s32 getNumExtraObjects() const { return mNumExtraObjects; }
-    s32 get68() const { return _68; }
-
-    Body* getBody(s32 idx);
-    act::Chemical* getObject(s32 idx);
-    // 0x0000007100e398dc
-    void sub_7100E398DC();
-    // 0x0000007100e37788
-    act::Chemical* sub_7100E37788(s32 idx);
-    act::Chemical* sub_7100E380FC(s32 idx);
-    // 0x0000007100e381dc
-    act::Chemical* sub_7100E381DC(const sead::SafeString& name);
-    act::Chemical* sub_7100E3816C(s32 idx);
-    // 0x0000007100e382c4
-    s32 sub_7100E382C4(phys::RigidBody* body);
-    /// Checks the state of every object that has rigid attribute 4.
-    // TODO: figure out what the attribute is.
-    bool isBurntOutMaybe();
-
-private:
-    /* 0x08 */ sead::CriticalSection mCS;
-    u8 _48[0x58 - 0x48];
-    /* 0x58 */ sead::Buffer<Body> mBodies;
-    /* 0x68 */ s32 _68;
-    /* 0x70 */ sead::Buffer<Body> mExtraBodies;
-    /* 0x80 */ s32 mNumExtraObjects;
-};
-
-}  // namespace ksys::chm

@@ -4,7 +4,7 @@
 #include "Game/Actor/actActorUtil.h"
 #include "Game/Actor/actHitInfo.h"
 #include "Game/Actor/actSensorUtil.h"
-#include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/Chemical/chmObjectSet.h"
 #include "KingSystem/World/worldChemicalMgr.h"
 #include "KingSystem/World/worldManager.h"
 
