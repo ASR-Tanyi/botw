@@ -48,6 +48,8 @@ public:
 
     FontMgr* getFontMgr() const { return mFontMgr; }
 
+    void setRubyEnabled(bool enabled) { mIsRubyEnabled = enabled; }
+
 protected:
     virtual void preProcessSystemTag_(const TagInfo* tag, char16* out, u32* out_length,
                                       u32* out_char_num, u32 out_size, const char16* str,

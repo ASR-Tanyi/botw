@@ -5,16 +5,45 @@ target_sources(uking PRIVATE
     UI/Control.h
     UI/DemoAnim.cpp
     UI/DemoAnim.h
+    UI/ErrorInfo.cpp
     UI/LayoutResourceMgr.cpp
     UI/LayoutResourceMgr.h
     UI/ScreenBase.cpp
     UI/ScreenBase.h
     UI/ScreenBaseEx.cpp
     UI/ScreenBaseEx.h
+    UI/ScreenBoxCursorTV.cpp
+    UI/ScreenBoxCursorTV.h
+    UI/ScreenChangeControllerNN.cpp
+    UI/ScreenChangeControllerNN.h
+    UI/ScreenDemoMessage.cpp
+    UI/ScreenDemoMessage.h
+    UI/ScreenErrorViewer.cpp
+    UI/ScreenErrorViewer.h
+    UI/ScreenFade.cpp
+    UI/ScreenFade.h
+    UI/ScreenFadeDemo.cpp
+    UI/ScreenFadeDemo.h
+    UI/ScreenHomeNixSign.cpp
+    UI/ScreenHomeNixSign.h
     UI/ScreenId.cpp
     UI/ScreenId.h
+    UI/ScreenLoadSaveIcon.cpp
+    UI/ScreenLoadSaveIcon.h
+    UI/ScreenMainDungeon.cpp
+    UI/ScreenMainDungeon.h
+    UI/ScreenMessage3D.cpp
+    UI/ScreenMessage3D.h
+    UI/ScreenMessageDialog.cpp
+    UI/ScreenMessageDialog.h
+    UI/ScreenMessageTips.cpp
+    UI/ScreenMessageTips.h
+    UI/ScreenUtil.cpp
+    UI/ScreenUtil.h
     UI/TagProcessor.cpp
     UI/TagProcessor.h
+    UI/TipsContents.cpp
+    UI/TipsContents.h
     UI/UI.cpp
     UI/UI.h
 

@@ -119,6 +119,10 @@ public:
         m_Translate.x = x;
         SetGlobalMatrixDirty();
     }
+    void SetTranslateY(f32 y) {
+        m_Translate.y = y;
+        SetGlobalMatrixDirty();
+    }
     void SetTranslate(f32 x, f32 y) {
         m_Translate.x = x;
         m_Translate.y = y;

@@ -83,6 +83,8 @@ public:
     Animator* getOpenAnimator() const { return mOpenAnimator; }
     Animator* getCloseAnimator() const { return mCloseAnimator; }
     Animator* getLoopAnimator() const { return mLoopAnimator; }
+    void setOpenAnimator(Animator* animator) { mOpenAnimator = animator; }
+    void setCloseAnimator(Animator* animator) { mCloseAnimator = animator; }
     LayoutEx* getParentLayout() const { return mParentLayout; }
     void setAdjustPaneSizeToText() { mFlags.set(Flag_AdjustPaneSizeToText); }
     AnimState getAnimState() const { return mAnimState; }

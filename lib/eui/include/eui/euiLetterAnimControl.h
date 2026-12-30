@@ -56,6 +56,11 @@ public:
     bool changeText(const char16* text, u16 length, u32 page);
     bool changeText(const MessageString& message, u32 page);
 
+    u8 getChoiceNum() const { return mChoiceNum; }
+    u16 getChoiceLabel(s32 idx) const { return mChoiceLabels[idx]; }
+    const char16* getText() const { return mText; }
+    u16 getLength() const { return mLength; }
+
 private:
     static constexpr s32 cMaxChoiceNum = 4;
 

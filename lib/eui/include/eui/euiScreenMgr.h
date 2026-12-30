@@ -104,6 +104,7 @@ public:
     void inactivateScreen(s32 id);
     void eraseBoxCursorNodeFromRouteNodes(const BoxCursorNode* node);
 
+    Screen* getScreen(s32 id) const { return mScreens[id]; }
     BoxCursorMgr* getBoxCursorMgr() const { return mBoxCursorMgr; }
     DrawTarget getDrawTarget(s8 draw_unit_id) const {
         return mScreenInfo->getDrawTarget(draw_unit_id);

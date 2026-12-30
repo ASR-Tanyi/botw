@@ -6,9 +6,14 @@
 #include <heap/seadDisposer.h>
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
+#include <prim/seadEnum.h>
 #include <prim/seadSafeString.h>
 #include "KingSystem/Resource/resHandle.h"
 #include "KingSystem/Utils/Types.h"
+
+namespace ksys::act {
+class Actor;
+}
 
 namespace ksys::snd {
 
@@ -133,6 +138,18 @@ struct SoundMgrUnkA8 {
     u16 _4a72;
 };
 
+/// Plays the voices that correspond to messages.
+// FIXME: figure out what this is.
+struct SoundMgrUnk48 {
+    // 0x000000710105598c
+    void sub_710105598C(const sead::SafeString& file, const sead::SafeString& label, s32 page,
+                        act::Actor* actor);
+    // 0x0000007101055b44
+    void sub_7101055B44();
+    // 0x0000007101055ca8
+    void sub_7101055CA8(const sead::SafeString& file, const sead::SafeString& label, s32 page);
+};
+
 // FIXME: figure out what this is.
 struct SoundMgrUnk58 {
     // 0x0000007101055110
@@ -146,8 +163,21 @@ class SoundMgr {
     virtual ~SoundMgr();
 
 public:
+    // The name is unofficial.
+    SEAD_ENUM(FadeType, _0, _1, _2, _3, _4, _5, _6)
+    /// What has requested a fade.
+    SEAD_ENUM(FadeSource, Fade, FadeDemo)
+
+    // 0x00000071011fc0c0
+    void fadeOut(FadeType type, FadeSource source);
+    // 0x00000071011fc17c
+    void fadeIn(FadeType type, FadeSource source);
+    // 0x00000071011fc288
+    void sub_71011FC288();
+
     MusicMgrMaybe* getMusicMgr() const { return mMusicMgr; }
     FireSoundMgr* getFireSoundMgr() const { return _38 ? _38->fire_sound_mgr : nullptr; }
+    SoundMgrUnk48* get48() const { return _48; }
     SoundMgrUnk58* get58() const { return _58; }
     SoundResourceMgr* getResourceMgr() const { return mResourceMgr; }
     SoundMgrUnk98* get98() const { return _98; }
@@ -158,7 +188,9 @@ private:
     /* 0x28 */ void* _28;
     /* 0x30 */ MusicMgrMaybe* mMusicMgr;
     /* 0x38 */ SoundMgrUnk38* _38;
-    /* 0x40 */ u8 _40[0x58 - 0x40];
+    /* 0x40 */ void* _40;
+    /* 0x48 */ SoundMgrUnk48* _48;
+    /* 0x50 */ void* _50;
     /* 0x58 */ SoundMgrUnk58* _58;
     /* 0x60 */ SoundResourceMgr* mResourceMgr;
     /* 0x68 */ u8 _68[0x98 - 0x68];

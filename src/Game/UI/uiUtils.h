@@ -4,6 +4,11 @@
 #include <prim/seadSafeString.h>
 #include "Game/Actor/actWeapon.h"
 
+namespace eui {
+class CapturePane;
+class LayoutEx;
+}  // namespace eui
+
 namespace uking::act {
 enum class CreateEquipmentSlot : u8;
 }
@@ -28,6 +33,8 @@ struct WeaponStats {
     int bow_add_value{};
 };
 
+// 0x0000007100986160
+eui::CapturePane* findCapturePane(eui::LayoutEx* layout, const char* name);
 // 0x0000007100a96490
 void openPickUpScreen(ksys::act::Actor* actor);
 /// @param ui_index Index in the list of runes and apps of the Sheikah Slate (0: Magnesis).

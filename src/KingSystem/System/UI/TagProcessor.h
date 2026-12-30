@@ -13,6 +13,9 @@ public:
     TagProcessor(eui::MessageMgr* message_mgr, eui::FontMgr* font_mgr);
     ~TagProcessor() override = default;
 
+    bool isSmallText() const { return mIsSmallText; }
+    bool hasColoredText() const { return mHasColoredText; }
+
     s32 preProcess(char16* out, u32* out_length, u32* out_char_num, u32 out_size, const char16* str,
                    u32 length, s32 page, u32 max_line_num, bool ignore_line_feed,
                    void* user_data) override;

@@ -51,6 +51,11 @@ class ShrineBgmGroup : public BgmGroup {
     SEAD_RTTI_OVERRIDE(ShrineBgmGroup, BgmGroup)
 public:
     ~ShrineBgmGroup() override;
+
+    // 0x0000007100ffa610
+    void sub_7100FFA610();
+    // 0x0000007100ffa72c
+    void sub_7100FFA72C();
 };
 
 // TODO: incomplete
@@ -58,6 +63,11 @@ class TestOfStrengthBgmGroup : public BgmGroup {
     SEAD_RTTI_OVERRIDE(TestOfStrengthBgmGroup, BgmGroup)
 public:
     ~TestOfStrengthBgmGroup() override;
+
+    // 0x0000007100ff9fa8
+    void sub_7100FF9FA8();
+    // 0x0000007100ffa0c4
+    void sub_7100FFA0C4();
 };
 
 // TODO: incomplete
@@ -65,6 +75,11 @@ class TutorialDungeonBgmGroup : public BgmGroup {
     SEAD_RTTI_OVERRIDE(TutorialDungeonBgmGroup, BgmGroup)
 public:
     ~TutorialDungeonBgmGroup() override;
+
+    // 0x0000007100ffc9d4
+    void sub_7100FFC9D4();
+    // 0x0000007100ffca70
+    void sub_7100FFCA70();
 };
 
 // TODO: incomplete
