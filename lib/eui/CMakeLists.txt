@@ -26,12 +26,14 @@ add_library(eui OBJECT
   include/eui/euiDynamicCapturePane.h
   include/eui/euiDynamicCaptureUsePictureEx.h
   include/eui/euiDynamicCaptureUseWindowEx.h
+  include/eui/euiEffectLinkUser.h
   include/eui/euiFontMgr.h
   include/eui/euiFrameBufferMultiFilter.h
   include/eui/euiGrammar.h
   include/eui/euiHoverButton.h
   include/eui/euiLayoutEx.h
   include/eui/euiLetterAnimControl.h
+  include/eui/euiLinkUser.h
   include/eui/euiListUtil.h
   include/eui/euiMassDrawPane.h
   include/eui/euiMessageMgr.h
@@ -110,6 +112,7 @@ add_library(eui OBJECT
   src/euiDrawInfoEx.cpp
   src/euiDynamicCaptureUsePictureEx.cpp
   src/euiDynamicCaptureUseWindowEx.cpp
+  src/euiEffectLinkUser.cpp
   src/euiFontMgr.cpp
   src/euiGrammar.cpp
   src/euiHoverButton.cpp

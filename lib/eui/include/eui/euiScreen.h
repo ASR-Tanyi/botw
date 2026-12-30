@@ -9,12 +9,20 @@
 #include <prim/seadBitFlag.h>
 #include <prim/seadRuntimeTypeInfo.h>
 #include <prim/seadSafeString.h>
+#include <prim/seadStringBuilder.h>
+#include <xlink2/xlink2Event.h>
+#include "eui/euiAnimButton.h"
 #include "eui/euiAnimator.h"
 #include "eui/euiBoxCursorNode.h"
 #include "eui/euiButtonBase.h"
 #include "eui/euiControlBase.h"
 #include "eui/euiDrawInfoEx.h"
 #include "eui/euiDrawTarget.h"
+#include "eui/euiEffectLinkUser.h"
+#include "eui/euiLayoutEx.h"
+#include "eui/euiLinkUser.h"
+#include "eui/euiSoundLink2User.h"
+#include "eui/euiUtil.h"
 
 namespace agl::utl {
 class MultiFilter;
@@ -41,27 +49,6 @@ class ScreenMgr;
 class TagProcessor;
 class TextBoxEx;
 class UIController;
-
-/// Controls the effects that are linked to a screen.
-class IELinkUser {
-public:
-    virtual void preCalc() = 0;
-    virtual void calc() = 0;
-    virtual void destroy() = 0;
-    virtual void activate() = 0;
-    virtual void deactivate() = 0;
-};
-
-/// Controls the sounds that are linked to a screen.
-class ISLinkUser {
-public:
-    virtual void calc() = 0;
-    virtual void destroy() = 0;
-    virtual void activate() = 0;
-    virtual void deactivate() = 0;
-    virtual void setDrawTarget(s32 target) = 0;
-    virtual void setButtonProperty(s32 value) = 0;
-};
 
 /// A layout with its controls.
 class Screen : public sead::IDisposer, public sead::hostio::Node {
@@ -212,16 +199,52 @@ protected:
     virtual void registerController_();
     virtual void unregisterController_();
     virtual void setupPaneAfterBuild_(nn::ui2d::Pane* pane, LayoutEx* layout, u32* num_effects);
-    virtual void countEffectLinkPane_(nn::ui2d::Pane* pane, u32* num_effects);
-    virtual void createEffectLinkUser_(sead::Heap* heap, u32 num_effects);
+    virtual void countEffectLinkPane_(nn::ui2d::Pane* pane, u32* num_effects) {
+        if (pane->FindExtUserDataByName("EffectLinkOn"))
+            ++*num_effects;
+    }
+    virtual void createEffectLinkUser_(sead::Heap* heap, u32 num_effects) {
+        if (num_effects == 0)
+            return;
+        auto* user = new (heap) EffectLinkUser;
+        user->initialize(heap, num_effects, mLayout, mName.cstr());
+        mELinkUser = user;
+    }
     virtual void createSoundLink2User_(sead::Heap* heap);
-    virtual void invokeSoundLink2Event_(const char* name);
-    virtual void invokeSoundLink2ButtonEvent_(AnimButton* button, const char* name);
+    virtual void invokeSoundLink2Event_(const char* name) {
+        static_cast<SoundLink2User*>(mSLinkUser)->searchAndEmit(name);
+    }
+    virtual void invokeSoundLink2ButtonEvent_(AnimButton* button, const char* name) {
+        sead::FixedStringBuilder<256> event_name;
+        const bool is_parts_button = button->GetFlags().isOn(ButtonBase::Flag_IsPartsButton);
+        const char* button_name = button->GetName();
+        const auto* layout = button->GetLayout();
+        if (is_parts_button)
+            layout = layout->getParentLayout();
+        CreateLayoutItemUniqueName(&event_name, button_name, layout);
+        event_name.append(name, -1);
+
+        auto handle = static_cast<SoundLink2User*>(mSLinkUser)->searchAndEmit(event_name.cstr());
+        auto* event = handle.getEvent();
+        if (event && event->getCreateId() == handle.getCreateId())
+            return;
+
+        // The button does not have its own sound.
+        event_name.copy("button", -1);
+        event_name.append(name, -1);
+        static_cast<SoundLink2User*>(mSLinkUser)->searchAndEmit(event_name.cstr());
+    }
 
 public:
-    virtual void invokeSoundLink2AnimPlayEvent(Animator* animator, const char* name);
+    virtual void invokeSoundLink2AnimPlayEvent(Animator* animator, const char* name) {
+        sead::FixedStringBuilder<256> event_name;
+        event_name.copy("anim_", -1);
+        AppendLayoutItemUniqueName(&event_name, animator->GetTagName(), animator->GetLayout());
+        event_name.append(name, -1);
+        static_cast<SoundLink2User*>(mSLinkUser)->searchAndEmit(event_name.cstr());
+    }
 
-    void invokeSoundLink2Event(const char* name);
+    void invokeSoundLink2Event(const char* name) { invokeSoundLink2Event_(name); }
 
 protected:
     using AnimatorList = nn::util::IntrusiveList<

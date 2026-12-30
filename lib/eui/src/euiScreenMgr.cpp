@@ -41,7 +41,7 @@ void ScreenMgr::initialize(const InitializeArg& arg) {
         mBoxCursorMgr->mScreenMgr = this;
     mMessageMgr = arg.message_mgr ? arg.message_mgr : MessageMgr::instance();
     mFontMgr = arg.font_mgr ? arg.font_mgr : FontMgr::instance();
-    _b42 = arg._2c;
+    mEffectGroupBase = arg.effect_group_base;
     if (arg.multi_filter_archive) {
         mMultiFilterArchive.initialize(arg.heap, arg.multi_filter_archive,
                                        arg.multi_filter_archive_size);

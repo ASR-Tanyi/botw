@@ -1,14 +1,12 @@
 #pragma once
 
+#include <xlink2/xlink2HandleSLink.h>
 #include <xlink2/xlink2IUser.h>
-#include "eui/euiScreen.h"
+#include <xlink2/xlink2UserInstanceSLink.h>
+#include "eui/euiLinkUser.h"
 
 namespace sead {
 class Heap;
-}
-
-namespace xlink2 {
-class UserInstanceSLink;
 }
 
 namespace eui {
@@ -40,6 +38,11 @@ public:
     void setDrawTarget(s32 target) override;
     void setButtonProperty(s32 value) override;
 
+    xlink2::HandleSLink searchAndEmit(const char* name) {
+        if (!mUserInstance)
+            return {};
+        return mUserInstance->searchAndEmit(name);
+    }
     xlink2::UserInstanceSLink* getUserInstance() const { return mUserInstance; }
 
 private:

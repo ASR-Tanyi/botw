@@ -83,7 +83,8 @@ public:
         /// Optional. An archive that contains the parameters of filters.
         void* multi_filter_archive;
         u32 multi_filter_archive_size;
-        bool _2c;
+        /// Effects are added to the group with this index plus the draw unit ID of the screen.
+        u8 effect_group_base;
         /// The instance is used if this is null.
         MessageMgr* message_mgr;
         /// The instance is used if this is null.
@@ -110,6 +111,7 @@ public:
     bool isScreenActive(s32 id) const { return mDrawUnitIds[id] >= 0; }
     bool isHitAllowed(s8 draw_unit_id) const { return mIsHitAllowed[getDrawTarget(draw_unit_id)]; }
     void disallowHit(s8 draw_unit_id) { mIsHitAllowed[getDrawTarget(draw_unit_id)] = false; }
+    u8 getEffectGroupBase() const { return mEffectGroupBase; }
     f32 getAnimationStep() const { return mAnimationStep; }
     nn::ui2d::GraphicsResource* getGraphicsResource() { return &mGraphicsResource; }
     ArcResourceMgr* getArcResourceMgr() const { return mArcResourceMgr; }
@@ -137,7 +139,7 @@ private:
     /// Whether the buttons of screens that have not been updated yet can be hit. For each draw
     /// target.
     /* 0xb40 */ sead::SafeArray<bool, 2> mIsHitAllowed;
-    /* 0xb42 */ bool _b42 = false;
+    /* 0xb42 */ u8 mEffectGroupBase = 0;
     /* 0xb48 */ ConstantBuffer* mConstantBuffer = nullptr;
 };
 static_assert(sizeof(ScreenMgr) == 0xb50);
