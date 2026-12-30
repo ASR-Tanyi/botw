@@ -163,6 +163,17 @@ bool isBgmListField81Set() {
     return group && group->getBgms().get81();
 }
 
+// NON_MATCHING: the invalid handle is copied with a single 16-byte copy
+xlink2::HandleSLink searchAndEmitSLink(act::Actor* actor, const char* name, bool force) {
+    auto* xlink = actor->getXLink();
+    if (xlink && (!xlink->isSoundDisabledMaybe() || force)) {
+        if (auto* slink = xlink->getSLink())
+            return slink->searchAndEmit(name);
+    }
+    static xlink2::HandleSLink sInvalidHandle(nullptr, 0);
+    return {sInvalidHandle.getEvent(), sInvalidHandle.getCreateId()};
+}
+
 void searchAndEmitSLink(act::Actor* actor, const char* name, xlink2::HandleSLink* handle) {
     if (!handle)
         return;

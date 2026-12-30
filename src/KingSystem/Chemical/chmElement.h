@@ -64,6 +64,7 @@ public:
     virtual void m38() {}
 
     void updateRadius();
+    phys::RigidBody* getBody() const { return mBody; }
     void sub_710127CFCC();
 
 protected:

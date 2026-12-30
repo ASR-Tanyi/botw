@@ -107,6 +107,9 @@ public:
     }
     bool isRigidAttribute4Set() const { return mRoot->isRigidAttribute4Set(mIdx); }
     bool isRigidAttribute6Or14Set() const { return mRoot->isRigidAttribute6Or14Set(mIdx); }
+    bool isFlag4000Set() const { return mFlags.isOn(0x4000); }
+    /// @return the main rigid body.
+    phys::RigidBody* getRigidBody() const { return mRigids.getBufferPtr()->body; }
     void setFlag10000() { mFlags.set(0x10000); }
     void setFlag800Off(bool off) {
         mFlags = !off ? mFlags.getDirect() | 0x800 : mFlags.getDirect() & ~0x800;

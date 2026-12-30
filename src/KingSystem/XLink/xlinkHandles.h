@@ -4,6 +4,7 @@
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
 #include <xlink2/xlink2Event.h>
+#include <xlink2/xlink2EventELink.h>
 #include <xlink2/xlink2HandleELink.h>
 #include <xlink2/xlink2HandleSLink.h>
 #include <xlink2/xlink2Util.h>
@@ -84,6 +85,11 @@ inline const char* getHandleKeyName(xlink2::Handle& handle) {
     return xlink2::solveOffset<const char>(handle.getEvent()->getAssetCallTable()->keyNamePos);
 }
 
+// FIXME: Event should provide a way to change its flags.
+inline void resetEventFlag2(xlink2::Event* event) {
+    const_cast<sead::BitFlag32&>(event->getBitFlag()).reset(2);
+}
+
 inline void killHandle(xlink2::HandleELink& handle) {
     if (!isHandleActive(handle))
         return;
@@ -114,10 +120,22 @@ inline void fadeHandle(xlink2::HandleSLink& handle, s32 frames = -1) {
     handle.getEvent()->fade(frames);
 }
 
-/// Sets the transform of an active effect.
-// TODO: implement this. EventELink does not provide access to the parameters of the effect yet.
-void setELinkMtx(xlink2::HandleELink& handle, const sead::Matrix34f& mtx,
-                 const sead::Vector3f& scale);
+// FIXME: EventELink should provide access to its parameters.
+inline xlink2::EventELink::DelayEmitParam& getELinkParam(xlink2::Event* event) {
+    constexpr size_t offset =
+        sizeof(xlink2::EventELink) - sizeof(xlink2::EventELink::DelayEmitParam);
+    return *reinterpret_cast<xlink2::EventELink::DelayEmitParam*>(reinterpret_cast<u8*>(event) +
+                                                                  offset);
+}
+
+/// Sets the transform of an effect. The handle must be active.
+inline void setELinkMtx(xlink2::HandleELink& handle, const sead::Matrix34f& mtx,
+                        const sead::Vector3f& scale) {
+    auto& param = getELinkParam(handle.getEvent());
+    param.matrix34f = mtx;
+    param.scale = scale;
+    param.flag1.set(8);
+}
 
 // `handles` is always optional. It is only used for the specified link type.
 

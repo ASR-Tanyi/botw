@@ -68,6 +68,8 @@ CurseGanonBgm* getCurrentCurseGanonBgm();
 bool isBgmListField80Set();
 bool isBgmListField81Set();
 
+/// @param force  Whether to ignore the sound disabled flag of the actor.
+xlink2::HandleSLink searchAndEmitSLink(act::Actor* actor, const char* name, bool force);
 void searchAndEmitSLink(act::Actor* actor, const char* name, xlink2::HandleSLink* handle);
 
 // 0x000000710105df50

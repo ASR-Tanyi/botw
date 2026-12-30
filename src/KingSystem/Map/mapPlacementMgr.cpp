@@ -131,4 +131,17 @@ bool PlacementMgr::someFlagCheck() const {
     return mFlags.isOn(MgrFlag::_100000);
 }
 
+s32 PlacementMgr::setClusteredObjectsVisible(const sead::Vector3f& pos, f32 radius, bool visible,
+                                             act::ClusteredObjectCallback* callback) {
+    if (!mClusteredRenderer)
+        return 0;
+    return mClusteredRenderer->setObjectsVisible(pos, radius, visible, callback);
+}
+
+void PlacementMgr::forEachClusteredObject(const sead::Vector3f& pos, f32 radius,
+                                          act::ClusteredObjectCallback* callback) {
+    if (mClusteredRenderer)
+        mClusteredRenderer->forEachObject(pos, radius, true, callback);
+}
+
 }  // namespace ksys::map

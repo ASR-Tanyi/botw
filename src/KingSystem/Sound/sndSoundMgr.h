@@ -4,6 +4,7 @@
 #include <basis/seadTypes.h>
 #include <container/seadBuffer.h>
 #include <heap/seadDisposer.h>
+#include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
 #include "KingSystem/Resource/resHandle.h"
@@ -106,6 +107,29 @@ struct MusicMgrMaybe {
     EventBgmMgr* event_bgm_mgr;
 };
 
+/// Balances the sound of the fires around the listener.
+// TODO: incomplete
+class FireSoundMgr {
+public:
+    /// The sound is only heard if the radius is large enough.
+    // 0x00000071010336f8
+    void addFire(const sead::Vector3f& pos, f32 radius);
+};
+
+// FIXME: figure out what this is.
+struct SoundMgrUnk38 {
+    void* _0;
+    void* _8;
+    FireSoundMgr* fire_sound_mgr;
+};
+
+// FIXME: figure out what this is.
+struct SoundMgrUnkA8 {
+    u8 _0[0x4a72];
+    /// Sounds are stopped if this is not zero.
+    u16 _4a72;
+};
+
 // FIXME: figure out what this is.
 struct SoundMgrUnk58 {
     // 0x0000007101055110
@@ -120,18 +144,24 @@ class SoundMgr {
 
 public:
     MusicMgrMaybe* getMusicMgr() const { return mMusicMgr; }
+    FireSoundMgr* getFireSoundMgr() const { return _38 ? _38->fire_sound_mgr : nullptr; }
     SoundMgrUnk58* get58() const { return _58; }
     SoundResourceMgr* getResourceMgr() const { return mResourceMgr; }
     SoundMgrUnk98* get98() const { return _98; }
+    // TODO: rename
+    bool isStoppedMaybe() const { return _a8 && _a8->_4a72 != 0; }
 
 private:
     /* 0x28 */ void* _28;
     /* 0x30 */ MusicMgrMaybe* mMusicMgr;
-    /* 0x38 */ u8 _38[0x58 - 0x38];
+    /* 0x38 */ SoundMgrUnk38* _38;
+    /* 0x40 */ u8 _40[0x58 - 0x40];
     /* 0x58 */ SoundMgrUnk58* _58;
     /* 0x60 */ SoundResourceMgr* mResourceMgr;
     /* 0x68 */ u8 _68[0x98 - 0x68];
     /* 0x98 */ SoundMgrUnk98* _98;
+    /* 0xa0 */ void* _a0;
+    /* 0xa8 */ SoundMgrUnkA8* _a8;
 };
 
 }  // namespace ksys::snd

@@ -6,6 +6,7 @@
 #include <math/seadQuat.h>
 #include <math/seadVector.h>
 #include <prim/seadRuntimeTypeInfo.h>
+#include "KingSystem/Physics/System/physQueryContactPointInfo.h"
 
 class hkpAllCdPointCollector;
 class hkpCdPointCollector;
@@ -18,7 +19,6 @@ enum class OnlyLockIfNeeded : bool;
 
 class LayerMaskBuilder;
 class RigidBody;
-class QueryContactPointInfo;
 
 class ShapeCast {
     SEAD_RTTI_BASE(ShapeCast)
@@ -26,6 +26,7 @@ public:
     enum class WeldClosestPoints : bool { Yes = true, No = false };
 
     virtual bool executeQuery(WeldClosestPoints weld_closest_points) = 0;
+    bool executeQuery() { return executeQuery(WeldClosestPoints::Yes); }
 
 protected:
     virtual void doCast(const hkpLinearCastInput& input, hkpCdPointCollector& cast_collector,
@@ -56,6 +57,8 @@ public:
                                        float displacement_scale);
 
     void setLayerMasks(const LayerMaskBuilder& mask_builder);
+
+    void enableLayer(ContactLayer layer) { mContactPointInfo->subscribeToLayer(layer); }
 
     void setColors(const sead::Color4f& color1, const sead::Color4f& color2,
                    const sead::Color4f& color3, bool enabled = true);

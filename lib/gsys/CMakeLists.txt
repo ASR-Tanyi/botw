@@ -19,6 +19,7 @@ add_library(gsys OBJECT
   include/gsys/gsysParticleConfig.h
   include/gsys/gsysPointLight.h
   include/gsys/gsysSpotLight.h
+  include/gsys/gsysSystemTask.h
 
   src/gsys/gsysApplicationPackageInfo.cpp
   src/gsys/gsysCameraAnimation.cpp

@@ -147,6 +147,9 @@ public:
     const sead::BitFlag32& getFlags() const { return mFlags; }
     const sead::Vector3f& get17c() const { return _17c; }
     const sead::Vector3f& get188() const { return _188; }
+    f32 sub_7100D9A1AC() const;
+    const sead::PtrArray<ElementInstance>& getElements() const { return mElements; }
+    s32 get270() const { return _270; }
     s32 getNumElements(s32 type) const { return mNumElementsPerType[type]; }
     s32 getNumConductors() const { return mNumConductors; }
     const sead::Vector3f& getConductorPos(s32 idx) const { return mConductors[idx].pos; }

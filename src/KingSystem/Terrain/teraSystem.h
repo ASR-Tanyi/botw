@@ -9,6 +9,10 @@ namespace sead {
 class Heap;
 }
 
+namespace ksys::chm {
+class ElementInstance;
+}
+
 namespace ksys::tera {
 
 // TODO:
@@ -23,6 +27,15 @@ class Core {
 public:
     class Grass {
     public:
+        /// Handles the effects of chemical elements (other than spreading fire).
+        class ElementMgr {
+        public:
+            // 0x0000007101065104
+            void applyElement(const chm::ElementInstance* element);
+        };
+
+        ElementMgr* getElementMgr() const { return mElementMgr; }
+
         /// @return 0 if there is no grass data at the specified position.
         s32 calcHeight(f32* height, const sead::Vector2f& pos) const;
         // 0x00000071011501c0
@@ -31,6 +44,10 @@ public:
         void clearFire();
         // 0x00000071011501d0
         void updateFire();
+
+    private:
+        u8 _0[0x28];
+        ElementMgr* mElementMgr;
     };
     class Model;
     class Tree;

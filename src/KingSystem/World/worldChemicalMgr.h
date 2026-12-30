@@ -19,6 +19,7 @@
 namespace ksys::act {
 class Actor;
 class Chemical;
+struct ClusteredObject;
 }  // namespace ksys::act
 
 namespace ksys::map {
@@ -49,6 +50,8 @@ public:
     chm::ElementBase* create(const chm::ElementCreateArg& arg) override;
 
     void initBeforeStageGen();
+    // 0x00000071010cb5c0
+    void sub_71010CB5C0();
     void unload2();
 
     /// Removes burning grass.
@@ -73,6 +76,12 @@ public:
     EffectWind* allocEffectWind();
     bool freeEffectWind(EffectWind* wind);
 
+    /// Randomly changes the speed of the wind that is felt by an object.
+    /// @param direction  Unused.
+    void updateWindSpeed(const sead::Vector3f& direction, f32* speed,
+                         const chm::ElementInstance* element, const act::Chemical* object) const;
+
+    void calc();
     void calcFarObjs();
     void calcElectricPairs();
 
@@ -153,12 +162,23 @@ private:
 
     void reset();
 
-    // 0x00000071010cc710
     void calcObjectContacts();
     void calcPairs(f32 count);
     void calcElementContacts(f32 count);
     void calcWaterContacts(f32 count);
     void calcElectricPairs(f32 count);
+    void calcGrass();
+    /// Creates updrafts, terrors and burning grass around fires. This only processes one element.
+    void calcFires();
+
+    /// @return whether the element is a fire that can cause updrafts.
+    static bool isLargeFire(const chm::ElementInstance* element);
+    /// Called for each grass object when its fire has burnt out.
+    /// @return whether the object should be hidden.
+    bool onGrassBurnt(const act::ClusteredObject* object);
+    /// Burns a grass object if it is close to the fire that is being processed.
+    /// @return whether to continue with the next object.
+    bool burnGrass(const act::ClusteredObject* object);
 
     /* 0x028 */ sead::CriticalSection mCS;
     /* 0x068 */ sead::CriticalSection mGrassCS;
@@ -187,7 +207,8 @@ private:
     /* 0xd9e */ u16 mNumContacts = 0;
     /* 0xda0 */ u16 mNumElementContacts = 0;
     /* 0xda2 */ u16 mNumObjectContacts = 0;
-    /* 0xda4 */ u32 _da4 = 0;
+    /* 0xda4 */ u16 mNumGrassElements = 0;
+    /* 0xda6 */ u16 _da6 = 0;
     /* 0xda8 */ UpdraftCylinder* mUpdraft = nullptr;
     /* 0xdb0 */ Tornado* mTornado = nullptr;
     /* 0xdb8 */ u32 _db8 = 0;

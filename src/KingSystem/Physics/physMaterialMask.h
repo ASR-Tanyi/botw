@@ -50,6 +50,7 @@ union MaterialMaskData {
     util::BitField<6, 4, int, u32> sub_material;
     util::BitField<10, 5, u32> floor;
     util::BitField<15, 5, u32> wall;
+    util::BitField<20, 3, u32> unk20;
     // TODO: rename once we figure out what these flags are
     util::BitField<23, 7, u32> custom_flags;
     util::BitField<30, 1, u32> flag30;

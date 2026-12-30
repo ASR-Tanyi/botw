@@ -51,6 +51,7 @@ public:
                   const sead::BitFlag32& flags = -1) {
         return mLinks2.add(body, sensor_mask, flags);
     }
+    bool removeLink2(phys::RigidBody* body) { return mLinks2.remove(body); }
     bool isFlag0Set() const { return mFlags.isOnBit(Flag(Flag::_0)); }
     void addJob(AwarenessDeferredJob* job) { mUnk.add(job); }
     void removeJob(AwarenessDeferredJob* job) { mUnk.remove(job); }

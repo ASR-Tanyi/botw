@@ -5,6 +5,7 @@
 #include <aal/aalSpatialCalculator.h>
 #include <xlink2/xlink2AssetExecutorSLink.h>
 #include <xlink2/xlink2EventSLink.h>
+#include <xlink2/xlink2UserInstanceSLink.h>
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/Chemical/chmBodyUtil.h"
 #include "KingSystem/Chemical/chmObjectSet.h"
@@ -17,6 +18,9 @@
 #include "KingSystem/Physics/RigidBody/physRigidBodyCapsule.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodyCylinder.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodySphere.h"
+#include "KingSystem/Sound/sndSoundMgr.h"
+#include "KingSystem/Sound/sndUtil.h"
+#include "KingSystem/World/worldChemicalMgr.h"
 #include "KingSystem/World/worldManager.h"
 
 namespace ksys::world {
@@ -55,6 +59,11 @@ void detachShape(xlink2::HandleSLink& handle) {
         if (auto* calculator = source->getSpatialCalculator())
             calculator->detachShape(true);
     }
+}
+
+void attachShape(xlink2::HandleSLink& handle, aal::Shape* shape) {
+    if (auto* source = getSoundSource(handle))
+        source->getSpatialSetting().setShape(shape);
 }
 
 }  // namespace
@@ -184,31 +193,34 @@ inline void FirePillar::updateEffect() {
     xlink::xlinkSetProperty(mActor, 0x19, mHeight, false);
 }
 
-// NON_MATCHING: setELinkMtx is inlined in the original
 void FirePillar::setMtx(const sead::Matrix34f& mtx) {
     mMtx = mtx;
-    if (auto* body = sead::DynamicCast<phys::CapsuleRigidBody>(mBody))
-        body->changePositionAndRotation(mMtx);
+    if (mBody) {
+        if (auto* body = sead::DynamicCast<phys::CapsuleRigidBody>(mBody))
+            body->changePositionAndRotation(mMtx);
+    }
     updateEffect();
 }
 
-// NON_MATCHING: setELinkMtx is inlined in the original
 void FirePillar::setRadius(f32 radius) {
     mRadius = radius;
-    if (auto* body = sead::DynamicCast<phys::CapsuleRigidBody>(mBody))
-        body->setRadius(mRadius);
+    if (mBody) {
+        if (auto* body = sead::DynamicCast<phys::CapsuleRigidBody>(mBody))
+            body->setRadius(mRadius);
+    }
     updateEffect();
 }
 
-// NON_MATCHING: setELinkMtx is inlined in the original
 void FirePillar::setHeight(f32 height) {
     mHeight = height;
-    if (auto* body = sead::DynamicCast<phys::CapsuleRigidBody>(mBody))
-        body->setVertices(sead::Vector3f::zero, sead::Vector3f::ey * mHeight);
+    if (mBody) {
+        if (auto* body = sead::DynamicCast<phys::CapsuleRigidBody>(mBody))
+            body->setVertices(sead::Vector3f::zero, sead::Vector3f::ey * mHeight);
+    }
     updateEffect();
 }
 
-// NON_MATCHING: setELinkMtx is inlined in the original
+// NON_MATCHING: the check of the handle is duplicated
 void FirePillar::activate(s32 fire_level) {
     if (!mBody)
         return;
@@ -353,7 +365,7 @@ inline void WindCapsule::updateEffect() {
     xlink::setELinkMtx(mELink, mtx, {mRadius, mLength, mRadius});
 }
 
-// NON_MATCHING: setELinkMtx is inlined in the original
+// NON_MATCHING: scheduling, stack layout
 void WindCapsule::activate(const sead::Matrix34f& mtx, f32 length, f32 radius, f32 speed) {
     if (mFlags.isOff(2)) {
         mMtx = mtx;
@@ -393,6 +405,89 @@ void WindCapsule::activate(const sead::Matrix34f& mtx, f32 length, f32 radius, f
         update(mtx, length, radius, speed);
     }
     mFlags.set(2);
+}
+
+// NON_MATCHING: scheduling, stack layout
+void WindCapsule::update(const sead::Matrix34f& mtx, f32 length, f32 radius, f32 speed) {
+    bool changed = false;
+
+    if (mtx == mMtx) {
+        if (mBody) {
+            mBody->setLinearVelocity(sead::Vector3f::zero);
+            mBody->setAngularVelocity(sead::Vector3f::zero);
+        }
+    } else {
+        mMtx = mtx;
+        if (mBody)
+            mBody->changePositionAndRotation(mMtx);
+        if (mElement)
+            mElement->setWindDirection(mMtx.getBase(2));
+        changed = true;
+    }
+
+    if (mLength != length) {
+        mLength = length;
+        if (mBody)
+            mBody->setVertices(sead::Vector3f::zero, sead::Vector3f::ez * length);
+        changed = true;
+    }
+
+    if (mRadius != radius) {
+        mRadius = radius;
+        if (mBody)
+            mBody->setRadius(radius);
+        changed = true;
+    }
+
+    if (mSpeed != speed) {
+        mSpeed = speed;
+        if (mElement)
+            mElement->setSpeed(speed);
+        changed = true;
+    }
+
+    if (changed) {
+        updateEffect();
+        if (mSoundShape) {
+            mSoundShape->setPosition(mMtx.getTranslation());
+            mSoundShape->setRadius(mRadius);
+            mSoundShape->setVector(mMtx.getBase(2) * mLength);
+        }
+    }
+
+    updateSound();
+}
+
+// NON_MATCHING: address of the handle
+void WindCapsule::updateSound() {
+    const bool is_stopped = snd::SoundMgr::instance()->isStoppedMaybe();
+    const bool is_active = xlink::isHandleActive(mSLink);
+
+    if (is_stopped) {
+        if (is_active)
+            xlink::fadeHandle(mSLink);
+        return;
+    }
+    if (is_active)
+        return;
+
+    auto* actor = getGlobalActor();
+    if (!actor)
+        return;
+    if (auto* xlink = actor->getXLink()) {
+        if (auto* slink = xlink->getSLink()) {
+            slink->setPropertyValue(0x1b, mSpeed);
+            if (mIsAscending)
+                mSLink = slink->searchAndEmit("windAscending");
+            else
+                mSLink = slink->searchAndEmit("windCapsule");
+        }
+    }
+    if (xlink::isHandleActive(mSLink)) {
+        xlink::resetEventFlag2(mSLink.getEvent());
+        if (mSoundShape)
+            attachShape(mSLink, mSoundShape);
+    }
 }
 
 inline ElementUpdraft::ElementUpdraft(const CreateArg& arg, sead::Heap* heap)
@@ -461,6 +556,72 @@ void ElementUpdraft::m33(bool a1, bool a2, bool a3) {
     updateEffect();
     detachShape(mSLink);
     xlink::fadeHandle(mSLink);
+}
+
+f32 ElementUpdraft::getWind(sead::Vector3f* direction, const sead::Vector3f& pos,
+                            const act::Chemical* object) const {
+    *direction = sead::Vector3f::ey * mArg.speed;
+    if (object && !object->getFlagsC().isOnBit(15)) {
+        const auto body_pos = mArg.body->getPosition();
+        sead::Vector3f diff{pos.x - body_pos.x, 0.0f, pos.z - body_pos.z};
+        diff.normalize();
+        *direction += diff * 0.75f;
+    }
+
+    f32 speed = direction->normalize();
+    if (auto* mgr = Manager::instance()->getChemicalMgr())
+        mgr->updateWindSpeed(*direction, &speed, getInstance(), object);
+    if (!mIsActive)
+        speed = 0.0f;
+    return speed;
+}
+
+// NON_MATCHING: scheduling, register allocation
+void ElementUpdraft::updateEffect() {
+    const bool enabled = mIsEffectActive;
+    const bool is_active = xlink::isHandleActive(mELink);
+    if (enabled) {
+        if (!is_active) {
+            auto* actor = getGlobalActor();
+            if (actor) {
+                if (auto* xlink = actor->getXLink()) {
+                    const f32 half_height = mArg.height * 0.5f;
+                    xlink->setProperty(0x19, mArg.radius, false);
+                    actor->getXLink()->setProperty(0x1a, half_height, false);
+                    actor->getXLink()->setProperty(0x1b, 20.0f, false);
+                }
+                mELink = eft::searchAndEmitELink(actor, "Chemical_Updraft");
+            }
+        }
+    } else if (is_active) {
+        xlink::fadeHandle(mELink);
+        mELink.reset();
+        return;
+    }
+
+    if (xlink::isHandleActive(mELink)) {
+        const sead::Vector3f& pos = getPosition();
+        sead::Matrix34f mtx;
+        mtx.makeIdentity();
+        mtx.setTranslation(sead::Vector3f::ey * mArg.height * 0.5f + pos);
+        xlink::setELinkMtx(mELink, mtx, {mArg.radius * 2, mArg.height, mArg.radius * 2});
+    }
+}
+
+// NON_MATCHING: address of the handle
+void ElementUpdraft::updateSound() {
+    if (xlink::isHandleActive(mSLink))
+        return;
+    auto* actor = getGlobalActor();
+    if (!actor)
+        return;
+
+    mSLink = snd::searchAndEmitSLink(actor, "windBurn", false);
+    if (xlink::isHandleActive(mSLink)) {
+        xlink::resetEventFlag2(mSLink.getEvent());
+        if (mSoundShape)
+            attachShape(mSLink, mSoundShape);
+    }
 }
 
 UpdraftCylinder::UpdraftCylinder() = default;
@@ -663,6 +824,20 @@ bool ElementChemiFirePlant::init(const chm::ElementCreateArg& arg, sead::Heap* h
     return true;
 }
 
+void ElementChemiFirePlant::calcImpl(f32 count) {
+    auto* sound_mgr = snd::SoundMgr::instance()->getFireSoundMgr();
+    if (!sound_mgr)
+        return;
+    auto* body = mBody;
+    if (!body)
+        return;
+
+    sead::Vector3f pos;
+    body->getPosition(&pos);
+    auto* sphere = sead::DynamicCast<phys::SphereRigidBody>(body);
+    sound_mgr->addFire(pos, sphere ? sphere->getRadius() : 0.1f);
+}
+
 void ElementChemiFirePlant::m33(bool a1, bool a2, bool a3) {
     if (mArg.body)
         mArg.body->setFixed(phys::Fixed(a2), phys::PreserveVelocities{true});
@@ -684,7 +859,7 @@ void BurnDecorationGrasses::init(sead::Heap* heap) {
     mBody = phys::SphereRigidBody::make(&param, heap);
 }
 
-// NON_MATCHING: setELinkMtx is inlined in the original
+// NON_MATCHING: the check of the handle is duplicated
 bool BurnDecorationGrasses::activate(const sead::Vector3f& pos, f32 radius) {
     if (!mBody)
         return false;

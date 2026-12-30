@@ -7,11 +7,11 @@
 #include <prim/seadDelegate.h>
 #include <prim/seadTypedBitFlag.h>
 #include <thread/seadDelegateThread.h>
+#include "KingSystem/ActorSystem/actClusteredRenderer.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::act {
 class Actor;
-class ClusteredRenderer;
 class InstParamPack;
 class VillagerMgr;
 }  // namespace ksys::act
@@ -64,6 +64,12 @@ public:
     void auto5();
     void auto16();
     bool someFlagCheck() const;
+    bool isFlag2On() const { return mFlags.isOn(MgrFlag::_2); }
+    /// See act::ClusteredRenderer.
+    s32 setClusteredObjectsVisible(const sead::Vector3f& pos, f32 radius, bool visible,
+                                   act::ClusteredObjectCallback* callback);
+    void forEachClusteredObject(const sead::Vector3f& pos, f32 radius,
+                                act::ClusteredObjectCallback* callback);
 
     void threadFn(sead::Thread* thread, sead::MessageQueue::Element msg);
     // 0x00000071011eb4dc
@@ -87,6 +93,7 @@ public:
         GrudgeMerge = 0x20,
     };
 
+    tera::Scene* getTeraScene() const { return mTeraScene; }
     bool isGrudgeMerge() const { return sFlags.isOn(MgrStaticFlags::GrudgeMerge); }
     act::VillagerMgr* getVillagerMgr() const { return mVillagerMgr; }
 

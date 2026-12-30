@@ -5,4 +5,5 @@ target_sources(uking PRIVATE
   xlinkHandles.h
   xlinkInfoData.cpp
   xlinkInfoData.h
+  xlinkSystem.h
 )
