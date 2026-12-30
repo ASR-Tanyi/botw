@@ -5,6 +5,12 @@
 namespace nn::ui2d {
 
 struct ResAnimationBlock;
+struct ResAnimationGroupRef {
+    char name[33];
+    u8 flag;
+    u8 padding[2];
+};
+static_assert(sizeof(ResAnimationGroupRef) == 0x24);
 struct ResAnimationShareBlock;
 struct ResAnimationTagBlock;
 
@@ -19,6 +25,7 @@ public:
     const ResAnimationBlock* GetResourceBlock() const { return m_pResBlock; }
     const char* GetTagName() const;
     u16 GetGroupCount() const;
+    const ResAnimationGroupRef* GetGroupArray() const;
     bool IsDescendingBind() const;
 
 private:

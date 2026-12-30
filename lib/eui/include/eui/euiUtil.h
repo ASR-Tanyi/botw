@@ -4,6 +4,7 @@
 #include <math/seadBoundBox.h>
 #include <math/seadVector.h>
 #include <nn/ui2d/ui2d_Pane.h>
+#include <prim/seadStringBuilder.h>
 
 namespace sead {
 class Heap;
@@ -32,6 +33,14 @@ void IteratePaneForSetupPaneAfterBuild(nn::ui2d::Pane* pane, LayoutEx* layout);
 void sub_7100BEE4D4(nn::ui2d::Pane* pane, LayoutEx* layout);
 void SetupPaneAfterBuild(nn::ui2d::Pane* pane, LayoutEx* layout);
 void AdjustPaneSizeToTextSize(nn::ui2d::Pane* pane, LayoutEx* layout);
+
+/// Creates the label of the message that corresponds to a pane.
+void CreateLayoutItemUniqueName(sead::StringBuilderBase<char>* builder, const char* name,
+                                const LayoutEx* layout);
+void AppendLayoutItemUniqueName(sead::StringBuilderBase<char>* builder, const char* name,
+                                const LayoutEx* layout);
+void CreateLayoutItemUniqueNameByPath(sead::StringBuilderBase<char>* builder, const char* path,
+                                      const LayoutEx* layout);
 
 /// Gets the position of a pane in screen space.
 inline void GetPanePosition(sead::Vector2f* pos, const nn::ui2d::Pane& pane) {

@@ -18,7 +18,7 @@ class Animator : public nn::ui2d::AnimTransformBasic {
 public:
     NN_RUNTIME_TYPEINFO(nn::ui2d::AnimTransformBasic)
 
-    enum PlayType : u8 {
+    enum PlayType {
         PlayType_OneShot = 0,
         PlayType_Loop = 1,
         PlayType_RoundTrip = 2,
@@ -27,7 +27,12 @@ public:
     enum Flag : u8 {
         /// The animation has reached its last frame.
         Flag_Finished = 1 << 0,
-        /// The first update after the animation was started does not advance the frame.
+        Flag_1 = 1 << 1,
+        /// The last update went past the last frame (loops and round trips).
+        Flag_PassedMax = 1 << 2,
+        /// The last update went past the first frame (loops and round trips).
+        Flag_PassedMin = 1 << 3,
+        /// The first frame is not displayed when the animation is started.
         Flag_SkipFirstFrame = 1 << 4,
         /// Sounds are played along with the animation.
         Flag_SoundLink = 1 << 5,
@@ -77,9 +82,11 @@ public:
     /* 0x40 */ nn::util::IntrusiveListNode mActiveLink;
 
 private:
+    static constexpr u8 cUpdateFlags = Flag_Finished | Flag_1 | Flag_PassedMax | Flag_PassedMin;
+
     /* 0x50 */ f32 mSpeed = 0.0f;
     /* 0x54 */ u16 _54 = 0;
-    /* 0x56 */ PlayType mPlayType = PlayType_OneShot;
+    /* 0x56 */ u8 mPlayType = PlayType_OneShot;
     /* 0x57 */ sead::BitFlag8 mFlags{Flag_SoundLink};
     /* 0x58 */ LayoutEx* mLayout = nullptr;
     /* 0x60 */ const char* mTagName = nullptr;
