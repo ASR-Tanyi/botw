@@ -16,6 +16,10 @@ class Element : public ElementBase {
     SEAD_RTTI_OVERRIDE(Element, ElementBase)
 public:
     struct CreateContext {
+        // The members are intentionally left uninitialized.
+        CreateContext() {}
+        CreateContext(const ElementCreateArg* arg_, World* world_) : arg(arg_), world(world_) {}
+
         const ElementCreateArg* arg;
         World* world;
     };

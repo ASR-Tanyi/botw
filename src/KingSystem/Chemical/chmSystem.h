@@ -39,6 +39,9 @@ public:
     u32 issueId();
 
     sead::Heap* getHeap() const { return mHeap; }
+    sead::CriticalSection* getElementCS() { return &_28; }
+    // TODO: rename
+    bool isFlag4On() const { return _84.isOn(4); }
 
     // The purpose of this is unclear: it looks like the remains of a debug log.
     // The line number is not used, but some calls that only differ by it were not merged.

@@ -114,6 +114,11 @@ inline void fadeHandle(xlink2::HandleSLink& handle, s32 frames = -1) {
     handle.getEvent()->fade(frames);
 }
 
+/// Sets the transform of an active effect.
+// TODO: implement this. EventELink does not provide access to the parameters of the effect yet.
+void setELinkMtx(xlink2::HandleELink& handle, const sead::Matrix34f& mtx,
+                 const sead::Vector3f& scale);
+
 // `handles` is always optional. It is only used for the specified link type.
 
 void xlinkSearchAndEmit(act::Actor* actor, const char* name, LinkType type, Handles* handles);

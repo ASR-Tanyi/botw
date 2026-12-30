@@ -3,12 +3,14 @@
 #include <basis/seadTypes.h>
 #include <container/seadPtrArray.h>
 #include <container/seadSafeArray.h>
+#include <heap/seadExpHeap.h>
 #include <hostio/seadHostIONode.h>
 #include <limits>
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
 #include <thread/seadCriticalSection.h>
+#include "KingSystem/Chemical/chmSystem.h"
 #include "KingSystem/Chemical/chmSystemConfig.h"
 #include "KingSystem/Utils/Container/LockFreeQueue.h"
 #include "KingSystem/Utils/Types.h"
@@ -93,6 +95,12 @@ public:
 
     ElementInstance* createElement(const ElementCreateArg& arg);
 
+    /// Creates an element that has its own heap.
+    /// @return null if there is not enough memory or if the element could not be added to the
+    /// world.
+    template <typename T>
+    T* createElement(const typename T::CreateArg& arg);
+
     void requestLightning(sead::Vector3f pos, f32 a, f32 b, f32 c, f32 d, bool flag);
     void requestLightningStrike(sead::Vector3f pos, f32 a, f32 b, f32 c, bool flag);
     void sub_7100D9AE24(sead::Vector3f pos);
@@ -105,6 +113,10 @@ public:
     ///                     the position and the radius are not written.
     bool getElementInfoWithLock(sead::Vector3f* pos, f32* radius, bool* active, s32 idx);
     bool getElementInfo(sead::Vector3f* pos, f32* radius, bool* active, s32 idx) const;
+
+    // 0x0000007100d9cef8
+    /// Prints the status of all objects and elements. This only does something once.
+    void printStatus();
 
     void nullsub_3809();
 
@@ -186,8 +198,48 @@ private:
     /* 0x278 */ f32 mDebugDrawScale = 0.75f;
     /* 0x27c */ u16 mDebugElementTypeMask = 0xffff;
     /* 0x280 */ sead::Vector3f mPlayerPos;
-    /* 0x28c */ u32 _28c = 0;
+    /* 0x28c */ u32 mMaxElementHeapSize = 0;
 };
 KSYS_CHECK_SIZE_NX150(World, 0x290);
+
+template <typename T>
+inline T* World::createElement(const typename T::CreateArg& arg) {
+    auto* system = System::instance();
+    if (!system)
+        return nullptr;
+
+    auto* heap = system->getHeap();
+    if (!heap)
+        return nullptr;
+
+    sead::ScopedLock<sead::CriticalSection> lock(system->getElementCS());
+
+    auto* element_heap = sead::ExpHeap::tryCreate(0x2000, "ElementHolder", heap, sizeof(void*),
+                                                  sead::Heap::cHeapDirection_Forward, true);
+    if (!element_heap) {
+        if (!system->isFlag4On())
+            printStatus();
+        return nullptr;
+    }
+
+    auto* element = new (heap, std::nothrow_t()) T(arg, element_heap);
+    if (!element) {
+        printStatus();
+        element_heap->destroy();
+        return nullptr;
+    }
+
+    if (mMaxElementHeapSize < element_heap->getSize())
+        mMaxElementHeapSize = element_heap->getSize();
+
+    if (!element->getInstance()) {
+        printStatus();
+        element->onDelete();
+        delete element;
+        return nullptr;
+    }
+
+    return element;
+}
 
 }  // namespace ksys::chm

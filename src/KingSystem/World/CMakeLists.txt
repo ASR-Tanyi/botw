@@ -1,4 +1,6 @@
 target_sources(uking PRIVATE
+  worldChemicalElement.cpp
+  worldChemicalElement.h
   worldChemicalMgr.cpp
   worldChemicalMgr.h
   worldDefines.h

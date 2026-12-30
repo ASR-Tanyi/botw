@@ -156,6 +156,10 @@ public:
     f32 getWettingRate() const { return mWettingRate; }
     f32 getWindSpeed() const { return mWindSpeed; }
     f32 getShockWaveSpeed() const { return mShockWaveSpeed; }
+    void setFireLevel(u8 level) { mFireLevel = level; }
+    void setWindSpeed(f32 speed) { mWindSpeed = speed; }
+    void setDirection(const sead::Vector3f& direction) { mDirection = direction; }
+    void setFlag100() { mFlags.set(0x100); }
     void setElectricCharge(f32 charge) { mElectricCharge = charge; }
     s32 get78() const { return _78; }
     u32 getId() const { return mId; }
