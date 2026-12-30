@@ -83,6 +83,8 @@ KSYS_CHECK_SIZE_NX150(Element, 0x48);
 class ElementFollowBody : public Element {
     SEAD_RTTI_OVERRIDE(ElementFollowBody, Element)
 public:
+    using CreateArg = CreateContext;
+
     ElementFollowBody(const CreateContext& context, sead::Heap* heap);
     ~ElementFollowBody() override;
 

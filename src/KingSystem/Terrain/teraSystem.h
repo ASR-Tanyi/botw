@@ -25,6 +25,12 @@ public:
     public:
         /// @return 0 if there is no grass data at the specified position.
         s32 calcHeight(f32* height, const sead::Vector2f& pos) const;
+        // 0x00000071011501c0
+        void calcFire();
+        // 0x00000071011501c8
+        void clearFire();
+        // 0x00000071011501d0
+        void updateFire();
     };
     class Model;
     class Tree;

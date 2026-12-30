@@ -31,7 +31,7 @@ class ElementInstance;
 
 class IElementFactory {
 public:
-    virtual ~IElementFactory() = default;
+    virtual ~IElementFactory() { ; }
     virtual ElementBase* create(const ElementCreateArg& arg) = 0;
     virtual void m3(const sead::Vector3f& pos) = 0;
     virtual void m4(const sead::Vector3f& pos, f32 a) = 0;
@@ -118,7 +118,7 @@ public:
     /// Prints the status of all objects and elements. This only does something once.
     void printStatus();
 
-    void nullsub_3809();
+    void nullsub_3809(const sead::Vector3f& pos);
 
     /// Requests the element to be added to this world.
     bool requestAddElement(ElementInstance* element);
@@ -145,6 +145,12 @@ public:
     bool sub_7100D9D520() const;
 
     const sead::BitFlag32& getFlags() const { return mFlags; }
+    const sead::Vector3f& get17c() const { return _17c; }
+    const sead::Vector3f& get188() const { return _188; }
+    s32 getNumElements(s32 type) const { return mNumElementsPerType[type]; }
+    s32 getNumConductors() const { return mNumConductors; }
+    const sead::Vector3f& getConductorPos(s32 idx) const { return mConductors[idx].pos; }
+    bool getConductorFlag(s32 idx) const { return mConductors[idx].flag; }
     act::Chemical* getLightningStrikeTarget() const { return mLightningStrikeTarget; }
     bool isLightningStrikeEnabled() const { return mLightningStrikeEnabled; }
 
@@ -181,9 +187,7 @@ private:
     /* 0x164 */ u32 mUpdateInterval = 2;
     /* 0x168 */ IElementFactory* mElementFactory = nullptr;
     /* 0x170 */ sead::Vector3f mLightningPos{0, 0, 0};
-    /* 0x17c */ f32 _17c = 0.0f;
-    /* 0x180 */ f32 _180 = 0.0f;
-    /* 0x184 */ f32 _184 = 0.0f;
+    /* 0x17c */ sead::Vector3f _17c{0, 0, 0};
     /* 0x188 */ sead::Vector3f _188;
     /* 0x194 */ f32 _194 = 0.0f;
     /* 0x198 */ bool mLightningStrikeEnabled = false;

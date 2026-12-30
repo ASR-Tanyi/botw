@@ -17,6 +17,7 @@ public:
     void onBodyShapeChanged(phys::RigidBody* body) override;
 
     ElementInstance* getInstance() const;
+    Element* getElement() const { return mElement; }
     void setElement(Element* element) { mElement = element; }
 
 private:

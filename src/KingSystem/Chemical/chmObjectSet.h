@@ -43,6 +43,10 @@ public:
 
     Body* getBody(s32 idx);
     const Body* getBody(s32 idx) const;
+    /// Does not lock the critical section.
+    Body& getBodyUnsafe(s32 idx) {
+        return idx < mBodies.size() ? mBodies[idx] : mExtraBodies[idx - mBodies.size()];
+    }
     act::Chemical* getObject(s32 idx);
     const act::Chemical* getObject(s32 idx) const;
     act::Chemical* getExtraObject(s32 idx);

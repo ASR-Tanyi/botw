@@ -95,6 +95,9 @@ public:
     const act::Chemical* getObject() const { return &mObject; }
     const IRoot* getRoot() const { return mRoot; }
     s32 getIdx() const { return mIdx; }
+    bool isMainRigidBody(const phys::RigidBody* body) const {
+        return mRigids.size() > 0 && mRigids(0).body == body;
+    }
     bool hasRigidBody(const phys::RigidBody* body) const {
         for (s32 i = 0; i < mRigids.size(); ++i) {
             if (mRigids[i].body == body)

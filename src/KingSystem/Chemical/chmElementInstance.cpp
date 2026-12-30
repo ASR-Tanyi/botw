@@ -150,7 +150,7 @@ const sead::Vector3f& ElementInstance::getPosition() const {
     return sead::Vector3f::zero;
 }
 
-void ElementInstance::applyElement(ElementInstance* other) {
+void ElementInstance::applyElement(ElementInstance* other, [[maybe_unused]] f32 count) {
     if (mOwner && mOwner->_bc.isOn(0x400))
         return;
     if (!mElement || !mElement->m10())

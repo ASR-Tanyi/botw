@@ -67,6 +67,12 @@ public:
         mLayerMask2[int(type)].set(mask);
     }
 
+    // TODO: rename
+    void enableAllMask2() {
+        for (auto& mask : mLayerMask2)
+            mask.setDirect(0xffffffff);
+    }
+
     void setLayerMasks(const LayerMaskBuilder& builder) {
         for (int i = 0; i < NumContactLayerTypes; ++i) {
             mSubscribedLayers[i] = builder.getMasks()[i].layers;

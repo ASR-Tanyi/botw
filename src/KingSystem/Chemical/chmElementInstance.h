@@ -130,7 +130,7 @@ public:
     void updatePosition();
     void calc(f32 count);
     /// Called when another element touches this element.
-    void applyElement(ElementInstance* other);
+    void applyElement(ElementInstance* other, f32 count);
     /// Applies this element to an object.
     void applyTo(act::Chemical* object, f32 count, bool force, bool a4, bool force_fire,
                  const sead::Vector3f& contact_pos, const sead::Vector3f& direction);

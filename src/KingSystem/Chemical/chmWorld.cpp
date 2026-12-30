@@ -249,9 +249,7 @@ void World::requestLightning(sead::Vector3f pos, f32 a, f32 b, f32 c, f32 d, boo
     if (flag)
         mFlags.set(0x100);
     mLightningPos = pos;
-    _17c = a;
-    _180 = b;
-    _184 = c;
+    _17c.set(a, b, c);
     _194 = d;
 }
 
@@ -260,9 +258,7 @@ void World::requestLightningStrike(sead::Vector3f pos, f32 a, f32 b, f32 c, bool
     if (flag)
         mFlags.set(0x100);
     mLightningPos = pos;
-    _17c = a;
-    _180 = b;
-    _184 = c;
+    _17c.set(a, b, c);
 }
 
 void World::sub_7100D9AE24(sead::Vector3f pos) {
@@ -312,7 +308,7 @@ bool World::getElementInfo(sead::Vector3f* pos, f32* radius, bool* active, s32 i
     return true;
 }
 
-void World::nullsub_3809() {}
+void World::nullsub_3809(const sead::Vector3f& pos) {}
 
 bool World::requestAddElement(ElementInstance* element) {
     element->mFlags.set(0x20);

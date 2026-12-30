@@ -257,6 +257,7 @@ public:
     void init(sead::Heap* heap);
     void calc();
     void set(const sead::Vector3f& pos, f32 radius, f32 speed);
+    void disable() { mFlags.reset(1); }
 
 private:
     sead::BitFlag32 mFlags;

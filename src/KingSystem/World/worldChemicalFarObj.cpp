@@ -622,6 +622,10 @@ void ChemicalFarObjMgr::releaseAll() {
     mPool.freeAll();
 }
 
+void ChemicalFarObjMgr::releaseAll2() {
+    releaseAll();
+}
+
 void ChemicalFarObjMgr::onActorCreated(act::Actor* actor) {
     sead::ScopedLock<sead::CriticalSection> lock(&mPool.cs);
 

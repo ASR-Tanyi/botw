@@ -161,6 +161,7 @@ public:
     void init(sead::Heap* heap, ChemicalMgr* mgr);
     void calc();
     void releaseAll();
+    void releaseAll2();
 
     /// Called when the actor for an object has been created.
     void onActorCreated(act::Actor* actor);

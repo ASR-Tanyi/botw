@@ -28,6 +28,10 @@ namespace ksys::phys {
 class RigidBody;
 }
 
+namespace ksys::world {
+class ChemicalMgr;
+}
+
 namespace ksys::act {
 
 class Actor;
@@ -78,6 +82,7 @@ public:
     u8 getFireResistantLevel() const { return mFireProofLevel; }
     u8 getC0() const { return mState; }
     bool checkFlagsBC(u16 mask) const { return _bc.isOn(mask); }
+    void setFlagsBC(u16 mask) { _bc.set(mask); }
     /// The direction of the wind that is blowing on the actor?
     const sead::Vector3f& get12c() const { return _12c; }
     bool isFlag2Set() const { return _8.isOn(2); }
@@ -101,6 +106,7 @@ public:
         const auto* state = mStateAccum.getState();
         return sead::Mathi::max(state->fire_level1, state->fire_level2);
     }
+    chm::ElementInstance* getElectricity() const { return mElectricity; }
     f32 getVoltage() const { return mVoltage; }
     f32 getRadius() const { return mRadius; }
     bool isMaterialAttribute20000Set() const { return hasMaterialAttribute(0x20000); }
@@ -204,6 +210,7 @@ private:
     friend class chm::ElementFollowBody;
     friend class chm::ElementInstance;
     friend class chm::World;
+    friend class world::ChemicalMgr;
 
     bool hasMaterialAttribute(u32 mask) const { return mMaterial->attribute.ref() & mask; }
     bool hasMaterialAttributes(u32 mask) const {
