@@ -18,6 +18,8 @@ public:
 
 protected:
     void calc_() override;
+    f32 getSyncFrame() const override;
+    bool shouldSyncFrame() const override { return true; }
 
     // dynamic_param at offset 0xb0
     int* mClipIndex_d{};

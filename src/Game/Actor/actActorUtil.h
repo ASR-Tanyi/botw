@@ -557,6 +557,12 @@ void applyAnimDrivenSpeedToCharacterController(ksys::as::ASList* as_list,
                                                ksys::phys::CharacterController* controller,
                                                f32 rate);
 void ensureFreeMovingState(ksys::phys::CharacterController* controller);
+void ensureJumpingState(ksys::phys::CharacterController* controller);
+void ensureFreeMovingState(ksys::act::Actor* actor);
+void ensureJumpingState(ksys::act::Actor* actor);
+bool isInFreeMovingState(const ksys::phys::CharacterController* controller);
+bool isOnGround(const ksys::phys::CharacterController* controller);
+bool isInFreeMovingState(ksys::act::Actor* actor);
 void dampCharacterUpwardVelocity(ksys::phys::CharacterController* controller, f32 ratio);
 void dampCharacterControllerLinearVelocity(ksys::phys::CharacterController* controller, f32 ratio);
 /// Does not change the velocity along the specified direction.

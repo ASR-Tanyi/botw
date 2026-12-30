@@ -1,4 +1,5 @@
 #include "Game/Actor/Action/actionPlayASForTimeline.h"
+#include "KingSystem/Event/evtManager.h"
 
 namespace uking::action {
 
@@ -16,6 +17,7 @@ void PlayASForTimeline::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void PlayASForTimeline::leave_() {
     PlayASForDemo::leave_();
+    ksys::evt::Manager::instance()->removeClip(*mClipIndex_d);
 }
 
 void PlayASForTimeline::loadParams_() {
@@ -25,6 +27,10 @@ void PlayASForTimeline::loadParams_() {
 
 void PlayASForTimeline::calc_() {
     PlayASForDemo::calc_();
+}
+
+f32 PlayASForTimeline::getSyncFrame() const {
+    return ksys::evt::Manager::instance()->getClipTime(*mClipIndex_d);
 }
 
 }  // namespace uking::action

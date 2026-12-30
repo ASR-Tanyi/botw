@@ -21,6 +21,11 @@ f32 calcLengthOnPlane(const sead::Vector3f& vec, const sead::Vector3f& normal) {
     return (normal * vec.dot(normal) - vec).length();
 }
 
+void setHorizontalDir(sead::Vector3f* vec, f32 angle, f32 length) {
+    vec->x = std::sin(angle) * length;
+    vec->z = std::cos(angle) * length;
+}
+
 void moveByAngle(sead::Vector3f* pos, f32 angle, f32 distance) {
     pos->x += std::sin(angle) * distance;
     pos->z += std::cos(angle) * distance;

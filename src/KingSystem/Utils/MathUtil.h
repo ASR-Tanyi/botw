@@ -23,6 +23,9 @@ inline f32 wrapAngle(f32 angle) {
 /// Moves a position horizontally.
 /// @param angle Yaw angle in radians
 void moveByAngle(sead::Vector3f* pos, f32 angle, f32 distance);
+/// Sets the X and Z components of a vector.
+/// @param angle Yaw angle in radians
+void setHorizontalDir(sead::Vector3f* vec, f32 angle, f32 length);
 
 // These rotate a vector around an axis. All angles are in radians.
 void rotateX(sead::Vector3f* vec, f32 angle);

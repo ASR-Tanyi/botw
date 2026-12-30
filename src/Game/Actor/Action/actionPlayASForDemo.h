@@ -20,6 +20,26 @@ public:
 protected:
     void calc_() override;
 
+    /// @return the current frame of the event, or a negative value.
+    virtual f32 getSyncFrame() const;
+    virtual bool shouldSyncFrame() const { return false; }
+    /// @return an empty string if the actor does not have the animation.
+    virtual const sead::SafeString& getASName() const;
+    virtual const sead::SafeString& getASNameUnchecked() const { return mASName_d; }
+    virtual void playDemoAS();
+
+    void initBaseMtx();
+    void applyAnimDrivenMotion();
+    void applyAnimDrivenMotionForDemo();
+
+    s32 getAnimeDrivenSettings() const {
+        const s32 settings = *mIsEnabledAnimeDriven_d;
+        return settings != -1 ? settings : *mAnimeDrivenSettings_s;
+    }
+    s32 getSeqBank() const;
+    s32 getTargetIndex() const;
+    f32 getMorphingFrame() const;
+
     // static_param at offset 0x20
     const int* mAnimeDrivenSettings_s{};
     // dynamic_param at offset 0x28
@@ -37,10 +57,10 @@ protected:
     // dynamic_param at offset 0x58
     sead::SafeString mASName_d{};
     ksys::act::CCAccessor mCCAccessor;
-    bool _70 = false;
-    bool _71 = false;
-    sead::Matrix34f _74;
-    s32 _a4 = 0;
+    bool mHasBaseMtx = false;
+    bool mIsMotionTypeSaved = false;
+    sead::Matrix34f mBaseMtx;
+    s32 mSlot = 0;
     bool _a8 = false;
 };
 

@@ -1888,4 +1888,42 @@ void markChemicalForRemoval(ksys::act::Chemical* chemical) {
         chemical->requestRemoveFromWorld();
 }
 
+void ensureFreeMovingState(ksys::phys::CharacterController* controller) {
+    if (!controller)
+        return;
+    const ksys::phys::CharacterState state = ksys::phys::CharacterState::Climbing;
+    if (s32(controller->getState()) != s32(state))
+        controller->sub_7100F5F458(state);
+}
+
+void ensureJumpingState(ksys::phys::CharacterController* controller) {
+    if (!controller)
+        return;
+    const ksys::phys::CharacterState state = ksys::phys::CharacterState::Jumping;
+    if (s32(controller->getState()) != s32(state))
+        controller->sub_7100F5F458(state);
+}
+
+void ensureFreeMovingState(ksys::act::Actor* actor) {
+    auto* controller = actor ? actor->getCharacterController() : nullptr;
+    ensureFreeMovingState(controller);
+}
+
+void ensureJumpingState(ksys::act::Actor* actor) {
+    auto* controller = actor ? actor->getCharacterController() : nullptr;
+    ensureJumpingState(controller);
+}
+
+bool isInFreeMovingState(const ksys::phys::CharacterController* controller) {
+    return controller && controller->getState() == ksys::phys::CharacterState::Climbing;
+}
+
+bool isOnGround(const ksys::phys::CharacterController* controller) {
+    return controller && controller->getState() == ksys::phys::CharacterState::OnGround;
+}
+
+bool isInFreeMovingState(ksys::act::Actor* actor) {
+    return actor && isInFreeMovingState(actor->getCharacterController());
+}
+
 }  // namespace uking::act

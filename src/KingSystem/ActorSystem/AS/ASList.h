@@ -67,6 +67,9 @@ KSYS_CHECK_SIZE_NX150(ASPlayer, 0x98);
 struct ASSlot {
     u8 _0[0x20];
     sead::Buffer<ASPlayer> players;
+    // 0x00000071011653c4
+    bool sub_71011653C4() const;
+
     u8 _30[0x20];
 };
 KSYS_CHECK_SIZE_NX150(ASSlot, 0x50);
@@ -93,7 +96,7 @@ public:
     void x_6(f32 value, s32 type, u32 slot);
     s64 x_2(u32 a1, int a2, bool m, u32 a4);
     // 0x000000710115bc28
-    void sub_710115BC28(const sead::SafeString& animation, f32 a2);
+    s32 sub_710115BC28(const sead::SafeString& animation, f32 a2);
     // 0x000000710115d2d4
     const sead::Vector3f& getAnimDrivenVelocityMaybe();
     // 0x000000710115d3b8
@@ -109,6 +112,15 @@ public:
     void stopAnimDrivenMotionMaybe();
     // 0x000000710115c11c
     bool sub_710115C11C();
+    // 0x000000710115c278
+    void sub_710115C278(s32 slot);
+    // 0x000000710115d4a4
+    void sub_710115D4A4(f32 frame, sead::Matrix34f* mtx, bool a3);
+    // 0x000000710115f1d8
+    void sub_710115F1D8(f32 frame, s32 slot, s32 seq_bank);
+    /// Also affects the players that are synchronized with the specified player.
+    // 0x000000710115f5c0
+    void setFrameMaybe(f32 frame, s32 slot, s32 seq_bank);
     // 0x000000710115ecf4
     const char* getASKeyString(s32 key, bool a2) const;
 
@@ -116,6 +128,7 @@ public:
     const sead::SafeString& getCurrentASName(s32 slot, s32 seq_bank) const;
 
     const sead::Buffer<ASSlot>& getSlots() const { return mSlots; }
+    bool isAnimDrivenMotionActiveMaybe() const { return mFlags & 2; }
     /// Copies the state of an animation of another actor.
     // 0x000000710115f158
     void syncWithMaybe(ASList* other, s32 slot, s32 other_slot, s32 seq_bank, s32 other_seq_bank);
@@ -142,6 +155,8 @@ private:
     void* _0;
     u8 _8[0xb8 - 0x8];
     sead::Buffer<ASSlot> mSlots;
+    u8 _c8[0x163 - 0xc8];
+    u8 mFlags;
 };
 
 // 0x000000710115f0b4

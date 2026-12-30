@@ -86,6 +86,12 @@ public:
     NavMeshCharacter* getNavMeshCharacter() const { return mNavMeshCharacter; }
 
     void setFlag2();
+    // 0x0000007100fb9d24
+    void resetFrozenState();
+    // 0x0000007100fba0f4
+    void updateMotionTypeRelatedFlags();
+    // 0x0000007100fba174
+    void triggerScheduledMotionTypeChange();
     void clothVisibleStuff();
     // 0x0000007100fb9c54
     void calcMaybe(bool a1, bool a2);

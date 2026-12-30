@@ -74,6 +74,7 @@ class RigidBody;
 class RagdollInstance;
 class RigidBodySet;
 class CharacterController;
+class IkControllerBase;
 }  // namespace phys
 
 namespace res {
@@ -160,6 +161,7 @@ public:
 
     enum class ActorFlag2 : u32 {
         InstEvent = 0x8,
+        _10 = 0x10,
         _20 = 0x20,
         _40 = 0x40,
         NoDistanceCheck = 0x80,
@@ -228,6 +230,7 @@ public:
 
     ai::RootAi* getRootAi() const { return mRootAi; }
     bool isVillager() const { return mVillagerListNode.isLinked(); }
+    const sead::Matrix34f* get7d0() const { return _7d0; }
     void set7d0(const sead::Matrix34f* mtx) { _7d0 = mtx; }
     const ActorParam* getParam() const { return mActorParam; }
     map::Object* getMapObject() const { return mMapObject; }
@@ -424,7 +427,7 @@ public:
     virtual void updateASKeys() {}
     virtual void forwardEventJoinRequest(void* arg) {}
     virtual void m118(bool on);
-    virtual void* m119() { return nullptr; }
+    virtual phys::IkControllerBase* getIkController() { return nullptr; }
     virtual bool m120(const char* animation);
     virtual bool m121();
     virtual sead::Matrix34f m122();
@@ -713,6 +716,8 @@ public:
     // 0x00000071011cedc4
     bool getAttentionInfo(res::ModelList::AttentionInfo* info) const;
     void setPhysicsMtx(const sead::Matrix34f& mtx);
+    // 0x00000071011dac3c
+    void sub_71011DAC3C(s32 a1, bool a2);
     void setHomeMtx(const sead::Matrix34f& mtx);
     void clearFadeInCreate();
     void fadeOutSleep(SleepWakeReason reason);
