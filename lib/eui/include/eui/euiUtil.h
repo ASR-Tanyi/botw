@@ -59,19 +59,6 @@ inline nn::gfx::Device* GetGfxDevice() {
     return *reinterpret_cast<nn::gfx::Device**>(graphics + 0x48);
 }
 
-/// Checks the type of an object that has runtime type information.
-template <typename T, typename U>
-inline bool IsType(const U* obj) {
-    const nn::font::detail::RuntimeTypeInfo* target = T::GetRuntimeTypeInfoStatic();
-    if (!obj)
-        return false;
-    for (auto* info = obj->GetRuntimeTypeInfo(); info; info = info->m_ParentTypeInfo) {
-        if (info == target)
-            return true;
-    }
-    return false;
-}
-
 const nn::ui2d::ResExtUserData* FindExtUserDataFromList(const nn::ui2d::ResExtUserDataList* list,
                                                         const char* name);
 

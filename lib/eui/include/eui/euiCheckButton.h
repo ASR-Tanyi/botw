@@ -17,6 +17,7 @@ public:
     void Build(const nn::ui2d::ControlSrc& src, LayoutEx* layout) override;
 
     bool IsChecked() const { return mIsChecked; }
+    bool IsCheckEnabled() const { return mIsCheckEnabled; }
 
 protected:
     bool UpdateDown() override;

@@ -2,6 +2,7 @@
 
 #include <basis/seadTypes.h>
 #include <new>
+#include <nn/font/font_Font.h>
 #include <nn/font/font_Util.h>
 #include <nn/gfx/gfx_CommandBuffer.h>
 #include <nn/gfx/gfx_Device.h>
@@ -21,11 +22,11 @@ namespace nn::ui2d {
 
 struct BuildArgSet;
 struct BuildResSet;
-class BuildResultInformation;
 class DrawInfo;
 class GroupContainer;
 class Pane;
 class ResourceAccessor;
+class TextSearcher;
 
 using AllocateFunction = void* (*)(size_t size, size_t alignment, void* user_data);
 using FreeFunction = void (*)(void* ptr, void* user_data);
@@ -39,8 +40,20 @@ inline void* GetAllocatorUserData() {
     return g_pAllocatorUserData;
 }
 
+/// The sizes of the buffers that a layout needs.
+struct BuildResultInformation {
+    size_t requiredUi2dConstantBufferSize;
+    size_t requiredFontConstantBufferSize;
+};
+
 class Layout {
 public:
+    struct BuildOption {
+        BuildOption() : isPublicSearchOnly(false) {}
+
+        bool isPublicSearchOnly;
+    };
+
     NN_RUNTIME_TYPEINFO_BASE()
 
     struct PartsBuildDataSet {
@@ -59,6 +72,13 @@ public:
     virtual ~Layout();
 
     void Finalize(gfx::Device* device);
+
+    /// @param name  The file name of the layout.
+    bool BuildWithName(BuildResultInformation* info, gfx::Device* device,
+                       ResourceAccessor* accessor, ControlCreator* control_creator,
+                       TextSearcher* text_searcher, const BuildOption& option, const char* name,
+                       bool is_cloned);
+    font::Rectangle GetLayoutRect() const;
 
     virtual void DeleteAnimTransform(AnimTransform* anim);
     virtual void BindAnimation(AnimTransform* anim);

@@ -16,6 +16,10 @@
 #include "eui/euiDrawInfoEx.h"
 #include "eui/euiDrawTarget.h"
 
+namespace agl::utl {
+class MultiFilter;
+}
+
 namespace nn::ui2d {
 struct BuildArgSet;
 class Pane;
@@ -31,7 +35,6 @@ namespace eui {
 
 class AnimButton;
 class ButtonGroup;
-class DynamicCapturePane;
 class LayoutEx;
 class PartsEx;
 class ScreenMgr;
@@ -53,10 +56,11 @@ public:
 class ISLinkUser {
 public:
     virtual void calc() = 0;
-    virtual ~ISLinkUser() = default;
+    virtual void destroy() = 0;
     virtual void activate() = 0;
     virtual void deactivate() = 0;
-    virtual void setDrawTarget(DrawTarget target) = 0;
+    virtual void setDrawTarget(s32 target) = 0;
+    virtual void setButtonProperty(s32 value) = 0;
 };
 
 /// A layout with its controls.
@@ -85,8 +89,16 @@ public:
     };
 
     enum Flag : u8 {
-        Flag_HasAlignPane = 1 << 5,
+        /// The heap was created for the screen.
+        Flag_OwnsHeap = 1 << 0,
+        /// The layout has to be finalized along with the screen.
+        Flag_OwnsLayout = 1 << 1,
+        /// The screen is updated after the others.
         Flag_HasBoxCursor = 1 << 2,
+        Flag_LayoutFinalized = 1 << 3,
+        /// The textures of capture panes only exist while the screen is open.
+        Flag_FreesCapture = 1 << 4,
+        Flag_HasAlignPane = 1 << 5,
     };
 
     Screen();
@@ -136,6 +148,15 @@ public:
     void setButtonOnSoundEnabled(bool enabled) { mIsButtonOnSoundEnabled = enabled; }
 
 protected:
+    /// A filter that is used by several panes.
+    struct MultiFilterEntry {
+        static constexpr size_t getListNodeOffset() { return 0; }
+
+        /* 0x00 */ sead::ListNode list_node;
+        /* 0x10 */ agl::utl::MultiFilter* filter;
+        /* 0x18 */ sead::SafeString name;
+    };
+
     friend class BoxCursorControl;
     friend class BoxCursorMgr;
     friend class BoxCursorNode;
@@ -213,9 +234,9 @@ protected:
     bool isAllowedHit_() const;
     nn::ui2d::Pane* findPane_(const char* name);
     LayoutEx* findPartsLayout_(const char* name);
-    ControlBase* findControlWithParentParts_(const char* parts_name, const char* name);
+    ControlBase* findControlWithParentParts_(const char* name, const char* parts_name);
     ControlBase* findControlWithParentLayout_(const char* name, const LayoutEx* layout);
-    ControlBase* findControlWithParts_(const char* parts_name, const char* name);
+    ControlBase* findControlWithParts_(const char* name, const char* parts_name);
     ControlBase* findControlWithLayout_(const char* name, const LayoutEx* layout);
     void iteratePaneForSetupPaneAfterBuild_(nn::ui2d::Pane* pane, LayoutEx* layout,
                                             u32* num_effects);
@@ -243,7 +264,7 @@ protected:
     /* 0x070 */ TagProcessor* mTagProcessor = nullptr;
     /* 0x078 */ AnimatorList mActiveAnimators;
     /* 0x088 */ sead::OffsetList<BoxCursorNode> mBoxCursorNodes;
-    /* 0x0a0 */ sead::OffsetList<DynamicCapturePane> _a0;
+    /* 0x0a0 */ sead::OffsetList<MultiFilterEntry> mMultiFilters;
     /* 0x0b8 */ sead::Heap* mHeap = nullptr;
     /* 0x0c0 */ s32 mId = -1;
     /* 0x0c8 */ sead::SafeString mName;
@@ -260,7 +281,7 @@ protected:
     /* 0x0ff */ u8 mCloseState = 0;
     /* 0x100 */ bool mIsInitialized = false;
     /* 0x101 */ bool mIsUpdated = false;
-    /* 0x102 */ bool _102 = false;
+    /* 0x102 */ bool mIsHidden = false;
     /* 0x103 */ bool mIsPaused = false;
     /* 0x104 */ bool mIsTouchDevice = false;
     /* 0x105 */ bool mIsCaptureRequested = false;

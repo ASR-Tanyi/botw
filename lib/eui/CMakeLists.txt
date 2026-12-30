@@ -15,6 +15,7 @@ add_library(eui OBJECT
   include/eui/euiCapturePane.h
   include/eui/euiCheckButton.h
   include/eui/euiCheckKeepButton.h
+  include/eui/euiConstantBuffer.h
   include/eui/euiControlBase.h
   include/eui/euiControlCreator.h
   include/eui/euiDecisionButton.h
@@ -51,12 +52,14 @@ add_library(eui OBJECT
   include/eui/euiScreenMgr.h
   include/eui/euiSelectButton.h
   include/eui/euiSharcArchive.h
+  include/eui/euiSoundLink2User.h
   include/eui/euiTagProcessor.h
   include/eui/euiTapButton.h
   include/eui/euiTextBoxEx.h
   include/eui/euiTextSearcher.h
   include/eui/euiTraceGaugeControl.h
   include/eui/euiTwoTouchCheckKeepButton.h
+  include/eui/euiUIController.h
   include/eui/euiUniteButton.h
   include/eui/euiUtil.h
   include/eui/euiWindowEx.h
@@ -70,6 +73,7 @@ add_library(eui OBJECT
   include/nn/ui2d/ui2d_ControlSrc.h
   include/nn/ui2d/ui2d_DrawInfo.h
   include/nn/ui2d/ui2d_DynamicCast.h
+  include/nn/ui2d/ui2d_GraphicsResource.h
   include/nn/ui2d/ui2d_Group.h
   include/nn/ui2d/ui2d_Layout.h
   include/nn/ui2d/ui2d_Material.h
@@ -98,14 +102,17 @@ add_library(eui OBJECT
   src/euiButtonGroup.cpp
   src/euiCheckButton.cpp
   src/euiCheckKeepButton.cpp
+  src/euiConstantBuffer.cpp
   src/euiControlBase.cpp
   src/euiControlCreator.cpp
   src/euiDecisionButton.cpp
   src/euiDragButton.cpp
+  src/euiDrawInfoEx.cpp
   src/euiDynamicCaptureUsePictureEx.cpp
   src/euiDynamicCaptureUseWindowEx.cpp
   src/euiFontMgr.cpp
   src/euiGrammar.cpp
+  src/euiHoverButton.cpp
   src/euiLayoutEx.cpp
   src/euiLetterAnimControl.cpp
   src/euiMassDrawPane.cpp
@@ -123,13 +130,18 @@ add_library(eui OBJECT
   src/euiScalableFontMgr.cpp
   src/euiScalableFontTextBoxEx.cpp
   src/euiScissorPane.cpp
+  src/euiScreen.cpp
+  src/euiScreenMgr.cpp
   src/euiSelectButton.cpp
   src/euiSharcArchive.cpp
+  src/euiSoundLink2User.cpp
   src/euiTagProcessor.cpp
+  src/euiTapButton.cpp
   src/euiTextBoxEx.cpp
   src/euiTextSearcher.cpp
   src/euiTraceGaugeControl.cpp
   src/euiTwoTouchCheckKeepButton.cpp
+  src/euiUIController.cpp
   src/euiUniteButton.cpp
   src/euiUtil.cpp
   src/euiWindowEx.cpp

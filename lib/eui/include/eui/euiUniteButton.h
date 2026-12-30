@@ -18,7 +18,8 @@ public:
     ~UniteButton() override = default;
 
     void SetButtonType(ButtonType type);
-    ButtonType GetButtonType() const { return ButtonType(mType); }
+    /// @return a value of ButtonType.
+    u8 GetButtonType() const { return mType; }
     void Uncheck();
     void ForceSetChecked(bool checked);
     bool IsChecked() const { return mIsChecked; }

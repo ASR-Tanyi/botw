@@ -26,7 +26,7 @@ public:
     virtual ~ButtonGroup();
 
     /// @param pos  The position of the pointer. Null if there is none.
-    void Update(const sead::Vector2f* pos, bool is_down, bool is_release, bool is_repeat);
+    virtual void Update(const sead::Vector2f* pos, bool is_down, bool is_release, bool is_repeat);
     void SetTouchDevice(bool touch);
 
     AnimButton* FindDownButton();

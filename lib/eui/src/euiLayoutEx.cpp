@@ -472,8 +472,8 @@ nn::ui2d::Pane* LayoutEx::BuildPaneObj(nn::ui2d::BuildResultInformation* info,
         if (arg.pParentPane) {
             auto* original = arg.pParentPane->FindPaneByName(replace_data->GetString(), true);
             if (original) {
-                const bool has_materials =
-                    IsType<PictureEx>(original) || IsType<WindowEx>(original);
+                const bool has_materials = nn::font::IsDerivedFrom<PictureEx>(original) ||
+                                           nn::font::IsDerivedFrom<WindowEx>(original);
                 material_num = original->GetMaterialCount();
                 for (s32 i = 0; i < material_num; ++i)
                     material_names[i] = original->GetMaterial(i)->GetName();
@@ -613,7 +613,7 @@ bool LayoutEx::isScalableFontTextBox_(const nn::ui2d::ResTextBox* block,
     const auto* font = GetResourceAccessor()->AcquireFont(GetGfxDevice(), font_name);
     if (!font)
         return false;
-    return IsType<nn::font::ScalableFont>(font);
+    return nn::font::IsDerivedFrom<nn::font::ScalableFont>(font);
 }
 
 void LayoutEx::afterBuildPane_(nn::ui2d::Pane* pane, const nn::ui2d::BuildArgSet& arg) {}

@@ -244,7 +244,8 @@ void AlignPane::calcPartsBound_(nn::ui2d::Pane* pane, Bound* bound, f32 pos) {
                 min = pos - text_width * 0.5f;
                 max = pos + text_width * 0.5f;
             }
-        } else if (IsType<PictureEx>(pane) || IsType<WindowEx>(pane)) {
+        } else if (nn::font::IsDerivedFrom<PictureEx>(pane) ||
+                   nn::font::IsDerivedFrom<WindowEx>(pane)) {
             const f32 half_width = width * 0.5f * sead::Mathf::abs(pane->GetScale().x);
             min = pos - half_width;
             max = pos + half_width;

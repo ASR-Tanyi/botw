@@ -102,6 +102,8 @@ public:
     const sead::BitFlag16& GetFlags() const { return mFlags; }
     sead::BitFlag16& GetFlags() { return mFlags; }
     s32 GetTag() const { return mTag; }
+    /// @return the value of the property that is used to select the sounds of the button.
+    u8 GetButtonProperty() const { return mButtonProperty; }
     void SetTag(s32 tag) { mTag = tag; }
     void SetRepeated(bool on) { mFlags.change(Flag_Repeated, on); }
 
@@ -117,7 +119,7 @@ protected:
 
     /// See State.
     /* 0x38 */ u8 mState = State_OffIdle;
-    /* 0x39 */ u8 _39 = 0;
+    /* 0x39 */ u8 mButtonProperty = 0;
     /* 0x3a */ sead::BitFlag16 mFlags{Flag_AcceptsOn | Flag_AcceptsOff | Flag_AcceptsDown |
                                       Flag_AcceptsCancel | Flag_Active};
     /* 0x3c */ sead::SafeArray<Action, 4> mActions;

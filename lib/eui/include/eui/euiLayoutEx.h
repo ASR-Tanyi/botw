@@ -74,6 +74,11 @@ public:
     bool isAnimCloseEnd(bool parts) const;
     void setDrawTargetAnim(DrawTarget target);
 
+    /// Updates the matrices of the panes.
+    void calculate(nn::ui2d::DrawInfo& draw_info, bool force_dirty) {
+        CalculateImpl(draw_info, force_dirty);
+    }
+
     Screen* getScreen() const { return mScreen; }
     LayoutEx* getParentLayout() const { return mParentLayout; }
     void setAdjustPaneSizeToText() { mFlags.set(Flag_AdjustPaneSizeToText); }
@@ -118,6 +123,8 @@ protected:
     void invokeSoundLink2AnimEvent_(const char* suffix);
 
 private:
+    friend class Screen;
+
     /* 0x60 */ Animator* mOpenAnimator = nullptr;
     /* 0x68 */ Animator* mCloseAnimator = nullptr;
     /* 0x70 */ Animator* mLoopAnimator = nullptr;

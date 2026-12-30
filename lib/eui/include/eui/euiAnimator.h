@@ -82,6 +82,8 @@ public:
     /* 0x40 */ nn::util::IntrusiveListNode mActiveLink;
 
 private:
+    friend class Screen;
+
     static constexpr u8 cUpdateFlags = Flag_Finished | Flag_1 | Flag_PassedMax | Flag_PassedMin;
 
     /* 0x50 */ f32 mSpeed = 0.0f;

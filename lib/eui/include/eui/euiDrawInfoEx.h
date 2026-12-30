@@ -2,6 +2,7 @@
 
 #include <nn/ui2d/ui2d_DrawInfo.h>
 #include <nn/util/util_IntrusiveList.h>
+#include "eui/euiDynamicCapturePane.h"
 
 namespace agl {
 class DrawContext;
@@ -11,26 +12,29 @@ class GraphicsContext;
 namespace sead {
 class DrawContext;
 class GraphicsContext;
-class LogicalFrameBuffer;
+class FrameBuffer;
 class Viewport;
 }  // namespace sead
 
 namespace eui {
-
-class DynamicCapturePane;
 
 class DrawInfoEx : public nn::ui2d::DrawInfo {
 public:
     NN_RUNTIME_TYPEINFO(nn::ui2d::DrawInfo)
 
     struct RenderBufferInfo {
-        const sead::LogicalFrameBuffer* frame_buffer;
+        const sead::FrameBuffer* frame_buffer;
         const sead::GraphicsContext* graphics_context;
         const sead::Viewport* viewport;
         /// If this is not null, the viewport is not used as the scissor.
         const sead::Viewport* scissor;
         sead::DrawContext* draw_context;
     };
+
+    using DynamicCaptureList =
+        nn::util::IntrusiveList<DynamicCapturePane,
+                                nn::util::IntrusiveListMemberNodeTraits<
+                                    DynamicCapturePane, &DynamicCapturePane::mCaptureLink>>;
 
     DrawInfoEx() = default;
     ~DrawInfoEx() override = default;
@@ -43,12 +47,12 @@ public:
     void setRenderBufferInfo(const RenderBufferInfo* info) { mRenderBufferInfo = info; }
     bool isCapture() const { return mIsCapture; }
 
-    nn::util::IntrusiveListNode& getDynamicCaptures() { return mDynamicCaptures; }
+    DynamicCaptureList& getDynamicCaptures() { return mDynamicCaptures; }
 
 private:
     /* 0x0f8 */ const RenderBufferInfo* mRenderBufferInfo = nullptr;
     /* 0x100 */ bool mIsCapture = false;
-    /* 0x108 */ nn::util::IntrusiveListNode mDynamicCaptures;
+    /* 0x108 */ DynamicCaptureList mDynamicCaptures;
 };
 static_assert(sizeof(DrawInfoEx) == 0x120);
 
