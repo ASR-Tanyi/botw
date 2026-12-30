@@ -1,0 +1,114 @@
+#pragma once
+
+#include <nn/ui2d/ui2d_Layout.h>
+#include <nn/ui2d/ui2d_Pane.h>
+#include <prim/seadSafeString.h>
+#include "eui/euiDrawTarget.h"
+
+namespace nn::ui2d {
+class Group;
+struct ResTextBox;
+}  // namespace nn::ui2d
+
+namespace eui {
+
+class Animator;
+class AnimatorSet;
+class MessageString;
+class Screen;
+
+class LayoutEx : public nn::ui2d::Layout {
+public:
+    NN_RUNTIME_TYPEINFO(nn::ui2d::Layout)
+
+    enum OpenAnim {
+        OpenAnim_Play = 0,
+        OpenAnim_Skip = 1,
+        OpenAnim_2 = 2,
+    };
+
+    enum AnimState : u8 {
+        AnimState_Closed = 0,
+        AnimState_Opening = 1,
+        AnimState_Opened = 2,
+        AnimState_Closing = 3,
+    };
+
+    explicit LayoutEx(Screen* screen);
+    LayoutEx(const LayoutEx& other, const char* name, LayoutEx* parent);
+    ~LayoutEx() override = default;
+
+    virtual void animatorDisableCallback(Animator* animator);
+
+    Animator* createAnimatorAuto(const char* tag_name, bool enabled);
+    Animator* tryCreateAnimatorAuto(const char* tag_name, bool enabled);
+    Animator* tryCreateAnimatorAutoWithWarning(const char* tag_name, bool enabled);
+    AnimatorSet* createAnimatorSet(const char* const* tag_names, u32 num, bool enabled);
+    const void* GetAnimResourceData(const char* tag_name);
+    Animator* createAnimatorWithGroup(const char* tag_name, nn::ui2d::Group* group, bool enabled);
+    Animator* createUnbindedAnimator(const char* tag_name, bool enabled);
+    Animator* createUnbindedAnimatorWithAnimNumMultiple(const char* tag_name, s32 num,
+                                                        bool enabled);
+    Animator* findAnimator(const char* tag_name);
+
+    bool setMessageStringForEachId(const char* id, const MessageString& message, bool a3, void* a4);
+    bool setMessageStringForEachIdWithPage(const char* id, const MessageString& message,
+                                           bool* has_page, u32 page, bool a5, void* a6);
+
+    void startAnimOpenImpl_(bool parts, OpenAnim anim, bool a3);
+    void startAnimCloseImpl_(bool parts, bool skip);
+    void disableLoopAnimator_(bool parts);
+    bool isAnimOpenEnd(bool parts) const;
+    bool isAnimCloseEnd(bool parts) const;
+    void setDrawTargetAnim(DrawTarget target);
+
+    Screen* getScreen() const { return mScreen; }
+    LayoutEx* getParentLayout() const { return mParentLayout; }
+    /// @return the name of the parts pane if this is the layout of a parts pane.
+    const char* getUniqueName() const {
+        return GetRootPane()->GetParent() ? GetRootPane()->GetName() : GetName();
+    }
+
+protected:
+    bool BuildImpl(nn::ui2d::BuildResultInformation* info, nn::gfx::Device* device,
+                   const void* resource, nn::ui2d::ResourceAccessor* accessor,
+                   const nn::ui2d::BuildArgSet& arg, const PartsBuildDataSet* parts_data) override;
+    nn::ui2d::Pane* BuildPaneObj(nn::ui2d::BuildResultInformation* info, nn::gfx::Device* device,
+                                 u32 kind, const void* block, const void* override_block,
+                                 const nn::ui2d::BuildArgSet& arg) override;
+    nn::ui2d::Layout* BuildPartsLayout(nn::ui2d::BuildResultInformation* info,
+                                       nn::gfx::Device* device, const char* name,
+                                       const PartsBuildDataSet& parts_data,
+                                       const nn::ui2d::BuildArgSet& arg) override;
+    void CalculateImpl(nn::ui2d::DrawInfo& draw_info, bool force_dirty) override;
+
+    virtual LayoutEx* doCreatePartsLayout_(const char* name, const PartsBuildDataSet& parts_data,
+                                           const nn::ui2d::BuildArgSet& arg);
+    virtual void* attachPartsLayoutArchive_(const sead::SafeString& name);
+    virtual void doInitializeDefalutAnimator_();
+    virtual nn::ui2d::Pane* buildPaneObjImpl_(nn::ui2d::BuildResultInformation* info, u32 kind,
+                                              const void* block, const void* override_block,
+                                              const nn::ui2d::BuildArgSet& arg);
+    virtual void afterBuildPane_(nn::ui2d::Pane* pane, const nn::ui2d::BuildArgSet& arg);
+
+    void setMessageStringForEachIdRecursive_(nn::ui2d::Pane* pane, const char* id,
+                                             const MessageString& message, bool* a4, s32 page,
+                                             void* a6);
+    void adjustPaneSizeToTextSizeRecursive_(nn::ui2d::Pane* pane);
+    static bool isScalableFontTextBox_(const nn::ui2d::ResTextBox* block,
+                                       const nn::ui2d::ResTextBox* override_block,
+                                       const nn::ui2d::BuildArgSet& arg);
+
+private:
+    /* 0x60 */ Animator* mOpenAnimator = nullptr;
+    /* 0x68 */ Animator* mCloseAnimator = nullptr;
+    /* 0x70 */ Animator* mLoopAnimator = nullptr;
+    /* 0x78 */ Animator* _78 = nullptr;
+    /* 0x80 */ Screen* mScreen;
+    /* 0x88 */ LayoutEx* mParentLayout = nullptr;
+    /* 0x90 */ u8 _90 = 0;
+    /* 0x91 */ AnimState mAnimState = AnimState_Opened;
+};
+static_assert(sizeof(LayoutEx) == 0x98);
+
+}  // namespace eui
