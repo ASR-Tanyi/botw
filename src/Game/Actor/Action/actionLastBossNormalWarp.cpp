@@ -24,7 +24,7 @@ void LastBossNormalWarp::leave_() {
     if (!_b2) {
         _b2 = true;
         if (auto* controller = mActor->getCharacterController()) {
-            controller->sub_7100F60604();
+            controller->setContactNone();
             if (auto* physics = mActor->getPhysics()) {
                 physics->setGroupHandler(
                     physics->getOwnGroupHandler(ksys::phys::ContactLayerType::Entity));

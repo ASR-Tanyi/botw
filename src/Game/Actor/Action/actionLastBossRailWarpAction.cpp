@@ -23,7 +23,7 @@ void LastBossRailWarpAction::leave_() {
     if (!controller)
         return;
 
-    controller->sub_7100F60604();
+    controller->setContactNone();
     controller->clearEntityMotionFlag10(true);
     controller->clearEntityMotionFlag4(true);
     if (auto* physics = mActor->getPhysics())

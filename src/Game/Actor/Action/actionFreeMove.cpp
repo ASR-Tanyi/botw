@@ -18,7 +18,7 @@ void FreeMove::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void FreeMove::leave_() {
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F5F458(mPrevState);
+        controller->changeState(mPrevState);
 }
 
 void FreeMove::loadParams_() {

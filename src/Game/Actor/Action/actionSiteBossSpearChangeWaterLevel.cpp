@@ -19,7 +19,7 @@ void SiteBossSpearChangeWaterLevel::enter_(ksys::act::ai::InlineParamPack* param
 
 void SiteBossSpearChangeWaterLevel::leave_() {
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F5F6FC(sead::Vector3f::zero);
+        controller->setLinearVelocity(sead::Vector3f::zero);
 }
 
 void SiteBossSpearChangeWaterLevel::loadParams_() {

@@ -77,7 +77,7 @@ void MoveBase::rotateToMoveDir(ksys::phys::CharacterController* controller,
     ksys::VFR::lerp(&mRotSpeed, max_rot_speed, ratio);
 
     sead::Vector3f up;
-    if (!*mFollowGround_s || !controller->sub_7100F5F234(&up)) {
+    if (!*mFollowGround_s || !controller->getGroundNormal(&up)) {
         sead::Vector3f gravity_dir = -controller->getGravity();
         if (gravity_dir.normalize() < sead::Mathf::epsilon())
             gravity_dir.set(sead::Vector3f::ey);

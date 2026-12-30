@@ -11,7 +11,7 @@ void PlayerHangWallCatch::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void PlayerHangWallCatch::leave_() {
     if (auto* controller = getPlayer()->getCharacterController())
-        controller->sub_7100F5F458(ksys::phys::CharacterState::Jumping);
+        controller->changeState(ksys::phys::CharacterState::Jumping);
 }
 
 void PlayerHangWallCatch::calc_() {

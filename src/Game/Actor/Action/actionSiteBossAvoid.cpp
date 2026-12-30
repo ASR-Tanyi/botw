@@ -18,7 +18,7 @@ void SiteBossAvoid::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void SiteBossAvoid::leave_() {
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F5F6FC(sead::Vector3f::zero);
+        controller->setLinearVelocity(sead::Vector3f::zero);
 }
 
 void SiteBossAvoid::loadParams_() {

@@ -16,7 +16,7 @@ bool ForkOnEnterCharCtrlInvalid::init_(sead::Heap* heap) {
 
 void ForkOnEnterCharCtrlInvalid::enter_(ksys::act::ai::InlineParamPack* params) {
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F5EC44();
+        controller->removeFromWorld();
     else if (auto* body = mActor->getMainBody())
         body->removeFromWorld();
     mFlags.set(Flag::Changeable);

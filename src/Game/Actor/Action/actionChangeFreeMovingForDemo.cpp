@@ -21,10 +21,10 @@ void ChangeFreeMovingForDemo::enter_(ksys::act::ai::InlineParamPack* params) {
             body->setGravityFactor(1.0f);
     } else if (auto* controller = mActor->getCharacterController()) {
         if (*mSetFreeMoving_d) {
-            controller->sub_7100F5F458(ksys::phys::CharacterState(3));
+            controller->changeState(ksys::phys::CharacterState(3));
             controller->setGravityFactor(0.0f);
         } else {
-            controller->sub_7100F5F458(ksys::phys::CharacterState(0));
+            controller->changeState(ksys::phys::CharacterState(0));
             controller->setGravityFactor(1.0f);
         }
     }

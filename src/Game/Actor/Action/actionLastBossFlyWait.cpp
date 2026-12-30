@@ -30,8 +30,8 @@ void LastBossFlyWait::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void LastBossFlyWait::leave_() {
     if (auto* controller = mActor->getCharacterController()) {
-        controller->sub_7100F5F6FC(sead::Vector3f::zero);
-        controller->sub_7100F5FB24(sead::Vector3f::zero);
+        controller->setLinearVelocity(sead::Vector3f::zero);
+        controller->setAngularVelocity(sead::Vector3f::zero);
     }
 }
 

@@ -76,7 +76,7 @@ void TurnBase::calc_() {
     mRotSpeed.updateStats();
 
     sead::Vector3f ground_normal;
-    if (!*mIsFollowGround_s || !controller->sub_7100F5F234(&ground_normal))
+    if (!*mIsFollowGround_s || !controller->getGroundNormal(&ground_normal))
         ground_normal = up;
 
     sead::Vector3f front_dir;

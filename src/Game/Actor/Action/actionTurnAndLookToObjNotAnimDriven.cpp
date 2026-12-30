@@ -20,7 +20,7 @@ void TurnAndLookToObjNotAnimDriven::enter_(ksys::act::ai::InlineParamPack* param
 void TurnAndLookToObjNotAnimDriven::leave_() {
     TurnAndLookToObjBase::leave_();
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F5FB24(sead::Vector3f::zero);
+        controller->setAngularVelocity(sead::Vector3f::zero);
 }
 
 void TurnAndLookToObjNotAnimDriven::loadParams_() {

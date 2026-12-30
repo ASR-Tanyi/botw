@@ -7,6 +7,7 @@
 #include <math/seadVector.h>
 #include <prim/seadEnum.h>
 #include <thread/seadCriticalSection.h>
+#include <thread/seadMutex.h>
 #include "KingSystem/Physics/physDefines.h"
 #include "KingSystem/Utils/Types.h"
 
@@ -14,6 +15,7 @@ class hkpWorld;
 
 namespace ksys::phys {
 
+class CharacterController;
 class CollisionInfo;
 class ContactLayerCollisionInfo;
 class ContactLayerCollisionInfoGroup;
@@ -94,6 +96,9 @@ public:
     void freeContactLayerCollisionInfoGroup(ContactLayerCollisionInfoGroup* group);
     // 0x00000071012169c8
     ContactLayerCollisionInfo* trackLayerPair(ContactLayer layer_a, ContactLayer layer_b);
+
+    void registerCharacterController(CharacterController* controller);
+    void unregisterCharacterController(CharacterController* controller);
 
     // 0x0000007101216a20
     void removeRigidBodyFromContactSystem(RigidBody* body);
@@ -183,7 +188,9 @@ private:
     sead::Heap* mDebugHeap{};
     sead::Heap* mPhysicsTempDefaultHeap{};
     sead::Heap* mPhysicsTempLowHeap{};
-    u8 _1c8[0x2c0 - 0x1c8];
+    u8 _1c8[0x270 - 0x1c8];
+    sead::Mutex mCharacterControllerMutex;
+    sead::PtrArray<CharacterController> mCharacterControllers;
     sead::SafeArray<sead::SafeArray<SystemGroupHandler*, 4>, 2> mStaticGroupHandlers;
     u8 _300[0x480 - 0x300];
 };

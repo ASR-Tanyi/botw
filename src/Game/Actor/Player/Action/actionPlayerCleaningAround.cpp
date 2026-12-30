@@ -18,12 +18,12 @@ void PlayerCleaningAround::enter_(ksys::act::ai::InlineParamPack* params) {
     PlayerAction::enter_(params);
 }
 
-// NON_MATCHING: the argument of sub_7100F5F458 is a 64-bit zero
+// NON_MATCHING: the argument of changeState is a 64-bit zero
 void PlayerCleaningAround::leave_() {
     if (auto* controller = mActor->getCharacterController()) {
         controller->setGravityFactor(1.0f);
         controller->sub_7100F63388(false, -1);
-        controller->sub_7100F5F458(ksys::phys::CharacterState::OnGround);
+        controller->changeState(ksys::phys::CharacterState::OnGround);
     }
 }
 

@@ -865,7 +865,7 @@ void addBodyGroupToWorld(Actor* actor, const sead::SafeString& group_name) {
 
 void addMainBodyToWorld(Actor* actor) {
     if (auto* controller = actor->getCharacterController()) {
-        controller->sub_7100F5EC30();
+        controller->addToWorld();
         return;
     }
     if (auto* body = actor->getMainBody())
@@ -874,7 +874,7 @@ void addMainBodyToWorld(Actor* actor) {
 
 void removeMainBodyFromWorld(Actor* actor) {
     if (auto* controller = actor->getCharacterController()) {
-        controller->sub_7100F5EC44();
+        controller->removeFromWorld();
         return;
     }
     if (auto* body = actor->getMainBody())
@@ -901,10 +901,10 @@ void removeTgtBodiesFromWorld(Actor* actor) {
 
 void setPhysicsPosition(Actor* actor, const sead::Vector3f& pos) {
     if (auto* controller = actor->getCharacterController()) {
-        if (controller->sub_7100F5E954())
-            controller->sub_7100F5FBE0(pos);
+        if (controller->isAddedToWorld())
+            controller->changePosition(pos);
         else
-            controller->sub_7100F60464(pos);
+            controller->setPosition(pos);
         return;
     }
 
@@ -920,10 +920,10 @@ void setPhysicsPosition(Actor* actor, const sead::Vector3f& pos) {
 
 void setPhysicsTransform(Actor* actor, const sead::Matrix34f& mtx) {
     if (auto* controller = actor->getCharacterController()) {
-        if (controller->sub_7100F5E954())
-            controller->sub_7100F5F938(mtx);
+        if (controller->isAddedToWorld())
+            controller->changePositionAndRotation(mtx);
         else
-            controller->sub_7100F60500(mtx);
+            controller->setTransform(mtx);
         return;
     }
 
@@ -939,7 +939,7 @@ void setPhysicsTransform(Actor* actor, const sead::Matrix34f& mtx) {
 
 void setPhysicsLinearVelocity(Actor* actor, const sead::Vector3f& velocity) {
     if (auto* controller = actor->getCharacterController()) {
-        controller->sub_7100F5F6FC(velocity * 30.0f);
+        controller->setLinearVelocity(velocity * 30.0f);
     } else if (auto* body = actor->getMainBody()) {
         body->setLinearVelocity(velocity * 30.0f);
     }
@@ -947,7 +947,7 @@ void setPhysicsLinearVelocity(Actor* actor, const sead::Vector3f& velocity) {
 
 void setPhysicsAngularVelocity(Actor* actor, const sead::Vector3f& velocity) {
     if (auto* controller = actor->getCharacterController()) {
-        controller->sub_7100F5FB24(velocity * 30.0f);
+        controller->setAngularVelocity(velocity * 30.0f);
     } else if (auto* body = actor->getMainBody()) {
         body->setAngularVelocity(velocity * 30.0f);
     }

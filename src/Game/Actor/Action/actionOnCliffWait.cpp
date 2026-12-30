@@ -17,14 +17,14 @@ void OnCliffWait::enter_(ksys::act::ai::InlineParamPack* params) {
     playAS(mASName_s.cstr(), false, 0, 0, -1.0f);
     if (auto* controller = mActor->getCharacterController()) {
         mPrevState = controller->getState();
-        controller->sub_7100F5F458(ksys::phys::CharacterState::Climbing);
+        controller->changeState(ksys::phys::CharacterState::Climbing);
     }
     mFlags.set(Flag::Changeable);
 }
 
 void OnCliffWait::leave_() {
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F5F458(mPrevState);
+        controller->changeState(mPrevState);
 }
 
 void OnCliffWait::loadParams_() {

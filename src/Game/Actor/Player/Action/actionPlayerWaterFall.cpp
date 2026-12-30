@@ -13,7 +13,7 @@ void PlayerWaterFall::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void PlayerWaterFall::leave_() {
     if (auto* controller = getPlayer()->getCharacterController()) {
-        controller->sub_7100F5F458(ksys::phys::CharacterState::Jumping);
+        controller->changeState(ksys::phys::CharacterState::Jumping);
         controller->getFlags118().reset(0x20000);
     }
 }

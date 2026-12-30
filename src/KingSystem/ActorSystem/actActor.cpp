@@ -147,8 +147,8 @@ void Actor::setBodyVelocityMaybe(const sead::Vector3f& vel, const sead::Vector3f
         body->setAngularVelocity(ang_vel);
     }
     if (auto* controller = getCharacterController()) {
-        controller->sub_7100F5F6FC(vel);
-        controller->sub_7100F5FB24(ang_vel);
+        controller->setLinearVelocity(vel);
+        controller->setAngularVelocity(ang_vel);
     }
 }
 
@@ -467,7 +467,7 @@ void Actor::updateVelocityStuff() {
     constexpr f32 dt = 1.0f / 30.0f;
 
     if (auto* controller = getCharacterController()) {
-        if (!controller->sub_7100F5E954())
+        if (!controller->isAddedToWorld())
             return;
         controller->getLinearVelocity(&mVelocity);
         mVelocity = mVelocity * dt;
@@ -1339,7 +1339,7 @@ void Actor::setMtx(const sead::Matrix34f& mtx, bool set_directly, bool a3) {
     auto* controller = getCharacterController();
     phys::RigidBody* body = mMainBody;
     if (controller) {
-        controller->sub_7100F60500(mtx);
+        controller->setTransform(mtx);
     } else if (body ||
                (physics && (body = static_cast<phys::RigidBody*>(physics->sub_7100FBAEDC(0, 0))))) {
         body->setTransform(mtx, phys::PropagateToLinkedMotions{true});
@@ -1373,7 +1373,7 @@ void Actor::addBodiesToWorld(const sead::BitFlag8& flags) {
 
     if (flags.isOn(8)) {
         if (auto* controller = getCharacterController())
-            controller->sub_7100F5EC30();
+            controller->addToWorld();
     }
 }
 

@@ -1,5 +1,13 @@
 target_sources(uking PRIVATE
+    CharacterController/physCharacterController.cpp
     CharacterController/physCharacterController.h
+    CharacterController/physCharacterControllerContactListener.h
+    CharacterController/physCharacterControllerRigidBody.cpp
+    CharacterController/physCharacterControllerRigidBody.h
+    CharacterController/physCharacterFormSet.h
+    CharacterController/physCharacterRigidBody.h
+    CharacterController/physCharacterRigidBodyListener.h
+    CharacterController/physCharacterStates.h
 
     Cloth/physClothParam.cpp
     Cloth/physClothParam.h

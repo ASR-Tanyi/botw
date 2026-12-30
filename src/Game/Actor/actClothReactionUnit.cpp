@@ -153,7 +153,7 @@ bool ClothReactionBgGround::getGroundContactPosAndNormal(sead::Vector3f* pos,
     if (!controller || !controller->sub_7100F5F14C())
         return false;
 
-    controller->sub_7100F5F234(normal);
+    controller->getGroundNormal(normal);
     if (controller->getFlags118().isOn(0x10)) {
         *pos = controller->sub_7100F609C0();
     } else if (auto* contact = getOnGroundContactForActor(mActor, 0)) {

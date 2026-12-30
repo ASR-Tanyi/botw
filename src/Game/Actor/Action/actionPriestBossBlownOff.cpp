@@ -15,7 +15,7 @@ void PriestBossBlownOff::enter_(ksys::act::ai::InlineParamPack* params) {
 void PriestBossBlownOff::leave_() {
     BlownOff::leave_();
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F60604();
+        controller->setContactNone();
 }
 
 void PriestBossBlownOff::loadParams_() {

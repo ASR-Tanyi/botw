@@ -585,6 +585,10 @@ public:
     // Internal.
     void setUseSystemTimeFactor(bool use) { mFlags.change(Flag::UseSystemTimeFactor, use); }
     // Internal.
+    void clearFlag200(bool clear) { mFlags.change(Flag::_200, !clear); }
+    // Internal.
+    void clearFlag1000000(bool clear) { mFlags.change(Flag::_1000000, !clear); }
+    // Internal.
     void clearFlag400000(bool clear) { mFlags.change(Flag::_400000, !clear); }
     // Internal.
     void setUpdateRequestedFlag() { mFlags.set(Flag::UpdateRequested); }

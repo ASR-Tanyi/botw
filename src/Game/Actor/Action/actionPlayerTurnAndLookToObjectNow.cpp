@@ -47,7 +47,7 @@ void PlayerTurnAndLookToObjectNow::enter_(ksys::act::ai::InlineParamPack* params
 void PlayerTurnAndLookToObjectNow::leave_() {
     if (auto* controller = getPlayer()->getCharacterController()) {
         controller->sub_7100F5EDD8(1.0f);
-        controller->sub_7100F5FB24(sead::Vector3f::zero);
+        controller->setAngularVelocity(sead::Vector3f::zero);
     }
     getPlayer()->_2d64 = true;
 }
@@ -69,7 +69,7 @@ void PlayerTurnAndLookToObjectNow::startTurn() {
 
     if (controller) {
         controller->sub_7100F5EDD8(0.0f);
-        controller->sub_7100F5FB24(sead::Vector3f::zero);
+        controller->setAngularVelocity(sead::Vector3f::zero);
     }
 }
 
@@ -91,12 +91,12 @@ void PlayerTurnAndLookToObjectNow::calc_() {
     auto* controller = getPlayer()->getCharacterController();
     if (isFinished()) {
         if (controller)
-            controller->sub_7100F5FB24(sead::Vector3f::zero);
+            controller->setAngularVelocity(sead::Vector3f::zero);
         return;
     }
     if (isFailed()) {
         if (controller)
-            controller->sub_7100F5FB24(sead::Vector3f::zero);
+            controller->setAngularVelocity(sead::Vector3f::zero);
         return;
     }
     if (controller)

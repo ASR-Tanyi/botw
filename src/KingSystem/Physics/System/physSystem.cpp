@@ -58,6 +58,18 @@ void System::initSystemData(sead::Heap* heap) {
                       mContactMgr);
 }
 
+void System::registerCharacterController(CharacterController* controller) {
+    const auto lock = sead::makeScopedLock(mCharacterControllerMutex);
+    mCharacterControllers.pushBack(controller);
+}
+
+void System::unregisterCharacterController(CharacterController* controller) {
+    const auto lock = sead::makeScopedLock(mCharacterControllerMutex);
+    const s32 idx = mCharacterControllers.indexOf(controller);
+    if (idx >= 0)
+        mCharacterControllers.erase(idx);
+}
+
 void System::removeSystemGroupHandler(SystemGroupHandler* handler) {
     mGroupFilters[static_cast<s32>(handler->getLayerType())]->removeSystemGroupHandler(handler);
 }

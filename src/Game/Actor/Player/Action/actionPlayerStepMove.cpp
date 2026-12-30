@@ -15,14 +15,14 @@ void PlayerStepMove::enter_(ksys::act::ai::InlineParamPack* params) {
     getPlayer()->_cf0.set(8);
     getPlayer()->switchToAnimSequenceMaybe("Stair", true, -1.0f);
     if (auto* controller = getPlayer()->getCharacterController()) {
-        controller->sub_7100F5F458(ksys::phys::CharacterState::Climbing);
+        controller->changeState(ksys::phys::CharacterState::Climbing);
         controller->sub_7100F631E0(false);
     }
 }
 
 void PlayerStepMove::leave_() {
     if (auto* controller = getPlayer()->getCharacterController()) {
-        controller->sub_7100F5F458(ksys::phys::CharacterState::Jumping);
+        controller->changeState(ksys::phys::CharacterState::Jumping);
         controller->sub_7100F631E0(true);
     }
 }

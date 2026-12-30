@@ -92,7 +92,7 @@ void InstanceSet::sub_7100FBA9BC() {
     }
 
     if (mCharacterController != nullptr)
-        mCharacterController->sub_7100F5EC30();
+        mCharacterController->addToWorld();
 }
 
 void InstanceSet::sub_7100FBACE0(phys::ContactLayer layer) {
@@ -120,7 +120,7 @@ void InstanceSet::sub_7100FBAD74() {
         mRagdollInstance->setContactNone();
     }
     if (mCharacterController != nullptr) {
-        mCharacterController->sub_7100F60604();
+        mCharacterController->setContactNone();
     }
 }
 

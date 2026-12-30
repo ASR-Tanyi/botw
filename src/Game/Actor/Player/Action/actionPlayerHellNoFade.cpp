@@ -18,7 +18,7 @@ void PlayerHellNoFade::leave_() {
     if (auto* controller = getPlayer()->getCharacterController()) {
         controller->setGravityFactor(1.0f);
         controller->sub_7100F63388(false, -1);
-        controller->sub_7100F5F458(ksys::phys::CharacterState::OnGround);
+        controller->changeState(ksys::phys::CharacterState::OnGround);
     }
 }
 

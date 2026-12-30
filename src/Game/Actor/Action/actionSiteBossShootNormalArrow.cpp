@@ -19,7 +19,7 @@ void SiteBossShootNormalArrow::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void SiteBossShootNormalArrow::leave_() {
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F5FB24(sead::Vector3f::zero);
+        controller->setAngularVelocity(sead::Vector3f::zero);
 }
 
 void SiteBossShootNormalArrow::loadParams_() {

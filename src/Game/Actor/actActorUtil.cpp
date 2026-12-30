@@ -1893,7 +1893,7 @@ void ensureFreeMovingState(ksys::phys::CharacterController* controller) {
         return;
     const ksys::phys::CharacterState state = ksys::phys::CharacterState::Climbing;
     if (s32(controller->getState()) != s32(state))
-        controller->sub_7100F5F458(state);
+        controller->changeState(state);
 }
 
 void ensureJumpingState(ksys::phys::CharacterController* controller) {
@@ -1901,7 +1901,7 @@ void ensureJumpingState(ksys::phys::CharacterController* controller) {
         return;
     const ksys::phys::CharacterState state = ksys::phys::CharacterState::Jumping;
     if (s32(controller->getState()) != s32(state))
-        controller->sub_7100F5F458(state);
+        controller->changeState(state);
 }
 
 void ensureFreeMovingState(ksys::act::Actor* actor) {

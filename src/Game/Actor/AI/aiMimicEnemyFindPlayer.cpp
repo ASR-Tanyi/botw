@@ -36,7 +36,7 @@ void MimicEnemyFindPlayer::alignRotationToGravityUp() {
 
     sead::Matrix34f mtx;
     ksys::util::makeMtxFromFrontAndUpMaybe(&mtx, front, up, sead::Vector3f::zero, false);
-    controller->setRotationMaybe(mtx);
+    controller->changeRotation(mtx);
 }
 
 bool MimicEnemyFindPlayer::canAttackTarget() {

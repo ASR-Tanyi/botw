@@ -139,8 +139,8 @@ void PlayASForDemo::applyAnimDrivenMotion() {
     auto* controller = actor->getCharacterController();
     auto* body = actor->getMainBody();
     if (controller) {
-        controller->sub_7100F5F6FC(sead::Vector3f::zero);
-        controller->sub_7100F5FB24(sead::Vector3f::zero);
+        controller->setLinearVelocity(sead::Vector3f::zero);
+        controller->setAngularVelocity(sead::Vector3f::zero);
     } else if (body) {
         body->setLinearVelocity(sead::Vector3f::zero);
         body->setAngularVelocity(sead::Vector3f::zero);
@@ -172,7 +172,7 @@ void PlayASForDemo::applyAnimDrivenMotionForDemo() {
         if (as_list->checkEventOnAnySlot(0xd, nullptr, &ksys::as::ASPlayer::checkHoldEvent, true)) {
             sead::Vector3f linear_velocity;
             linear_velocity.setRotated(mActor->getMtx(), velocity);
-            controller->sub_7100F5F6FC(linear_velocity * 30.0f);
+            controller->setLinearVelocity(linear_velocity * 30.0f);
         } else {
             sead::Vector3f dir = sead::Vector3f::zero;
             sead::Matrix34f mtx;
@@ -189,7 +189,7 @@ void PlayASForDemo::applyAnimDrivenMotionForDemo() {
             controller->setFrontDir(dir);
             controller->setMoveSpeed(speed * 30.0f);
         }
-        controller->sub_7100F5FB24(angular_velocity * 30.0f);
+        controller->setAngularVelocity(angular_velocity * 30.0f);
     } else if (body) {
         sead::Vector3f linear_velocity;
         linear_velocity.setRotated(mActor->getMtx(), velocity);
@@ -234,7 +234,7 @@ void PlayASForDemo::leave_() {
             if (auto* physics = target->getPhysics())
                 physics->triggerScheduledMotionTypeChange();
             if (auto* controller = target->getCharacterController())
-                controller->sub_7100F60604();
+                controller->setContactNone();
             target->getActorFlags2().reset(ksys::act::Actor::ActorFlag2::_10);
         }
     }

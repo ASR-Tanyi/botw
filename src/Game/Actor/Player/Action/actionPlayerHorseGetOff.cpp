@@ -13,7 +13,7 @@ void PlayerHorseGetOff::enter_(ksys::act::ai::InlineParamPack* params) {
     getPlayer()->stopUpperBodyAS(true);
     getPlayer()->switchToAnimSequenceMaybe("DismountHorse", true, -1.0f);
     if (auto* controller = getPlayer()->getCharacterController())
-        controller->sub_7100F5F458(ksys::phys::CharacterState::Climbing);
+        controller->changeState(ksys::phys::CharacterState::Climbing);
     _28 = 0;
     getPlayer()->_17f1 = true;
     getPlayer()->_1844.reset(30.0f);
@@ -21,7 +21,7 @@ void PlayerHorseGetOff::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void PlayerHorseGetOff::leave_() {
     if (auto* controller = getPlayer()->getCharacterController())
-        controller->sub_7100F5F458(ksys::phys::CharacterState::Jumping);
+        controller->changeState(ksys::phys::CharacterState::Jumping);
 }
 
 void PlayerHorseGetOff::loadParams_() {

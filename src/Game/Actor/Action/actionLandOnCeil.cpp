@@ -23,7 +23,7 @@ void LandOnCeil::leave_() {
         controller->setGravity(mSavedGravity);
         controller->setGravityFactor(mSavedGravityFactor);
         controller->sub_7100F5E754(true);
-        controller->sub_7100F5EDE8(sead::Vector3f::ey);
+        controller->setUpDir(sead::Vector3f::ey);
     }
 }
 

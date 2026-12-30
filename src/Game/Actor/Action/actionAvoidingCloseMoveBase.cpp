@@ -57,7 +57,7 @@ f32 AvoidingCloseMoveBase::getSpeed() const {
 
 void AvoidingCloseMoveBase::applyRotationToCharacterController(const sead::Matrix34f& mtx) {
     if (auto* controller = mActor->getCharacterController())
-        controller->setRotationMaybe(mtx);
+        controller->changeRotation(mtx);
 }
 
 bool AvoidingCloseMoveBase::moveCharacterController(f32 ratio,

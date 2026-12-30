@@ -38,6 +38,11 @@ public:
     void setScale(float scale) override;
 
     PolytopeShape* getUnderlyingShape() const { return mShape; }
+    float getRadius() const { return mRadius; }
+    float getRing0Distance() const { return mRing0Distance; }
+    float getRing1Distance() const { return mRing1Distance; }
+    float getEndVertexDistance() const { return mEndVertexDistance; }
+    const sead::Vector3f& getOffset() const { return mOffset; }
 
 private:
     static constexpr int RING_VERTEX_NUM = 8;

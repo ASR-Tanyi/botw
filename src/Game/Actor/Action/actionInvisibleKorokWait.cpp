@@ -28,7 +28,7 @@ void InvisibleKorokWait::loadParams_() {
 void InvisibleKorokWait::calc_() {
     auto* controller = mActor->getCharacterController();
     if (controller)
-        controller->sub_7100F5F6FC(sead::Vector3f::zero);
+        controller->setLinearVelocity(sead::Vector3f::zero);
 
     if (mTimer >= *mDynStopTime_d) {
         mFlags.set(Flag::Changeable);

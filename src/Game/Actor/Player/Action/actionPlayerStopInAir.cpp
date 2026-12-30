@@ -19,7 +19,7 @@ void PlayerStopInAir::loadParams_() {
 
 void PlayerStopInAir::calc_() {
     if (auto* controller = getPlayer()->getCharacterController())
-        controller->sub_7100F5F6FC(sead::Vector3f::zero);
+        controller->setLinearVelocity(sead::Vector3f::zero);
     if (getPlayer()->_c98.isOn(0x800000))
         getPlayer()->_1810 = sead::Vector3f::zero;
     setFinished();

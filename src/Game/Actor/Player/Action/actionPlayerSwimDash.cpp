@@ -27,7 +27,7 @@ void PlayerSwimDash::leave_() {
         controller->getLinearVelocity(&velocity);
         if (velocity.y > 0) {
             velocity.y = 0;
-            controller->sub_7100F5F6FC(velocity);
+            controller->setLinearVelocity(velocity);
         }
     }
 }

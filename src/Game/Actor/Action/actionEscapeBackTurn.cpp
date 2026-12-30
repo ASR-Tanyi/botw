@@ -18,7 +18,7 @@ void EscapeBackTurn::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void EscapeBackTurn::leave_() {
     if (auto* controller = mActor->getCharacterController())
-        controller->sub_7100F5FB24(sead::Vector3f::zero);
+        controller->setAngularVelocity(sead::Vector3f::zero);
 }
 
 void EscapeBackTurn::loadParams_() {}

@@ -17,8 +17,8 @@ void PlayerLadderDownEnd::enter_(ksys::act::ai::InlineParamPack* params) {
 
 void PlayerLadderDownEnd::leave_() {
     if (auto* controller = getPlayer()->getCharacterController()) {
-        controller->sub_7100F5F458(ksys::phys::CharacterState::Jumping);
-        controller->sub_7100F5F6FC(sead::Vector3f::zero);
+        controller->changeState(ksys::phys::CharacterState::Jumping);
+        controller->setLinearVelocity(sead::Vector3f::zero);
     }
 }
 
