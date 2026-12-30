@@ -1,14 +1,18 @@
 project(eui CXX ASM)
 
 add_library(eui OBJECT
+  include/eui/euiAlignPane.h
   include/eui/euiAnimator.h
   include/eui/euiAnimatorSet.h
   include/eui/euiAnimButton.h
+  include/eui/euiArcResourceMgr.h
+  include/eui/euiBoundingEx.h
   include/eui/euiBoxCursorControl.h
   include/eui/euiBoxCursorMgr.h
   include/eui/euiBoxCursorNode.h
   include/eui/euiButtonBase.h
   include/eui/euiButtonGroup.h
+  include/eui/euiCapturePane.h
   include/eui/euiCheckButton.h
   include/eui/euiCheckKeepButton.h
   include/eui/euiControlBase.h
@@ -16,40 +20,73 @@ add_library(eui OBJECT
   include/eui/euiDecisionButton.h
   include/eui/euiDirection.h
   include/eui/euiDragButton.h
+  include/eui/euiDrawInfoEx.h
   include/eui/euiDrawTarget.h
+  include/eui/euiDynamicCapturePane.h
+  include/eui/euiDynamicCaptureUsePictureEx.h
+  include/eui/euiDynamicCaptureUseWindowEx.h
+  include/eui/euiFontMgr.h
+  include/eui/euiFrameBufferMultiFilter.h
   include/eui/euiHoverButton.h
   include/eui/euiLayoutEx.h
+  include/eui/euiLetterAnimControl.h
   include/eui/euiListUtil.h
+  include/eui/euiMassDrawPane.h
   include/eui/euiMessageMgr.h
   include/eui/euiMessageSet.h
   include/eui/euiMessageString.h
+  include/eui/euiMessageTag.h
+  include/eui/euiMultiArcResourceAccessor.h
+  include/eui/euiMultiFilterPictureEx.h
+  include/eui/euiMultiFilterWindowEx.h
   include/eui/euiNormalButton.h
+  include/eui/euiPartsEx.h
+  include/eui/euiPictureEx.h
+  include/eui/euiRootPane.h
+  include/eui/euiScalableFontMgr.h
+  include/eui/euiScalableFontTextBoxEx.h
+  include/eui/euiScissorPane.h
   include/eui/euiScreen.h
   include/eui/euiScreenMgr.h
   include/eui/euiSelectButton.h
   include/eui/euiSharcArchive.h
+  include/eui/euiTagProcessor.h
   include/eui/euiTapButton.h
+  include/eui/euiTextBoxEx.h
   include/eui/euiTextSearcher.h
   include/eui/euiTraceGaugeControl.h
   include/eui/euiTwoTouchCheckKeepButton.h
   include/eui/euiUniteButton.h
   include/eui/euiUtil.h
+  include/eui/euiWindowEx.h
 
   include/message/seadMessageSet.h
 
   include/nn/ui2d/ui2d_AnimResource.h
   include/nn/ui2d/ui2d_AnimTransform.h
+  include/nn/ui2d/ui2d_Bounding.h
   include/nn/ui2d/ui2d_ControlSrc.h
+  include/nn/ui2d/ui2d_DrawInfo.h
+  include/nn/ui2d/ui2d_DynamicCast.h
   include/nn/ui2d/ui2d_Group.h
   include/nn/ui2d/ui2d_Layout.h
+  include/nn/ui2d/ui2d_Material.h
   include/nn/ui2d/ui2d_Pane.h
+  include/nn/ui2d/ui2d_Parts.h
+  include/nn/ui2d/ui2d_Picture.h
   include/nn/ui2d/ui2d_ResExtUserData.h
+  include/nn/ui2d/ui2d_ResourceAccessor.h
+  include/nn/ui2d/ui2d_TextBox.h
   include/nn/ui2d/ui2d_TextSearcher.h
+  include/nn/ui2d/ui2d_TextureInfo.h
   include/nn/ui2d/ui2d_Types.h
+  include/nn/ui2d/ui2d_Window.h
 
+  src/euiAlignPane.cpp
   src/euiAnimator.cpp
   src/euiAnimatorSet.cpp
   src/euiAnimButton.cpp
+  src/euiBoundingEx.cpp
   src/euiBoxCursorControl.cpp
   src/euiBoxCursorMgr.cpp
   src/euiBoxCursorNode.cpp
@@ -61,16 +98,31 @@ add_library(eui OBJECT
   src/euiControlCreator.cpp
   src/euiDecisionButton.cpp
   src/euiDragButton.cpp
+  src/euiDynamicCaptureUsePictureEx.cpp
+  src/euiDynamicCaptureUseWindowEx.cpp
+  src/euiLayoutEx.cpp
+  src/euiLetterAnimControl.cpp
+  src/euiMassDrawPane.cpp
   src/euiMessageMgr.cpp
   src/euiMessageSet.cpp
   src/euiMessageString.cpp
+  src/euiMultiFilterPictureEx.cpp
+  src/euiMultiFilterWindowEx.cpp
   src/euiNormalButton.cpp
+  src/euiPartsEx.cpp
+  src/euiPictureEx.cpp
+  src/euiRootPane.cpp
+  src/euiScalableFontMgr.cpp
+  src/euiScalableFontTextBoxEx.cpp
+  src/euiScissorPane.cpp
   src/euiSelectButton.cpp
   src/euiSharcArchive.cpp
+  src/euiTextBoxEx.cpp
   src/euiTextSearcher.cpp
   src/euiTraceGaugeControl.cpp
   src/euiTwoTouchCheckKeepButton.cpp
   src/euiUniteButton.cpp
+  src/euiWindowEx.cpp
   src/seadMessageSet.cpp
 )
 

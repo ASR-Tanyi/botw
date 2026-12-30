@@ -5,9 +5,12 @@
 #include <nn/font/font_Util.h>
 #include <nn/gfx/gfx_CommandBuffer.h>
 #include <nn/gfx/gfx_Device.h>
+#include <nn/ui2d/ui2d_AnimResource.h>
 #include <nn/ui2d/ui2d_AnimTransform.h>
+#include <nn/ui2d/ui2d_Parts.h>
 #include <nn/ui2d/ui2d_Types.h>
 #include <nn/util/util_IntrusiveList.h>
+#include <utility>
 
 namespace nn::font {
 template <typename CharType>
@@ -28,10 +31,17 @@ class Layout {
 public:
     NN_RUNTIME_TYPEINFO_BASE()
 
-    struct PartsBuildDataSet;
+    struct PartsBuildDataSet {
+        /* 0x00 */ s32 propertyCount;
+        /* 0x08 */ const void* pPropertyTable;
+        /* 0x10 */ Parts* pPartsPane;
+    };
 
     using AnimTransformList = util::IntrusiveList<
         AnimTransform, util::IntrusiveListMemberNodeTraits<AnimTransform, &AnimTransform::m_Link>>;
+
+    using PartsPaneList =
+        util::IntrusiveList<Parts, util::IntrusiveListMemberNodeTraits<Parts, &Parts::m_PartsLink>>;
 
     Layout();
     virtual ~Layout();
@@ -59,19 +69,62 @@ public:
 
     static constexpr size_t DefaultAlignment = 4;
 
-    template <typename T>
-    static T* AllocateAndConstruct() {
+    template <typename T, typename... Args>
+    static T* AllocateAndConstruct(Args&&... args) {
         void* memory = AllocateMemory(sizeof(T));
         if (!memory)
             return nullptr;
-        return new (memory) T;
+        return new (memory) T(std::forward<Args>(args)...);
     }
+
+    template <typename T, typename... Args>
+    static T* AllocateAndConstructAligned(Args&&... args) {
+        void* memory = AllocateMemory(sizeof(T), alignof(T));
+        if (!memory)
+            return nullptr;
+        return new (memory) T(std::forward<Args>(args)...);
+    }
+
+    template <typename T>
+    T* CreateAnimTransform(gfx::Device* device, const AnimResource& resource) {
+        const ResAnimationBlock* block = resource.GetResourceBlock();
+        if (!block)
+            return nullptr;
+
+        T* anim = AllocateAndConstruct<T>();
+        if (anim) {
+            m_AnimTransformList.push_back(*anim);
+            anim->SetResource(device, m_pResourceAccessor, block);
+        }
+        return anim;
+    }
+
+    template <typename T>
+    T* CreateAnimTransform(gfx::Device* device, const AnimResource& resource, u16 anim_num) {
+        const ResAnimationBlock* block = resource.GetResourceBlock();
+        if (!block)
+            return nullptr;
+
+        T* anim = AllocateAndConstruct<T>();
+        if (anim) {
+            m_AnimTransformList.push_back(*anim);
+            anim->SetResource(device, m_pResourceAccessor, block, anim_num);
+        }
+        return anim;
+    }
+
+    const void* GetLayoutResourceData(const char* name) const;
+    const void* GetAnimResourceData(const char* tag_name) const;
+    Parts* FindPartsPaneByName(const char* name);
 
     Pane* GetRootPane() const { return m_pRootPane; }
     GroupContainer* GetGroupContainer() const { return m_pGroupContainer; }
+    const Size& GetLayoutSize() const { return m_LayoutSize; }
     const char* GetName() const { return m_pName; }
     ResourceAccessor* GetResourceAccessor() const { return m_pResourceAccessor; }
     AnimTransformList& GetAnimTransformList() { return m_AnimTransformList; }
+    PartsPaneList& GetPartsPaneList() { return m_PartsPaneList; }
+    const PartsPaneList& GetPartsPaneList() const { return m_PartsPaneList; }
 
 protected:
     virtual bool BuildImpl(BuildResultInformation* info, gfx::Device* device, const void* resource,
@@ -88,7 +141,6 @@ protected:
                                      const BuildArgSet& arg);
     virtual void CalculateImpl(DrawInfo& draw_info, bool force_dirty);
 
-private:
     /* 0x08 */ AnimTransformList m_AnimTransformList;
     /* 0x18 */ Pane* m_pRootPane;
     /* 0x20 */ GroupContainer* m_pGroupContainer;
@@ -96,7 +148,7 @@ private:
     /* 0x30 */ const char* m_pName;
     /* 0x38 */ font::TagProcessorBase<u16>* m_pTagProcessor;
     /* 0x40 */ ResourceAccessor* m_pResourceAccessor;
-    /* 0x48 */ util::IntrusiveListNode m_PartsPaneList;
+    /* 0x48 */ PartsPaneList m_PartsPaneList;
     /* 0x58 */ void* _58;
 };
 static_assert(sizeof(Layout) == 0x60);

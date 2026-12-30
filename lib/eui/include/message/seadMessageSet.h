@@ -42,10 +42,13 @@ class MessageSet : public MessageSetBase {
 public:
     /// Tags are embedded in messages.
     struct TagInfo {
+        const void* getParams() const { return this + 1; }
+
+        u16 code;
         u16 group;
         u16 type;
+        /// The size of the parameters in bytes. The parameters come after this structure.
         u16 param_size;
-        const T* param;
     };
 
 protected:

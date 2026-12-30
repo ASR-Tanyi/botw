@@ -29,10 +29,10 @@ public:
     bool IsDescendingBind() const;
 
 private:
-    const void* m_pFileHeader = nullptr;
-    const ResAnimationBlock* m_pResBlock = nullptr;
-    const ResAnimationTagBlock* m_pTagBlock = nullptr;
-    const ResAnimationShareBlock* m_pShareBlock = nullptr;
+    const void* m_pFileHeader;
+    const ResAnimationBlock* m_pResBlock;
+    const ResAnimationTagBlock* m_pTagBlock;
+    const ResAnimationShareBlock* m_pShareBlock;
 };
 
 }  // namespace nn::ui2d

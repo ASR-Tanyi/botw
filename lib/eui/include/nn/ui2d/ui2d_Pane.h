@@ -39,7 +39,21 @@ class Pane : public detail::PaneBase {
 public:
     NN_RUNTIME_TYPEINFO_BASE()
 
-    struct CalculateContext;
+    struct CalculateContext {
+        void Set(const DrawInfo& draw_info, const Layout* layout);
+
+        /* 0x00 */ const util::MatrixT4x3fType* pGlobalMatrix = nullptr;
+        /* 0x08 */ util::Float2 locationAdjustScale{};
+        /* 0x10 */ void* _10 = nullptr;
+        /* 0x18 */ u32 _18 = 0;
+        /* 0x1c */ u8 _1c = 0;
+        /* 0x1d */ u8 _1d = 0;
+        /* 0x1e */ u8 _1e = 0;
+        /// Whether invisible panes are skipped.
+        /* 0x1f */ bool _1f = false;
+        /* 0x20 */ const Layout* pLayout = nullptr;
+        /* 0x28 */ bool _28 = false;
+    };
 
     using PaneList = util::IntrusiveList<
         Pane,
@@ -78,6 +92,7 @@ public:
     virtual void BindAnimation(AnimTransform* anim, bool recursive, bool enabled);
     virtual void UnbindAnimation(AnimTransform* anim, bool recursive);
     virtual void UnbindAnimationSelf(AnimTransform* anim);
+    virtual void _98();
     virtual void Calculate(DrawInfo& draw_info, CalculateContext& context, bool force_dirty);
     virtual void Draw(DrawInfo& draw_info, gfx::CommandBuffer& command_buffer);
     virtual void DrawSelf(DrawInfo& draw_info, gfx::CommandBuffer& command_buffer);
@@ -100,6 +115,10 @@ public:
         m_Translate.z = z;
         SetGlobalMatrixDirty();
     }
+    void SetTranslateX(f32 x) {
+        m_Translate.x = x;
+        SetGlobalMatrixDirty();
+    }
     void SetTranslate(f32 x, f32 y) {
         m_Translate.x = x;
         m_Translate.y = y;
@@ -114,9 +133,29 @@ public:
 
     bool IsVisible() const { return m_Flags & 1; }
     void SetVisible(bool visible) { m_Flags = (m_Flags & ~1) | u8(visible); }
+    bool IsInfluencedAlpha() const { return m_Flags & 2; }
+    bool IsLocationAdjust() const { return m_Flags & 4; }
+    void SetLocationAdjust(bool adjust) {
+        m_Flags = (m_Flags & ~4) | (adjust ? 4 : 0);
+        SetGlobalMatrixDirty();
+    }
     void SetGlobalMatrixDirty() { m_Flags |= 0x10; }
 
     const util::MatrixT4x3fType& GetGlobalMatrix() const { return m_GlobalMatrix; }
+    void SetName(const char* name);
+    void RemoveChild(Pane* child);
+
+    const util::Float2& GetScale() const { return m_Scale; }
+    void SetSize(const Size& size) {
+        m_Size = size;
+        SetGlobalMatrixDirty();
+    }
+    void SetWidth(f32 width) {
+        m_Size.width = width;
+        SetGlobalMatrixDirty();
+    }
+    u8 GetAlpha() const { return m_Alpha; }
+    u8 GetGlobalAlpha() const { return m_GlobalAlpha; }
     const char* GetName() const { return m_Name; }
 
 protected:
@@ -140,7 +179,7 @@ private:
     /* 0x5c */ u8 m_FlagsEx;
     /* 0x60 */ u32 m_SystemDataFlags;
     /* 0x68 */ const Layout* m_Layout;
-    /* 0x70 */ util::MatrixT4x3fType m_GlobalMatrix;
+    /* 0x70 */ alignas(0x10) util::MatrixT4x3fType m_GlobalMatrix;
     /* 0xa0 */ const util::MatrixT4x3fType* m_UserMatrix;
     /* 0xa8 */ const ResExtUserDataList* m_ExtUserDataList;
     /* 0xb0 */ void* m_AnimExtUserData;

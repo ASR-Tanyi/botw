@@ -1,24 +1,7 @@
 #include "eui/euiMessageString.h"
+#include "eui/euiMessageTag.h"
 
 namespace eui {
-
-namespace {
-
-constexpr char16 cTagBegin = 0xe;
-constexpr char16 cTagEnd = 0xf;
-
-bool IsTag(char16 c) {
-    return c == cTagBegin || c == cTagEnd;
-}
-
-const char16* SkipTag(const char16* text) {
-    if (*text == cTagEnd)
-        return text + 3;
-    // The group, the type and the size of the parameters are followed by the parameters.
-    return reinterpret_cast<const char16*>(reinterpret_cast<const u8*>(text) + text[3]) + 4;
-}
-
-}  // namespace
 
 MessageString::MessageString() = default;
 
@@ -44,8 +27,8 @@ bool MessageString::tryMakeTagStrippedString(sead::BufferedSafeStringBase<char16
     const char16* const end = mText + mLength;
 
     for (s32 i = 0; i < buffer_size; ++i) {
-        while (text < end && IsTag(*text))
-            text = SkipTag(text);
+        while (text < end && IsMessageTag(*text))
+            GetMessageTag(&text, text);
 
         if (text >= end) {
             buffer[i] = 0;

@@ -32,6 +32,9 @@ private:
 
 class GroupContainer {
 public:
+    using GroupList =
+        util::IntrusiveList<Group, util::IntrusiveListMemberNodeTraits<Group, &Group::m_Link>>;
+
     GroupContainer() = default;
     ~GroupContainer();
 
@@ -39,8 +42,11 @@ public:
     Group* FindGroupByName(const char* name);
     const Group* FindGroupByName(const char* name) const;
 
+    GroupList& GetGroupList() { return m_GroupList; }
+    const GroupList& GetGroupList() const { return m_GroupList; }
+
 private:
-    util::IntrusiveListNode m_GroupList;
+    GroupList m_GroupList;
 };
 
 }  // namespace nn::ui2d

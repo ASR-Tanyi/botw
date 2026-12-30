@@ -22,6 +22,9 @@ struct ResAnimationBlock {
     u8 _0[8];
     u16 frameSize;
     u8 loop;
+    u8 _b;
+    u16 _c;
+    u16 animContNum;
 };
 
 class AnimTransform {

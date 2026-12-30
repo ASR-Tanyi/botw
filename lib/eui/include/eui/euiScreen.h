@@ -13,9 +13,11 @@
 #include "eui/euiBoxCursorNode.h"
 #include "eui/euiButtonBase.h"
 #include "eui/euiControlBase.h"
+#include "eui/euiDrawInfoEx.h"
 #include "eui/euiDrawTarget.h"
 
 namespace nn::ui2d {
+struct BuildArgSet;
 class Pane;
 class ResourceAccessor;
 }  // namespace nn::ui2d
@@ -29,14 +31,13 @@ namespace eui {
 
 class AnimButton;
 class ButtonGroup;
-class DrawInfoEx;
 class DynamicCapturePane;
 class LayoutEx;
 class PartsEx;
 class ScreenMgr;
 class TagProcessor;
+class TextBoxEx;
 class UIController;
-struct RenderBufferInfo;
 
 /// Controls the effects that are linked to a screen.
 class IELinkUser {
@@ -84,6 +85,7 @@ public:
     };
 
     enum Flag : u8 {
+        Flag_HasAlignPane = 1 << 5,
         Flag_HasBoxCursor = 1 << 2,
     };
 
@@ -98,12 +100,12 @@ public:
     virtual void initialize(ScreenMgr* mgr, sead::Heap* heap, const char* name, s32 id,
                             s8 draw_unit_id, bool is_touch_device);
     virtual void update();
-    virtual void draw(const RenderBufferInfo* info);
+    virtual void draw(const DrawInfoEx::RenderBufferInfo* info);
     virtual const char* replacePartsLayoutName(const char* name, PartsEx* parts, LayoutEx* layout);
-    // 0x0000007100be9a4c
-    virtual void m13();
-    // 0x0000007100be9a50
-    virtual void m14();
+    virtual void afterBuildPane(nn::ui2d::Pane* pane, LayoutEx* layout,
+                                const nn::ui2d::BuildArgSet& arg);
+    virtual void beforeInitializeTextBox(TextBoxEx* text_box, LayoutEx* layout,
+                                         const nn::ui2d::BuildArgSet& arg);
 
     bool isOpened() const;
     bool isOpening() const;
@@ -125,16 +127,19 @@ public:
     ScreenMgr* getScreenMgr() const { return mScreenMgr; }
     LayoutEx* getLayout() const { return mLayout; }
     ButtonGroup* getButtonGroup() const { return mButtonGroup; }
+    ControlList& getControls() { return mControls; }
     sead::Heap* getHeap() const { return mHeap; }
     const sead::SafeString& getName() const { return mName; }
     bool isTouchDevice() const { return mIsTouchDevice; }
     s8 getDrawUnitId() const { return mDrawUnitId; }
+    void setHasAlignPane() { mFlags.set(Flag_HasAlignPane); }
     void setButtonOnSoundEnabled(bool enabled) { mIsButtonOnSoundEnabled = enabled; }
 
 protected:
     friend class BoxCursorControl;
     friend class BoxCursorMgr;
     friend class BoxCursorNode;
+    friend class LayoutEx;
     friend class ScreenMgr;
 
     virtual const char* getLayoutName_() const;
@@ -156,7 +161,7 @@ protected:
     virtual void doInitialize_(sead::Heap* heap);
     virtual void doUpdate_();
     virtual f32 getAnimationStep_() const;
-    virtual void doDraw_(const RenderBufferInfo* info);
+    virtual void doDraw_(const DrawInfoEx::RenderBufferInfo* info);
     virtual void doOpenStart_();
     virtual void doOpenEnd_();
     virtual void doCloseStart_();

@@ -16,6 +16,8 @@ public:
     void SearchText(TextInfo* info, const char* message_id, nn::ui2d::Layout* layout,
                     nn::ui2d::TextBox* text_box, nn::ui2d::Layout* parts_layout) override;
 
+    TagProcessor* getTagProcessor() const { return mTagProcessor; }
+
 private:
     const MessageSet* mMessageSet;
     TagProcessor* mTagProcessor;
