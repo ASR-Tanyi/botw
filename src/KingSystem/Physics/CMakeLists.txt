@@ -1,13 +1,25 @@
 target_sources(uking PRIVATE
     CharacterController/physCharacterController.cpp
     CharacterController/physCharacterController.h
+    CharacterController/physCharacterControllerContactListener.cpp
     CharacterController/physCharacterControllerContactListener.h
     CharacterController/physCharacterControllerRigidBody.cpp
     CharacterController/physCharacterControllerRigidBody.h
+    CharacterController/physCharacterFormSet.cpp
     CharacterController/physCharacterFormSet.h
+    CharacterController/physCharacterFormSetCapsule.cpp
+    CharacterController/physCharacterFormSetCapsule.h
     CharacterController/physCharacterRigidBody.h
+    CharacterController/physCharacterRigidBodyListener.cpp
     CharacterController/physCharacterRigidBodyListener.h
-    CharacterController/physCharacterStates.h
+    CharacterController/physCharacterStateClimbing.cpp
+    CharacterController/physCharacterStateClimbing.h
+    CharacterController/physCharacterStateFlying.cpp
+    CharacterController/physCharacterStateFlying.h
+    CharacterController/physCharacterStateInAir.cpp
+    CharacterController/physCharacterStateInAir.h
+    CharacterController/physCharacterStateOnGround.cpp
+    CharacterController/physCharacterStateOnGround.h
 
     Cloth/physClothParam.cpp
     Cloth/physClothParam.h

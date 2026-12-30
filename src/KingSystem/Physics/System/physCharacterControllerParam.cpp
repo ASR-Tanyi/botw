@@ -1,5 +1,8 @@
 #include "KingSystem/Physics/System/physCharacterControllerParam.h"
 #include <basis/seadRawPrint.h>
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
+#include "KingSystem/Physics/CharacterController/physCharacterFormSet.h"
+#include "KingSystem/Physics/NavMesh/physNavMeshCharacter.h"
 #include "KingSystem/Physics/RigidBody/Shape/physBoxShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physCapsuleShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physCharacterPrismShape.h"
@@ -237,12 +240,90 @@ Shape* CharacterControllerParam::Form::createShape(sead::Heap* heap) const {
     return list_shape;
 }
 
+CharacterFormSet* CharacterControllerParam::createFormSet(sead::Heap* heap) {
+    auto* set = new (heap) CharacterFormSet(*height_enable_hitting_wall);
+    if (!set->init(this, heap)) {
+        delete set;
+        return nullptr;
+    }
+    return set;
+}
+
+CharacterController* CharacterControllerParam::createController(const sead::SafeString& name,
+                                                                CharacterFormSet* form_set,
+                                                                SystemGroupHandler* group_handler,
+                                                                bool a4, sead::Heap* heap) {
+    CharacterController::InitArg arg;
+    arg.mass = *mass;
+    arg.volume = *volume;
+    arg.initial_state = *initial_state == "Default" ? 1 : 3;
+    arg.layer = contactLayerFromText(*layer);
+    arg.ground_hit = groundHitFromText(*groundhit);
+    arg.form_set = form_set;
+    arg.group_handler = group_handler;
+    arg._60 = a4;
+
+    auto* controller = CharacterController::make(arg, name, heap);
+    if (!controller)
+        return nullptr;
+
+    controller->setMaxForce(*max_force);
+    controller->setMaxImpulse(*max_impulse);
+
+    if (*initial_form == "Standing")
+        controller->sub_7100F62BB8();
+    else if (*initial_form == "Crouching")
+        controller->sub_7100F62BB0();
+
+    controller->setForceFallCliffEdge(*enable_force_fall_cliff_edge);
+    controller->setWaterEffectEnabled(*enable_water_effect);
+    controller->setWaterEffectiveHeight(*water_effective_height);
+    controller->setWaterFlowEffectiveRate(*water_flow_effective_rate);
+    controller->setWaterAttnEffectiveRate(*water_attn_effective_rate);
+    controller->sub_7100F5E850(*max_force_scale_NPC);
+    controller->setWaterBuoyancyScale(*water_buoyancy_scale);
+    controller->setMagneMassScalingFactor(*magne_mass_scaling_factor);
+    return controller;
+}
+
 int CharacterControllerParam::findFormIdx(const sead::SafeString& form_type) const {
     for (int i = 0, n = forms.size(); i < n; ++i) {
         if (form_type == *forms[i].form_type)
             return i;
     }
     return -1;
+}
+
+NavMeshCharacter* CharacterControllerParam::createNavMeshCharacter(const sead::SafeString& name,
+                                                                   sead::Heap* heap, f32 scale) {
+    if (!*use_nav_mesh_character)
+        return nullptr;
+
+    NavMeshCharacter::InitArg arg;
+    if (!(*nav_mesh_character_radius > 0.0f))
+        return nullptr;
+    arg.radius = *nav_mesh_character_radius * scale;
+
+    if (!(*nav_mesh_character_height > 0.0f))
+        return nullptr;
+    arg.height = *nav_mesh_character_height * scale;
+
+    if (*nav_mesh_character_avoidance_priority != 0)
+        arg.avoidance_priority = *nav_mesh_character_avoidance_priority;
+    if (*nav_mesh_character_max_speed > 0.0f)
+        arg.max_speed = *nav_mesh_character_max_speed;
+    if (*nav_mesh_character_max_acceleration > 0.0f)
+        arg.max_acceleration = *nav_mesh_character_max_acceleration;
+    if (*nav_mesh_character_max_angular_velocity > 0.0f)
+        arg.max_angular_velocity = *nav_mesh_character_max_angular_velocity;
+
+    if (!navMeshCharacterTypeFromText(arg.type, *nav_mesh_character_type))
+        return nullptr;
+    arg.setType(arg.type);
+
+    auto* character = new (heap) NavMeshCharacter(name, nullptr);
+    character->init(arg, heap, HavokAI::instance());
+    return character;
 }
 
 }  // namespace ksys::phys

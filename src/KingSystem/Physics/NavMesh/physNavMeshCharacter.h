@@ -33,13 +33,44 @@ public:
 class NavMeshCharacter {
 public:
     static constexpr u16 cInvalidMaterialMaybe = 23;
+    static const f32 cInfinity;
 
     // clang-format off
     SEAD_ENUM(PathStatus, None, Found, Reached, PartiallyFound, _4, _5)
     // clang-format on
 
-    NavMeshCharacter();
+    struct InitArg {
+        /// Sets the type and the parameters that depend on it.
+        void setType(NavMeshCharacterType type_);
+
+        sead::Vector3f pos = sead::Vector3f::zero;
+        sead::Vector3f dir = sead::Vector3f::ez;
+        f32 radius = 1.0;
+        f32 height = 1.75;
+        u32 avoidance_priority = 0x10;
+        f32 _24 = 3.0;
+        f32 max_speed = 3.0;
+        f32 max_acceleration = cInfinity;
+        f32 _30 = cInfinity;
+        f32 max_angular_velocity = cInfinity;
+        f32 _38 = 1.0;
+        f32 _3c = 1.0;
+        f32 _40 = 100.0;
+        f32 _44 = 1.0;
+        f32 _48 = 0.01;
+        u32 _4c = 0;
+        NavMeshCharacterType type = NavMeshCharacterType::NPC;
+        s32 _54 = 0;
+        bool _58 = false;
+        bool _59 = false;
+    };
+
+    // 0x0000007100f752ac
+    NavMeshCharacter(const sead::SafeString& name, NavCostModifier* cost_modifier);
     virtual ~NavMeshCharacter();
+
+    // 0x0000007100f7567c
+    bool init(const InitArg& arg, sead::Heap* heap, HavokAI* havok_ai);
 
     void cancelQuery();
     void sub_7100F75AF0();

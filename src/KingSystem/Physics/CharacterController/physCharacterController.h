@@ -41,6 +41,27 @@ public:
         virtual void invoke(CharacterController* controller) = 0;
     };
 
+    struct InitArg {
+        f32 mass = 100.0;
+        f32 _4 = 1.0;
+        f32 volume = 1.0;
+        s32 initial_state = CharacterState::Jumping;
+        sead::Matrix34f transform = sead::Matrix34f::ident;
+        /// In degrees.
+        f32 max_slope_angle = 75.0;
+        f32 _44 = 0.0;
+        /// If this is null, capsules will be used.
+        CharacterFormSet* form_set = nullptr;
+        ContactLayer layer = ContactLayer::EntityNPC;
+        GroundHit ground_hit = GroundHit::HitAll;
+        SystemGroupHandler* group_handler = nullptr;
+        bool _60 = false;
+    };
+
+    // 0x0000007100f5dc84
+    static CharacterController* make(const InitArg& arg, const sead::SafeString& name,
+                                     sead::Heap* heap);
+
     virtual ~CharacterController();
     virtual f32 getVolume();
 
@@ -268,7 +289,19 @@ public:
     f32 getDepthInWater() const { return mDepthInWater; }
     s32 getFormIdxMaybe() const { return mFormIdxMaybe; }
     CharacterFormSet* getFormSet() const { return mFormSet; }
+    void setWaterEffectiveHeight(f32 height) { mWaterEffectiveHeight = height; }
+    void setWaterFlowEffectiveRate(f32 rate) { mWaterFlowEffectiveRate = rate; }
+    void setWaterAttnEffectiveRate(f32 rate) { mWaterAttnEffectiveRate = rate; }
+    void setWaterBuoyancyScale(f32 scale) { mWaterBuoyancyScale = scale; }
+    void setForceFallCliffEdge(bool on) { _118.change(0x4000, on); }
+    void setWaterEffectEnabled(bool on) { _118.change(8, on); }
+    CharacterControllerRigidBody* getControllerRigidBody() const { return mRigidBody; }
     sead::BitFlag32& getFlags118() { return _118; }
+    // TODO: rename
+    bool isFlag2On() const { return mFlags.isOn(2); }
+    bool isFlag800On() const { return mFlags.isOn(0x800); }
+    bool isFlags1400On() const { return mFlags.isOnAll(0x1400); }
+    const sead::Vector3f& get278() const { return _278; }
 
 private:
     /// Returns the body that is currently in the physics world.
@@ -320,10 +353,13 @@ private:
     /* 0x130 */ f32 _130;
     /* 0x134 */ f32 mTimeScaleMaybe;
     /* 0x138 */ f32 mMass;
-    /* 0x13c */ u8 _13c[0x144 - 0x13c];
+    /* 0x13c */ u8 _13c[0x140 - 0x13c];
+    /* 0x140 */ f32 mWaterEffectiveHeight;
     /* 0x144 */ f32 _144;
     /* 0x148 */ f32 _148;
-    /* 0x14c */ u8 _14c[0x158 - 0x14c];
+    /* 0x14c */ f32 mWaterBuoyancyScale;
+    /* 0x150 */ f32 mWaterFlowEffectiveRate;
+    /* 0x154 */ f32 mWaterAttnEffectiveRate;
     /// In degrees.
     /* 0x158 */ f32 mMaxSlopeAngle;
     /* 0x15c */ f32 _15c;
@@ -344,7 +380,8 @@ private:
     /* 0x240 */ u8 _240[0x250 - 0x240];
     /* 0x250 */ Callback* mContactNoneCallback;
     /* 0x258 */ Callback* mWarpCallback;
-    /* 0x260 */ u8 _260[0x288 - 0x260];
+    /* 0x260 */ u8 _260[0x278 - 0x260];
+    /* 0x278 */ sead::Vector3f _278;
     /* 0x288 */ sead::Buffer<RigidBody*> mFormBodies;
     /* 0x298 */ RigidBody* mFormBody;
 };

@@ -70,3 +70,16 @@ template <int I>
 inline const hkVector4& hkpCapsuleShape::getVertex() const {
     return getVertices()[I];
 }
+
+inline void hkpCapsuleShape::setVertex(int i, const hkVector4& position) {
+    hkVector4& vertex = (&m_vertexA)[i];
+    vertex = position;
+    vertex(3) = m_radius;
+}
+
+template <int I>
+inline void hkpCapsuleShape::setVertex(hkVector4Parameter position) {
+    hkVector4& vertex = (&m_vertexA)[I];
+    vertex = position;
+    vertex(3) = m_radius;
+}

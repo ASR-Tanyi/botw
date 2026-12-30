@@ -9,7 +9,9 @@
 #include "KingSystem/Physics/CharacterController/physCharacterFormSet.h"
 #include "KingSystem/Physics/CharacterController/physCharacterRigidBody.h"
 #include "KingSystem/Physics/CharacterController/physCharacterRigidBodyListener.h"
-#include "KingSystem/Physics/CharacterController/physCharacterStates.h"
+#include "KingSystem/Physics/CharacterController/physCharacterStateFlying.h"
+#include "KingSystem/Physics/CharacterController/physCharacterStateInAir.h"
+#include "KingSystem/Physics/CharacterController/physCharacterStateOnGround.h"
 #include "KingSystem/Physics/RigidBody/Shape/physCharacterPrismShape.h"
 #include "KingSystem/Physics/System/physSystem.h"
 #include "KingSystem/Physics/physConversions.h"
@@ -103,7 +105,7 @@ void CharacterController::destroy() {
     delete mRigidBody;
     mContext->removeReference();
     delete mContactListener;
-    mFormSet->m4();
+    mFormSet->releaseHavokShapes();
     delete mFormSet;
     for (s32 i = 0; i < mFormBodies.size(); ++i)
         delete mFormBodies[i];
@@ -264,7 +266,7 @@ void CharacterController::sub_7100F5F060(const sead::Vector3f& value) {
 }
 
 void CharacterController::sub_7100F5F07C(f32 value) {
-    *mOnGroundState->sub_7100F68F38() = value;
+    mOnGroundState->getParam1()._0 = value;
 }
 
 bool CharacterController::isSlidingMaybe() const {

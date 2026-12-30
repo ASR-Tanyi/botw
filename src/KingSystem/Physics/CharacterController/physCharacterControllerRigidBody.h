@@ -14,6 +14,8 @@ public:
                                  sead::Heap* heap, const sead::SafeString& name);
     ~CharacterControllerRigidBody() override;
 
+    CharacterController* getController() const { return mController; }
+
     float getVolume() override;
     void sub_7100F6391C(void* contact);
     bool setTimeFactor(float value) override;
