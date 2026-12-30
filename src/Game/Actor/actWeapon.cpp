@@ -1448,7 +1448,7 @@ void Weapon::setAttackSensorParams(u32 flags, AttackDirType dir, const sead::Bit
 inline bool Weapon::isChemicalObjectActiveMaybe() {
     if (!mChemical)
         return false;
-    auto* body = mChemical->getBody(0);
+    const auto* body = std::as_const(*mChemical).getBody(0);
     return body && body->isRigidAttribute6Or14Set();
 }
 

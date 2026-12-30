@@ -1,11 +1,19 @@
 #include "KingSystem/Chemical/chmBody.h"
 #include "KingSystem/ActorSystem/actActor.h"
+#include "KingSystem/ActorSystem/actActorUtil.h"
+#include "KingSystem/ActorSystem/actTag.h"
 #include "KingSystem/Chemical/chmBodyUtil.h"
 #include "KingSystem/Chemical/chmSystem.h"
+#include "KingSystem/Map/mapObject.h"
+#include "KingSystem/Map/mapPlacementActors.h"
+#include "KingSystem/Map/mapPlacementMgr.h"
+#include "KingSystem/Physics/CharacterController/physCharacterController.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
+#include "KingSystem/Physics/RigidBody/physRigidBodyFromShape.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodySet.h"
 #include "KingSystem/Physics/System/physInstanceSet.h"
 #include "KingSystem/Physics/System/physUserTag.h"
+#include "KingSystem/World/worldChemicalFarObj.h"
 #include "KingSystem/World/worldChemicalMgr.h"
 #include "KingSystem/World/worldManager.h"
 #include "KingSystem/XLink/xlinkChemicalEffects.h"
@@ -38,6 +46,39 @@ EffectUserData* getEffectUserData(xlink::ChemicalEffects* effects, s32 idx) {
 }
 
 }  // namespace
+
+inline void Body::initCommon(s32 idx, const IRoot* root, act::Actor* actor) {
+    mActor = actor;
+    mRoot = root;
+    mIdx = idx;
+    mScale = mActor ? mActor->getScale() : sead::Vector3f::ones;
+    _3c.setDirect(~0x100000);
+    _2bc = -1;
+    if (mActor && act::hasTag(mActor, act::tags::Arrow))
+        mFlags.set(0x4000);
+}
+
+inline void Body::copyRigids(const sead::ObjArray<Rigid>& rigids, s32 num, sead::Heap* heap) {
+    if (num <= 0)
+        return;
+
+    mRigids.tryAllocBuffer(num, heap);
+    s32 i = 0;
+    for (auto& rigid : mRigids) {
+        rigid = *rigids[i];
+        ++i;
+    }
+}
+
+inline void Body::resetRigid(Rigid* rigid) {
+    rigid->is_owned = false;
+    rigid->has_link_matrix = false;
+    rigid->body = nullptr;
+    rigid->original_body = nullptr;
+    rigid->body_set = nullptr;
+    rigid->scale = 1.0f;
+    rigid->radius = 1.0f;
+}
 
 Body::Body() = default;
 
@@ -123,6 +164,256 @@ void Body::stopEffects() {
     }
 }
 
+// NON_MATCHING: regalloc
+void Body::init(s32 idx, const IRoot* root, phys::InstanceSet* physics, act::Actor* actor,
+                sead::Heap* heap) {
+    mChemicalMgr = world::Manager::instance()->getChemicalMgr();
+    System::notifyDebugMaybe(this);
+    initCommon(idx, root, actor);
+
+    sead::FixedObjArray<Rigid, cMaxNumRigids> rigids;
+
+    const s32 num_sets = physics->getNumRigidBodySets();
+    const bool has_rigid_name = root->isRigidAttribute2Set(idx);
+    const bool has_set_name = root->isRigidAttribute1Set(idx);
+    if (root->isRigidAttribute0Set(idx)) {
+        if (auto* set = physics->findRigidBodySet("Chemical")) {
+            for (s32 i = 0, n = set->getRigidBodies().size(); i < n; ++i)
+                addRigid(rigids, set->getRigidBodies()[i], set, physics, actor, heap, false);
+        } else if (auto* tgt_set = physics->findRigidBodySet("Tgt")) {
+            for (s32 i = 0, n = tgt_set->getRigidBodies().size(); i < n; ++i)
+                addRigid(rigids, tgt_set->getRigidBodies()[i], tgt_set, physics, actor, heap, true);
+        }
+    } else {
+        s32 first = 0;
+        s32 last = num_sets - 1;
+        if (has_set_name) {
+            first = physics->findRigidBodySetIdx(root->getRigidSetName(idx));
+            last = first;
+        }
+
+        s32 num_added = 0;
+        if (first >= 0) {
+            for (s32 i = first; i <= last; ++i) {
+                auto* set = physics->getRigidBodySet(i);
+                if (has_rigid_name) {
+                    auto* body = set->findBodyByHavokName(root->getRigidName(idx));
+                    if (body) {
+                        addRigid(rigids, body, set, physics, actor, heap, false);
+                        ++num_added;
+                    }
+                } else {
+                    for (s32 j = 0; j < set->getRigidBodies().size(); ++j) {
+                        addRigid(rigids, set->getRigidBodies()[j], set, physics, actor, heap,
+                                 false);
+                        ++num_added;
+                    }
+                }
+            }
+        }
+
+        if (root->getRigidSetName(idx) != "Chemical" && physics->findRigidBodySet("Chemical") &&
+            num_added == 0) {
+            auto* set = physics->findRigidBodySet("Chemical");
+            for (s32 i = 0; i < set->getRigidBodies().size(); ++i) {
+                addRigid(rigids, set->getRigidBodies()[i], set, physics, actor, heap, false);
+                ++num_added;
+            }
+        }
+        if (num_added <= 0) {
+            // This was probably used for a debug message.
+            [[maybe_unused]] const bool has_name = root->getRigidSetName(idx) != "";
+        }
+    }
+
+    copyRigids(rigids, rigids.size(), heap);
+    init(heap);
+}
+
+// NON_MATCHING: the conditions for is_chemical_set are not simplified in the original
+void Body::addRigid(sead::ObjArray<Rigid>& rigids, phys::RigidBody* body,
+                    phys::RigidBodySet* body_set, phys::InstanceSet* physics, act::Actor* actor,
+                    sead::Heap* heap, bool is_target) {
+    Rigid* rigid;
+    if (!actor) {
+        rigid = rigids.emplaceBack();
+        rigid->body = body;
+        rigid->original_body = body;
+        rigid->body_set = nullptr;
+        rigid->is_owned = false;
+        rigid->has_link_matrix = false;
+        rigid->scale = 1.0f;
+        rigid->radius = getBodyRadius(body);
+    } else {
+        const bool is_chemical_set = body_set && !is_target && body_set->getName() == "Chemical";
+
+        rigid = rigids.emplaceBack();
+        if (is_chemical_set) {
+            rigid->body = body;
+            rigid->original_body = body;
+            rigid->body_set = body_set;
+            rigid->is_owned = false;
+            rigid->has_link_matrix = physics->hasLinkMatrix(body);
+            rigid->scale = 1.0f;
+            rigid->radius = getBodyRadius(body);
+        } else {
+            resetRigid(rigid);
+
+            bool is_cloned = false;
+            if (auto* shape_body = sead::DynamicCast<phys::RigidBodyFromShape>(body)) {
+                rigid->body = shape_body->clone(heap, nullptr);
+                rigid->original_body = body;
+                rigid->body_set = body_set;
+                rigid->is_owned = true;
+                rigid->has_link_matrix = false;
+                rigid->scale = body->getScale();
+                if (rigid->body) {
+                    if (auto* linked_body = body->getLinkedRigidBody()) {
+                        rigid->body->setLinkedRigidBody(linked_body);
+                    } else if (!(physics && physics->hasLinkMatrix(body)) &&
+                               actor->getProfile() != "MapConstPassive" &&
+                               actor->getProfile() != "MapConstActive") {
+                        if (auto* controller = actor->getCharacterController())
+                            rigid->body->setLinkedRigidBody(controller->getRigidBody());
+                        else if (auto* main_body = actor->getMainBody())
+                            rigid->body->setLinkedRigidBody(main_body);
+                    }
+                    rigid->body->setUserTag(body->getUserTag());
+                    is_cloned = true;
+                }
+            }
+
+            if (!is_cloned) {
+                resetRigid(rigid);
+                rigids.erase(rigids.size() - 1);
+                return;
+            }
+        }
+    }
+
+    if (rigid && rigid->body) {
+        rigid->body->changeMotionType(phys::MotionType::Keyframed);
+        rigid->body->setContactLayer(phys::ContactLayer::SensorChemical);
+    }
+}
+
+void Body::init(sead::Heap* heap) {
+    updateMass(false);
+    if (mActor && mMass == 0.0f)
+        mMass = 1.0f;
+
+    mObject.allocStateBuffer(heap);
+    mObject.init(&mRoot->getShape(mIdx), this);
+
+    if (mActor) {
+        mObject._c.change(0x2000000, act::hasTag(mActor, act::tags::Arrow));
+        mObject._c.change(0x80000, act::hasTag(mActor, act::tags::Unk_0x2BC52291));
+
+        if (mActor && world::ChemicalFarObj::isFarObjActor(mActor->getName())) {
+            auto* placement_mgr = map::PlacementMgr::instance();
+            if (placement_mgr && placement_mgr->mPlacementActors && mActor->getMapObject()) {
+                const auto& data = placement_mgr->mPlacementActors
+                                       ->mActorData[mActor->getMapObject()->getActorDataIdx()];
+                _10 = data._f0 ? data._f0->_10 : nullptr;
+            }
+        }
+    }
+
+    auto* mgr = mChemicalMgr;
+    for (auto& rigid : mRigids) {
+        setObjectBodyGroupHandler(rigid.body, &mObject, mgr);
+        rigid.body->setContactPointInfo(mgr->getObjectContactPoints());
+    }
+
+    updatePosition();
+    mEffects = new (heap) xlink::ChemicalEffects;
+    initEffectFlags(&mObject);
+}
+
+void Body::initForRigidBody(s32 idx, const IRoot* root, phys::RigidBody* body, act::Actor* actor,
+                            sead::Heap* heap, world::ChemicalMgr* mgr) {
+    mChemicalMgr = mgr ? mgr : world::Manager::instance()->getChemicalMgr();
+    System::notifyDebugMaybe(this);
+    initCommon(idx, root, actor);
+
+    sead::FixedObjArray<Rigid, cMaxNumRigids> rigids;
+    addRigid(rigids, body, nullptr, nullptr, actor, heap, false);
+    copyRigids(rigids, 1, heap);
+    init(heap);
+}
+
+void Body::updateMass([[maybe_unused]] bool x) {
+    mMass = 0.0f;
+    mVolume = 0.0f;
+
+    if (!mActor) {
+        mMass = 15.0f;
+        mVolume = mRigids(0).body->getVolume();
+    } else {
+        phys::RigidBody* body = nullptr;
+        if (auto* controller = mActor->getCharacterController()) {
+            body = controller->getRigidBody();
+        } else {
+            body = mActor->getMainBody();
+            if (!body) {
+                mRoot->isRigidAttribute3Set(mIdx);
+                mRoot->isRigidAttribute9Set(mIdx);
+            }
+        }
+
+        f32 mass = 1.0f;
+        f32 volume = 1.0f;
+        if (body) {
+            mass = body->getMass();
+            volume = body->getVolume();
+        }
+
+        if (mRigids.size() > 0) {
+            for (auto& rigid : mRigids) {
+                auto* rigid_body = rigid.body;
+                if (!rigid_body)
+                    continue;
+                if (mRoot->isRigidAttribute3Set(mIdx))
+                    mVolume += rigid_body->getVolume();
+                if (mRoot->isRigidAttribute9Set(mIdx))
+                    mMass = mass;
+            }
+        } else {
+            mMass = mass;
+            mVolume = volume;
+        }
+
+        if (!mRoot->isRigidAttribute3Set(mIdx)) {
+            mVolume = mRoot->isRigidAttribute15Set(mIdx) ?
+                          volume :
+                          mRoot->getRigidVolume(mIdx) * (mScale.x * mScale.y * mScale.z);
+        }
+
+        if (!mRoot->isRigidAttribute9Set(mIdx)) {
+            if (mRoot->isRigidAttribute10Set(mIdx)) {
+                mMass = mass * mVolume / volume;
+            } else {
+                mMass = mRoot->getRigidMass(mIdx) * (mScale.x * mScale.y * mScale.z);
+                _290 = mRoot->getRigidMass(mIdx);
+            }
+        }
+
+        if (mVolume == 0.0f)
+            mVolume = mMass * 0.001f;
+    }
+
+    _290 = mMass;
+    if (!mRoot->isRigidAttribute9Set(mIdx) && !mRoot->isRigidAttribute10Set(mIdx))
+        _290 = mRoot->getRigidMass(mIdx);
+
+    if (mRigids.size() > 0) {
+        for (auto& rigid : mRigids) {
+            if (rigid.body)
+                rigid.body->getAabbInLocal(&rigid.aabb);
+        }
+    }
+}
+
 void Body::updatePosition() {
     if (mRigids.size() > 0) {
         auto* body = mRigids(0).body;
@@ -155,6 +446,32 @@ void Body::updatePosition() {
     mVelocity.set(0, 0, 0);
 }
 
+void Body::initEffectFlags(act::Chemical* object) {
+    const bool burnout = mActor && act::isMetamorBurnout(mActor);
+    mEffectFlags.setDirect(0xffffffff);
+    mEffectFlags.change(1, object->isIgnitable());
+    mEffectFlags.change(0x80000, object->isIgnitable());
+    mEffectFlags.change(0x400, object->isIgnitable());
+    mEffectFlags.change(2, object->isIgnitable() && !burnout);
+    const bool no_burnout = !burnout;
+    mEffectFlags.change(4, object->isIgnitable() && !no_burnout);
+    mEffectFlags.change(0x40, object->hasMaterialAttribute(0x10));
+    mEffectFlags.change(0x80, object->hasMaterialAttribute(0x10));
+    mEffectFlags.change(8, object->isConductiveMaybe());
+    mEffectFlags.change(0x800, object->isConductiveMaybe());
+    mEffectFlags.change(0x1000, object->isConductiveMaybe());
+    mEffectFlags.change(0x2000, object->isConductiveMaybe());
+    mEffectFlags.change(0x4000, object->hasMaterialAttribute(0x8000));
+    mEffectFlags.change(0x10, object->hasMaterialAttribute(0x80040));
+    mEffectFlags.change(0x20, object->hasMaterialAttribute(0x80040));
+    mEffectFlags.change(0x8000, object->isConductiveMaybe());
+    mEffectFlags.change(0x10000, object->isConductiveMaybe());
+    mEffectFlags.change(0x20000, object->isConductiveMaybe());
+    mEffectFlags.change(0x40000, object->isConductiveMaybe());
+    mEffectFlags.change(0x100, object->hasMaterialAttribute(0x10000));
+    mEffectFlags.change(0x200, object->isIgnitable());
+}
+
 void Body::setUserTag(phys::UserTag* tag) {
     for (auto& rigid : mRigids) {
         if (rigid.is_owned && rigid.body)
@@ -176,6 +493,12 @@ void Body::moveEffectsFrom(Body* other) {
             data->flags.set(8);
         }
     }
+}
+
+act::Chemical* Body::sub_7100E3B79C() {
+    if (!mActor || !mActor->m48())
+        return nullptr;
+    return mActor->m48()->getChemicalStuff();
 }
 
 void Body::m5() {

@@ -12,6 +12,15 @@ struct EnvInfo {
     EnvInfo();
     virtual ~EnvInfo();
 
+    void copyFrom(const EnvInfo& other) {
+        flags = other.flags;
+        temperature = other.temperature;
+        rain_ratio_maybe = other.rain_ratio_maybe;
+        wind_speed = other.wind_speed;
+        wind_direction = other.wind_direction;
+        fire_level = other.fire_level;
+    }
+
     f32 getTemperature() const {
         const bool limited = flags.isOnAll(0x41);
         const f32 value = temperature;

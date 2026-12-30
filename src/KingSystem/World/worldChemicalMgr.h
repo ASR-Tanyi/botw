@@ -31,12 +31,13 @@ public:
     void unload2();
 
     // 0x00000071010cbdcc
-    void sub_71010CBDCC(act::Chemical* chemical, void* a2, u8 a3);
+    void sub_71010CBDCC(const act::Chemical* object, const act::Chemical* other, u8 a3);
     // 0x00000071010cbeac
-    void removeObject(act::Chemical* object);
+    void removeObject(const act::Chemical* object);
 
     chm::World* getWorld() const { return mWorld; }
     phys::SystemGroupHandler* getGroupHandler() const { return mGroupHandler; }
+    phys::ContactPointInfo* getObjectContactPoints() const { return mObjectContactPoints; }
     phys::ContactPointInfo* getElementContactPoints() const { return mElementContactPoints; }
     phys::ContactPointInfo* getWaterContactPoints() const { return mWaterContactPoints; }
     phys::CollisionInfo* getElementCollisions() const { return mElementCollisions; }
@@ -46,7 +47,7 @@ private:
     /* 0x0a8 */ phys::SystemGroupHandler* mGroupHandler;
     u8 _b0[0xae8 - 0xb0];
     /* 0xae8 */ chm::World* mWorld;
-    /* 0xaf0 */ phys::ContactPointInfo* _af0;
+    /* 0xaf0 */ phys::ContactPointInfo* mObjectContactPoints;
     /* 0xaf8 */ phys::ContactPointInfo* mElementContactPoints;
     /* 0xb00 */ phys::ContactPointInfo* mWaterContactPoints;
     /* 0xb08 */ phys::CollisionInfo* mElementCollisions;

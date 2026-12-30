@@ -32,7 +32,7 @@ class PlacementMgr {
     virtual ~PlacementMgr();
 
     struct TraverseResults {
-        sead::PtrArray<act::Actor> pre_actors;
+        sead::PtrArray<map::Object> pre_actors;
         sead::PtrArray<act::Actor> actors;
         sead::PtrArray<u32> _20;
         sead::PtrArray<u32> _30;
@@ -118,6 +118,7 @@ public:
 
     s32 mMassMemoryUsage;
     s32 mClusteredMemoryUsage;
+    u16 mTraverseId;
     void* mDebugHeap;
     PlacementActors* mPlacementActors;
 
@@ -173,5 +174,6 @@ public:
 };
 KSYS_CHECK_SIZE_NX150(PlacementMgr, 0x818);
 static_assert(offsetof(PlacementMgr, mThreadStarted) == 0x688);
+static_assert(offsetof(PlacementMgr, mTraverseId) == 0x1e4);
 
 }  // namespace ksys::map

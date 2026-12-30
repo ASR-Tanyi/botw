@@ -911,18 +911,18 @@ bool ActorLinkConstDataAccess::isReachableOnNavMeshMaybe(Actor* other, f32 max_d
     return other_character->canTraverse(character->getMaterial());
 }
 
-bool ActorLinkConstDataAccess::sub_7100D12640(void* a1, u32 a2) const {
+bool ActorLinkConstDataAccess::sub_7100D12640(const Chemical* other, u32 a2) const {
     auto* actor = getActor();
     if (!actor || !actor->getChemical())
         return false;
 
     const s32 num = actor->getChemical()->getNumObjects();
     for (s32 i = 0; i < num; ++i)
-        world::Manager::instance()->getChemicalMgr()->sub_71010CBDCC(actor->x_4(i), a1, a2);
+        world::Manager::instance()->getChemicalMgr()->sub_71010CBDCC(actor->x_4(i), other, a2);
     return false;
 }
 
-bool ActorLinkConstDataAccess::sub_7100D12758(void* a1, u32 a2, s32 idx) const {
+bool ActorLinkConstDataAccess::sub_7100D12758(const Chemical* other, u32 a2, s32 idx) const {
     auto* actor = getActor();
     if (!actor || !actor->getChemical())
         return false;
@@ -933,7 +933,8 @@ bool ActorLinkConstDataAccess::sub_7100D12758(void* a1, u32 a2, s32 idx) const {
 
     const bool use_actor_chemical = idx < 0 || num < idx;
     auto* mgr = world::Manager::instance()->getChemicalMgr();
-    mgr->sub_71010CBDCC(use_actor_chemical ? actor->getChemicalStuff() : actor->x_4(idx), a1, a2);
+    mgr->sub_71010CBDCC(use_actor_chemical ? actor->getChemicalStuff() : actor->x_4(idx), other,
+                        a2);
     return false;
 }
 
@@ -985,15 +986,16 @@ bool ActorLinkConstDataAccess::getBoneMtx(sead::Matrix34f* mtx,
     return false;
 }
 
-static Chemical* getChemicalByIdx(Actor* actor, s32 idx) {
+static const Chemical* getChemicalByIdx(Actor* actor, s32 idx) {
     if (idx < 0)
         return actor->getChemicalStuff();
-    if (!actor->getChemical())
+    const chm::ObjectSet* objects = actor->getChemical();
+    if (!objects)
         return nullptr;
-    return actor->getChemical()->getObject(idx);
+    return objects->getObject(idx);
 }
 
-static Chemical* getChemicalObject(chm::ObjectSet* objects, s32 idx) {
+static const Chemical* getChemicalObject(const chm::ObjectSet* objects, s32 idx) {
     return objects->getObject(sead::Mathi::clampMin(idx, 0));
 }
 
@@ -1108,11 +1110,11 @@ bool ActorLinkConstDataAccess::sub_7100D1370C(s32 idx) const {
     return chemical && chemical->isAttribute8000Enabled();
 }
 
-s32 ActorLinkConstDataAccess::sub_7100D137C0(phys::RigidBody* body) const {
+s32 ActorLinkConstDataAccess::sub_7100D137C0(const sead::SafeString& shape_name) const {
     auto* actor = getActor();
     if (!actor || !actor->getChemical())
         return -1;
-    return actor->getChemical()->sub_7100E382C4(body);
+    return actor->getChemical()->findObjectIdx(shape_name);
 }
 
 s32 ActorLinkConstDataAccess::getNumAttClients() const {

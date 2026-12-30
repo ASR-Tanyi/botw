@@ -93,7 +93,7 @@ void SwarmDamageStatus::updateStatusDamageFromChemicalContacts() {
         ChemicalAttackInfo info;
         if (checkChemicalAttackStatusDamage(&info, &member_idx)) {
             const s32 idx = member_idx;
-            auto* chemical = idx >= 0 ? chemicals->sub_7100E380FC(idx) : nullptr;
+            auto* chemical = idx >= 0 ? chemicals->getExtraObject(idx) : nullptr;
             if (chemical && chemical->isFlag2Set()) {
                 if (isAttackedByElement(info, Burn) || isElementActive(chemical, 2)) {
                     if (chemical->getC0() != 2)
@@ -123,7 +123,7 @@ void SwarmDamageStatus::updateStatusDamageFromChemicalContacts() {
         return;
 
     for (s32 i = 0, num = chemicals->getNumExtraObjects(); i < num; ++i) {
-        auto* chemical = chemicals->sub_7100E380FC(i);
+        auto* chemical = chemicals->getExtraObject(i);
         if (!chemical)
             return;
         if (!chemical->isFlag2Set())
@@ -216,7 +216,7 @@ void SwarmDamageStatus::clearChemicalStatusDamageAll(s32 type) {
         return;
 
     for (s32 i = 0, num = chemicals->getNumExtraObjects(); i < num; ++i) {
-        auto* chemical = chemicals->sub_7100E380FC(i);
+        auto* chemical = chemicals->getExtraObject(i);
         if (!chemical)
             return;
 
@@ -262,7 +262,7 @@ void SwarmDamageStatus::applyElectricStatusDamage(s32 idx) {
 
     if (idx > 0) {
         auto* chemicals = actor->getChemical();
-        auto* chemical = chemicals ? chemicals->sub_7100E380FC(idx) : nullptr;
+        auto* chemical = chemicals ? chemicals->getExtraObject(idx) : nullptr;
         if (chemical)
             chemical->sub_7100D945BC(chemical->sub_7100D945AC(), 1.0f, 1.0f);
     }
@@ -293,7 +293,7 @@ bool SwarmDamageStatus::checkChemicalAttackStatusDamage(ChemicalAttackInfo* info
 
     if (*idx < 0)
         return false;
-    auto* chemical = actor->getChemical()->sub_7100E3816C(*idx);
+    auto* chemical = std::as_const(*actor->getChemical()).getExtraObject(*idx);
     if (!chemical)
         return false;
 
@@ -330,7 +330,7 @@ void SwarmDamageStatus::setChemicalImmune(bool immune) {
         return;
 
     for (s32 i = 0, num = chemicals->getNumExtraObjects(); i < num; ++i) {
-        auto* chemical = chemicals->sub_7100E380FC(i);
+        auto* chemical = chemicals->getExtraObject(i);
         if (!chemical)
             return;
         if (immune)
@@ -380,7 +380,7 @@ bool SwarmDamageStatus::getChemicalAttackFromAttackInfo(ChemicalAttackInfo* info
     if (!chemicals)
         return false;
 
-    ksys::act::Chemical* chemical = nullptr;
+    const ksys::act::Chemical* chemical = nullptr;
     s32 current_idx = -1;
     if (damage_mgr && damage_mgr->getAttackInfoIdx() >= 0) {
         current_idx = damage_mgr->getAttackInfoIdx();
@@ -389,7 +389,7 @@ bool SwarmDamageStatus::getChemicalAttackFromAttackInfo(ChemicalAttackInfo* info
             if (attack_info && !isSilentKillAttack(actor, attack_info)) {
                 const s32 member_idx = getMemberIdx(attack_info->body);
                 if (member_idx >= 0)
-                    chemical = chemicals->sub_7100E3816C(member_idx);
+                    chemical = std::as_const(*chemicals).getExtraObject(member_idx);
                 if (chemical &&
                     getAttackChemicalElementInfo(info, chemical, attack_info, &options)) {
                     setAttackInfo(info, has_tag, idx, attack_info, current_idx);
@@ -407,7 +407,7 @@ bool SwarmDamageStatus::getChemicalAttackFromAttackInfo(ChemicalAttackInfo* info
             continue;
         const s32 member_idx = getMemberIdx(attack_info->body);
         if (member_idx >= 0)
-            chemical = chemicals->sub_7100E3816C(member_idx);
+            chemical = std::as_const(*chemicals).getExtraObject(member_idx);
         if (chemical && getAttackChemicalElementInfo(info, chemical, attack_info, &options)) {
             setAttackInfo(info, has_tag, idx, attack_info, i);
             return true;

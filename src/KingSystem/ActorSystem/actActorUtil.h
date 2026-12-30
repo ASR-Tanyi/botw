@@ -79,6 +79,8 @@ bool hasOneTagAtLeast(Actor* actor, const sead::SafeString& tags);
 bool hasOneTagAtLeast(BaseProcLink* link, const sead::SafeString& tags);
 bool hasOneTagAtLeast(const ActorLinkConstDataAccess& accessor, const sead::SafeString& tags);
 
+bool isMetamorBurnout(Actor* actor);
+
 bool shouldSkipSpawnWhenRaining(map::Object* obj);
 bool shouldSkipSpawnIfGodForestOff(map::Object* obj);
 bool shouldSkipSpawnGodForestActor(map::Object* obj);

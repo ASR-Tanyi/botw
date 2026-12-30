@@ -81,6 +81,10 @@ namespace res {
 class Handle;
 }  // namespace res
 
+namespace world {
+class ActorWorldInfo;
+}
+
 namespace xlink {
 class XLink;
 }  // namespace xlink
@@ -233,6 +237,7 @@ public:
     const sead::Matrix34f* get7d0() const { return _7d0; }
     void set7d0(const sead::Matrix34f* mtx) { _7d0 = mtx; }
     const ActorParam* getParam() const { return mActorParam; }
+    world::ActorWorldInfo* getWorldInfo() const { return mWorldInfo; }
     map::Object* getMapObject() const { return mMapObject; }
     const map::MubinIter& getMapObjIter() const { return mMapObjIter; }
     as::ASList* getASList() const { return mASList; }
@@ -579,7 +584,7 @@ public:
     // 0x00000071011cbc28
     bool sub_71011CBC28() const;
     // 0x00000071011d8a34
-    Chemical* x_4(s32 idx) const;
+    const Chemical* x_4(s32 idx) const;
     // 0x00000071011d8718
     void sub_71011D8718(const sead::Vector3f& impulse, const sead::Vector3f& pos, bool a3, bool a4,
                         bool a5, s32 a6, bool a7, bool a8);
@@ -914,7 +919,7 @@ protected:
     /* 0x691 */ bool _691 = false;
     /* 0x694 */ sead::Atomic<int> mFadeOutDeleteType = 0;
     /* 0x698 */ sead::Atomic<u32> mFadeOutSleepFlags;
-    /* 0x6a0 */ void* _6a0 = nullptr;
+    /* 0x6a0 */ world::ActorWorldInfo* mWorldInfo = nullptr;
     /* 0x6a8 */ chm::ObjectSet* mChemical = nullptr;
     /* 0x6b0 */ reaction::ActorReactions* mReactions = nullptr;
     /* 0x6b8 */ Unk4* _6b8 = nullptr;

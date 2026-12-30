@@ -1198,22 +1198,23 @@ BoneControlSpine* Actor::getBoneControlSpine() const {
     return control ? &control->getSpine() : nullptr;
 }
 
-Chemical* Actor::x_4(s32 idx) const {
-    return mChemical ? mChemical->getObject(idx) : nullptr;
+const Chemical* Actor::x_4(s32 idx) const {
+    const chm::ObjectSet* objects = mChemical;
+    return objects ? objects->getObject(idx) : nullptr;
 }
 
 Chemical* Actor::sub_71011D8A44(s32 idx) const {
-    return mChemical ? mChemical->sub_7100E37788(idx) : nullptr;
+    return mChemical ? mChemical->getObject(idx) : nullptr;
 }
 
 Chemical* Actor::sub_71011D8A54(const sead::SafeString& name) const {
-    return mChemical ? mChemical->sub_7100E381DC(name) : nullptr;
+    return mChemical ? mChemical->findObject(name) : nullptr;
 }
 
 Chemical* Actor::getChemicalStuff() {
-    auto* chemical = mChemical;
-    if (chemical && chemical->getNumObjects() > 0 && chemical->getObject(0))
-        return chemical->getObject(0);
+    const chm::ObjectSet* objects = mChemical;
+    if (objects && objects->getNumObjects() > 0 && objects->getObject(0))
+        return const_cast<Chemical*>(objects->getObject(0));
     return nullptr;
 }
 

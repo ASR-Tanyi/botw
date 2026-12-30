@@ -1593,6 +1593,10 @@ void Chemical::sub_7100D94848(f32 count) {
     _b8 = mStateAccum.getState()->flags.getDirect();
 }
 
+void Chemical::sub_7100D97578() {
+    updatePhysicalProperties();
+}
+
 void Chemical::updateFromEnv() {
     if (_8.isOn(4) || !mWorld)
         return;

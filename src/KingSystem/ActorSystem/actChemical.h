@@ -83,10 +83,18 @@ public:
     bool isFlag2Set() const { return _8.isOn(2); }
     chm::ObjectHolder* getHolder() const { return mHolder; }
     void set190(f32 value) { mWetRatio = value; }
+    void setFlag20() { _8.set(0x20); }
+    void setFlag40() { _8.set(0x40); }
+    bool isFlag10Set8() const { return _8.isOn(0x10); }
+    bool isInfiniteFire() const { return _c.isOn(0x100000); }
+    f32 getVolume() const { return mVolume; }
+    void setC4(f32 value) { _c4 = value; }
+    void setEnvInfo(chm::EnvInfo* info) { mEnvInfo = info; }
     void setFlag800000(bool on) {
         _c = on ? _c.getDirect() | 0x800000 : _c.getDirect() & ~0x800000;
     }
     sead::BitFlag32& getFlagsC() { return _c; }
+    const sead::BitFlag32& getFlagsC() const { return _c; }
     bool isFlag40Set() const { return _b8 & 0x40; }
     chm::ElementInstance* getHeatSource() const { return mStateAccum.getState()->fire; }
     s32 getHeatLevelMaybe() const {
@@ -95,6 +103,7 @@ public:
     }
     f32 getVoltage() const { return mVoltage; }
     f32 getRadius() const { return mRadius; }
+    bool isMaterialAttribute20000Set() const { return hasMaterialAttribute(0x20000); }
     bool isAttribute8000Enabled() const { return _bf.isOff(2) && hasMaterialAttribute(0x8000); }
 
     void set14c(f32 value) { _14c = value; }
@@ -179,6 +188,7 @@ public:
     void sub_7100D94848(f32 count);
     // 0x0000007100d948d0
     void sub_7100D948D0(f32 count);
+    void sub_7100D97578();
     void updateFromEnv();
     void sub_7100D9784C(s32 x);
 

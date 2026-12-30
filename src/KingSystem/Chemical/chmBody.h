@@ -1,6 +1,7 @@
 #pragma once
 
 #include <container/seadBuffer.h>
+#include <container/seadObjArray.h>
 #include <math/seadBoundBox.h>
 #include <prim/seadBitFlag.h>
 #include "KingSystem/ActorSystem/actActor.h"
@@ -76,17 +77,38 @@ public:
     /// @return whether every rigid body has been removed.
     bool finalize(bool immediately);
     void stopEffects();
+    void init(s32 idx, const IRoot* root, phys::InstanceSet* physics, act::Actor* actor,
+              sead::Heap* heap);
+    /// @param mgr  Optional
+    void initForRigidBody(s32 idx, const IRoot* root, phys::RigidBody* body, act::Actor* actor,
+                          sead::Heap* heap, world::ChemicalMgr* mgr);
     void init(sead::Heap* heap);
     void updatePosition();
     void setUserTag(phys::UserTag* tag);
+    act::Chemical* sub_7100E3B79C();
     void moveEffectsFrom(Body* other);
     void resetLinkedRigidBodies();
 
     act::Actor* getActor() const { return mActor; }
     phys::SystemGroupHandler* getGroupHandler() const;
     act::Chemical* getObject() { return &mObject; }
+    const act::Chemical* getObject() const { return &mObject; }
+    const IRoot* getRoot() const { return mRoot; }
+    s32 getIdx() const { return mIdx; }
+    bool hasRigidBody(const phys::RigidBody* body) const {
+        for (s32 i = 0; i < mRigids.size(); ++i) {
+            if (mRigids[i].body == body)
+                return true;
+        }
+        return false;
+    }
     bool isRigidAttribute4Set() const { return mRoot->isRigidAttribute4Set(mIdx); }
     bool isRigidAttribute6Or14Set() const { return mRoot->isRigidAttribute6Or14Set(mIdx); }
+    void setFlag10000() { mFlags.set(0x10000); }
+    void setFlag800Off(bool off) {
+        mFlags = !off ? mFlags.getDirect() | 0x800 : mFlags.getDirect() & ~0x800;
+    }
+    void set10(void* p) { _10 = p; }
     void setFlag400(bool on) { mFlags.change(0x400, on); }
 
 private:
@@ -99,18 +121,25 @@ private:
         phys::RigidBodySet* body_set;
         /// Whether the rigid body was created by this class.
         bool is_owned;
-        u32 _1c;
+        bool has_link_matrix;
+        f32 scale;
         /// Only used for capsules and spheres.
         f32 radius;
         sead::BoundBox3f aabb;
     };
     KSYS_CHECK_SIZE_NX150(Rigid, 0x40);
+    static constexpr s32 cMaxNumRigids = 255;
+
+    static void addRigid(sead::ObjArray<Rigid>& rigids, phys::RigidBody* body,
+                         phys::RigidBodySet* body_set, phys::InstanceSet* physics,
+                         act::Actor* actor, sead::Heap* heap, bool is_target);
+    static void resetRigid(Rigid* rigid);
+    void initCommon(s32 idx, const IRoot* root, act::Actor* actor);
+    void copyRigids(const sead::ObjArray<Rigid>& rigids, s32 num, sead::Heap* heap);
 
     bool isEffectActive(s32 idx) const;
 
-    // 0x0000007100e3ae40
     void updateMass(bool x);
-    // 0x0000007100e3b3f4
     void initEffectFlags(act::Chemical* object);
     // 0x0000007100e3b87c
     void sub_7100E3B87C();

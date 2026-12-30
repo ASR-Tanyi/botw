@@ -2,6 +2,8 @@
 
 namespace ksys::xlink {
 
+ChemicalEffects::ChemicalEffects() = default;
+
 void ChemicalEffects::moveFrom(ChemicalEffects* other) {
     mask = other->mask;
     for (s32 i = 0; i < cNumEffects; ++i) {

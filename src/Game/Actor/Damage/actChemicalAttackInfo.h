@@ -39,7 +39,7 @@ struct ChemicalAttackOptions {
 };
 
 // 0x0000007100739634
-bool getAttackChemicalElementInfo(ChemicalAttackInfo* out, ksys::act::Chemical* chemical,
+bool getAttackChemicalElementInfo(ChemicalAttackInfo* out, const ksys::act::Chemical* chemical,
                                   SensorAttackInfo* attack_info,
                                   const ChemicalAttackOptions* options);
 

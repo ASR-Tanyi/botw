@@ -225,11 +225,11 @@ public:
     bool sub_7100D13654(s32 idx) const;
     bool sub_7100D1370C(s32 idx) const;
     /// Returns -1 if the actor has no chemical objects.
-    s32 sub_7100D137C0(phys::RigidBody* body) const;
+    s32 sub_7100D137C0(const sead::SafeString& shape_name) const;
 
     // These forward the chemical objects of the actor to the ChemicalMgr. They always return false.
-    bool sub_7100D12640(void* a1, u32 a2) const;
-    bool sub_7100D12758(void* a1, u32 a2, s32 idx) const;
+    bool sub_7100D12640(const Chemical* other, u32 a2) const;
+    bool sub_7100D12758(const Chemical* other, u32 a2, s32 idx) const;
 
     bool sub_7100D1463C() const;
     bool isMagneGrabbed() const;

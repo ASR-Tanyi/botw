@@ -11,6 +11,8 @@ namespace ksys::xlink {
 struct ChemicalEffects {
     static constexpr s32 cNumEffects = 21;
 
+    ChemicalEffects();
+
     /// Moves the effects of another object into this instance.
     void moveFrom(ChemicalEffects* other);
     void fade();

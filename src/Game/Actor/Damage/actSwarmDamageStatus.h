@@ -51,7 +51,7 @@ private:
         if (idx < 0)
             return nullptr;
         auto* chemicals = mActor->getChemical();
-        return chemicals ? chemicals->sub_7100E380FC(idx) : nullptr;
+        return chemicals ? chemicals->getExtraObject(idx) : nullptr;
     }
 
     void applyGerudoHeroElectricShock();

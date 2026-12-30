@@ -363,8 +363,8 @@ static Job* makeJob(JobType type, sead::Heap* heap) {
 
 void Manager::init(sead::Heap* heap) {
     mMgrs.allocBuffer(NumJobTypes, heap);
-    mAtomicPtrArray.allocBuffer(0x1000, heap);
-    mAtomicPtrArray.clear();
+    mActorWorldInfos.allocBuffer(0x1000, heap);
+    mActorWorldInfos.clear();
 
     mJobQueue.initialize(NumJobTypes, heap);
     mJobQueue.clear();
@@ -713,7 +713,7 @@ Manager::~Manager() {
         delete &mgr;
 
     mMgrs.freeBuffer();
-    mAtomicPtrArray.freeBuffer();
+    mActorWorldInfos.freeBuffer();
     mWorldInfo.mClimates.freeBuffer();
 }
 
@@ -726,7 +726,7 @@ void Manager::unload2() {
 }
 
 void Manager::clearArray() {
-    mAtomicPtrArray.clear();
+    mActorWorldInfos.clear();
 }
 
 int Manager::getWeatherBlueskyRate(Climate climate) const {

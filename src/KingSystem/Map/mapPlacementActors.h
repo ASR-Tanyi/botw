@@ -29,6 +29,12 @@ enum class ActorFlag8 {
 
 class ActorData {
 public:
+    struct Unk1 {
+        void* _0;
+        void* _8;
+        void* _10;
+    };
+
     enum class Flag {
         MapPassive = 0,
         _1 = 1,
@@ -99,10 +105,41 @@ public:
 
     sead::TypedLongBitFlag<64, Flag, sead::Atomic<u32>> mFlags;
     sead::TypedBitFlag<ActorFlag8, u8> mActorFlags8;
-    u8 TEMP[0x13F];
+    u8 TEMP[0xE7];
+    Unk1* _f0;
+    u8 TEMP2[0x50];
     sead::FixedSafeString<64> mActorName;
 };
 KSYS_CHECK_SIZE_NX150(ActorData, 0x1A0);
+
+// TODO: rename and move this to its own header.
+class PlacementTraverser {
+public:
+    class Filter {
+    public:
+        virtual void m0();
+        virtual void m1();
+        virtual void m2();
+        virtual void m3();
+        virtual void m4();
+        virtual void m5();
+        virtual void m6();
+        virtual void m7();
+        virtual void m8();
+        virtual void m9();
+        virtual void m10();
+        virtual void m11();
+        virtual void m12();
+        virtual void m13();
+        virtual void m14();
+        virtual void m15();
+        virtual void m16();
+        virtual bool m17(Object* obj);
+    };
+
+    u8 _0[0x148];
+    Filter* mFilter;
+};
 
 class PlacementActors {
 public:
@@ -119,7 +156,9 @@ public:
     u8 _0[0x28 - 0x0];
     sead::ReadWriteLock mLock;
     PlacementAreaMgr* mStruct1;
-    u8 _e8[0x538 - 0xe8];
+    u8 _e8[0xf0 - 0xe8];
+    PlacementTraverser* mTraverser;
+    u8 _f8[0x538 - 0xf8];
     sead::SafeArray<ActorData, 6000> mActorData;
     u8 _261b38[0x2a8058 - 0x261b38];
     u32 mActorDataMapSize;

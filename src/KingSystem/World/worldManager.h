@@ -34,6 +34,8 @@ class World;
 
 namespace ksys::world {
 
+class ActorWorldInfo;
+
 struct ClimateInfo {
     static constexpr int NumClimateTemp = 11;
 
@@ -187,6 +189,7 @@ public:
     void setIgnitedLevel(int level, float radius, sead::Vector3f center);
 
     void onEventFlowEnd();
+    void addActorWorldInfo(ActorWorldInfo* info) { mActorWorldInfos.pushBack(info); }
 
     chm::World* getChemicalWorld();
     const chm::World* getChemicalWorld() const;
@@ -256,7 +259,7 @@ private:
     sead::DirectResource* mInfoRes{};
 
     sead::PtrArray<Job> mMgrs;
-    agl::utl::AtomicPtrArray<void*> mAtomicPtrArray;
+    agl::utl::AtomicPtrArray<ActorWorldInfo> mActorWorldInfos;
     sead::BitFlag32 _5e0 = 1;
     CalcType mCalcType = CalcType::Invalid;
     sead::FixedSizeJQ mJobQueue;
