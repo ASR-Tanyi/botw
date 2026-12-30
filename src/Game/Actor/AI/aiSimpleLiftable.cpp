@@ -27,7 +27,7 @@ void SimpleLiftable::resetLiftState() {
 inline void SimpleLiftable::changeToCarriedChild() {
     auto* actor = mActor;
     if (auto* physics = actor->getPhysics())
-        physics->sub_7100FBADDC();
+        physics->resetMotionTypes();
     ksys::act::disableAllAttClients(actor);
     mGrabReceiver.reset();
     changeChild("所持");

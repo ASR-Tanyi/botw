@@ -24,6 +24,9 @@ public:
     CollisionInfoBase() = default;
     virtual ~CollisionInfoBase() = default;
 
+    /// Does nothing in release builds.
+    void setDebugOwnerName([[maybe_unused]] const char* name) {}
+
     sead::BitFlag32& getLayerMask(ContactLayerType layer_type);
     const sead::BitFlag32& getLayerMask(ContactLayerType layer_type) const;
 

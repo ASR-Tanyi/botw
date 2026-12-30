@@ -585,6 +585,8 @@ public:
     // Internal.
     void setUseSystemTimeFactor(bool use) { mFlags.change(Flag::UseSystemTimeFactor, use); }
     // Internal.
+    void setFlag40(bool set) { mFlags.change(Flag::_40, set); }
+    // Internal.
     void clearFlag200(bool clear) { mFlags.change(Flag::_200, !clear); }
     // Internal.
     void clearFlag1000000(bool clear) { mFlags.change(Flag::_1000000, !clear); }

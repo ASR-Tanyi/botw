@@ -45,6 +45,11 @@ public:
     void copyModelPoseToHavok(EnableScale enable_scale) const;
     void copyHavokPoseToModel(EnableScale enable_scale) const;
 
+    void setTranslate(const sead::Vector3f& translate) { mTranslate = translate; }
+
+    // TODO: rename
+    void disable39(int bone_idx) { mBoneAccessKeys[bone_idx]._39 = false; }
+
     static int& getUnkMode();
     static bool& getUnkFlag();
 

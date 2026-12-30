@@ -520,7 +520,9 @@ void Actor::x_14(bool a1) {
         return;
 
     if (mPhysics) {
-        mPhysics->calcMaybe(on, evt::Manager::instance()->get1d2f8() < 2);
+        mPhysics->setFixedAndPreserveImpulse(
+            phys::Fixed{on},
+            phys::MarkLinearVelAsDirty{evt::Manager::instance()->get1d2f8() < 2});
         updateVelocityStuff();
     }
     m43(on);
@@ -1158,7 +1160,7 @@ void Actor::sub_71011D7E24() {
         return;
     if (auto* ragdoll = physics->getRagdollInstance()) {
         ragdoll->changeWorldState(phys::RagdollInstance::WorldState::AddedToWorld);
-        physics->sub_7100FBC838(true);
+        physics->changeRagdollControllerMaybe(true);
     }
 }
 
@@ -1168,7 +1170,7 @@ void Actor::sub_71011D7E68() {
         return;
     if (auto* ragdoll = physics->getRagdollInstance()) {
         ragdoll->changeWorldState(phys::RagdollInstance::WorldState::NotAddedToWorld);
-        physics->sub_7100FBC838(false);
+        physics->changeRagdollControllerMaybe(false);
     }
 }
 
@@ -1493,7 +1495,7 @@ void Actor::setModelDrawDisabled(bool disabled) {
 phys::RigidBody* Actor::setMainBody(phys::RigidBody* body) {
     if (body->isSensor())
         return nullptr;
-    if (!mPhysics || !mPhysics->sub_7100FBB374(body))
+    if (!mPhysics || !mPhysics->containsRigidBody(body))
         return nullptr;
     return mMainBody.exchange(body);
 }
@@ -1501,7 +1503,7 @@ phys::RigidBody* Actor::setMainBody(phys::RigidBody* body) {
 phys::RigidBody* Actor::setTgtBody(phys::RigidBody* body) {
     if (!body->isSensor())
         return nullptr;
-    if (!mPhysics || !mPhysics->sub_7100FBB374(body))
+    if (!mPhysics || !mPhysics->containsRigidBody(body))
         return nullptr;
     return mTgtBody.exchange(body);
 }

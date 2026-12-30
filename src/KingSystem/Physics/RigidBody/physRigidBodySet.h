@@ -27,6 +27,7 @@ public:
 
     sead::PtrArray<RigidBody>& getRigidBodies() { return mRigidBodies; }
     const sead::PtrArray<RigidBody>& getRigidBodies() const { return mRigidBodies; }
+    int getNumRigidBodies() const { return mRigidBodies.size(); }
     RigidBody* getRigidBody(int idx) const { return mRigidBodies[idx]; }
 
     void setFixedAndPreserveImpulse(Fixed fixed, MarkLinearVelAsDirty mark_linear_vel_as_dirty);

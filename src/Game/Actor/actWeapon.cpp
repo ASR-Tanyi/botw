@@ -1316,7 +1316,7 @@ void Weapon::preDelete2_(const PreDeleteArg& arg) {
         if (mThrowRigidBody->isAddedToWorld())
             mThrowRigidBody->removeFromWorldImmediately();
         if (mPhysics) {
-            mPhysics->sub_7100FC0600(mThrowRigidBody);
+            mPhysics->deleteRigidBody(mThrowRigidBody);
             mThrowRigidBody = nullptr;
         }
     }

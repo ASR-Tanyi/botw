@@ -1,5 +1,6 @@
 #pragma once
 
+#include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
 #include <resource/seadResource.h>
 
@@ -10,6 +11,11 @@ public:
     ClothResource();
     ~ClothResource() override;
 
+    // TODO: rename
+    // 0x000000710121cea0
+    s32 getTypeMaybe() const;
+    void setSetupFilePath(const sead::SafeString& path) { mSetupFilePath.copy(path); }
+
     void doCreate_(u8* buffer, u32 bufferSize, sead::Heap* heap) override;
 
 private:
@@ -18,8 +24,8 @@ private:
     void* _30{};
     int _38{};
     void* _40{};
-    u8 _48{};
-    sead::FixedSafeString<128> _50;
+    sead::BitFlag8 _48{};
+    sead::FixedSafeString<128> mSetupFilePath;
 };
 
 }  // namespace ksys::phys

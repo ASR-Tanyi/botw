@@ -216,7 +216,7 @@ void RagdollHelper::startFull() {
     if (mFlags.isOn(Flag::ArmBodiesNoHit))
         setArmBodiesNoHit(false);
 
-    physics->sub_7100FBC838(1);
+    physics->changeRagdollControllerMaybe(1);
     ragdoll->x_22(-1, 0.0f);
     ragdoll->disableContactLayer(ContactLayer::EntityRagdoll);
     mBlendState = BlendState::Active;
@@ -252,7 +252,7 @@ void RagdollHelper::startPartialFromDamage(const RagdollDamageInfo* info) {
 
     if (mPartialIdx >= 0) {
         mCurrentPartialIdx = mPartialIdx;
-        mActor->getPhysics()->sub_7100FBC838(mPartialIdx);
+        mActor->getPhysics()->changeRagdollControllerMaybe(mPartialIdx);
     }
 
     mBlendFrames = getRagdollRecoverTime(mImpulseLevel, mActor) * 0.5f;
@@ -317,7 +317,7 @@ void RagdollHelper::calcBlend() {
             ksys::Timer::update(&mBlendTimer, -1.0f);
             const f32 rate = calcBlendRate();
             auto* physics = mActor->getPhysics();
-            physics->sub_7100FBDB90(physics->get112(), rate);
+            physics->setRagdollFactor(physics->get112(), rate);
             if (mBlendTimer <= 0) {
                 mBlendTimer = mBlendFrames;
                 mBlendState = BlendState::BlendIn;
@@ -519,7 +519,7 @@ void RagdollHelper::updateDamageIdx(const sead::SafeString& name) {
 
 void RagdollHelper::setFrictionScaleMaybe(f32 scale) {
     if (auto* physics = mActor->getPhysics())
-        physics->sub_7100FBDC70(scale);
+        physics->setRagdollFrictionScale(scale);
 }
 
 void RagdollHelper::resetFrictionScaleMaybe() {

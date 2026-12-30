@@ -87,6 +87,9 @@ public:
     virtual void doCreate_(u8* data, u32 actualFileSize, sead::Heap* heap);
     bool init(agl::utl::ResParameterArchive archive, sead::Heap* heap);
 
+    int getNumBones() const { return *mBoneNum; }
+    const sead::SafeString& getBoneName(int idx) const { return *boneBuffer[idx].name; }
+
     float getInterpolatedConnectionCurve(u32 index, float lookup);
     float somethingGetLinearConnection(u32 a2, float a3);
 

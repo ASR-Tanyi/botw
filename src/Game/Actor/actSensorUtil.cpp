@@ -178,9 +178,9 @@ void resetAttackRigidBodyContactLayer(ksys::phys::RigidBody* body, ksys::act::Ac
         const s32 set_idx = actor->getPhysics()->findRigidBodySetIdx(ksys::act::getStr_Atk());
         auto* bodies = actor->getPhysics()->getRigidBodySet(set_idx);
         const s32 body_idx = bodies->findBodyIndexByHavokName(body->getHkBodyName());
-        auto& set_param =
+        auto* set_param =
             actor->getParam()->getRes().mPhysics->getParamSet().getRigidBodySet(set_idx);
-        auto& param = set_param.rigid_bodies[body_idx];
+        auto& param = set_param->rigid_bodies[body_idx];
         body->setContactLayerAndGroundHitAndHandler(param.getContactLayer(), param.getGroundHit(),
                                                     handler);
     }

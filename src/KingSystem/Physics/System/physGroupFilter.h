@@ -26,10 +26,8 @@ public:
     ContactLayerType getLayerType() const { return mLayerType; }
 
     const char* getActorName() const { return mActorName; }
-    void setActorName(const char* name) { mActorName = name; }
 
     const char* getActorProfile() const { return mActorProfile; }
-    void setActorProfile(const char* name) { mActorProfile = name; }
 
     /// Remove this handler from the filter it's attached to.
     void removeThis();
@@ -42,9 +40,10 @@ public:
         return offsetof(SystemGroupHandler, mUsedListNode);
     }
 
-protected:
     const char* mActorName = nullptr;
     const char* mActorProfile = nullptr;
+
+protected:
     int mIndex = 0;
     ContactLayerType mLayerType{};
     sead::ListNode mFreeListNode;

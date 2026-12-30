@@ -40,6 +40,9 @@ public:
 
     void init(sead::Heap* heap, sead::Heap* debug_heap);
 
+    res::Archive* loadActorPack(res::Handle* handle, const sead::SafeString& actor_name,
+                                u32 lane_id);
+
     ActorParam* allocParam(const char* actor_name, bool* allocated_new);
     ActorParam* getParam(const char* actor_name, ActorParam** out_free_param) const;
     ActorParam* loadParam(const char* actor_name, res::Handle* pack_handle, void* x, u32 lane_id);
@@ -71,9 +74,6 @@ private:
                                   const sead::SafeString& extension,
                                   const sead::SafeString& file_name, res::Handle* pack_handle,
                                   u32 lane_id, const sead::SafeString& requester);
-    res::Archive* loadActorPack(res::Handle* handle, const sead::SafeString& actor_name,
-                                u32 lane_id);
-
     template <typename T>
     T* loadFile(ActorParam* param, ActorParam::ResourceType type, const char* dir_name_c,
                 const char* extension_c, const char* name_c, res::Handle* pack_handle, void* x,

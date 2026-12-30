@@ -139,8 +139,8 @@ bool ParamSet::doParse(res::Physics* bphysics, agl::utl::ResParameterArchive arc
     return true;
 }
 
-RigidBodySetParam& ParamSet::getRigidBodySet(int idx) {
-    return rigid_body_sets[idx];
+RigidBodySetParam* ParamSet::getRigidBodySet(int idx) {
+    return &rigid_body_sets[idx];
 }
 
 }  // namespace ksys::phys

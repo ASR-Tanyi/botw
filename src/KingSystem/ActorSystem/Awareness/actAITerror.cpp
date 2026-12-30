@@ -15,7 +15,7 @@ bool AITerror::init(sead::Heap* heap) {
     param.radius = 1.0f;
 
     if (mUserTag.mActor && mUserTag.mActor->getPhysics())
-        mBody = mUserTag.mActor->getPhysics()->sub_7100FC0300(&param, heap);
+        mBody = mUserTag.mActor->getPhysics()->createSphereRigidBody(&param, heap);
 
     if (!mBody)
         return false;
@@ -37,7 +37,7 @@ void AITerror::finalize() {
     if (mBody) {
         mBody->removeFromWorldImmediatelyAndResetLinks();
         if (mUserTag.mActor && mUserTag.mActor->getPhysics()) {
-            mUserTag.mActor->getPhysics()->sub_7100FC0600(mBody);
+            mUserTag.mActor->getPhysics()->deleteRigidBody(mBody);
             mBody = nullptr;
         }
     }

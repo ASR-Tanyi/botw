@@ -29,6 +29,9 @@ public:
     virtual ~ContactPointInfoBase() = default;
     virtual void freePoints() = 0;
 
+    /// Does nothing in release builds.
+    void setDebugOwnerName([[maybe_unused]] const char* name) {}
+
     u32 get30() const { return _30; }
     void set30(u32 value) { _30 = value; }
 

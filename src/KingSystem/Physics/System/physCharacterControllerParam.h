@@ -12,6 +12,7 @@ class CharacterFormSet;
 class CharacterController;
 class NavMeshCharacter;
 class Shape;
+class SystemGroupHandler;
 struct ShapeParamObj;
 
 bool navMeshCharacterTypeFromText(NavMeshCharacterType& value, const sead::SafeString& text);
@@ -47,11 +48,11 @@ struct CharacterControllerParam : agl::utl::ParameterList, ICharacterControllerP
     Shape* createShape(int form_idx, sead::Heap* heap) override;
 
     CharacterFormSet* createFormSet(sead::Heap* heap);
-    // TODO: types
-    CharacterController* createController(const sead::SafeString& name, void* ctrl, void* x, bool y,
+    CharacterController* createController(const sead::SafeString& name, CharacterFormSet* form_set,
+                                          SystemGroupHandler* group_handler, bool a4,
                                           sead::Heap* heap);
     NavMeshCharacter* createNavMeshCharacter(const sead::SafeString& name, sead::Heap* heap,
-                                             const sead::Vector3f& scale);
+                                             f32 scale);
 
     int findFormIdx(const sead::SafeString& form_type) const;
     bool parse(agl::utl::ResParameterList res_list, sead::Heap* heap);

@@ -381,7 +381,7 @@ void DynamicActor::preCalc() {
 
     sead::Matrix34f mtx;
     getHomeMtx(&mtx);
-    if (mPhysics && !mPhysics->sub_7100FBDF08(body))
+    if (mPhysics && !mPhysics->hasLinkMatrix(body))
         body->changePositionAndRotation(mtx, sead::Mathf::epsilon());
 }
 

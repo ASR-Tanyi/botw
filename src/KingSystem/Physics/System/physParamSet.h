@@ -27,7 +27,7 @@ struct ParamSet : public agl::utl::ParameterList {
 
     bool parse(res::Physics* bphysics, agl::utl::ResParameterArchive archive, sead::Heap* heap);
 
-    RigidBodySetParam& getRigidBodySet(int idx);
+    RigidBodySetParam* getRigidBodySet(int idx);
 
     sead::Buffer<RigidBodySetParam> rigid_body_sets{};
     CharacterControllerParam* character_controller{};

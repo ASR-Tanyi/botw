@@ -29,7 +29,7 @@ void LastBossNormalWarp::leave_() {
                 physics->setGroupHandler(
                     physics->getOwnGroupHandler(ksys::phys::ContactLayerType::Entity));
                 if (!*mIsKeepDisableDraw_d)
-                    physics->sub_7100FBAD74();
+                    physics->setContactNone();
             }
         }
     }
