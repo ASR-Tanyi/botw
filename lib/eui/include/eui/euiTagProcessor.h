@@ -1,13 +1,12 @@
 #pragma once
 
-#include <gfx/seadColor.h>
 #include <nn/font/font_TagProcessorBase.h>
+#include "eui/euiMessageMgr.h"
 #include "message/seadMessageSet.h"
 
 namespace eui {
 
 class FontMgr;
-class MessageMgr;
 
 /// Handles the tags of messages.
 class TagProcessor : public nn::font::TagProcessorBase<u16> {
@@ -96,8 +95,7 @@ protected:
     virtual void getPictFontCodeAndFont_(char16* code, u16* font, u8 idx) const;
 
 private:
-    /* 0x08 */ sead::Color4u8 mDefaultTopColor;
-    /* 0x0c */ sead::Color4u8 mDefaultBottomColor;
+    /* 0x08 */ MessageMgr::GradationColor mDefaultColor;
     /* 0x10 */ const nn::font::Font* mDefaultFont = nullptr;
     /* 0x18 */ const nn::font::Font* mCurrentFont = nullptr;
     /* 0x20 */ f32 mItalicRatio = 0.0f;

@@ -1,6 +1,9 @@
 #pragma once
 
+#include <nn/ui2d/ui2d_ArcExtractor.h>
 #include <nn/ui2d/ui2d_ResourceAccessor.h>
+#include <nn/ui2d/ui2d_ShaderInfo.h>
+#include <nn/ui2d/ui2d_TextureInfo.h>
 #include <nn/util/util_IntrusiveList.h>
 
 namespace nn::gfx {
@@ -44,12 +47,35 @@ protected:
     bool LoadShader(nn::ui2d::ShaderInfo* info, nn::gfx::Device* device, const char* name) override;
 
 private:
+    struct ArchiveLink {
+        explicit ArchiveLink(const void* archive) : extractor(archive) {}
+
+        /* 0x00 */ nn::util::IntrusiveListNode node;
+        /* 0x10 */ nn::ui2d::ArcExtractor extractor;
+        /* 0x48 */ nn::gfx::ResTextureFile* textures = nullptr;
+    };
+    static_assert(sizeof(ArchiveLink) == 0x50);
+    using ArchiveLinkList = nn::util::IntrusiveList<
+        ArchiveLink, nn::util::IntrusiveListMemberNodeTraits<ArchiveLink, &ArchiveLink::node>>;
+
+    struct TextureLink {
+        explicit TextureLink(const char* texture_name);
+
+        nn::ui2d::ResourceTextureInfo& getInfo() { return info; }
+
+        /* 0x00 */ nn::util::IntrusiveListNode node;
+        /* 0x10 */ nn::ui2d::ResourceTextureInfo info;
+        /* 0x28 */ char* name = nullptr;
+    };
+    static_assert(sizeof(TextureLink) == 0x30);
+    using TextureLinkList = nn::util::IntrusiveList<
+        TextureLink, nn::util::IntrusiveListMemberNodeTraits<TextureLink, &TextureLink::node>>;
+
     /* 0x08 */ const ArcResourceMgr* mArcResourceMgr;
     /* 0x10 */ const FontMgr* mFontMgr;
-    // TODO: this is a nn::ui2d::ShaderContainer.
-    /* 0x18 */ nn::util::IntrusiveListNode mShaders;
-    /* 0x28 */ nn::util::IntrusiveListNode mArchiveLinks;
-    /* 0x38 */ nn::util::IntrusiveListNode mTextureLinks;
+    /* 0x18 */ nn::ui2d::ShaderContainer mShaders;
+    /* 0x28 */ ArchiveLinkList mArchiveLinks;
+    /* 0x38 */ TextureLinkList mTextureLinks;
 };
 static_assert(sizeof(MultiArcResourceAccessor) == 0x48);
 

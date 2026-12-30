@@ -50,7 +50,7 @@ public:
                  agl::RenderTargetColor* render_target, sead::Color4f* clear_color,
                  nn::gfx::CommandBuffer& command_buffer);
 
-    void initializeCaptureTextureData_(sead::Heap* heap, const char* name);
+    void initializeCaptureTextureData_(const char* name);
     void freeDynamicTexture();
 
     void requestCapture() { mIsCaptureRequested = true; }
@@ -65,7 +65,7 @@ private:
     /* 0x0dd */ bool _dd = false;
     /* 0x0e0 */ sead::Color4f* mClearColor = nullptr;
     /* 0x0e8 */ agl::utl::MultiFilter* mMultiFilter = nullptr;
-    /* 0x0f0 */ nn::ui2d::TextureInfo mTextureInfo;
+    /* 0x0f0 */ nn::ui2d::PlacementTextureInfo mTextureInfo;
     /* 0x108 */ const agl::TextureData* mDynamicTexture = nullptr;
     /* 0x110 */ agl::RenderBuffer mRenderBuffer;
     /* 0x178 */ agl::RenderTargetColor mRenderTarget;

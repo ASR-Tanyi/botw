@@ -51,6 +51,8 @@ public:
     static void finalizeInitializedShaderResource(void* archive);
 
 private:
+    class OneTimeBinaryResourceFactory;
+
     sead::OffsetList<ArcResource> mResources;
 };
 static_assert(sizeof(ArcResourceMgr) == 0x20);

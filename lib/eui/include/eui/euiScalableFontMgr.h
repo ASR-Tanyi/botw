@@ -38,7 +38,7 @@ public:
     void initialize(const InitializeArg& arg);
     void update();
 
-    const nn::font::ScalableFont* getFont(const sead::SafeString& name);
+    const nn::font::Font* getFont(const sead::SafeString& name);
     const char* findFontName(const nn::font::ScalableFont* font) const;
 
     // 0x0000007100be57a4 (the name is unofficial)

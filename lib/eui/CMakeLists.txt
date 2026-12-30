@@ -27,6 +27,7 @@ add_library(eui OBJECT
   include/eui/euiDynamicCaptureUseWindowEx.h
   include/eui/euiFontMgr.h
   include/eui/euiFrameBufferMultiFilter.h
+  include/eui/euiGrammar.h
   include/eui/euiHoverButton.h
   include/eui/euiLayoutEx.h
   include/eui/euiLetterAnimControl.h
@@ -64,6 +65,7 @@ add_library(eui OBJECT
 
   include/nn/ui2d/ui2d_AnimResource.h
   include/nn/ui2d/ui2d_AnimTransform.h
+  include/nn/ui2d/ui2d_ArcExtractor.h
   include/nn/ui2d/ui2d_Bounding.h
   include/nn/ui2d/ui2d_ControlSrc.h
   include/nn/ui2d/ui2d_DrawInfo.h
@@ -76,6 +78,7 @@ add_library(eui OBJECT
   include/nn/ui2d/ui2d_Picture.h
   include/nn/ui2d/ui2d_ResExtUserData.h
   include/nn/ui2d/ui2d_ResourceAccessor.h
+  include/nn/ui2d/ui2d_ShaderInfo.h
   include/nn/ui2d/ui2d_TextBox.h
   include/nn/ui2d/ui2d_TextSearcher.h
   include/nn/ui2d/ui2d_TextureInfo.h
@@ -86,6 +89,7 @@ add_library(eui OBJECT
   src/euiAnimator.cpp
   src/euiAnimatorSet.cpp
   src/euiAnimButton.cpp
+  src/euiArcResourceMgr.cpp
   src/euiBoundingEx.cpp
   src/euiBoxCursorControl.cpp
   src/euiBoxCursorMgr.cpp
@@ -100,15 +104,19 @@ add_library(eui OBJECT
   src/euiDragButton.cpp
   src/euiDynamicCaptureUsePictureEx.cpp
   src/euiDynamicCaptureUseWindowEx.cpp
+  src/euiFontMgr.cpp
+  src/euiGrammar.cpp
   src/euiLayoutEx.cpp
   src/euiLetterAnimControl.cpp
   src/euiMassDrawPane.cpp
   src/euiMessageMgr.cpp
   src/euiMessageSet.cpp
   src/euiMessageString.cpp
+  src/euiMultiArcResourceAccessor.cpp
   src/euiMultiFilterPictureEx.cpp
   src/euiMultiFilterWindowEx.cpp
   src/euiNormalButton.cpp
+  src/euiNwAllocator.cpp
   src/euiPartsEx.cpp
   src/euiPictureEx.cpp
   src/euiRootPane.cpp
@@ -117,11 +125,13 @@ add_library(eui OBJECT
   src/euiScissorPane.cpp
   src/euiSelectButton.cpp
   src/euiSharcArchive.cpp
+  src/euiTagProcessor.cpp
   src/euiTextBoxEx.cpp
   src/euiTextSearcher.cpp
   src/euiTraceGaugeControl.cpp
   src/euiTwoTouchCheckKeepButton.cpp
   src/euiUniteButton.cpp
+  src/euiUtil.cpp
   src/euiWindowEx.cpp
   src/seadMessageSet.cpp
 )

@@ -27,6 +27,18 @@ class GroupContainer;
 class Pane;
 class ResourceAccessor;
 
+using AllocateFunction = void* (*)(size_t size, size_t alignment, void* user_data);
+using FreeFunction = void (*)(void* ptr, void* user_data);
+
+/// Sets the functions that provide the memory of layouts.
+void Initialize(AllocateFunction allocate, FreeFunction free, void* user_data);
+
+// 0x00000071025f8510 (the name is unofficial)
+extern void* g_pAllocatorUserData;
+inline void* GetAllocatorUserData() {
+    return g_pAllocatorUserData;
+}
+
 class Layout {
 public:
     NN_RUNTIME_TYPEINFO_BASE()
@@ -74,7 +86,10 @@ public:
         void* memory = AllocateMemory(sizeof(T));
         if (!memory)
             return nullptr;
-        return new (memory) T(std::forward<Args>(args)...);
+        if constexpr (sizeof...(Args) == 0)
+            return new (memory) T;
+        else
+            return new (memory) T(std::forward<Args>(args)...);
     }
 
     template <typename T, typename... Args>
@@ -82,7 +97,10 @@ public:
         void* memory = AllocateMemory(sizeof(T), alignof(T));
         if (!memory)
             return nullptr;
-        return new (memory) T(std::forward<Args>(args)...);
+        if constexpr (sizeof...(Args) == 0)
+            return new (memory) T;
+        else
+            return new (memory) T(std::forward<Args>(args)...);
     }
 
     template <typename T>
@@ -118,6 +136,7 @@ public:
     Parts* FindPartsPaneByName(const char* name);
 
     Pane* GetRootPane() const { return m_pRootPane; }
+    void SetRootPane(Pane* pane) { m_pRootPane = pane; }
     GroupContainer* GetGroupContainer() const { return m_pGroupContainer; }
     const Size& GetLayoutSize() const { return m_LayoutSize; }
     const char* GetName() const { return m_pName; }

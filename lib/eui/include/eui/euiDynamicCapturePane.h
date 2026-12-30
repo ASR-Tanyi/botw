@@ -48,7 +48,7 @@ private:
     /* 0x0f0 */ sead::BitFlag8 mFlags = 0;
     /* 0x0f8 */ sead::Color4f* mClearColor = nullptr;
     /* 0x100 */ agl::utl::MultiFilter* mMultiFilter = nullptr;
-    /* 0x108 */ nn::ui2d::TextureInfo mTextureInfo;
+    /* 0x108 */ nn::ui2d::PlacementTextureInfo mTextureInfo;
     /* 0x120 */ const agl::TextureData* mDynamicTexture = nullptr;
     /* 0x128 */ agl::RenderBuffer mRenderBuffer;
     /* 0x190 */ agl::RenderTargetColor mRenderTarget;

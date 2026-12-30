@@ -22,7 +22,7 @@ public:
 
 private:
     FrameBufferMultiFilter* mFilter = nullptr;
-    nn::ui2d::TextureInfo mTextureInfo;
+    nn::ui2d::PlacementTextureInfo mTextureInfo;
 };
 
 }  // namespace eui

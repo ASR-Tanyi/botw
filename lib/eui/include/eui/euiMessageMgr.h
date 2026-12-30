@@ -38,7 +38,9 @@ public:
     void setGradationColor(u32 idx, sead::Color4u8 top, sead::Color4u8 bottom);
     const GradationColor& getGradationColor(u32 idx) const { return mGradationColors[idx]; }
 
-    static void dumpLastGotMessageSetInfo();
+    bool isRubyEnabled() const { return mIsRubyEnabled; }
+
+    void dumpLastGotMessageSetInfo();
 
 private:
     class Archive : public sead::IDisposer {
@@ -70,7 +72,7 @@ private:
 
     /* 0x28 */ sead::OffsetList<Archive> mArchives;
     /* 0x40 */ sead::Buffer<GradationColor> mGradationColors;
-    /* 0x50 */ bool _50 = true;
+    /* 0x50 */ bool mIsRubyEnabled = true;
 };
 static_assert(sizeof(MessageMgr) == 0x58);
 

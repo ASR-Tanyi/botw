@@ -84,7 +84,7 @@ void ScalableFontMgr::update() {
     }
 }
 
-const nn::font::ScalableFont* ScalableFontMgr::getFont(const sead::SafeString& name) {
+const nn::font::Font* ScalableFontMgr::getFont(const sead::SafeString& name) {
     for (auto& font : mFonts) {
         if (name == font.name)
             return &font.font;

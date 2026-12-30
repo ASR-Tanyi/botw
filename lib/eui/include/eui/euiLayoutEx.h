@@ -76,6 +76,7 @@ public:
 
     Screen* getScreen() const { return mScreen; }
     LayoutEx* getParentLayout() const { return mParentLayout; }
+    void setAdjustPaneSizeToText() { mFlags.set(Flag_AdjustPaneSizeToText); }
     AnimState getAnimState() const { return mAnimState; }
     /// @return whether this is the layout of a parts pane.
     bool isPartsLayout() const { return GetRootPane()->GetParent() != nullptr; }

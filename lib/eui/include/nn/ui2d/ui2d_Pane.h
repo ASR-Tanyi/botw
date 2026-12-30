@@ -143,6 +143,7 @@ public:
 
     const util::MatrixT4x3fType& GetGlobalMatrix() const { return m_GlobalMatrix; }
     void SetName(const char* name);
+    void AppendChild(Pane* child);
     void RemoveChild(Pane* child);
 
     const util::Float2& GetScale() const { return m_Scale; }

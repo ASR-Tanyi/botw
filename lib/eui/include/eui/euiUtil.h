@@ -15,8 +15,10 @@
 #include "message/seadMessageSet.h"
 
 namespace nn::ui2d {
+class DrawInfo;
+struct TexMap;
 class TextureInfo;
-}
+}  // namespace nn::ui2d
 
 namespace sead {
 class Heap;
@@ -84,8 +86,29 @@ void CalcPaneBoundBox(sead::BoundBox2f* bound, const nn::ui2d::Pane& pane);
 
 void IteratePaneForRequestCapture(nn::ui2d::Pane* pane);
 void IteratePaneForSetupPaneAfterBuild(nn::ui2d::Pane* pane, LayoutEx* layout);
-// 0x0000007100bee4d4
-void sub_7100BEE4D4(nn::ui2d::Pane* pane, LayoutEx* layout);
+// 0x0000007100bee3c8 (the name is unofficial)
+void SetupPaneForCapture(nn::ui2d::Pane* pane, LayoutEx* layout);
+// 0x0000007100bee4d4 (the name is unofficial)
+void IteratePaneForFreeCapture(nn::ui2d::Pane* pane, LayoutEx* layout);
+// 0x0000007100bee564 (the name is unofficial)
+void FreeCapture(nn::ui2d::Pane* pane);
+
+/// If a pane contains two panes that are next to each other, the pair is centered.
+void CenteringPanePair(nn::ui2d::Pane* pane);
+/// Makes a pane display the texture of a capture pane.
+void ApplyCaptureUse(nn::ui2d::Pane* pane, LayoutEx* layout);
+void ApplyDynamicCaptureUse(nn::ui2d::Pane* pane, LayoutEx* layout);
+
+/// @param path  The names of the parts layouts and of the pane separated by slashes. The path is
+/// relative
+///              to the layout unless it begins with a slash.
+/// @param pane_layout  [out] The layout that contains the pane.
+nn::ui2d::Pane* FindPaneByPath(const char* path, LayoutEx* layout, LayoutEx** pane_layout);
+
+void SetupDrawInfoOrtho(nn::ui2d::DrawInfo* draw_info, const nn::ui2d::Size& size);
+void SetupDrawInfoPerspective(nn::ui2d::DrawInfo* draw_info, const nn::ui2d::Size& size, f32 fovy);
+
+void SetTextureInfoFromTexMap(nn::ui2d::TextureInfo* info, const nn::ui2d::TexMap& tex_map);
 void SetupPaneAfterBuild(nn::ui2d::Pane* pane, LayoutEx* layout);
 void AdjustPaneSizeToTextSize(nn::ui2d::Pane* pane, LayoutEx* layout);
 
