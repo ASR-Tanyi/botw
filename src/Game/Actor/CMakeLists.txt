@@ -11,8 +11,10 @@ add_subdirectory(Player)
 add_subdirectory(Query)
 add_subdirectory(System)
 target_sources(uking PRIVATE
+  actDieInfo.h
   aiActionFactories.cpp
   aiActionFactories.h
+  aiActorLinkVariable.h
   aiAiFactories.cpp
   aiAiFactories.h
   aiBehaviorFactories.cpp

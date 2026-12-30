@@ -9,10 +9,12 @@ add_subdirectory(UI)
 
 target_sources(uking PRIVATE
   gameCommonConstants.h
+  gameConfig.h
   gameControllerEnableMgr.cpp
   gameControllerEnableMgr.h
   gameItemUtils.cpp
   gameItemUtils.h
+  gamePauseCtrl.h
   gamePlayReport.cpp
   gamePlayReport.h
   gamePlayerControllerHook.cpp

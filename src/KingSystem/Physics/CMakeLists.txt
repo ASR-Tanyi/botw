@@ -30,6 +30,7 @@ target_sources(uking PRIVATE
     Constraint/physConstraint.cpp
     Constraint/physConstraint.h
 
+    Ik/physIkControllerBase.h
     NavMesh/physHavokAI.h
     NavMesh/physNavMeshCharacter.cpp
     NavMesh/physNavMeshCharacter.h
@@ -147,6 +148,7 @@ target_sources(uking PRIVATE
     SupportBone/physSupportBoneResource.h
     SupportBone/physSupportBoneResourceMainBone.cpp
 
+    SupportBone/physSupportBoneWork.h
     System/physCharacterControllerParam.cpp
     System/physCharacterControllerParam.h
     System/physClosestPointQuery.cpp

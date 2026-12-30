@@ -81,6 +81,7 @@ target_sources(uking PRIVATE
     actActorUtil.h
     actActorWeapons.cpp
     actActorWeapons.h
+    actIDropData.h
     actRayCastUtil.cpp
     actRayCastUtil.h
     actAiAction.cpp
@@ -181,6 +182,7 @@ target_sources(uking PRIVATE
     actTag.h
     actVillagerMgr.h
 
+    actWeaponDropOption.h
     actionDummyAction.cpp
     actionDummyAction.h
     aiDemoRootAI.cpp
