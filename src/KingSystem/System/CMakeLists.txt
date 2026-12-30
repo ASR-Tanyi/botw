@@ -3,6 +3,14 @@ target_sources(uking PRIVATE
     UI/ArcResourceMgr.h
     UI/LayoutResourceMgr.cpp
     UI/LayoutResourceMgr.h
+    UI/ScreenBase.cpp
+    UI/ScreenBase.h
+    UI/ScreenId.cpp
+    UI/ScreenId.h
+    UI/TagProcessor.cpp
+    UI/TagProcessor.h
+    UI/UI.cpp
+    UI/UI.h
 
     Account.cpp
     Account.h

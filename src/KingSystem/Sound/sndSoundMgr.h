@@ -53,9 +53,12 @@ public:
                   bool a5, res::Handle* pack_handle);
 
     SoundResMgrUnk828& get828() { return _828; }
+    void* getAssetInfoReader() { return _28; }
 
 private:
-    u8 _0[0x828];
+    u8 _0[0x28];
+    // This is an aal::IAssetInfoReadable.
+    u8 _28[0x800];
     SoundResMgrUnk828 _828;
 };
 

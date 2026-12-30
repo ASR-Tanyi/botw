@@ -4,6 +4,8 @@ target_sources(uking PRIVATE
   frmLowPriorityRequest.cpp
   frmLowPriorityRequest.h
   frmRootTaskParam.h
+  frmSeadController.cpp
+  frmSeadController.h
   frmWorkerSupportThreadMgr.cpp
   frmWorkerSupportThreadMgr.h
 )

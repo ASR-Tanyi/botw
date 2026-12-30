@@ -94,7 +94,6 @@ protected:
     virtual f32 getPictFontScale_() const;
     virtual void getPictFontCodeAndFont_(char16* code, u16* font, u8 idx) const;
 
-private:
     /* 0x08 */ MessageMgr::GradationColor mDefaultColor;
     /* 0x10 */ const nn::font::Font* mDefaultFont = nullptr;
     /* 0x18 */ const nn::font::Font* mCurrentFont = nullptr;
