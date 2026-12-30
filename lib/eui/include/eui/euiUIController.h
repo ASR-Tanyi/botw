@@ -15,6 +15,7 @@ public:
     UIController();
     ~UIController() override = default;
 
+    sead::Controller* getController() const { return mController; }
     bool isTouchTrig() const { return isTrig(1 << PadIdx_Touch); }
     bool isTouchRelease() const { return isRelease(1 << PadIdx_Touch); }
     bool isTouchRepeat() const { return isRepeat(1 << PadIdx_Touch); }

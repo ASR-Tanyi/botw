@@ -23,6 +23,8 @@ namespace ksys::ui {
 
 ScreenBase::ScreenBase() = default;
 
+void ScreenBase::sub_71010A9B44(bool inactive) {}
+
 const char* ScreenBase::replacePartsLayoutName(const char* name, eui::PartsEx* parts,
                                                eui::LayoutEx* layout) {
     const auto* data = parts->FindExtUserDataByName("ReplacePartsForNN");

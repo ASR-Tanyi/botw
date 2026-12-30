@@ -6,6 +6,8 @@ target_sources(uking PRIVATE
   frmRootTaskParam.h
   frmSeadController.cpp
   frmSeadController.h
+  frmStateMachine.cpp
+  frmStateMachine.h
   frmWorkerSupportThreadMgr.cpp
   frmWorkerSupportThreadMgr.h
 )

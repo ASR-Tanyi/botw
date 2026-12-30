@@ -83,7 +83,7 @@ Screen::~Screen() {
 }
 
 bool Screen::isClosed() const {
-    return mState == State_Closed && mRequest <= 0;
+    return mState == State::Closed && mRequest <= 0;
 }
 
 void Screen::initialize(ScreenMgr* mgr, sead::Heap* heap, const char* name, s32 id, s8 draw_unit_id,
@@ -155,28 +155,28 @@ void Screen::open(OpenOption option) {
 void Screen::close(CloseOption option) {
     if (mRequest >= option)
         mRequest = option;
-    if (mState == State_Closed)
+    if (mState == State::Closed)
         mScreenMgr->inactivateScreen(mId);
 }
 
 bool Screen::isOpened() const {
-    return mState == State_Opened && mRequest >= 0;
+    return mState == State::Opened && mRequest >= 0;
 }
 
 bool Screen::isOpening() const {
-    if (mState == State_Opening)
+    if (mState == State::Opening)
         return true;
     if (mRequest < 1)
         return false;
-    return mState == State_Closed || mState == State_Closing;
+    return mState == State::Closed || mState == State::Closing;
 }
 
 bool Screen::isClosing() const {
-    if (mState == State_Closing)
+    if (mState == State::Closing)
         return true;
     if (mRequest >= 0)
         return false;
-    return mState == State_Opening || mState == State_Opened;
+    return mState == State::Opening || mState == State::Opened;
 }
 
 s32 Screen::getViewerType() const {
@@ -241,17 +241,17 @@ void Screen::update() {
 
     if (open_option > 0) {
         mRequest = 0;
-        const bool is_closed = mState == State_Closed || mState == State_Closing;
+        const bool is_closed = mState == State::Closed || mState == State::Closing;
         if (is_closed || open_option == OpenOption_2) {
             openStart_(OpenOption(open_option));
             if (open_option == OpenOption_4)
                 openEnd_();
-        } else if (open_option == OpenOption_3 && mState == State_Opening) {
+        } else if (open_option == OpenOption_3 && mState == State::Opening) {
             mLayout->startAnimOpenImpl_(isPlayPartsInOut_(), LayoutEx::OpenAnim_Skip, true);
         }
     }
 
-    if (mState == State_Opening && isOpenEnd_())
+    if (mState == State::Opening && isOpenEnd_())
         openEnd_();
 
     if (!is_paused) {
@@ -268,13 +268,13 @@ void Screen::update() {
     const s32 close_option = mRequest;
     if (close_option < 0) {
         mRequest = 0;
-        if (mState == State_Opening || mState == State_Opened)
+        if (mState == State::Opening || mState == State::Opened)
             closeStart_(CloseOption(close_option));
-        else if (close_option == CloseOption_4 && mState == State_Closing)
+        else if (close_option == CloseOption_4 && mState == State::Closing)
             mLayout->startAnimCloseImpl_(isPlayPartsInOut_(), true);
     }
 
-    if (mState == State_Closing && isCloseEnd_() && mCloseState != 2) {
+    if (mState == State::Closing && isCloseEnd_() && mCloseState != 2) {
         if (mCloseState == 0 && mRequest <= 0)
             mScreenMgr->inactivateScreen(mId);
         closeEnd_();
@@ -540,7 +540,7 @@ void Screen::openStart_(OpenOption option) {
             invokeSoundLink2Event_("open");
     }
 
-    mState = State_Opening;
+    mState = State::Opening;
     mCloseState = 0;
     mIsButtonOnSoundEnabled = false;
     doOpenStart_();
@@ -552,7 +552,7 @@ bool Screen::isOpenEnd_() {
 
 void Screen::openEnd_() {
     registerController_();
-    mState = State_Opened;
+    mState = State::Opened;
     doOpenEnd_();
 }
 
@@ -579,7 +579,7 @@ void Screen::closeStart_(CloseOption option) {
         break;
     }
 
-    mState = State_Closing;
+    mState = State::Closing;
     unregisterController_();
     doCloseStart_();
 }
@@ -594,7 +594,7 @@ void Screen::closeEnd_() {
 
     switch (mCloseState) {
     case 0:
-        mState = State_Closed;
+        mState = State::Closed;
         break;
     case 1:
         mCloseState = 2;
@@ -710,7 +710,7 @@ f32 Screen::getAnimationStep_() const {
 void Screen::doDraw_(const DrawInfoEx::RenderBufferInfo* info) {
     if (!mIsInitialized || mIsHidden)
         return;
-    if (mState == State_Closed || mCloseState == 2)
+    if (mState == State::Closed || mCloseState == 2)
         return;
 
     mDrawInfo->setRenderBufferInfo(info);

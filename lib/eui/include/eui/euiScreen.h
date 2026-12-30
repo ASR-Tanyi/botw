@@ -7,6 +7,7 @@
 #include <math/seadVector.h>
 #include <nn/util/util_IntrusiveList.h>
 #include <prim/seadBitFlag.h>
+#include <prim/seadEnum.h>
 #include <prim/seadRuntimeTypeInfo.h>
 #include <prim/seadSafeString.h>
 #include <prim/seadStringBuilder.h>
@@ -68,12 +69,7 @@ public:
         CloseOption_4 = -4,
     };
 
-    enum State : u8 {
-        State_Closed = 0,
-        State_Opening = 1,
-        State_Opened = 2,
-        State_Closing = 3,
-    };
+    SEAD_ENUM(State, Closed, Opening, Opened, Closing)
 
     enum Flag : u8 {
         /// The heap was created for the screen.
@@ -106,6 +102,7 @@ public:
     virtual void beforeInitializeTextBox(TextBoxEx* text_box, LayoutEx* layout,
                                          const nn::ui2d::BuildArgSet& arg);
 
+    State getState() const { return mState; }
     bool isOpened() const;
     bool isOpening() const;
     bool isClosing() const;
@@ -300,7 +297,7 @@ protected:
     /* 0x0fc */ s8 mDrawUnitId = -1;
     /// An open option or a close option. 0 if there is no request.
     /* 0x0fd */ s8 mRequest = 0;
-    /* 0x0fe */ u8 mState = State_Closed;
+    /* 0x0fe */ s8 mState = State::Closed;
     /* 0x0ff */ u8 mCloseState = 0;
     /* 0x100 */ bool mIsInitialized = false;
     /* 0x101 */ bool mIsUpdated = false;

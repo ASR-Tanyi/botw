@@ -80,6 +80,9 @@ public:
     }
 
     Screen* getScreen() const { return mScreen; }
+    Animator* getOpenAnimator() const { return mOpenAnimator; }
+    Animator* getCloseAnimator() const { return mCloseAnimator; }
+    Animator* getLoopAnimator() const { return mLoopAnimator; }
     LayoutEx* getParentLayout() const { return mParentLayout; }
     void setAdjustPaneSizeToText() { mFlags.set(Flag_AdjustPaneSizeToText); }
     AnimState getAnimState() const { return mAnimState; }

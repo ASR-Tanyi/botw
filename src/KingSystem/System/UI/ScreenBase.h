@@ -10,6 +10,9 @@ class ScreenBase : public eui::Screen {
 public:
     ScreenBase();
 
+    // 0x00000071010a9b44
+    void sub_71010A9B44(bool inactive);
+
     const char* replacePartsLayoutName(const char* name, eui::PartsEx* parts,
                                        eui::LayoutEx* layout) override;
     void beforeInitializeTextBox(eui::TextBoxEx* text_box, eui::LayoutEx* layout,
